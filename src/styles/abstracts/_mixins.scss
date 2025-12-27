@@ -1,0 +1,32 @@
+// Cube CSS - Breakpoints (SCSS variables for media queries)
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-2xl: 1536px;
+
+// Mixins for common patterns
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == "sm" {
+    @media (min-width: $breakpoint-sm) { @content; }
+  }
+  @else if $breakpoint == "md" {
+    @media (min-width: $breakpoint-md) { @content; }
+  }
+  @else if $breakpoint == "lg" {
+    @media (min-width: $breakpoint-lg) { @content; }
+  }
+  @else if $breakpoint == "xl" {
+    @media (min-width: $breakpoint-xl) { @content; }
+  }
+  @else if $breakpoint == "2xl" {
+    @media (min-width: $breakpoint-2xl) { @content; }
+  }
+}
+
+@mixin gradient-bg($hue, $saturation, $lightness, $alpha) {
+  background: linear-gradient(135deg, 
+    hsla($hue, $saturation, $lightness, $alpha) 0%,
+    hsla(calc($hue + 20), $saturation, calc($lightness + 10%), calc($alpha + 0.1)) 100%
+  );
+}

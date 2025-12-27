@@ -1,0 +1,75 @@
+@use "../abstracts/mixins" as *;
+
+// ============================================================================
+// Tooltip System - Mouse-following hover text for interactive elements
+// ============================================================================
+
+// Tooltip container - follows the mouse cursor
+.tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: calc(var(--z-index-modal) + 100);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(var(--tooltip-x, 0), var(--tooltip-y, 0)) translate(15px, 30px);
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  
+  // Prevent blurry text from GPU rendering
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  
+  // Active state when hovering
+  &.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.tooltip__content {
+  display: inline-block;
+  padding: var(--spacing-2) var(--spacing-3);
+  background-color: var(--theme-bg-surface);
+  color: var(--theme-text-primary);
+  font-size: var(--text-font-size-xs);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--theme-border-primary);
+  
+  // Center the text
+  text-align: center;
+  line-height: 1.4;
+  
+  // Crisp text rendering
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+// ============================================================================
+// Desktop-only tooltips (disable on touch devices)
+// ============================================================================
+
+@media (hover: hover) {
+  [data-tooltip] {
+    cursor: pointer;
+  }
+}
+
+// ============================================================================
+// Touch devices - hide tooltips
+// ============================================================================
+
+@media (hover: none) and (pointer: coarse) {
+  [data-tooltip] {
+    &::before,
+    &::after {
+      display: none !important;
+    }
+  }
+}

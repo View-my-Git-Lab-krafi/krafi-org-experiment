@@ -1,0 +1,144 @@
+/* Accessibility Menu Component - Optimized for CUBE CSS */
+
+.accessibility-menu {
+    /* Base styles */
+    position: fixed;
+    top: 50%;
+    left: var(--spacing-4);
+    transform: translateY(-50%);
+    width: 300px;
+    background-color: var(--theme-bg-surface);
+    border: 1px solid var(--theme-border-primary);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-xl);
+    z-index: var(--z-index-popover);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-duration-normal);
+    transition-property: opacity, visibility, transform;
+}
+
+.accessibility-menu[data-state="open"] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(-50%) translateX(0) !important;
+}
+
+/* Header styles */
+.accessibility-menu__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-4);
+    border-bottom: 1px solid var(--theme-border-primary);
+    gap: var(--spacing-3);
+}
+
+.accessibility-menu__title {
+    font-size: var(--text-font-size-lg);
+    font-weight: 600;
+    color: var(--theme-text-primary);
+    margin: 0;
+    flex-grow: 1;
+}
+
+/* Close & Reset buttons - use .button.button--ghost.button--icon from main system */
+.accessibility-menu__close,
+.accessibility-menu__reset {
+    /* Layout overrides only */
+}
+
+.accessibility-menu__reset {
+    margin-right: var(--spacing-2);
+}
+
+/* Content styles */
+.accessibility-menu__content {
+    padding: var(--spacing-4);
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+/* Section styles */
+.accessibility-menu__section {
+    margin-bottom: var(--spacing-6);
+}
+
+.accessibility-menu__section:last-child {
+    margin-bottom: 0;
+}
+
+.accessibility-menu__section-title {
+    font-size: var(--text-font-size-base);
+    font-weight: 600;
+    color: var(--theme-text-primary);
+    margin-bottom: var(--spacing-3);
+}
+
+/* Theme buttons grid */
+.accessibility-menu__themes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-3);
+}
+
+/* Theme button - uses .button.button--secondary from main system */
+.accessibility-menu__theme-button {
+    width: 100%;
+    justify-content: center;
+}
+
+.accessibility-menu__theme-name {
+    display: block;
+    text-align: center;
+}
+
+/* Font families grid */
+.accessibility-menu__font-families {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-3);
+}
+
+/* Font button - uses .button.button--glass from main system */
+.accessibility-menu__font-button {
+    width: 100%;
+    justify-content: center;
+}
+
+.accessibility-menu__font-name {
+    display: block;
+    text-align: center;
+}
+
+/* Font styles grid */
+.accessibility-menu__font-styles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-2);
+    margin-bottom: var(--spacing-4);
+}
+
+/* Font style button - uses .button.button--outline.button--sm from main system */
+.accessibility-menu__font-style-button {
+    width: 100%;
+    justify-content: center;
+}
+
+.accessibility-menu__font-style-name {
+    display: block;
+    text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .accessibility-menu {
+        width: 90%;
+        left: 5%;
+    }
+
+    .accessibility-menu__themes,
+    .accessibility-menu__font-families {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

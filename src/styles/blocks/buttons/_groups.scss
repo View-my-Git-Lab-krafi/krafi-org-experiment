@@ -1,0 +1,65 @@
+// ============================================================================
+// Button Groups
+// ============================================================================
+
+.button-group {
+  display: inline-flex;
+  
+  .button {
+    border-radius: 0;
+    
+    &:first-child {
+      border-radius: var(--button-border-radius) 0 0 var(--button-border-radius);
+    }
+    
+    &:last-child {
+      border-radius: 0 var(--button-border-radius) var(--button-border-radius) 0;
+    }
+    
+    &:not(:last-child) {
+      border-right-width: 0;
+    }
+    
+    // Only child (single button in group)
+    &:only-child {
+      border-radius: var(--button-border-radius);
+      border-right-width: var(--button-border-width);
+    }
+  }
+}
+
+// Vertical button group
+.button-group--vertical {
+  flex-direction: column;
+  
+  .button {
+    border-radius: 0;
+    
+    &:first-child {
+      border-radius: var(--button-border-radius) var(--button-border-radius) 0 0;
+    }
+    
+    &:last-child {
+      border-radius: 0 0 var(--button-border-radius) var(--button-border-radius);
+    }
+    
+    &:not(:last-child) {
+      border-right-width: var(--button-border-width);
+      border-bottom-width: 0;
+    }
+    
+    &:only-child {
+      border-radius: var(--button-border-radius);
+      border-bottom-width: var(--button-border-width);
+    }
+  }
+}
+
+// Full width group
+.button-group--full {
+  width: 100%;
+  
+  .button {
+    flex: 1;
+  }
+}

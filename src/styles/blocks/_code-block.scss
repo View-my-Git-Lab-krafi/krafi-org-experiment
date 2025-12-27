@@ -1,0 +1,98 @@
+/* Code Block Component */
+.code-block {
+    background-color: var(--theme-bg-surface-tertiary);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--theme-border-primary);
+}
+
+.code-block--multiline {
+    margin: var(--spacing-4) 0;
+}
+
+.code-block__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-3) var(--spacing-4);
+    background-color: var(--theme-bg-surface-secondary);
+    border-bottom: 1px solid var(--theme-border-primary);
+}
+
+.code-block__language {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-font-size-sm);
+    color: var(--theme-text-secondary);
+}
+
+.code-block__language-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--border-radius-full);
+    background-color: var(--theme-color-success);
+}
+
+.code-block__actions {
+    display: flex;
+    gap: var(--spacing-2);
+}
+
+.code-block__button {
+    padding: var(--spacing-2);
+    border-radius: var(--border-radius-md);
+    color: var(--theme-text-secondary);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-duration-normal);
+}
+
+.code-block__button:hover {
+    color: var(--theme-text-primary);
+    background-color: var(--theme-bg-surface-tertiary);
+}
+
+.code-block__button[data-state="copied"] {
+    color: var(--theme-color-success);
+
+    .code-block__icon--default {
+        display: none;
+    }
+
+    .code-block__icon--success {
+        display: block;
+    }
+}
+
+.code-block__icon--success {
+    display: none;
+}
+
+.code-block__content {
+    padding: var(--spacing-4);
+    overflow-x: auto;
+}
+
+.code-block__content pre {
+    margin: 0;
+}
+
+.code-block__content code {
+    font-family: var(--font-mono);
+    font-size: var(--text-font-size-sm);
+    line-height: var(--text-line-height-relaxed);
+    color: var(--theme-text-primary);
+}
+
+/* Inline code */
+code:not([class]) {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    padding: 0.125em 0.375em;
+    border-radius: var(--border-radius-sm);
+    background-color: var(--theme-bg-surface-secondary);
+    color: var(--theme-color-primary);
+}

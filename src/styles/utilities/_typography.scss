@@ -1,0 +1,182 @@
+/* Typography Utilities - Generated with SASS loops */
+
+/* Font sizes */
+$font-sizes: (xs, sm, base, lg, xl, 2xl, 3xl, 4xl, 5xl);
+
+@each $size in $font-sizes {
+  .text-font-size-#{$size} {
+    font-size: var(--text-font-size-#{$size}) !important;
+  }
+}
+
+/* Line heights */
+$line-heights: (tight, snug, normal, relaxed, loose);
+
+@each $name in $line-heights {
+  .text-line-height-#{$name} {
+    line-height: var(--text-line-height-#{$name}) !important;
+  }
+}
+
+/* Letter spacing */
+$letter-spacings: (tight, normal, wide);
+
+@each $name in $letter-spacings {
+  .text-letter-spacing-#{$name} {
+    letter-spacing: var(--text-letter-spacing-#{$name}) !important;
+  }
+}
+
+/* Font weights */
+$font-weights: (
+  'thin': 100,
+  'extralight': 200,
+  'light': 300,
+  'normal': 400,
+  'medium': 500,
+  'semibold': 600,
+  'bold': 700,
+  'extrabold': 800,
+  'black': 900
+);
+
+@each $name, $weight in $font-weights {
+  .font-#{$name} {
+    font-weight: $weight !important;
+  }
+}
+
+/* Font families */
+$font-families: (sans, secondary, display, mono, technical);
+
+@each $name in $font-families {
+  .font-#{$name} {
+    font-family: var(--font-#{$name}) !important;
+  }
+}
+
+/* Text alignment */
+$text-aligns: (left, center, right, justify);
+
+@each $align in $text-aligns {
+  .text-#{$align} {
+    text-align: $align !important;
+  }
+}
+
+/* Text transform */
+$text-transforms: (
+  'uppercase': uppercase,
+  'lowercase': lowercase,
+  'capitalize': capitalize,
+  'normal-case': none
+);
+
+@each $name, $value in $text-transforms {
+  .#{$name} {
+    text-transform: $value !important;
+  }
+}
+
+/* Font style */
+.italic {
+  font-style: italic !important;
+}
+
+.not-italic {
+  font-style: normal !important;
+}
+
+/* Text decoration */
+$text-decorations: (
+  'underline': underline,
+  'line-through': line-through,
+  'no-underline': none
+);
+
+@each $name, $value in $text-decorations {
+  .#{$name} {
+    text-decoration: $value !important;
+  }
+}
+
+/* Text overflow */
+.truncate {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.text-ellipsis {
+  text-overflow: ellipsis !important;
+}
+
+.text-clip {
+  text-overflow: clip !important;
+}
+
+/* Whitespace */
+$whitespaces: (
+  'normal': normal,
+  'nowrap': nowrap,
+  'pre': pre,
+  'pre-line': pre-line,
+  'pre-wrap': pre-wrap
+);
+
+@each $name, $value in $whitespaces {
+  .whitespace-#{$name} {
+    white-space: $value !important;
+  }
+}
+
+/* Word break */
+.break-normal {
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+.break-words {
+  overflow-wrap: break-word !important;
+}
+
+.break-all {
+  word-break: break-all !important;
+}
+
+/* Vertical alignment */
+$vertical-aligns: (
+  'baseline': baseline,
+  'top': top,
+  'middle': middle,
+  'bottom': bottom,
+  'text-top': text-top,
+  'text-bottom': text-bottom
+);
+
+@each $name, $value in $vertical-aligns {
+  .align-#{$name} {
+    vertical-align: $value !important;
+  }
+}
+
+/* List style */
+$list-types: (
+  'none': none,
+  'disc': disc,
+  'decimal': decimal
+);
+
+@each $name, $value in $list-types {
+  .list-#{$name} {
+    list-style-type: $value !important;
+  }
+}
+
+$list-positions: (inside, outside);
+
+@each $pos in $list-positions {
+  .list-#{$pos} {
+    list-style-position: $pos !important;
+  }
+}

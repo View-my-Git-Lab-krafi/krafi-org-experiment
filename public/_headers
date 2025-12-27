@@ -1,0 +1,14 @@
+# Cloudflare Pages Headers Configuration
+# This file configures caching and other HTTP headers for Cloudflare Pages
+
+# Cache static assets for 1 year (immutable)
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache HTML files
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Cache images and fonts
+/*.{png,jpg,jpeg,gif,svg,ico,woff,woff2,ttf,eot}
+  Cache-Control: public, max-age=31536000, immutable

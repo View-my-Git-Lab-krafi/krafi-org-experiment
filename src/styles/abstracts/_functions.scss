@@ -1,0 +1,56 @@
+// Robust utility functions for calculations and transformations
+@function strip-unit($number) {
+  @if type-of($number) == 'number' and not unitless($number) {
+    @return $number / ($number * 0 + 1);
+  }
+  @return $number;
+}
+
+@function rem($pixels, $context: 16) {
+  @return #{strip-unit($pixels) / strip-unit($context)}rem;
+}
+
+@function em($pixels, $context: 16) {
+  @return #{strip-unit($pixels) / strip-unit($context)}em;
+}
+
+// Color manipulation functions
+@function darken-color($color, $amount) {
+  @return mix(black, $color, $amount);
+}
+
+@function lighten-color($color, $amount) {
+  @return mix(white, $color, $amount);
+}
+
+@function get-contrast($color) {
+  @if (lightness($color) > 60) {
+    @return #000000;
+  } @else {
+    @return #ffffff;
+  }
+}
+
+// Z-index management function
+@function z($layer) {
+  @if map-has-key($z-indexes, $layer) {
+    @return map-get($z-indexes, $layer);
+  }
+  
+  @warn "No layer found for `#{$layer}` in $z-indexes map. Property omitted.";
+  @return null;
+}
+
+// Fluid typography calculation
+@function fluid-type($min-vw, $max-vw, $min-size, $max-size) {
+  @return clamp(
+    #{$min-size},
+    calc(#{$min-size} + #{strip-unit($max-size - $min-size)} * ((100vw - #{$min-vw}) / #{strip-unit($max-vw - $min-vw)})),
+    #{$max-size}
+  );
+}
+
+// Grid column calculation
+@function grid-columns($columns, $gap: var(--spacing-4)) {
+  @return calc((100% - (#{$columns} - 1) * #{$gap}) / #{$columns});
+}

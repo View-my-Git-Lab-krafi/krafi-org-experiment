@@ -1,0 +1,1573 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Header } from '../components/header';
+---
+
+<BaseLayout title="Krafi.org - Tech & Innovation">
+    <!-- Scroll Progress Indicator -->
+    <div class="demo-scroll-indicator" id="scrollIndicator"></div>
+
+    <!-- Header -->
+    <Header siteName="Krafi.org" tagline="Tech & Innovation" logoIcon="K" />
+
+    <!-- Main Content -->
+    <main class="sample-content">
+        <!-- Announcement Banner -->
+        <div class="demo-announcement">
+            🎉 This is a comprehensive demo of our Cube CSS architecture.
+            <a href="#components">Explore components</a> or
+            <a href="#themes">switch themes</a> to see the full power!
+        </div>
+
+        <!-- Hero Section -->
+        <section class="sample-header">
+            <h1 class="sample-title">Cube CSS Architecture Demo</h1>
+            <p class="sample-subtitle">
+                A comprehensive showcase of our robust, scalable CSS system
+                for tech blogging websites
+            </p>
+        </section>
+
+        <!-- Typography Section -->
+        <section id="typography" class="sample-section">
+            <h2 class="sample-title">Typography System</h2>
+            <p class="sample-text">
+                Our typography system provides a consistent visual hierarchy
+                with responsive font sizes and multiple font families.
+            </p>
+
+            <div class="demo-grid">
+                <div class="sample-card">
+                    <h3 class="sample-title">Font Sizes</h3>
+                    <div class="demo-typography-scale">
+                        <p class="text-font-size-xs">
+                            Extra Small Text (0.75rem)
+                        </p>
+                        <p class="text-font-size-sm">
+                            Small Text (0.875rem)
+                        </p>
+                        <p class="text-font-size-base">Base Text (1rem)</p>
+                        <p class="text-font-size-lg">
+                            Large Text (1.125rem)
+                        </p>
+                        <p class="text-font-size-xl">
+                            Extra Large Text (1.25rem)
+                        </p>
+                        <p class="text-font-size-2xl">2XL Text (1.5rem)</p>
+                        <p class="text-font-size-3xl">
+                            3XL Text (1.875rem)
+                        </p>
+                        <p class="text-font-size-4xl">4XL Text (2.25rem)</p>
+                        <p class="text-font-size-5xl">5XL Text (3rem)</p>
+                    </div>
+                </div>
+
+                <div class="sample-card">
+                    <h3 class="sample-title">Line Heights</h3>
+                    <div class="demo-typography-scale">
+                        <p class="text-line-height-tight">
+                            Tight line height (1.25)
+                        </p>
+                        <p class="text-line-height-snug">
+                            Snug line height (1.375)
+                        </p>
+                        <p class="text-line-height-normal">
+                            Normal line height (1.5)
+                        </p>
+                        <p class="text-line-height-relaxed">
+                            Relaxed line height (1.625)
+                        </p>
+                        <p class="text-line-height-loose">
+                            Loose line height (2)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sample-card">
+                    <h3 class="sample-title">Letter Spacing</h3>
+                    <div class="demo-typography-scale">
+                        <p class="text-letter-spacing-tight">
+                            Tight letter spacing (-0.025em)
+                        </p>
+                        <p class="text-letter-spacing-normal">
+                            Normal letter spacing (0)
+                        </p>
+                        <p class="text-letter-spacing-wide">
+                            Wide letter spacing (0.025em)
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sample-card">
+                <h3 class="sample-title">Font Families</h3>
+                <div class="demo-typography-scale">
+                    <p class="font-sans">
+                        Sans Font (Inter) - The quick brown fox jumps over
+                        the lazy dog
+                    </p>
+                    <p class="font-secondary">
+                        Secondary Font (Poppins) - The quick brown fox jumps
+                        over the lazy dog
+                    </p>
+                    <p class="font-display">
+                        Display Font (Sora) - The quick brown fox jumps over
+                        the lazy dog
+                    </p>
+                    <p class="font-mono">
+                        Mono Font (JetBrains Mono) - The quick brown fox
+                        jumps over the lazy dog
+                    </p>
+                    <p class="font-technical">
+                        Technical Font (Roboto Flex) - The quick brown fox
+                        jumps over the lazy dog
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Colors Section -->
+        <section id="colors" class="sample-section">
+            <h2 class="sample-title">Color System</h2>
+            <p class="sample-text">
+                Our color system provides a comprehensive palette with theme
+                variants and semantic color categories.
+            </p>
+
+            <div class="sample-card">
+                <h3 class="sample-title">Theme Colors</h3>
+                <div class="demo-color-grid">
+                    <div class="demo-color-swatch theme-color-primary-bg" style="color: var(--theme-color-on-primary)">
+                        Primary
+                    </div>
+                    <div class="demo-color-swatch theme-color-secondary-bg"
+                        style="color: var(--theme-color-on-secondary)">
+                        Secondary
+                    </div>
+                    <div class="demo-color-swatch theme-color-accent-bg" style="color: var(--theme-color-on-accent)">
+                        Accent
+                    </div>
+                    <div class="demo-color-swatch theme-color-success-bg" style="color: var(--theme-color-on-success)">
+                        Success
+                    </div>
+                    <div class="demo-color-swatch theme-color-warning-bg" style="color: var(--theme-color-on-warning)">
+                        Warning
+                    </div>
+                    <div class="demo-color-swatch theme-color-error-bg" style="color: var(--theme-color-on-error)">
+                        Error
+                    </div>
+                    <div class="demo-color-swatch theme-color-info-bg" style="color: var(--theme-color-on-info)">
+                        Info
+                    </div>
+                </div>
+            </div>
+
+            <div class="sample-card">
+                <h3 class="sample-title">Background Colors</h3>
+                <div class="demo-color-grid">
+                    <div class="demo-color-swatch theme-bg-primary" style="
+                                color: var(--theme-text-primary);
+                                border: 1px solid var(--theme-border-primary);
+                            ">
+                        Primary
+                    </div>
+                    <div class="demo-color-swatch theme-bg-surface" style="
+                                color: var(--theme-text-primary);
+                                border: 1px solid var(--theme-border-primary);
+                            ">
+                        Surface
+                    </div>
+                    <div class="demo-color-swatch theme-bg-surface-secondary" style="
+                                color: var(--theme-text-primary);
+                                border: 1px solid var(--theme-border-primary);
+                            ">
+                        Surface Secondary
+                    </div>
+                    <div class="demo-color-swatch theme-bg-surface-tertiary" style="
+                                color: var(--theme-text-primary);
+                                border: 1px solid var(--theme-border-primary);
+                            ">
+                        Surface Tertiary
+                    </div>
+                </div>
+            </div>
+
+            <div class="sample-card">
+                <h3 class="sample-title">Text Colors</h3>
+                <div class="demo-color-grid">
+                    <div class="demo-color-swatch theme-bg-primary" style="
+                                color: var(--theme-text-primary);
+                                border: 1px solid var(--theme-border-primary);
+                            ">
+                        Primary Text
+                    </div>
+                    <div class="demo-color-swatch theme-bg-primary" style="
+                                color: var(--theme-text-secondary);
+                                border: 1px solid var(--theme-border-primary);
+                            ">
+                        Secondary Text
+                    </div>
+                    <div class="demo-color-swatch theme-bg-primary" style="
+                                color: var(--theme-text-muted);
+                                border: 1px solid var(--theme-border-primary);
+                            ">
+                        Muted Text
+                    </div>
+                    <div class="demo-color-swatch theme-bg-surface-tertiary" style="
+                                color: var(--theme-text-primary);
+                                border: 1px solid var(--theme-border-primary);
+                            ">
+                        Inverse Text (on Surface)
+                    </div>
+                </div>
+            </div>
+
+            <div class="sample-card">
+                <h3 class="sample-title">Category Colors</h3>
+                <div class="demo-color-grid">
+                    <div class="demo-color-swatch color-cat-bg">
+                        Category
+                    </div>
+                    <div class="demo-color-swatch color-tag-bg">Tag</div>
+                    <div class="demo-color-swatch color-author-bg">
+                        Author
+                    </div>
+                    <div class="demo-color-swatch color-year-bg">Year</div>
+                    <div class="demo-color-swatch color-super-cat-bg">
+                        Super Category
+                    </div>
+                    <div class="demo-color-swatch color-pop-bg">
+                        Popular
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Components Section -->
+        <section id="components" class="sample-section">
+            <h2 class="sample-title">Component System</h2>
+            <p class="sample-text">
+                Our component system provides reusable UI elements with
+                multiple variants and states.
+            </p>
+
+            <!-- Buttons -->
+            <div id="buttons" class="demo-component-showcase">
+                <div class="sample-card">
+                    <h3 class="sample-title">Buttons</h3>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <button class="button">Default Button</button>
+                        <button class="button button--primary">
+                            Primary Button
+                        </button>
+                        <button class="button button--secondary">
+                            Secondary Button
+                        </button>
+                        <button class="button button--success">
+                            Success Button
+                        </button>
+                        <button class="button button--warning">
+                            Warning Button
+                        </button>
+                        <button class="button button--error">
+                            Error Button
+                        </button>
+                        <button class="button button--info">
+                            Info Button
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4 mt-6 justify-center">
+                        <button class="button" disabled>
+                            Disabled Button
+                        </button>
+                        <button class="button button--primary" disabled>
+                            Disabled Primary
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Advanced Button Variants -->
+                <div class="sample-card">
+                    <h3 class="sample-title">Outline Buttons</h3>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <button class="button button--outline">Outline</button>
+                        <button class="button button--outline-secondary">Secondary</button>
+                        <button class="button button--outline-success">Success</button>
+                        <button class="button button--outline-error">Error</button>
+                    </div>
+                </div>
+
+                <div class="sample-card">
+                    <h3 class="sample-title">Glass Buttons</h3>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <button class="button button--glass">Glass Primary</button>
+                        <button class="button button--glass-success">Glass Success</button>
+                        <button class="button button--glass-error">Glass Error</button>
+                        <button class="button button--glass-warning">Glass Warning</button>
+                    </div>
+                </div>
+
+                <div class="sample-card">
+                    <h3 class="sample-title">Ghost Buttons</h3>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <button class="button button--ghost">Ghost Primary</button>
+                        <button class="button button--ghost-success">Ghost Success</button>
+                        <button class="button button--ghost-error">Ghost Error</button>
+                        <button class="button button--ghost-warning">Ghost Warning</button>
+                        <button class="button button--link">Link Style</button>
+                    </div>
+                </div>
+
+                <div class="sample-card">
+                    <h3 class="sample-title">Loading States</h3>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <button class="button button--primary">Normal</button>
+                        <button class="button button--primary" disabled>Disabled</button>
+                        <button class="button button--primary button--loading" aria-label="Loading" style="min-width: 140px;">Loading</button>
+                        <button class="button button--success button--loading-dots" aria-label="Loading" style="min-width: 140px;"><span class="loading-dot"></span>Processing</button>
+                    </div>
+                </div>
+
+                <div class="sample-card">
+                    <h3 class="sample-title">Icon Buttons</h3>
+                    <div class="flex flex-wrap gap-4 items-center justify-center">
+                        <button class="button button--primary button--icon button--xs" title="Like" aria-label="Like">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        </button>
+                        <button class="button button--primary button--icon button--sm" title="Share" aria-label="Share">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                        </button>
+                        <button class="button button--primary button--icon" title="Bookmark" aria-label="Bookmark">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                        </button>
+                        <button class="button button--outline button--icon" title="Settings" aria-label="Settings">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        </button>
+                        <button class="button button--glass button--icon button--lg" title="Search" aria-label="Search">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sample-card">
+                    <h3 class="sample-title">Button Sizes</h3>
+                    <div class="flex flex-wrap gap-4 items-center justify-center">
+                        <button class="button button--primary button--xs">Extra Small</button>
+                        <button class="button button--primary button--sm">Small</button>
+                        <button class="button button--primary">Default</button>
+                        <button class="button button--primary button--lg">Large</button>
+                        <button class="button button--primary button--xl">Extra Large</button>
+                    </div>
+                </div>
+
+                <div class="sample-card">
+                    <h3 class="sample-title">Full Width Button</h3>
+                    <div style="max-width: 400px; margin: 0 auto;">
+                        <button class="button button--primary button--full button--lg">Subscribe to Newsletter</button>
+                    </div>
+                </div>
+
+                <!-- Blog Actions -->
+                <div class="sample-card">
+                    <h3 class="sample-title">Blog Actions</h3>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <button class="button button--primary" aria-label="Like this post">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            Like
+                        </button>
+                        <button class="button button--outline" aria-label="Comment">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            Comment
+                        </button>
+                        <button class="button button--glass" aria-label="Share">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                            Share
+                        </button>
+                        <button class="button button--ghost" aria-label="Save">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                            Save
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Advanced Pagination System -->
+                <div class="sample-card">
+                    <h3 class="sample-title">Advanced Pagination</h3>
+                    <div class="pagination-container" style="background: var(--theme-bg-surface); border-radius: var(--radius-xl); padding: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                            <div style="color: var(--theme-text-secondary); font-size: 0.875rem;">
+                                <strong>Results:</strong> 201-300 of 2,847 items
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 justify-center items-center" role="navigation" aria-label="Pagination">
+                            <button class="button button--outline button--sm" title="First page" aria-label="First page">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
+                            </button>
+                            <button class="button button--outline button--sm" title="Previous" aria-label="Previous">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            </button>
+                            <button class="button button--outline button--sm">1</button>
+                            <button class="button button--outline button--sm">2</button>
+                            <button class="button button--outline button--sm">3</button>
+                            <button class="button button--primary button--sm" aria-current="page">4</button>
+                            <button class="button button--outline button--sm">5</button>
+                            <span style="padding: 0.5rem; color: var(--theme-text-muted);">...</span>
+                            <button class="button button--outline button--sm">57</button>
+                            <button class="button button--outline button--sm" title="Next" aria-label="Next">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </button>
+                            <button class="button button--outline button--sm" title="Last page" aria-label="Last page">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+                            </button>
+                        </div>
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--theme-border-primary); display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; color: var(--theme-text-muted);">
+                            <div>Page <strong>4</strong> of <strong>57</strong></div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <span>Progress:</span>
+                                <div class="progress-bar" style="width: 150px;">
+                                    <div class="progress-fill" style="width: 7%;"></div>
+                                </div>
+                                <span>7%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cards -->
+            <div id="cards" class="demo-component-showcase mt-8">
+                <div class="sample-card">
+                    <h3 class="sample-title">Cards</h3>
+                    <div class="demo-grid">
+                        <div class="card">
+                            <div class="card__image" style="
+                                        background: linear-gradient(
+                                            135deg,
+                                            #667eea 0%,
+                                            #764ba2 100%
+                                        );
+                                        height: 200px;
+                                    "></div>
+                            <div class="card__content">
+                                <h4 class="card__title">Card Title</h4>
+                                <p class="card__description">
+                                    This is a sample card with an image and
+                                    description. Cards are flexible
+                                    containers for content.
+                                </p>
+                                <div class="card__footer">
+                                    <button class="card__action">
+                                        Learn More
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card--elevated">
+                            <div class="card__content">
+                                <h4 class="card__title">Elevated Card</h4>
+                                <p class="card__description">
+                                    This card has an elevated style with a
+                                    shadow effect.
+                                </p>
+                                <div class="card__tags">
+                                    <span class="tag">Tag 1</span>
+                                    <span class="tag">Tag 2</span>
+                                </div>
+                                <div class="card__footer">
+                                    <div class="card__stats">
+                                        <div class="card__stat">
+                                            <svg class="card__stat-icon" width="16" height="16" viewBox="0 0 24 24"
+                                                fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round">
+                                                <path
+                                                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                                </path>
+                                            </svg>
+                                            <span>42</span>
+                                        </div>
+                                        <div class="card__stat">
+                                            <svg class="card__stat-icon" width="16" height="16" viewBox="0 0 24 24"
+                                                fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round">
+                                                <path
+                                                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                                                </path>
+                                            </svg>
+                                            <span>18</span>
+                                        </div>
+                                    </div>
+                                    <button class="card__action card__action--secondary">
+                                        Share
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card--featured">
+                            <div class="card__content">
+                                <div class="card__meta">
+                                    <span class="tag tag--cat">Featured</span>
+                                    <span class="card__meta-item">
+                                        <svg class="card__meta-icon" width="16" height="16" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                                        </svg>
+                                        <span>June 15, 2023</span>
+                                    </span>
+                                </div>
+                                <h4 class="card__title">Featured Card</h4>
+                                <p class="card__description">
+                                    This is a featured card with special
+                                    styling and metadata.
+                                </p>
+                                <div class="card__footer">
+                                    <button class="card__action">
+                                        Read More
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forms -->
+            <div id="forms" class="demo-component-showcase mt-8">
+                <div class="sample-card">
+                    <h3 class="sample-title">Form Elements</h3>
+                    <form class="space-y-4">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Name</label>
+                            <input type="text" id="name" class="input" placeholder="Enter your name" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email</label>
+                            <input type="email" id="email" class="input" placeholder="Enter your email" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="message">Message</label>
+                            <textarea id="message" class="input" rows="4" placeholder="Enter your message"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="select">Select Option</label>
+                            <select id="select" class="input">
+                                <option>Option 1</option>
+                                <option>Option 2</option>
+                                <option>Option 3</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" id="checkbox" class="sample-checkbox" />
+                                <label for="checkbox">I agree to the terms and
+                                    conditions</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="flex items-center gap-3">
+                                <input type="radio" id="radio1" name="radio" class="sample-radio" />
+                                <label for="radio1">Option 1</label>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <input type="radio" id="radio2" name="radio" class="sample-radio" />
+                                <label for="radio2">Option 2</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="button button--primary">
+                                Submit
+                            </button>
+                            <button type="reset" class="button button--secondary">
+                                Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div id="navigation" class="demo-component-showcase mt-8">
+                <div class="sample-card">
+                    <h3 class="sample-title">Navigation Components</h3>
+
+                    <h4 class="text-font-size-lg font-semibold mb-4">
+                        Tabs Navigation
+                    </h4>
+                    <nav class="navigation navigation--tabs">
+                        <ul class="navigation__list">
+                            <li class="navigation__item">
+                                <a href="#" class="navigation__link navigation__link--active">Tab 1</a>
+                            </li>
+                            <li class="navigation__item">
+                                <a href="#" class="navigation__link">Tab 2</a>
+                            </li>
+                            <li class="navigation__item">
+                                <a href="#" class="navigation__link">Tab 3</a>
+                            </li>
+                        </ul>
+                    </nav>
+
+                    <h4 class="text-font-size-lg font-semibold mb-4 mt-8">
+                        Breadcrumb Navigation
+                    </h4>
+                    <nav class="navigation navigation--breadcrumb">
+                        <ul class="navigation__list">
+                            <li class="navigation__item">
+                                <a href="#" class="navigation__link">Home</a>
+                            </li>
+                            <li class="navigation__item">
+                                <a href="#" class="navigation__link">Components</a>
+                            </li>
+                            <li class="navigation__item">
+                                <a href="#" class="navigation__link">Navigation</a>
+                            </li>
+                        </ul>
+                    </nav>
+
+                    <h4 class="text-font-size-lg font-semibold mb-4 mt-8">
+                        Pagination
+                    </h4>
+                    <nav class="navigation navigation--pagination">
+                        <ul class="navigation__list">
+                            <li class="navigation__item">
+                                <a href="#" class="navigation__link navigation__link--disabled">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="15 18 9 12 15 6"></polyline>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li class="navigation__item">
+                                <a href="#" class="navigation__link navigation__link--active" aria-label="Page 1">1</a>
+                            </li>
+                            <li class="navigation__item">
+                                <a href="#" class="navigation__link" aria-label="Page 2">2</a>
+                            </li>
+                            <li class="navigation__item">
+                                <a href="#" class="navigation__link" aria-label="Page 3">3</a>
+                            </li>
+                            <li class="navigation__item">
+                                <a href="#" class="navigation__link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="9 18 15 12 9 6"></polyline>
+                                    </svg>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Tags -->
+            <div class="demo-component-showcase mt-8">
+                <div class="sample-card">
+                    <h3 class="sample-title">Tags</h3>
+
+                    <h4 class="text-font-size-lg font-semibold mb-4">
+                        Basic Tags
+                    </h4>
+                    <div class="tags">
+                        <span class="tag">Default Tag</span>
+                        <span class="tag tag--primary">Primary Tag</span>
+                        <span class="tag tag--secondary">Secondary Tag</span>
+                        <span class="tag tag--success">Success Tag</span>
+                        <span class="tag tag--warning">Warning Tag</span>
+                        <span class="tag tag--error">Error Tag</span>
+                        <span class="tag tag--info">Info Tag</span>
+                    </div>
+
+                    <h4 class="text-font-size-lg font-semibold mb-4 mt-8">
+                        Category Tags
+                    </h4>
+                    <div class="tags">
+                        <span class="tag tag--cat">Category</span>
+                        <span class="tag tag--tag">Tag</span>
+                        <span class="tag tag--author">Author</span>
+                        <span class="tag tag--year">Year</span>
+                        <span class="tag tag--super-cat">Super Category</span>
+                        <span class="tag tag--pop">Popular</span>
+                    </div>
+
+                    <h4 class="text-font-size-lg font-semibold mb-4 mt-8">
+                        Cute Cat Super Categories
+                    </h4>
+                    <p class="sample-text mb-4">Soft pastel category buttons with theme-aware colors. Click to toggle active state.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <button class="super-cat-soft" style="--super-cat-hue: var(--cat-tech-hue, 210);" aria-pressed="false">
+                            Technology
+                        </button>
+                        <button class="super-cat-soft" style="--super-cat-hue: var(--cat-design-hue, 280);" aria-pressed="false">
+                            Design
+                        </button>
+                        <button class="super-cat-soft" style="--super-cat-hue: var(--cat-business-hue, 340);" aria-pressed="false">
+                            Business
+                        </button>
+                        <button class="super-cat-soft" style="--super-cat-hue: var(--cat-lifestyle-hue, 30);" aria-pressed="false">
+                            Lifestyle
+                        </button>
+                        <button class="super-cat-soft" style="--super-cat-hue: var(--cat-science-hue, 120);" aria-pressed="false">
+                            Science
+                        </button>
+                        <button class="super-cat-soft" style="--super-cat-hue: var(--cat-health-hue, 180);" aria-pressed="false">
+                            Health
+                        </button>
+                        <button class="super-cat-soft" style="--super-cat-hue: var(--cat-education-hue, 260);" aria-pressed="false">
+                            Education
+                        </button>
+                        <button class="super-cat-soft" style="--super-cat-hue: var(--cat-entertainment-hue, 300);" aria-pressed="false">
+                            Entertainment
+                        </button>
+                    </div>
+
+                    <h4 class="text-font-size-lg font-semibold mb-4 mt-8">
+                        Removable Tags
+                    </h4>
+                    <div class="tags">
+                        <span class="tag tag--removable">
+                            Removable Tag
+                            <button class="tag__remove" aria-label="Remove tag">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </span>
+                        <span class="tag tag--removable">
+                            Another Tag
+                            <button class="tag__remove" aria-label="Remove tag">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts -->
+            <div class="demo-component-showcase mt-8">
+                <div class="sample-card">
+                    <h3 class="sample-title">Alerts</h3>
+
+                    <div class="alert alert--success">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        <div>
+                            <h4 class="font-semibold">Success</h4>
+                            <p>
+                                Your changes have been saved successfully.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert--warning">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                            </path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                        <div>
+                            <h4 class="font-semibold">Warning</h4>
+                            <p>
+                                Please review your changes before
+                                proceeding.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert--error">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="15" y1="9" x2="9" y2="15"></line>
+                            <line x1="9" y1="9" x2="15" y2="15"></line>
+                        </svg>
+                        <div>
+                            <h4 class="font-semibold">Error</h4>
+                            <p>
+                                There was an error processing your request.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert--info">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        <div>
+                            <h4 class="font-semibold">Information</h4>
+                            <p>Here's some useful information for you.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bars -->
+            <div class="demo-component-showcase mt-8">
+                <div class="sample-card">
+                    <h3 class="sample-title">Progress Bars</h3>
+
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span>Default Progress</span>
+                                <span>65%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span>Success Progress</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill progress-fill--success" style="width: 80%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span>Warning Progress</span>
+                                <span>45%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill progress-fill--warning" style="width: 45%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span>Error Progress</span>
+                                <span>25%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill progress-fill--error" style="width: 25%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span>Info Progress</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill progress-fill--info" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Layout Section -->
+        <section id="layout" class="sample-section">
+            <h2 class="sample-title">Layout System</h2>
+            <p class="sample-text">
+                Our layout system provides flexible grid and spacing
+                utilities for creating responsive designs.
+            </p>
+
+            <div class="sample-card">
+                <h3 class="sample-title">Grid Layout</h3>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="theme-bg-surface-secondary p-4 rounded">
+                        Grid Item 1
+                    </div>
+                    <div class="theme-bg-surface-secondary p-4 rounded">
+                        Grid Item 2
+                    </div>
+                    <div class="theme-bg-surface-secondary p-4 rounded">
+                        Grid Item 3
+                    </div>
+                </div>
+            </div>
+
+            <div class="sample-card">
+                <h3 class="sample-title">Flexbox Layout</h3>
+                <div class="flex justify-between items-center gap-4">
+                    <div class="theme-bg-surface-secondary p-4 rounded flex-1">
+                        Flex Item 1
+                    </div>
+                    <div class="theme-bg-surface-secondary p-4 rounded flex-1">
+                        Flex Item 2
+                    </div>
+                    <div class="theme-bg-surface-secondary p-4 rounded flex-1">
+                        Flex Item 3
+                    </div>
+                </div>
+            </div>
+
+            <div class="sample-card">
+                <h3 class="sample-title">Spacing Utilities</h3>
+                <div class="space-y-4">
+                    <div class="theme-bg-surface-secondary p-4 rounded">
+                        Item with vertical spacing
+                    </div>
+                    <div class="theme-bg-surface-secondary p-4 rounded">
+                        Item with vertical spacing
+                    </div>
+                    <div class="theme-bg-surface-secondary p-4 rounded">
+                        Item with vertical spacing
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Themes Section -->
+        <section id="themes" class="sample-section">
+            <h2 class="sample-title">Theme System</h2>
+            <p class="sample-text">
+                Our theme system provides multiple color schemes with
+                consistent design language.
+            </p>
+
+            <div class="sample-card">
+                <h3 class="sample-title">Available Themes</h3>
+                <p class="sample-text">
+                    Click the theme buttons at the bottom right to switch
+                    between themes:
+                </p>
+                <ul class="space-y-2">
+                    <li>
+                        <strong>Light:</strong> Clean, bright theme with
+                        high contrast
+                    </li>
+                    <li>
+                        <strong>Dark:</strong> Dark theme with reduced eye
+                        strain
+                    </li>
+                    <li>
+                        <strong>Dracula:</strong> Popular dark theme with
+                        purple accents
+                    </li>
+                    <li>
+                        <strong>Peachoff:</strong> Warm, peach-colored theme
+                    </li>
+                    <li>
+                        <strong>Purplegems:</strong> Elegant purple theme
+                    </li>
+                    <li>
+                        <strong>Blue Professional:</strong> Corporate blue
+                        theme
+                    </li>
+                    <li>
+                        <strong>Green Forest:</strong> Natural green theme
+                    </li>
+                    <li>
+                        <strong>Accessible:</strong> High contrast theme for
+                        accessibility
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sample-card">
+                <h3 class="sample-title">Theme Features</h3>
+                <div class="demo-grid">
+                    <div>
+                        <h4 class="text-font-size-lg font-semibold mb-2">
+                            Consistent Design
+                        </h4>
+                        <p>
+                            All themes maintain consistent spacing,
+                            typography, and component behavior while
+                            changing colors and accents.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="text-font-size-lg font-semibold mb-2">
+                            Semantic Colors
+                        </h4>
+                        <p>
+                            Themes provide semantic color variables for
+                            success, warning, error, and info states that
+                            work across all themes.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="text-font-size-lg font-semibold mb-2">
+                            Category Colors
+                        </h4>
+                        <p>
+                            Each theme includes category-specific colors for
+                            content types like categories, tags, authors,
+                            and more.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Code Examples Section -->
+        <section class="sample-section">
+            <h2 class="sample-title">Code Examples</h2>
+            <p class="sample-text">
+                Our code highlighting system provides syntax highlighting
+                for multiple programming languages.
+            </p>
+
+            <div class="sample-card">
+                <h3 class="sample-title">CSS Example</h3>
+                <div class="code-block code-block--multiline">
+                    <div class="code-block__header">
+                        <div class="code-block__language">
+                            <div class="code-block__language-indicator"></div>
+                            CSS
+                        </div>
+                                    <path
+                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                                    </path>
+                                    <rect x="2" y="9" width="4" height="12"></rect>
+                                    <circle cx="4" cy="4" r="2"></circle>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="footer__section">
+                        <h4 class="footer__section-title">Components</h4>
+                        <ul class="footer__links">
+                            <li class="footer__links-item">
+                                <a href="#buttons" class="footer__links-link">Buttons</a>
+                            </li>
+                            <li class="footer__links-item">
+                                <a href="#cards" class="footer__links-link">Cards</a>
+                            </li>
+                            <li class="footer__links-item">
+                                <a href="#forms" class="footer__links-link">Forms</a>
+                            </li>
+                            <li class="footer__links-item">
+                                <a href="#navigation" class="footer__links-link">Navigation</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="footer__section">
+                        <h4 class="footer__section-title">Resources</h4>
+                        <ul class="footer__links">
+                            <li class="footer__links-item">
+                                <a href="#" class="footer__links-link">Documentation</a>
+                            </li>
+                            <li class="footer__links-item">
+                                <a href="#" class="footer__links-link">GitHub</a>
+                            </li>
+                            <li class="footer__links-item">
+                                <a href="#" class="footer__links-link">npm Package</a>
+                            </li>
+                            <li class="footer__links-item">
+                                <a href="#" class="footer__links-link">Changelog</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="footer__section">
+                        <h4 class="footer__section-title">Community</h4>
+                        <ul class="footer__links">
+                            <li class="footer__links-item">
+                                <a href="#" class="footer__links-link">Discord</a>
+                            </li>
+                            <li class="footer__links-item">
+                                <a href="#" class="footer__links-link">Forum</a>
+                            </li>
+                            <li class="footer__links-item">
+                                <a href="#" class="footer__links-link">Contributing</a>
+                            </li>
+                            <li class="footer__links-item">
+                                <a href="#" class="footer__links-link">Code of Conduct</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer__newsletter">
+                    <h4 class="footer__newsletter-title">
+                        Subscribe to our newsletter
+                    </h4>
+                    <p class="footer__newsletter-description">
+                        Get the latest updates and news about our Cube CSS
+                        system.
+                    </p>
+                    <form class="footer__newsletter-form">
+                        <input type="email" class="footer__newsletter-input" placeholder="Enter your email" />
+                        <button type="submit" class="footer__newsletter-button">
+                            Subscribe
+                        </button>
+                    </form>
+                    <p class="footer__newsletter-note">
+                        We respect your privacy. Unsubscribe at any time.
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <div class="footer__bottom-content">
+                    <div class="footer__copyright">
+                        <p>
+                            &copy; 2025 Krafi.org. All rights reserved.
+                        </p>
+                        <div class="footer__copyright-links">
+                            <a href="#" class="footer__copyright-link">Privacy Policy</a>
+                            <a href="#" class="footer__copyright-link">Terms of Service</a>
+                        </div>
+                    </div>
+
+                    <div class="footer__legal">
+                        <a href="#" class="footer__legal-link">Cookie Policy</a>
+                        <a href="#" class="footer__legal-link">Accessibility</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Accessibility Menu -->
+    <div class="accessibility-menu" id="accessibilityMenu">
+        <div class="accessibility-menu__header">
+            <h3 class="accessibility-menu__title">Accessibility</h3>
+            <button class="button button--warning button--icon button--sm accessibility-menu__reset" id="accessibilityMenuReset"
+                aria-label="Reset accessibility settings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                    <path d="M3 3v5h5"/>
+                </svg>
+            </button>
+            <button class="button button--error button--icon button--sm accessibility-menu__close" id="accessibilityMenuClose" aria-label="Close accessibility menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="accessibility-menu__content">
+            <div class="accessibility-menu__section">
+                <h4 class="accessibility-menu__section-title">Themes</h4>
+                <div class="accessibility-menu__themes">
+                    <button class="button button--secondary button--sm accessibility-menu__theme-button" data-theme="light" aria-label="Light theme">
+                        <span class="accessibility-menu__theme-name">Light</span>
+                    </button>
+                    <button class="button button--secondary button--sm accessibility-menu__theme-button" data-theme="dark" aria-label="Dark theme">
+                        <span class="accessibility-menu__theme-name">Dark</span>
+                    </button>
+                    <button class="button button--secondary button--sm accessibility-menu__theme-button" data-theme="dracula" aria-label="Dracula theme">
+                        <span class="accessibility-menu__theme-name">Dracula</span>
+                    </button>
+                    <button class="button button--secondary button--sm accessibility-menu__theme-button" data-theme="peachoff" aria-label="Peachoff theme">
+                        <span class="accessibility-menu__theme-name">Peachoff</span>
+                    </button>
+                    <button class="button button--secondary button--sm accessibility-menu__theme-button" data-theme="purplegems"
+                        aria-label="Purplegems theme">
+                        <span class="accessibility-menu__theme-name">Purplegems</span>
+                    </button>
+                    <button class="button button--secondary button--sm accessibility-menu__theme-button" data-theme="blue-professional"
+                        aria-label="Blue Professional theme">
+                        <span class="accessibility-menu__theme-name">Blue Professional</span>
+                    </button>
+                    <button class="button button--secondary button--sm accessibility-menu__theme-button" data-theme="green-forest"
+                        aria-label="Green Forest theme">
+                        <span class="accessibility-menu__theme-name">Green Forest</span>
+                    </button>
+                    <button class="button button--secondary button--sm accessibility-menu__theme-button" data-theme="accessible"
+                        aria-label="Accessible theme">
+                        <span class="accessibility-menu__theme-name">Accessible</span>
+                    </button>
+                </div>
+            </div>
+            <div class="accessibility-menu__section">
+                <h4 class="accessibility-menu__section-title">
+                    Font Families
+                </h4>
+                <div class="accessibility-menu__font-families">
+                    <button class="button button--glass button--sm accessibility-menu__font-button" data-font-family="sans"
+                        aria-label="Inter font family">
+                        <span class="accessibility-menu__font-name">Inter</span>
+                    </button>
+                    <button class="button button--glass button--sm accessibility-menu__font-button" data-font-family="secondary"
+                        aria-label="Poppins font family">
+                        <span class="accessibility-menu__font-name">Poppins</span>
+                    </button>
+                    <button class="button button--glass button--sm accessibility-menu__font-button" data-font-family="display"
+                        aria-label="Sora font family">
+                        <span class="accessibility-menu__font-name">Sora</span>
+                    </button>
+                    <button class="button button--glass button--sm accessibility-menu__font-button" data-font-family="mono"
+                        aria-label="JetBrains Mono font family">
+                        <span class="accessibility-menu__font-name">JetBrains Mono</span>
+                    </button>
+                    <button class="button button--glass button--sm accessibility-menu__font-button" data-font-family="technical"
+                        aria-label="Roboto Flex font family">
+                        <span class="accessibility-menu__font-name">Roboto Flex</span>
+                    </button>
+                    <button class="button button--glass button--sm accessibility-menu__font-button" data-font-family="tinos"
+                        aria-label="Tinos font family">
+                        <span class="accessibility-menu__font-name">Tinos</span>
+                    </button>
+                    <button class="button button--glass button--sm accessibility-menu__font-button" data-font-family="source-serif-pro"
+                        aria-label="Source Serif Pro font family">
+                        <span class="accessibility-menu__font-name">Source Serif Pro</span>
+                    </button>
+                    <button class="button button--glass button--sm accessibility-menu__font-button" data-font-family="lora"
+                        aria-label="Lora font family">
+                        <span class="accessibility-menu__font-name">Lora</span>
+                    </button>
+                </div>
+            </div>
+            <div class="accessibility-menu__section">
+                <h4 class="accessibility-menu__section-title">
+                    Font Styles
+                </h4>
+                <div class="accessibility-menu__font-styles">
+                    <button class="button button--outline button--sm accessibility-menu__font-style-button" data-font-style="thin"
+                        aria-label="Thin font style">
+                        <span class="accessibility-menu__font-style-name">Thin</span>
+                    </button>
+                    <button class="button button--outline button--sm accessibility-menu__font-style-button" data-font-style="regular"
+                        aria-label="Regular font style">
+                        <span class="accessibility-menu__font-style-name">Regular</span>
+                    </button>
+                    <button class="button button--outline button--sm accessibility-menu__font-style-button" data-font-style="medium"
+                        aria-label="Medium font style">
+                        <span class="accessibility-menu__font-style-name">Medium</span>
+                    </button>
+                    <button class="button button--outline button--sm accessibility-menu__font-style-button" data-font-style="semibold"
+                        aria-label="Semibold font style">
+                        <span class="accessibility-menu__font-style-name">Semibold</span>
+                    </button>
+                    <button class="button button--outline button--sm accessibility-menu__font-style-button" data-font-style="bold"
+                        aria-label="Bold font style">
+                        <span class="accessibility-menu__font-style-name">Bold</span>
+                    </button>
+                </div>
+            </div>
+            <div class="accessibility-menu__section">
+                <h4 class="accessibility-menu__section-title">
+                    Font Style Modifiers
+                </h4>
+                <div class="accessibility-menu__font-styles">
+                    <button class="button button--outline button--sm accessibility-menu__font-style-button" data-font-style="thin-italic"
+                        aria-label="Thin Italic font style">
+                        <span class="accessibility-menu__font-style-name">Thin Italic</span>
+                    </button>
+                    <button class="button button--outline button--sm accessibility-menu__font-style-button" data-font-style="regular-italic"
+                        aria-label="Regular Italic font style">
+                        <span class="accessibility-menu__font-style-name">Regular Italic</span>
+                    </button>
+                    <button class="button button--outline button--sm accessibility-menu__font-style-button" data-font-style="medium-italic"
+                        aria-label="Medium Italic font style">
+                        <span class="accessibility-menu__font-style-name">Medium Italic</span>
+                    </button>
+                    <button class="button button--outline button--sm accessibility-menu__font-style-button" data-font-style="semibold-italic"
+                        aria-label="Semibold Italic font style">
+                        <span class="accessibility-menu__font-style-name">Semibold Italic</span>
+                    </button>
+                    <button class="button button--outline button--sm accessibility-menu__font-style-button" data-font-style="bold-italic"
+                        aria-label="Bold Italic font style">
+                        <span class="accessibility-menu__font-style-name">Bold Italic</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Switcher removed to maintain accessibility-menu functionality -->
+    <button class="demo-theme-button" data-theme="peachoff" style="background-color: #fef7f0; border-color: #f4dcc5"
+        aria-label="Peachoff theme"></button>
+    <button class="demo-theme-button" data-theme="purplegems" style="background-color: #faf5ff; border-color: #e9d5ff"
+        aria-label="Purplegems theme"></button>
+    <button class="demo-theme-button" data-theme="blue-professional"
+        style="background-color: #ffffff; border-color: #e2e8f0" aria-label="Blue Professional theme"></button>
+    <button class="demo-theme-button" data-theme="green-forest" style="background-color: #ffffff; border-color: #e6f4e6"
+        aria-label="Green Forest theme"></button>
+    <button class="demo-theme-button" data-theme="accessible" style="background-color: #ffffff; border-color: #e2e8f0"
+        aria-label="Accessible theme"></button>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="demo-to-top button button--primary" id="toTop" aria-label="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+<!-- Cookie Consent Banner -->
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-labelledby="cookieTitle" aria-describedby="cookieDesc">
+    <div class="cookie-banner__container">
+        <div class="cookie-banner__content">
+            <div class="cookie-banner__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path>
+                    <circle cx="8.5" cy="8.5" r="1"></circle>
+                    <circle cx="10.5" cy="15.5" r="1"></circle>
+                    <circle cx="15.5" cy="12.5" r="1"></circle>
+                </svg>
+            </div>
+            <div class="cookie-banner__text">
+                <h3 class="cookie-banner__title" id="cookieTitle">We Value Your Privacy</h3>
+                <p class="cookie-banner__desc" id="cookieDesc">
+                    We use cookies to enhance your browsing experience and remember your preferences 
+                    (theme, font settings). We do <strong>not</strong> track you or share data with third parties.
+                </p>
+            </div>
+        </div>
+        <div class="cookie-banner__actions">
+            <button class="button button--outline button--sm" id="cookieSettings">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+                </svg>
+                Preferences
+            </button>
+            <button class="button button--ghost button--sm" id="cookieReject">Decline</button>
+            <button class="button button--primary button--sm" id="cookieAccept">Accept All</button>
+        </div>
+    </div>
+    
+    <!-- Preferences Panel (hidden by default) -->
+    <div class="cookie-banner__preferences" id="cookiePreferences" data-state="hidden">
+        <div class="cookie-banner__pref-header">
+            <h4>Cookie Preferences</h4>
+            <button class="button button--ghost button--icon button--sm" id="closeCookiePrefs" aria-label="Close preferences">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="cookie-banner__pref-list">
+            <label class="cookie-banner__pref-item">
+                <input type="checkbox" checked disabled />
+                <span><strong>Essential</strong> — Required for site functionality</span>
+            </label>
+            <label class="cookie-banner__pref-item">
+                <input type="checkbox" id="prefFunctional" checked />
+                <span><strong>Functional</strong> — Remember your preferences (theme, fonts)</span>
+            </label>
+        </div>
+        <div class="cookie-banner__pref-actions">
+            <button class="button button--primary button--sm" id="saveCookiePrefs">Save Preferences</button>
+        </div>
+    </div>
+</div>
+
+<script>
+  // Cute Cat Soft Button Toggle
+  document.querySelectorAll('.super-cat-soft').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', !pressed ? 'true' : 'false');
+    });
+  });
+
+  // Cookie Banner Logic
+  (function() {
+    const banner = document.getElementById('cookieBanner');
+    const prefsPanel = document.getElementById('cookiePreferences');
+    const acceptBtn = document.getElementById('cookieAccept');
+    const rejectBtn = document.getElementById('cookieReject');
+    const settingsBtn = document.getElementById('cookieSettings');
+    const closePrefsBtn = document.getElementById('closeCookiePrefs');
+    const savePrefsBtn = document.getElementById('saveCookiePrefs');
+    const functionalCheckbox = document.getElementById('prefFunctional');
+
+    // Check if consent already given
+    const consent = localStorage.getItem('cookieConsent');
+    if (consent) {
+      banner.style.display = 'none';
+    } else {
+      // Delay showing cookie banner so it's not LCP element
+      setTimeout(() => {
+        banner.setAttribute('data-visible', 'true');
+      }, 1000);
+    }
+
+    // Accept all cookies
+    acceptBtn?.addEventListener('click', () => {
+      localStorage.setItem('cookieConsent', 'all');
+      banner.style.display = 'none';
+    });
+
+    // Reject non-essential cookies
+    rejectBtn?.addEventListener('click', () => {
+      localStorage.setItem('cookieConsent', 'essential');
+      // Clear functional cookies
+      localStorage.removeItem('theme');
+      localStorage.removeItem('fontFamily');
+      localStorage.removeItem('fontStyle');
+      banner.style.display = 'none';
+    });
+
+    // Show preferences
+    settingsBtn?.addEventListener('click', () => {
+      prefsPanel.dataset.state = 'visible';
+    });
+
+    // Close preferences
+    closePrefsBtn?.addEventListener('click', () => {
+      prefsPanel.dataset.state = 'hidden';
+    });
+
+    // Save preferences
+    savePrefsBtn?.addEventListener('click', () => {
+      const functional = functionalCheckbox?.checked;
+      localStorage.setItem('cookieConsent', functional ? 'functional' : 'essential');
+      if (!functional) {
+        localStorage.removeItem('theme');
+        localStorage.removeItem('fontFamily');
+        localStorage.removeItem('fontStyle');
+      }
+      banner.style.display = 'none';
+    });
+  })();
+</script>
+
+<style>
+  .cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: var(--theme-bg-surface, #f8fafc);
+    border-top: 1px solid var(--theme-bg-surface-tertiary, #e2e8f0);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+    padding: 1rem 1.5rem;
+  }
+
+  .cookie-banner__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .cookie-banner__content {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 280px;
+  }
+
+  .cookie-banner__icon {
+    flex-shrink: 0;
+    color: var(--theme-color-primary, #2563eb);
+    padding-top: 2px;
+  }
+
+  .cookie-banner__title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem 0;
+    color: var(--theme-text-primary, #1e293b);
+  }
+
+  .cookie-banner__desc {
+    font-size: 0.875rem;
+    color: var(--theme-text-secondary, #475569);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .cookie-banner__actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .cookie-banner__preferences {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--theme-bg-surface-tertiary, #e2e8f0);
+  }
+
+  .cookie-banner__preferences[data-state="hidden"] {
+    display: none;
+  }
+
+  .cookie-banner__pref-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .cookie-banner__pref-header h4 {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--theme-text-primary, #1e293b);
+  }
+
+  .cookie-banner__pref-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .cookie-banner__pref-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+    color: var(--theme-text-secondary, #475569);
+  }
+
+  .cookie-banner__pref-item input {
+    accent-color: var(--theme-color-primary, #2563eb);
+  }
+
+  .cookie-banner__pref-actions {
+    margin-top: 0.75rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  @media (max-width: 640px) {
+    .cookie-banner__container {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    
+    .cookie-banner__actions {
+      justify-content: stretch;
+    }
+    
+    .cookie-banner__actions .button {
+      flex: 1;
+    }
+  }
+</style>
+</BaseLayout>

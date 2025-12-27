@@ -1,0 +1,14 @@
+/* Print Styles */
+@media print {
+  .theme-switcher,
+  .contrast-indicator,
+  .theme-preview,
+  .accessibility-indicator {
+    display: none;
+  }
+  
+  body {
+    color: var(--theme-text-primary);
+    background-color: var(--theme-bg-primary);
+  }
+}

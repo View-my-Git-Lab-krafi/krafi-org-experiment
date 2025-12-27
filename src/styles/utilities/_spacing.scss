@@ -1,0 +1,180 @@
+/* Spacing Utilities - Generated with SASS loops */
+
+$spacing-sizes: (0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24);
+$spacing-sizes-small: (0, 1, 2, 3, 4, 5, 6, 8, 10, 12);
+$spacing-sizes-side: (0, 1, 2, 3, 4, 6, 8, 10, 12);
+$spacing-sizes-side-small: (0, 1, 2, 3, 4, 6, 8);
+
+/* Padding - all sides */
+@each $size in $spacing-sizes {
+  .p-#{$size} {
+    @if $size == 0 {
+      padding: 0 !important;
+    } @else {
+      padding: var(--spacing-#{$size}) !important;
+    }
+  }
+}
+
+/* Padding - horizontal */
+@each $size in $spacing-sizes-small {
+  .px-#{$size} {
+    @if $size == 0 {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    } @else {
+      padding-left: var(--spacing-#{$size}) !important;
+      padding-right: var(--spacing-#{$size}) !important;
+    }
+  }
+}
+
+/* Padding - vertical */
+@each $size in $spacing-sizes-small {
+  .py-#{$size} {
+    @if $size == 0 {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    } @else {
+      padding-top: var(--spacing-#{$size}) !important;
+      padding-bottom: var(--spacing-#{$size}) !important;
+    }
+  }
+}
+
+/* Padding - individual sides */
+@each $size in $spacing-sizes-side {
+  .pt-#{$size} {
+    @if $size == 0 {
+      padding-top: 0 !important;
+    } @else {
+      padding-top: var(--spacing-#{$size}) !important;
+    }
+  }
+  .pb-#{$size} {
+    @if $size == 0 {
+      padding-bottom: 0 !important;
+    } @else {
+      padding-bottom: var(--spacing-#{$size}) !important;
+    }
+  }
+}
+
+@each $size in $spacing-sizes-side-small {
+  .pl-#{$size} {
+    @if $size == 0 {
+      padding-left: 0 !important;
+    } @else {
+      padding-left: var(--spacing-#{$size}) !important;
+    }
+  }
+  .pr-#{$size} {
+    @if $size == 0 {
+      padding-right: 0 !important;
+    } @else {
+      padding-right: var(--spacing-#{$size}) !important;
+    }
+  }
+}
+
+/* Margin - all sides */
+@each $size in $spacing-sizes {
+  .m-#{$size} {
+    @if $size == 0 {
+      margin: 0 !important;
+    } @else {
+      margin: var(--spacing-#{$size}) !important;
+    }
+  }
+}
+
+.m-auto {
+  margin: auto !important;
+}
+
+/* Margin - horizontal */
+@each $size in (0, 1, 2, 3, 4, 6, 8) {
+  .mx-#{$size} {
+    @if $size == 0 {
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    } @else {
+      margin-left: var(--spacing-#{$size}) !important;
+      margin-right: var(--spacing-#{$size}) !important;
+    }
+  }
+}
+
+.mx-auto {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Margin - vertical */
+@each $size in (0, 1, 2, 3, 4, 6, 8) {
+  .my-#{$size} {
+    @if $size == 0 {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    } @else {
+      margin-top: var(--spacing-#{$size}) !important;
+      margin-bottom: var(--spacing-#{$size}) !important;
+    }
+  }
+}
+
+.my-auto {
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+}
+
+/* Margin - individual sides */
+@each $size in $spacing-sizes-side {
+  .mt-#{$size} {
+    @if $size == 0 {
+      margin-top: 0 !important;
+    } @else {
+      margin-top: var(--spacing-#{$size}) !important;
+    }
+  }
+  .mb-#{$size} {
+    @if $size == 0 {
+      margin-bottom: 0 !important;
+    } @else {
+      margin-bottom: var(--spacing-#{$size}) !important;
+    }
+  }
+}
+
+.mt-auto {
+  margin-top: auto !important;
+}
+
+.mb-auto {
+  margin-bottom: auto !important;
+}
+
+@each $size in $spacing-sizes-side-small {
+  .ml-#{$size} {
+    @if $size == 0 {
+      margin-left: 0 !important;
+    } @else {
+      margin-left: var(--spacing-#{$size}) !important;
+    }
+  }
+  .mr-#{$size} {
+    @if $size == 0 {
+      margin-right: 0 !important;
+    } @else {
+      margin-right: var(--spacing-#{$size}) !important;
+    }
+  }
+}
+
+.ml-auto {
+  margin-left: auto !important;
+}
+
+.mr-auto {
+  margin-right: auto !important;
+}

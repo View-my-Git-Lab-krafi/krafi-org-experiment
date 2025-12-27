@@ -1,0 +1,90 @@
+/* Blue Professional Theme - WCAG AA Compliant */
+[data-theme="blue-professional"] {
+  /* Backgrounds - Clean white/gray */
+  --theme-bg-primary: #ffffff;
+  --theme-bg-surface: #f8fafc;
+  --theme-bg-surface-secondary: #f1f5f9;
+  --theme-bg-surface-tertiary: #e2e8f0;
+
+  /* Text - Dark slate for professional look */
+  --theme-text-primary: #0f172a;
+  /* Slate 900 - Contrast: 15.8:1 */
+  --theme-text-secondary: #334155;
+  /* Slate 700 - Contrast: 8.5:1 */
+  --theme-text-muted: #64748b;
+  /* Slate 500 - Contrast: 4.5:1 */
+  --theme-text-inverse: #ffffff;
+
+  /* Primary - Deep professional blue */
+  --theme-color-primary: #1e40af;
+  /* Blue 800 - Contrast: 7.5:1 */
+  --theme-color-primary-hover: #1e3a8a;
+  --theme-color-primary-light: #3b82f6;
+  --theme-color-primary-rgb: 30, 64, 175;
+  --theme-color-on-primary: #ffffff;
+
+  /* Secondary */
+  --theme-color-secondary: #475569;
+  --theme-color-secondary-rgb: 71, 85, 105;
+  /* Slate 600 */
+  --theme-color-secondary-hover: #334155;
+  --theme-color-on-secondary: #ffffff;
+
+  /* Accent */
+  --theme-color-accent: #0891b2;
+  /* Cyan */
+  --theme-color-on-accent: #1a1a1a;
+
+  /* Semantic Colors - Standard professional colors */
+  --theme-color-success: #15803d;
+  --theme-color-success-rgb: 21, 128, 61;
+  /* Green 700 */
+  --theme-color-on-success: #ffffff;
+  --theme-color-success-soft-bg: #dcfce7;
+  --theme-color-success-soft-text: #15803d;
+  --theme-color-success-soft-border: #86efac;
+
+  --theme-color-warning: #b45309;
+  --theme-color-warning-rgb: 180, 83, 9;
+  /* Amber 700 */
+  --theme-color-on-warning: #ffffff;
+  --theme-color-warning-soft-bg: #fef3c7;
+  --theme-color-warning-soft-text: #b45309;
+  --theme-color-warning-soft-border: #fcd34d;
+
+  --theme-color-error: #b91c1c;
+  --theme-color-error-rgb: 185, 28, 28;
+  /* Red 700 */
+  --theme-color-on-error: #ffffff;
+  --theme-color-error-soft-bg: #fee2e2;
+  --theme-color-error-soft-text: #b91c1c;
+  --theme-color-error-soft-border: #fca5a5;
+
+  --theme-color-info: #0369a1;
+  --theme-color-info-rgb: 3, 105, 161;
+  /* Sky 700 */
+  --theme-color-on-info: #ffffff;
+  --theme-color-info-soft-bg: #dbeafe;
+  --theme-color-info-soft-text: #0369a1;
+  --theme-color-info-soft-border: #93c5fd;
+
+  /* Borders */
+  --theme-border-primary: #e2e8f0;
+  --theme-border-muted: #f1f5f9;
+  --theme-border-strong: #94a3b8;
+
+  /* Focus ring */
+  --theme-focus-ring: #1e40af;
+  
+  /* Glow and Shadow */
+  --glow-intensity: 0.12;
+  --shadow-color: 30, 64, 175;
+
+  /* Color Category Variants */
+  --cat-hue: 215;
+  --tag-hue: 285;
+  --author-hue: 345;
+  --year-hue: 35;
+  --super-cat-hue: 125;
+  --pop-hue: 185;
+}

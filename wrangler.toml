@@ -1,0 +1,10 @@
+# Cloudflare Pages wrangler configuration
+name = "krafi-site"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "./dist"
+
+# For Cloudflare Pages with SSR (if needed in the future)
+# [build]
+# command = "pnpm run build:cloudflare"
+# directory = "dist"

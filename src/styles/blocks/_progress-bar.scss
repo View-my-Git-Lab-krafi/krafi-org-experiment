@@ -1,0 +1,183 @@
+/* Progress Bar Component */
+.progress-bar {
+  height: var(--spacing-2);
+  border-radius: var(--border-radius-full);
+  background-color: var(--theme-bg-surface-tertiary);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Progress fill */
+.progress-bar__fill {
+  height: 100%;
+  border-radius: var(--border-radius-full);
+  background-color: var(--theme-color-primary);
+  width: var(--scroll-percent, 0%);
+  transition: width var(--transition-duration-slow);
+  position: relative;
+}
+
+/* Animated stripes */
+.progress-bar__fill--striped {
+  background-image: linear-gradient(45deg,
+      rgba(255, 255, 255, 0.15) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgba(255, 255, 255, 0.15) 50%,
+      rgba(255, 255, 255, 0.15) 75%,
+      transparent 75%,
+      transparent);
+  background-size: 1rem 1rem;
+}
+
+.progress-bar__fill--animated {
+  animation: progress-bar-stripes 1s linear infinite;
+}
+
+@keyframes progress-bar-stripes {
+  0% {
+    background-position: 1rem 0;
+  }
+
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* Color variants */
+.progress-bar__fill--success {
+  background-color: var(--theme-color-success);
+}
+
+.progress-bar__fill--warning {
+  background-color: var(--theme-color-warning);
+}
+
+.progress-bar__fill--error {
+  background-color: var(--theme-color-error);
+}
+
+.progress-bar__fill--info {
+  background-color: var(--theme-color-info);
+}
+
+/* Gradient variant */
+.progress-bar__fill--gradient {
+  background: linear-gradient(90deg, var(--theme-color-primary), var(--theme-color-accent));
+}
+
+/* Size variants */
+.progress-bar--xs {
+  height: 4px;
+}
+
+.progress-bar--sm {
+  height: 6px;
+}
+
+.progress-bar--md {
+  height: 10px;
+}
+
+.progress-bar--lg {
+  height: 16px;
+}
+
+.progress-bar--xl {
+  height: 24px;
+}
+
+/* With label */
+.progress-bar--labeled {
+  height: 24px;
+}
+
+.progress-bar__label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: var(--text-font-size-xs);
+  font-weight: 600;
+  color: var(--theme-text-primary);
+  z-index: 1;
+}
+
+.progress-bar__fill .progress-bar__label {
+  color: var(--theme-text-inverse);
+}
+
+/* Progress group */
+.progress-group {
+  margin-bottom: var(--spacing-4);
+}
+
+.progress-group__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-2);
+}
+
+.progress-group__title {
+  font-size: var(--text-font-size-sm);
+  font-weight: 500;
+  color: var(--theme-text-primary);
+}
+
+.progress-group__value {
+  font-size: var(--text-font-size-sm);
+  font-weight: 600;
+  color: var(--theme-text-secondary);
+}
+
+/* Circular progress (bonus) */
+.progress-circle {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.progress-circle__svg {
+  transform: rotate(-90deg);
+}
+
+.progress-circle__background {
+  fill: none;
+  stroke: var(--theme-bg-surface-tertiary);
+  stroke-width: 8;
+}
+
+.progress-circle__fill {
+  fill: none;
+  stroke: var(--theme-color-primary);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--transition-duration-slow);
+}
+
+.progress-circle__value {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: var(--text-font-size-lg);
+  font-weight: 700;
+  color: var(--theme-text-primary);
+}
+
+/* Indeterminate progress */
+.progress-bar--indeterminate .progress-bar__fill {
+  width: 30% !important;
+  animation: progress-indeterminate 1.5s ease-in-out infinite;
+}
+
+@keyframes progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(400%);
+  }
+}

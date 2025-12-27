@@ -1,0 +1,323 @@
+// ============================================================================
+// Mobile Navigation Overlay
+// ============================================================================
+
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: calc(var(--z-index-modal) - 1);
+  
+  // Touch support
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+  [data-mobile-open="true"] & {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  // Hide on desktop
+  @media (min-width: 1025px) {
+    display: none !important;
+  }
+}
+
+// ============================================================================
+// Mobile Navigation Menu
+// ============================================================================
+
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: var(--mobile-nav-width);
+  height: 100vh;
+  max-width: 85vw;
+  background-color: var(--theme-bg-surface);
+  box-shadow: var(--shadow-2xl);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.4s;
+  z-index: var(--z-index-modal);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  
+  // Hide completely when closed (prevents scroll leak)
+  visibility: hidden;
+
+  [data-mobile-open="true"] & {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0s;
+  }
+  
+  // Hide on desktop
+  @media (min-width: 1025px) {
+    display: none !important;
+  }
+}
+
+.mobile-nav__content {
+  padding: var(--spacing-6);
+  padding-top: calc(var(--header-height) + var(--spacing-6));
+}
+
+// ============================================================================
+// Mobile Brand
+// ============================================================================
+
+.mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  text-decoration: none;
+  color: var(--theme-text-primary);
+  margin-bottom: var(--spacing-6);
+  padding: var(--spacing-3);
+  border-radius: var(--border-radius-xl);
+  border-bottom: 1px solid var(--theme-border-primary);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    background-color: var(--theme-bg-surface-secondary);
+    transform: translateX(4px);
+  }
+}
+
+// ============================================================================
+// Mobile Search
+// ============================================================================
+
+.mobile-search {
+  margin-bottom: var(--spacing-6);
+}
+
+.mobile-search__input {
+  width: 100%;
+  height: 48px;
+  padding: 0 var(--spacing-4);
+  border: none;
+  border-radius: var(--border-radius-xl);
+  background-color: var(--theme-bg-surface-secondary);
+  color: var(--theme-text-primary);
+  font-size: var(--text-font-size-base);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &::placeholder {
+    color: var(--theme-text-muted);
+  }
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  &:focus {
+    background-color: var(--theme-bg-surface);
+    box-shadow: 0 0 0 4px hsla(var(--theme-color-primary-rgb), 0.1), 0 8px 25px rgba(var(--theme-color-primary-rgb), 0.2);
+    outline: none;
+    transform: translateY(-1px);
+  }
+}
+
+// ============================================================================
+// Mobile Navigation List
+// ============================================================================
+
+.mobile-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.mobile-nav__item {
+  border-radius: var(--border-radius-xl);
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    transform: translateX(2px);
+  }
+}
+
+.mobile-nav__link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-4);
+  border: none;
+  border-radius: var(--border-radius-xl);
+  font-weight: var(--font-weight-medium);
+  color: var(--theme-text-secondary);
+  text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: transparent;
+  
+  // Touch support
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+
+  &:hover,
+  &:focus,
+  &:active {
+    background-color: var(--theme-bg-surface-secondary);
+    color: var(--theme-color-primary);
+    transform: translateX(4px);
+  }
+
+  &[aria-current="page"] {
+    background-color: var(--theme-bg-surface-secondary);
+    color: var(--theme-color-primary);
+  }
+}
+
+.mobile-nav__icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.mobile-nav__label {
+  display: block;
+}
+
+// ============================================================================
+// Mobile Sublist (Dropdowns)
+// ============================================================================
+
+.mobile-nav__sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  padding-left: var(--spacing-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.mobile-nav__subitem {
+  border-radius: var(--border-radius-md);
+}
+
+.mobile-nav__sublink {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--spacing-3) var(--spacing-4);
+  border-radius: var(--border-radius-xl);
+  color: var(--theme-text-secondary);
+  font-size: var(--text-font-size-sm);
+  text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    background-color: var(--theme-bg-surface-secondary);
+    color: var(--theme-color-primary);
+    transform: translateX(4px);
+  }
+}
+
+.mobile-nav__subdescription {
+  font-size: var(--text-font-size-xs);
+  color: var(--theme-text-muted);
+}
+
+// ============================================================================
+// Mobile Theme Settings
+// ============================================================================
+
+.mobile-theme {
+  margin-top: var(--spacing-6);
+  padding-top: var(--spacing-4);
+  border-top: 1px solid var(--theme-border-primary);
+}
+
+.mobile-theme__title {
+  font-size: var(--text-font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--theme-text-muted);
+  margin: 0 0 var(--spacing-3);
+}
+
+.mobile-theme__options {
+  display: flex;
+  gap: var(--spacing-3);
+}
+
+// ============================================================================
+// Mobile Accessibility
+// ============================================================================
+
+.mobile-accessibility {
+  margin-top: var(--spacing-6);
+  padding-top: var(--spacing-4);
+  border-top: 1px solid var(--theme-border-primary);
+}
+
+.mobile-accessibility__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-3);
+  width: 100%;
+  padding: var(--spacing-4);
+  border: none;
+  border-radius: var(--border-radius-xl);
+  background-color: var(--theme-bg-surface-secondary);
+  color: var(--theme-text-secondary);
+  font-size: var(--text-font-size-base);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  &:hover {
+    background-color: var(--theme-color-primary);
+    color: var(--theme-text-inverse);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(var(--theme-color-primary-rgb), 0.35);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.mobile-accessibility__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.mobile-accessibility__label {
+  white-space: nowrap;
+}

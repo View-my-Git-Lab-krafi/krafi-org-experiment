@@ -1,0 +1,374 @@
+// ============================================================================
+// Button Variants - Color Schemes & Styles
+// ============================================================================
+
+// Primary (default - already in base)
+.button--primary {
+  background: linear-gradient(135deg, var(--theme-color-primary) 0%, rgba(var(--theme-color-primary-rgb, 37, 99, 235), 0.85) 100%);
+  color: var(--theme-color-on-primary);
+  box-shadow: 
+    0 2px 4px rgba(var(--button-shadow-color), 0.1),
+    0 4px 12px rgba(var(--theme-color-primary-rgb, 37, 99, 235), var(--button-glow-intensity)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+// Secondary
+.button--secondary {
+  background: linear-gradient(135deg, var(--theme-color-secondary) 0%, rgba(var(--theme-color-secondary-rgb, 71, 85, 105), 0.85) 100%);
+  color: var(--theme-color-on-secondary);
+  box-shadow: 
+    0 2px 4px rgba(var(--button-shadow-color), 0.1),
+    0 4px 12px rgba(var(--theme-color-secondary-rgb, 71, 85, 105), var(--button-glow-intensity)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+// Success
+.button--success {
+  background: linear-gradient(135deg, var(--theme-color-success) 0%, rgba(var(--theme-color-success-rgb, 5, 150, 105), 0.85) 100%);
+  color: var(--theme-color-on-success);
+  box-shadow: 
+    0 2px 4px rgba(var(--button-shadow-color), 0.1),
+    0 4px 12px rgba(var(--theme-color-success-rgb, 5, 150, 105), var(--button-glow-intensity)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+// Warning
+.button--warning {
+  background: linear-gradient(135deg, var(--theme-color-warning) 0%, rgba(var(--theme-color-warning-rgb, 217, 119, 6), 0.85) 100%);
+  color: var(--theme-color-on-warning);
+  box-shadow: 
+    0 2px 4px rgba(var(--button-shadow-color), 0.1),
+    0 4px 12px rgba(var(--theme-color-warning-rgb, 217, 119, 6), var(--button-glow-intensity)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+// Error / Danger
+.button--error,
+.button--danger {
+  background: linear-gradient(135deg, var(--theme-color-error) 0%, rgba(var(--theme-color-error-rgb, 220, 38, 38), 0.85) 100%);
+  color: var(--theme-color-on-error);
+  box-shadow: 
+    0 2px 4px rgba(var(--button-shadow-color), 0.1),
+    0 4px 12px rgba(var(--theme-color-error-rgb, 220, 38, 38), var(--button-glow-intensity)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+// Info
+.button--info {
+  background: linear-gradient(135deg, var(--theme-color-info) 0%, rgba(var(--theme-color-info-rgb, 8, 145, 178), 0.85) 100%);
+  color: var(--theme-color-on-info);
+  box-shadow: 
+    0 2px 4px rgba(var(--button-shadow-color), 0.1),
+    0 4px 12px rgba(var(--theme-color-info-rgb, 8, 145, 178), var(--button-glow-intensity)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+// ============================================================================
+// Outline Variants
+// ============================================================================
+
+.button--outline {
+  background: transparent;
+  border: var(--button-border-medium) solid var(--theme-color-primary);
+  color: var(--theme-color-primary);
+  box-shadow: 0 2px 8px rgba(var(--theme-color-primary-rgb, 37, 99, 235), 0.08);
+  
+  &::before {
+    background: var(--theme-color-primary);
+    z-index: -1;
+  }
+  
+  &:hover {
+    color: var(--theme-color-on-primary);
+    box-shadow: 0 4px 20px rgba(var(--theme-color-primary-rgb, 37, 99, 235), 0.3);
+    
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+.button--outline-secondary {
+  background: transparent;
+  border: var(--button-border-medium) solid var(--theme-color-secondary);
+  color: var(--theme-color-secondary);
+  box-shadow: 0 2px 8px rgba(var(--theme-color-secondary-rgb, 71, 85, 105), 0.08);
+  
+  &::before {
+    background: var(--theme-color-secondary);
+    z-index: -1;
+  }
+  
+  &:hover {
+    color: var(--theme-color-on-secondary);
+    box-shadow: 0 4px 20px rgba(var(--theme-color-secondary-rgb, 71, 85, 105), 0.3);
+    
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+.button--outline-success {
+  background: transparent;
+  border: var(--button-border-medium) solid var(--theme-color-success);
+  color: var(--theme-color-success);
+  
+  &::before {
+    background: var(--theme-color-success);
+    z-index: -1;
+  }
+  
+  &:hover {
+    color: var(--theme-color-on-success);
+    box-shadow: 0 4px 20px rgba(var(--theme-color-success-rgb, 5, 150, 105), 0.3);
+    
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+.button--outline-error {
+  background: transparent;
+  border: var(--button-border-medium) solid var(--theme-color-error);
+  color: var(--theme-color-error);
+  
+  &::before {
+    background: var(--theme-color-error);
+    z-index: -1;
+  }
+  
+  &:hover {
+    color: var(--theme-color-on-error);
+    box-shadow: 0 4px 20px rgba(var(--theme-color-error-rgb, 220, 38, 38), 0.3);
+    
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+// ============================================================================
+// Glass Variants (Glassmorphism)
+// ============================================================================
+
+.button--glass {
+  background: rgba(var(--theme-color-primary-rgb, 37, 99, 235), 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: var(--button-border-thin) solid rgba(var(--theme-color-primary-rgb, 37, 99, 235), 0.2);
+  color: var(--theme-color-primary);
+  box-shadow: 0 4px 16px rgba(var(--button-shadow-color), 0.08);
+  
+  &:hover {
+    background: rgba(var(--theme-color-primary-rgb, 37, 99, 235), 0.2);
+    border-color: rgba(var(--theme-color-primary-rgb, 37, 99, 235), 0.35);
+    box-shadow: 0 8px 32px rgba(var(--theme-color-primary-rgb, 37, 99, 235), 0.2);
+  }
+}
+
+.button--glass-success {
+  background: rgba(var(--theme-color-success-rgb, 5, 150, 105), 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: var(--button-border-thin) solid rgba(var(--theme-color-success-rgb, 5, 150, 105), 0.2);
+  color: var(--theme-color-success);
+  box-shadow: 0 4px 16px rgba(var(--button-shadow-color), 0.08);
+  
+  &:hover {
+    background: rgba(var(--theme-color-success-rgb, 5, 150, 105), 0.2);
+    border-color: rgba(var(--theme-color-success-rgb, 5, 150, 105), 0.35);
+    box-shadow: 0 8px 32px rgba(var(--theme-color-success-rgb, 5, 150, 105), 0.2);
+  }
+}
+
+.button--glass-error {
+  background: rgba(var(--theme-color-error-rgb, 220, 38, 38), 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: var(--button-border-thin) solid rgba(var(--theme-color-error-rgb, 220, 38, 38), 0.2);
+  color: var(--theme-color-error);
+  box-shadow: 0 4px 16px rgba(var(--button-shadow-color), 0.08);
+  
+  &:hover {
+    background: rgba(var(--theme-color-error-rgb, 220, 38, 38), 0.2);
+    border-color: rgba(var(--theme-color-error-rgb, 220, 38, 38), 0.35);
+    box-shadow: 0 8px 32px rgba(var(--theme-color-error-rgb, 220, 38, 38), 0.2);
+  }
+}
+
+.button--glass-warning {
+  background: rgba(var(--theme-color-warning-rgb, 217, 119, 6), 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: var(--button-border-thin) solid rgba(var(--theme-color-warning-rgb, 217, 119, 6), 0.2);
+  color: var(--theme-color-warning);
+  box-shadow: 0 4px 16px rgba(var(--button-shadow-color), 0.08);
+  
+  &:hover {
+    background: rgba(var(--theme-color-warning-rgb, 217, 119, 6), 0.2);
+    border-color: rgba(var(--theme-color-warning-rgb, 217, 119, 6), 0.35);
+    box-shadow: 0 8px 32px rgba(var(--theme-color-warning-rgb, 217, 119, 6), 0.2);
+  }
+}
+
+// ============================================================================
+// Ghost Variants (Text-only with hover expand)
+// ============================================================================
+
+.button--ghost {
+  background: transparent;
+  border: none;
+  color: var(--theme-color-primary);
+  box-shadow: none;
+  padding: 0;
+  min-height: auto;
+  font-weight: 500;
+  transition: all var(--button-transition-fast) ease;
+  
+  &::before,
+  &::after {
+    display: none;
+  }
+  
+  &:hover {
+    background: rgba(var(--theme-color-primary-rgb, 37, 99, 235), 0.1);
+    padding: 0.5rem 1rem;
+    min-height: 36px;
+    box-shadow: 0 2px 8px rgba(var(--theme-color-primary-rgb, 37, 99, 235), 0.1);
+    transform: none;
+  }
+}
+
+.button--ghost-secondary {
+  background: transparent;
+  border: none;
+  color: var(--theme-text-secondary);
+  box-shadow: none;
+  padding: 0;
+  min-height: auto;
+  font-weight: 500;
+  
+  &::before,
+  &::after {
+    display: none;
+  }
+  
+  &:hover {
+    background: var(--theme-bg-surface-secondary);
+    color: var(--theme-text-primary);
+    padding: 0.5rem 1rem;
+    min-height: 36px;
+    transform: none;
+  }
+}
+
+.button--ghost-success {
+  background: transparent;
+  border: none;
+  color: var(--theme-color-success);
+  box-shadow: none;
+  padding: 0;
+  min-height: auto;
+  font-weight: 500;
+  
+  &::before,
+  &::after {
+    display: none;
+  }
+  
+  &:hover {
+    background: rgba(var(--theme-color-success-rgb, 5, 150, 105), 0.1);
+    padding: 0.5rem 1rem;
+    min-height: 36px;
+    box-shadow: 0 2px 8px rgba(var(--theme-color-success-rgb, 5, 150, 105), 0.1);
+    transform: none;
+  }
+}
+
+.button--ghost-error {
+  background: transparent;
+  border: none;
+  color: var(--theme-color-error);
+  box-shadow: none;
+  padding: 0;
+  min-height: auto;
+  font-weight: 500;
+  
+  &::before,
+  &::after {
+    display: none;
+  }
+  
+  &:hover {
+    background: rgba(var(--theme-color-error-rgb, 220, 38, 38), 0.1);
+    padding: 0.5rem 1rem;
+    min-height: 36px;
+    box-shadow: 0 2px 8px rgba(var(--theme-color-error-rgb, 220, 38, 38), 0.1);
+    transform: none;
+  }
+}
+
+.button--ghost-warning {
+  background: transparent;
+  border: none;
+  color: var(--theme-color-warning);
+  box-shadow: none;
+  padding: 0;
+  min-height: auto;
+  font-weight: 500;
+  
+  &::before,
+  &::after {
+    display: none;
+  }
+  
+  &:hover {
+    background: rgba(var(--theme-color-warning-rgb, 217, 119, 6), 0.1);
+    padding: 0.5rem 1rem;
+    min-height: 36px;
+    box-shadow: 0 2px 8px rgba(var(--theme-color-warning-rgb, 217, 119, 6), 0.1);
+    transform: none;
+  }
+}
+
+// ============================================================================
+// Link Variant (Underline animation)
+// ============================================================================
+
+.button--link {
+  background: transparent;
+  border: none;
+  color: var(--theme-color-primary);
+  padding: 0.25rem 0.5rem;
+  min-height: auto;
+  box-shadow: none;
+  
+  &::before {
+    display: none;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0.5rem;
+    right: 0.5rem;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--button-transition-normal) ease;
+  }
+  
+  &:hover {
+    transform: none;
+    box-shadow: none;
+    
+    &::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+}

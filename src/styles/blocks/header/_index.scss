@@ -1,0 +1,13 @@
+// ============================================================================
+// Header Block - Main Entry Point
+// ============================================================================
+// Imports all header partials in the correct order
+// Following CUBE CSS methodology for maintainable, scalable styles
+
+@forward "variables";
+@forward "container";
+@forward "brand";
+@forward "navigation";
+@forward "actions";
+@forward "mobile";
+@forward "print";

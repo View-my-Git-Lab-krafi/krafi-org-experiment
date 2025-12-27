@@ -1,0 +1,140 @@
+/* Tag Component - Accessible Contrast */
+.tag {
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--text-font-size-xs);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  transition: var(--transition-duration-normal);
+}
+
+/* Filled variants - high contrast white text on solid colors */
+/* Filled variants - high contrast inverse text on solid colors */
+.tag--primary {
+  background-color: var(--theme-color-primary);
+  color: var(--theme-color-on-primary);
+}
+
+.tag--secondary {
+  background-color: var(--theme-color-secondary);
+  color: var(--theme-color-on-secondary);
+}
+
+.tag--success {
+  background-color: var(--theme-color-success);
+  color: var(--theme-color-on-success);
+}
+
+.tag--warning {
+  background-color: var(--theme-color-warning);
+  color: var(--theme-color-on-warning);
+}
+
+.tag--error {
+  background-color: var(--theme-color-error);
+  color: var(--theme-color-on-error);
+}
+
+.tag--info {
+  background-color: var(--theme-color-info);
+  color: var(--theme-color-on-info);
+}
+
+/* Outline variants - better contrast than light backgrounds */
+.tag--primary-outline {
+  background-color: transparent;
+  color: var(--theme-color-primary);
+  border: 1px solid var(--theme-color-primary);
+}
+
+.tag--success-outline {
+  background-color: transparent;
+  color: var(--theme-color-success);
+  border: 1px solid var(--theme-color-success);
+}
+
+.tag--warning-outline {
+  background-color: transparent;
+  color: var(--theme-color-warning);
+  border: 1px solid var(--theme-color-warning);
+}
+
+.tag--error-outline {
+  background-color: transparent;
+  color: var(--theme-color-error);
+  border: 1px solid var(--theme-color-error);
+}
+
+.tag--info-outline {
+  background-color: transparent;
+  color: var(--theme-color-info);
+  border: 1px solid var(--theme-color-info);
+}
+
+/* Category tags - using dark text for accessibility */
+.tag--cat {
+  background-color: hsl(var(--cat-hue), 70%, 90%);
+  border: 1px solid hsl(var(--cat-hue), 50%, 70%);
+  color: hsl(var(--cat-hue), 70%, 25%);
+}
+
+.tag--tag {
+  background-color: hsl(var(--tag-hue), 70%, 90%);
+  border: 1px solid hsl(var(--tag-hue), 50%, 70%);
+  color: hsl(var(--tag-hue), 70%, 25%);
+}
+
+.tag--author {
+  background-color: hsl(var(--author-hue), 70%, 90%);
+  border: 1px solid hsl(var(--author-hue), 50%, 70%);
+  color: hsl(var(--author-hue), 70%, 25%);
+}
+
+.tag--year {
+  background-color: hsl(var(--year-hue), 70%, 90%);
+  border: 1px solid hsl(var(--year-hue), 50%, 70%);
+  color: hsl(var(--year-hue), 70%, 25%);
+}
+
+.tag--super-cat {
+  background-color: hsl(var(--super-cat-hue), 70%, 90%);
+  border: 1px solid hsl(var(--super-cat-hue), 50%, 70%);
+  color: hsl(var(--super-cat-hue), 70%, 25%);
+}
+
+.tag--pop {
+  background-color: hsl(var(--pop-hue), 70%, 90%);
+  border: 1px solid hsl(var(--pop-hue), 50%, 70%);
+  color: hsl(var(--pop-hue), 70%, 25%);
+}
+
+/* Neutral tag */
+.tag--neutral {
+  background-color: var(--theme-bg-surface-secondary);
+  color: var(--theme-text-primary);
+  border: 1px solid var(--theme-border-primary);
+}
+
+/* Removable tag */
+.tag--removable {
+  padding-right: var(--spacing-1);
+}
+
+.tag__remove {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: var(--spacing-1);
+  border-radius: var(--border-radius-xs);
+  background: rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: var(--transition-duration-normal);
+}
+
+.tag__remove:hover {
+  background: rgba(0, 0, 0, 0.2);
+}

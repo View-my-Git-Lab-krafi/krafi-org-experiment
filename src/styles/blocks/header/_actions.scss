@@ -1,0 +1,152 @@
+@use "../../abstracts/mixins" as *;
+
+// ============================================================================
+// Actions Section (Search, Theme Toggle)
+// ============================================================================
+
+.site-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  flex-shrink: 0;
+}
+
+// ============================================================================
+// Search Input
+// ============================================================================
+
+.site-search {
+  position: relative;
+
+  @media (max-width: 1024px) {
+    display: none;
+  }
+}
+
+.site-search__input {
+  width: 220px;
+  height: 42px;
+  padding: 0 var(--spacing-5) 0 var(--spacing-10);
+  border: none;
+  border-radius: var(--border-radius-xl);
+  background-color: var(--theme-bg-surface-secondary);
+  color: var(--theme-text-primary);
+  font-size: var(--text-font-size-sm);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  &::placeholder {
+    color: var(--theme-text-muted);
+  }
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  &:focus {
+    width: 280px;
+    background-color: var(--theme-bg-surface);
+    box-shadow: 0 0 0 4px hsla(var(--theme-color-primary-rgb), 0.1), 0 8px 25px rgba(var(--theme-color-primary-rgb), 0.2);
+    outline: none;
+    transform: translateY(-1px);
+  }
+}
+
+.site-search__icon {
+  position: absolute;
+  left: var(--spacing-4);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--theme-text-muted);
+  pointer-events: none;
+  transition: color 0.2s ease;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .site-search__input:focus + & {
+    color: var(--theme-color-primary);
+  }
+}
+
+// ============================================================================
+// Accessibility Toggle (Theme Button)
+// Uses base button system: .button.button--secondary.button--icon
+// ============================================================================
+
+.accessibility-toggle {
+  // Header-specific overrides - fix height when using button--icon
+  aspect-ratio: auto;
+  min-height: 44px;
+  
+  @include respond-to("md") {
+    width: auto;
+    padding: var(--spacing-2) var(--spacing-5);
+  }
+}
+
+.accessibility-toggle__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  
+  svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+}
+
+.accessibility-toggle__label {
+  display: none;
+  font-size: var(--text-font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+
+  // Show on medium screens and up
+  @include respond-to("md") {
+    display: block;
+  }
+}
+
+// ============================================================================
+// Mobile Menu Toggle
+// Uses base button system: .button.button--secondary.button--icon
+// ============================================================================
+
+.mobile-toggle {
+  // Header-specific: hidden on desktop, shown on mobile
+  display: none;
+  
+  @media (max-width: 1024px) {
+    display: inline-flex;
+  }
+}
+
+.mobile-toggle__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  &--close {
+    display: none;
+  }
+
+  [data-mobile-open="true"] & {
+    &--open {
+      display: none;
+    }
+
+    &--close {
+      display: flex;
+    }
+  }
+}

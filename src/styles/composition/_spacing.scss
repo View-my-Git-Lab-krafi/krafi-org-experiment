@@ -1,0 +1,43 @@
+/* Spacing composition utilities */
+.space-y-1>*+* {
+    margin-top: var(--spacing-1);
+}
+
+.space-y-2>*+* {
+    margin-top: var(--spacing-2);
+}
+
+.space-y-3>*+* {
+    margin-top: var(--spacing-3);
+}
+
+.space-y-4>*+* {
+    margin-top: var(--spacing-4);
+}
+
+.space-x-1>*+* {
+    margin-left: var(--spacing-1);
+}
+
+.space-x-2>*+* {
+    margin-left: var(--spacing-2);
+}
+
+.space-x-3>*+* {
+    margin-left: var(--spacing-3);
+}
+
+.space-x-4>*+* {
+    margin-left: var(--spacing-4);
+}
+
+/* The Stack - Pure Composition Layout */
+.stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.stack>*+* {
+    margin-block-start: var(--stack-space, 1.5rem);
+}

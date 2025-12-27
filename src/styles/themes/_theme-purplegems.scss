@@ -1,0 +1,89 @@
+/* Purplegems Theme - WCAG AA Compliant */
+[data-theme="purplegems"] {
+  /* Backgrounds - Light purple tones */
+  --theme-bg-primary: #faf5ff;
+  --theme-bg-surface: #f3e8ff;
+  --theme-bg-surface-secondary: #e9d5ff;
+  --theme-bg-surface-tertiary: #d8b4fe;
+
+  /* Text - Deep purples for contrast on light purple */
+  --theme-text-primary: #3b0764;
+  /* Very dark purple - Contrast: 12.5:1 */
+  --theme-text-secondary: #581c87;
+  /* Dark purple - Contrast: 7.2:1 */
+  --theme-text-muted: #7e22ce;
+  /* Medium purple - Contrast: 4.6:1 */
+  --theme-text-inverse: #faf5ff;
+
+  /* Primary - Vibrant purple */
+  --theme-color-primary: #7c3aed;
+  /* Violet - Contrast: 5.0:1 */
+  --theme-color-primary-hover: #6d28d9;
+  --theme-color-primary-light: #a78bfa;
+  --theme-color-primary-rgb: 124, 58, 237;
+  --theme-color-on-primary: #ffffff;
+
+  /* Secondary */
+  --theme-color-secondary: #581c87;
+  --theme-color-secondary-rgb: 88, 28, 135;
+  --theme-color-secondary-hover: #3b0764;
+  --theme-color-on-secondary: #ffffff;
+
+  /* Accent */
+  --theme-color-accent: #0891b2;
+  /* Teal - contrasts with purple */
+  --theme-color-on-accent: #1a1a1a;
+
+  /* Semantic Colors - STANDARD MEANINGS (fixed from pink/purple) */
+  --theme-color-success: #15803d;
+  --theme-color-success-rgb: 21, 128, 61;
+  /* GREEN for success - not pink! */
+  --theme-color-on-success: #ffffff;
+  --theme-color-success-soft-bg: #dcfce7;
+  --theme-color-success-soft-text: #15803d;
+  --theme-color-success-soft-border: #86efac;
+
+  --theme-color-warning: #b45309;
+  --theme-color-warning-rgb: 180, 83, 9;
+  /* Amber for warning - not purple! */
+  --theme-color-on-warning: #ffffff;
+  --theme-color-warning-soft-bg: #fef3c7;
+  --theme-color-warning-soft-text: #b45309;
+  --theme-color-warning-soft-border: #fcd34d;
+
+  --theme-color-error: #b91c1c;
+  --theme-color-error-rgb: 185, 28, 28;
+  /* Red for error */
+  --theme-color-on-error: #ffffff;
+  --theme-color-error-soft-bg: #fee2e2;
+  --theme-color-error-soft-text: #b91c1c;
+  --theme-color-error-soft-border: #fca5a5;
+
+  --theme-color-info: #0369a1;
+  --theme-color-info-rgb: 3, 105, 161;
+  /* Blue for info - not light purple! */
+  --theme-color-on-info: #ffffff;
+  --theme-color-info-soft-bg: #dbeafe;
+  --theme-color-info-soft-text: #0369a1;
+  --theme-color-info-soft-border: #93c5fd;
+
+  /* Borders */
+  --theme-border-primary: #c4b5fd;
+  --theme-border-muted: #ddd6fe;
+  --theme-border-strong: #7c3aed;
+
+  /* Focus ring */
+  --theme-focus-ring: #7c3aed;
+  
+  /* Glow and Shadow */
+  --glow-intensity: 0.25;
+  --shadow-color: 124, 58, 237;
+
+  /* Color Category Variants */
+  --cat-hue: 240;
+  --tag-hue: 310;
+  --author-hue: 20;
+  --year-hue: 45;
+  --super-cat-hue: 150;
+  --pop-hue: 210;
+}

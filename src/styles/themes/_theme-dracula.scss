@@ -1,0 +1,89 @@
+/* Dracula Theme - WCAG AA Compliant */
+[data-theme="dracula"] {
+  /* Backgrounds - Official Dracula colors */
+  --theme-bg-primary: #282a36;
+  --theme-bg-surface: #343746;
+  --theme-bg-surface-secondary: #44475a;
+  --theme-bg-surface-tertiary: #565b70;
+
+  /* Text - High contrast on dark backgrounds */
+  --theme-text-primary: #f8f8f2;
+  /* Dracula foreground */
+  --theme-text-secondary: #e2e8f0;
+  /* Lighter for readability */
+  --theme-text-muted: #a0aec0;
+  /* Better contrast than purple */
+  --theme-text-inverse: #282a36;
+
+  /* Primary - Dracula Purple */
+  --theme-color-primary: #bd93f9;
+  --theme-color-primary-hover: #d0a9ff;
+  --theme-color-primary-light: #e0c3ff;
+  --theme-color-primary-rgb: 189, 147, 249;
+  --theme-color-on-primary: #282a36;
+
+  /* Secondary */
+  --theme-color-secondary: #6272a4;
+  --theme-color-secondary-rgb: 98, 114, 164;
+  /* Dracula Comment */
+  --theme-color-secondary-hover: #7d8ec4;
+  --theme-color-on-secondary: #f8f8f2;
+
+  /* Accent */
+  --theme-color-accent: #8be9fd;
+  /* Dracula Cyan */
+  --theme-color-on-accent: #282a36;
+
+  /* Semantic Colors - Using Dracula palette with correct meanings */
+  --theme-color-success: #50fa7b;
+  --theme-color-success-rgb: 80, 250, 123;
+  /* Dracula Green - for success */
+  --theme-color-on-success: #282a36;
+  --theme-color-success-soft-bg: rgba(80, 250, 123, 0.15);
+  --theme-color-success-soft-text: #50fa7b;
+  --theme-color-success-soft-border: rgba(80, 250, 123, 0.3);
+
+  --theme-color-warning: #ffb86c;
+  --theme-color-warning-rgb: 255, 184, 108;
+  /* Dracula Orange - for warning */
+  --theme-color-on-warning: #282a36;
+  --theme-color-warning-soft-bg: rgba(255, 184, 108, 0.15);
+  --theme-color-warning-soft-text: #ffb86c;
+  --theme-color-warning-soft-border: rgba(255, 184, 108, 0.3);
+
+  --theme-color-error: #ff5555;
+  --theme-color-error-rgb: 255, 85, 85;
+  /* Dracula Red - for error */
+  --theme-color-on-error: #282a36;
+  --theme-color-error-soft-bg: rgba(255, 85, 85, 0.15);
+  --theme-color-error-soft-text: #ff5555;
+  --theme-color-error-soft-border: rgba(255, 85, 85, 0.3);
+
+  --theme-color-info: #8be9fd;
+  --theme-color-info-rgb: 139, 233, 253;
+  /* Dracula Cyan - for info */
+  --theme-color-on-info: #282a36;
+  --theme-color-info-soft-bg: rgba(139, 233, 253, 0.15);
+  --theme-color-info-soft-text: #8be9fd;
+  --theme-color-info-soft-border: rgba(139, 233, 253, 0.3);
+
+  /* Borders */
+  --theme-border-primary: #565b70;
+  --theme-border-muted: #44475a;
+  --theme-border-strong: #6272a4;
+
+  /* Focus ring */
+  --theme-focus-ring: #bd93f9;
+  
+  /* Glow and Shadow - Enhanced for Dracula */
+  --glow-intensity: 0.5;
+  --shadow-color: 0, 0, 0;
+
+  /* Color Category Variants */
+  --cat-hue: 220;
+  --tag-hue: 290;
+  --author-hue: 350;
+  --year-hue: 35;
+  --super-cat-hue: 130;
+  --pop-hue: 190;
+}

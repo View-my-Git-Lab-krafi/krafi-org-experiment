@@ -1,0 +1,45 @@
+/* Theme Card Component */
+.theme-card {
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-6);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-duration-normal);
+  background-color: var(--theme-bg-surface);
+  border: 1px solid var(--theme-border-primary);
+}
+
+.theme-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.theme-card__title {
+  color: var(--theme-text-primary);
+  margin-bottom: var(--spacing-4);
+  font-size: var(--text-font-size-xl);
+  font-weight: 700;
+}
+
+.color-sample {
+  padding: var(--spacing-4);
+  border-radius: var(--border-radius-md);
+  margin-bottom: var(--spacing-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--theme-bg-surface-tertiary);
+}
+
+.color-sample__name {
+  font-weight: 600;
+  color: var(--theme-text-primary);
+  font-size: var(--text-font-size-lg);
+}
+
+.color-sample__code {
+  font-family: var(--font-mono);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--text-font-size-xs);
+  color: var(--theme-text-primary);
+}

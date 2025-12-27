@@ -1,0 +1,89 @@
+/* Dark Theme - WCAG AA Compliant */
+[data-theme="dark"] {
+  /* Backgrounds */
+  --theme-bg-primary: #0f172a;
+  --theme-bg-surface: #1e293b;
+  --theme-bg-surface-secondary: #334155;
+  --theme-bg-surface-tertiary: #475569;
+
+  /* Text - All meet WCAG AA 4.5:1 contrast ratio on dark backgrounds */
+  --theme-text-primary: #f8fafc;
+  /* Contrast: 15.8:1 on #0f172a */
+  --theme-text-secondary: #e2e8f0;
+  /* Contrast: 12.3:1 */
+  --theme-text-muted: #94a3b8;
+  /* Contrast: 5.5:1 */
+  --theme-text-inverse: #0f172a;
+
+  /* Primary - Lighter blue for dark backgrounds */
+  --theme-color-primary: #60a5fa;
+  /* Contrast: 6.3:1 on dark */
+  --theme-color-primary-hover: #93c5fd;
+  --theme-color-primary-light: #bfdbfe;
+  --theme-color-primary-rgb: 96, 165, 250;
+  --theme-color-on-primary: #0f172a;
+
+  /* Secondary */
+  --theme-color-secondary: #94a3b8;
+  --theme-color-secondary-hover: #cbd5e1;
+  --theme-color-secondary-rgb: 148, 163, 184;
+  --theme-color-on-secondary: #0f172a;
+
+  /* Accent */
+  --theme-color-accent: #22d3ee;
+  /* Cyan */
+  --theme-color-on-accent: #0f172a;
+
+  /* Semantic Colors - Brighter for dark backgrounds */
+  --theme-color-success: #4ade80;
+  --theme-color-success-rgb: 74, 222, 128;
+  /* Green */
+  --theme-color-on-success: #0f172a;
+  --theme-color-success-soft-bg: rgba(74, 222, 128, 0.15);
+  --theme-color-success-soft-text: #4ade80;
+  --theme-color-success-soft-border: rgba(74, 222, 128, 0.3);
+
+  --theme-color-warning: #fbbf24;
+  --theme-color-warning-rgb: 251, 191, 36;
+  /* Amber */
+  --theme-color-on-warning: #0f172a;
+  --theme-color-warning-soft-bg: rgba(251, 191, 36, 0.15);
+  --theme-color-warning-soft-text: #fbbf24;
+  --theme-color-warning-soft-border: rgba(251, 191, 36, 0.3);
+
+  --theme-color-error: #f87171;
+  --theme-color-error-rgb: 248, 113, 113;
+  /* Red - lighter for visibility */
+  --theme-color-on-error: #0f172a;
+  --theme-color-error-soft-bg: rgba(248, 113, 113, 0.15);
+  --theme-color-error-soft-text: #f87171;
+  --theme-color-error-soft-border: rgba(248, 113, 113, 0.3);
+
+  --theme-color-info: #38bdf8;
+  --theme-color-info-rgb: 56, 189, 248;
+  /* Blue */
+  --theme-color-on-info: #0f172a;
+  --theme-color-info-soft-bg: rgba(56, 189, 248, 0.15);
+  --theme-color-info-soft-text: #38bdf8;
+  --theme-color-info-soft-border: rgba(56, 189, 248, 0.3);
+
+  /* Borders */
+  --theme-border-primary: #475569;
+  --theme-border-muted: #334155;
+  --theme-border-strong: #64748b;
+
+  /* Focus ring */
+  --theme-focus-ring: #60a5fa;
+  
+  /* Glow and Shadow */
+  --glow-intensity: 0.4;
+  --shadow-color: 0, 0, 0;
+
+  /* Color Category Variants */
+  --cat-hue: 200;
+  --tag-hue: 270;
+  --author-hue: 330;
+  --year-hue: 25;
+  --super-cat-hue: 110;
+  --pop-hue: 170;
+}

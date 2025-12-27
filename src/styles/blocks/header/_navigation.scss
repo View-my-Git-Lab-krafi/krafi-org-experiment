@@ -1,0 +1,188 @@
+// ============================================================================
+// Desktop Navigation
+// ============================================================================
+
+.site-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+
+  @media (max-width: 1024px) {
+    display: none;
+  }
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--nav-item-spacing);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav__item {
+  position: relative;
+
+  // Dropdown trigger
+  &--has-dropdown {
+    > .site-nav__link {
+      padding-right: var(--spacing-3);
+    }
+  }
+}
+
+.site-nav__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-4);
+  border: none;
+  border-radius: var(--border-radius-xl);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--text-font-size-sm);
+  color: var(--theme-text-secondary);
+  text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  position: relative;
+  background-color: transparent;
+
+  // Hover state with float effect
+  &:hover {
+    color: var(--theme-color-primary);
+    background-color: var(--theme-bg-surface-secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(var(--theme-color-primary-rgb), 0.15);
+  }
+
+  // Active/current page state
+  &--active,
+  &[aria-current="page"] {
+    color: var(--theme-color-primary);
+    background-color: var(--theme-bg-surface-secondary);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  // Focus visible
+  &:focus-visible {
+    outline: 2px solid var(--theme-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.site-nav__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--theme-text-muted);
+  transition: color 0.2s ease;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.site-nav__label {
+  display: block;
+}
+
+.site-nav__chevron {
+  display: flex;
+  align-items: center;
+  color: var(--theme-text-muted);
+  transition: transform 0.2s ease;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .site-nav__item--has-dropdown:hover & {
+    transform: rotate(180deg);
+    color: var(--theme-color-primary);
+  }
+}
+
+// ============================================================================
+// Dropdown Menu
+// ============================================================================
+
+.site-nav__dropdown {
+  position: absolute;
+  top: calc(100% + var(--spacing-2));
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  min-width: var(--dropdown-min-width);
+  background-color: var(--theme-bg-surface);
+  border: 1px solid var(--theme-border-primary);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-xl);
+  padding: var(--spacing-2);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: var(--z-index-dropdown);
+
+  // Show on hover
+  .site-nav__item--has-dropdown:hover & {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  // Arrow indicator
+  &::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    background-color: var(--theme-bg-surface);
+    border-top: 1px solid var(--theme-border-primary);
+    border-left: 1px solid var(--theme-border-primary);
+    border-radius: 3px;
+    rotate: 45deg;
+  }
+}
+
+.site-nav__dropdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.site-nav__dropdown-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--spacing-3) var(--spacing-4);
+  border-radius: var(--border-radius-xl);
+  color: var(--theme-text-secondary);
+  font-size: var(--text-font-size-sm);
+  text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    background-color: var(--theme-bg-surface-secondary);
+    color: var(--theme-color-primary);
+    transform: translateX(4px) translateY(-1px);
+    box-shadow: 0 4px 12px rgba(var(--theme-color-primary-rgb), 0.1);
+  }
+}
+
+.site-nav__dropdown-label {
+  font-weight: var(--font-weight-medium);
+}
+
+.site-nav__dropdown-description {
+  font-size: var(--text-font-size-xs);
+  color: var(--theme-text-muted);
+}

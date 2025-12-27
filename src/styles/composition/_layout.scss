@@ -1,0 +1,47 @@
+/* Layout composition utilities */
+
+/**
+ * Cluster
+ * A layout that groups items together horizontally with wrapping support.
+ */
+.cluster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gutter, var(--spacing-4));
+    align-items: var(--cluster-align, center);
+    justify-content: var(--cluster-justify, flex-start);
+}
+
+/**
+ * Repel
+ * A layout that pushes items apart to the edges.
+ */
+.repel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: var(--repel-align, center);
+    gap: var(--gutter, var(--spacing-4));
+}
+
+/**
+ * Side-by-side
+ * A layout that keeps items side-by-side without wrapping if possible, 
+ * or switches to vertical on small screens.
+ */
+.sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gutter, var(--spacing-4));
+}
+
+.sidebar>* {
+    flex-grow: 1;
+    flex-basis: calc((var(--sidebar-threshold, 30rem) - 100%) * 999);
+}
+
+.sidebar> :last-child {
+    flex-basis: 0;
+    flex-grow: 999;
+    min-width: var(--sidebar-min-width, 50%);
+}

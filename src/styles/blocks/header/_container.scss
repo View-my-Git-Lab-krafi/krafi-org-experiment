@@ -1,0 +1,68 @@
+@use "../../abstracts/mixins" as *;
+
+// ============================================================================
+// Main Header Container
+// ============================================================================
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-index-fixed);
+  width: 100%;
+  border-bottom: 1px solid var(--header-border-color);
+  transition: var(--header-transition);
+  
+  // Force inheritance of global font settings from body
+  font-family: inherit;
+  font-style: inherit;
+
+  // State: Scrolled
+  &[data-scrolled="true"] {
+    --header-height: var(--header-height-scrolled);
+
+    .site-header__inner {
+      min-height: var(--header-height-scrolled);
+    }
+
+    &::before {
+      box-shadow: var(--shadow-md);
+    }
+  }
+
+  // State: Mobile menu open
+  &[data-mobile-open="true"] {
+    z-index: calc(var(--z-index-modal) + 10);
+  }
+
+  // Pseudo-element for background + blur (contained, won't affect fixed children)
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--header-glass-bg);
+    backdrop-filter: blur(var(--header-blur));
+    -webkit-backdrop-filter: blur(var(--header-blur));
+    transition: var(--header-transition);
+    pointer-events: none;
+    // Contain blur to prevent overflow
+    overflow: hidden;
+    max-width: 100vw;
+  }
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-6);
+  min-height: var(--header-height);
+  transition: var(--header-transition);
+
+  @include respond-to("lg") {
+    padding: 0 var(--spacing-8);
+  }
+}

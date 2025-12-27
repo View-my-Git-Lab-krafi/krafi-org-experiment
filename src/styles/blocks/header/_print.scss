@@ -1,0 +1,37 @@
+// ============================================================================
+// Print Styles for Header
+// ============================================================================
+
+@media print {
+  .site-header {
+    position: relative;
+    background: none;
+    backdrop-filter: none;
+    border-bottom: 1px solid #000;
+  }
+
+  .mobile-toggle,
+  .mobile-nav,
+  .mobile-overlay,
+  .accessibility-toggle,
+  .site-search {
+    display: none !important;
+  }
+
+  .site-nav {
+    display: block;
+  }
+
+  .site-nav__list {
+    flex-wrap: wrap;
+  }
+}
+
+// ============================================================================
+// Accessibility: Focus Visible
+// ============================================================================
+
+*:focus-visible {
+  outline: 2px solid var(--theme-color-primary);
+  outline-offset: 2px;
+}

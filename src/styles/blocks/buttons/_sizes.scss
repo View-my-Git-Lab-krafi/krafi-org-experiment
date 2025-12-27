@@ -1,0 +1,91 @@
+// ============================================================================
+// Button Sizes
+// ============================================================================
+
+// Extra Small
+.button--xs {
+  padding: var(--button-xs-padding-y) var(--button-xs-padding-x);
+  font-size: var(--button-xs-font-size);
+  line-height: var(--button-xs-line-height);
+  min-height: var(--button-xs-min-height);
+  border-radius: var(--button-radius-sm);
+}
+
+// Small
+.button--sm {
+  padding: var(--button-sm-padding-y) var(--button-sm-padding-x);
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  min-height: var(--button-sm-min-height);
+  border-radius: var(--button-radius-md);
+}
+
+// Medium (default - defined in base)
+.button--md {
+  padding: var(--button-md-padding-y) var(--button-md-padding-x);
+  font-size: var(--button-md-font-size);
+  line-height: var(--button-md-line-height);
+  min-height: var(--button-md-min-height);
+}
+
+// Large
+.button--lg {
+  padding: var(--button-lg-padding-y) var(--button-lg-padding-x);
+  font-size: var(--button-lg-font-size);
+  line-height: var(--button-lg-line-height);
+  min-height: var(--button-lg-min-height);
+  border-radius: var(--button-radius-xl);
+}
+
+// Extra Large
+.button--xl {
+  padding: var(--button-xl-padding-y) var(--button-xl-padding-x);
+  font-size: var(--button-xl-font-size);
+  line-height: var(--button-xl-line-height);
+  min-height: var(--button-xl-min-height);
+  border-radius: var(--button-radius-2xl);
+}
+
+// ============================================================================
+// Width Variants
+// ============================================================================
+
+// Full width
+.button--full {
+  width: 100%;
+}
+
+// Auto width (reset)
+.button--auto {
+  width: auto;
+}
+
+// ============================================================================
+// Icon Button (Square)
+// ============================================================================
+
+.button--icon {
+  padding: var(--button-md-padding-y);
+  aspect-ratio: 1;
+  min-width: var(--button-md-min-height);
+}
+
+.button--icon.button--xs {
+  padding: var(--button-xs-padding-y);
+  min-width: var(--button-xs-min-height);
+}
+
+.button--icon.button--sm {
+  padding: var(--button-sm-padding-y);
+  min-width: var(--button-sm-min-height);
+}
+
+.button--icon.button--lg {
+  padding: var(--button-lg-padding-y);
+  min-width: var(--button-lg-min-height);
+}
+
+.button--icon.button--xl {
+  padding: var(--button-xl-padding-y);
+  min-width: var(--button-xl-min-height);
+}

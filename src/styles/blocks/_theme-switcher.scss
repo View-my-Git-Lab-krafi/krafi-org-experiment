@@ -1,0 +1,62 @@
+/* Theme Switcher Component */
+.theme-switcher {
+    position: fixed;
+    top: var(--spacing-4);
+    right: var(--spacing-4);
+    z-index: var(--z-index-modal);
+}
+
+.theme-button {
+    padding: var(--spacing-2);
+    border-radius: var(--border-radius-full);
+    border: 2px solid var(--theme-border-primary);
+    background-color: var(--theme-bg-surface);
+    cursor: pointer;
+    transition: var(--transition-duration-normal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--spacing-10);
+    height: var(--spacing-10);
+}
+
+.theme-button:hover {
+    transform: scale(1.1);
+}
+
+/* Accessibility Indicators */
+.contrast-indicator {
+    position: absolute;
+    top: var(--spacing-1);
+    right: var(--spacing-1);
+    font-size: var(--text-font-size-xs);
+    padding: var(--spacing-1);
+    border-radius: var(--border-radius-sm);
+    background-color: var(--theme-color-accent);
+    color: var(--theme-text-inverse);
+}
+
+/* Theme Preview Indicators */
+.theme-preview {
+    position: absolute;
+    top: var(--spacing-1);
+    left: var(--spacing-1);
+    font-size: var(--text-font-size-xs);
+    padding: var(--spacing-1);
+    border-radius: var(--border-radius-sm);
+    background-color: var(--theme-color-primary);
+    color: var(--theme-text-inverse);
+}
+
+/* Accessibility Features */
+.accessibility-indicator {
+    position: fixed;
+    bottom: var(--spacing-4);
+    right: var(--spacing-4);
+    background: var(--theme-color-accent);
+    color: var(--theme-text-inverse);
+    padding: var(--spacing-2);
+    border-radius: var(--border-radius-full);
+    font-size: var(--text-font-size-xs);
+    z-index: var(--z-index-modal);
+}

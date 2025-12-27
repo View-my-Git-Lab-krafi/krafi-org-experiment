@@ -1,0 +1,788 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { 
+  title, 
+  description = "A comprehensive demonstration of the Cube CSS architecture built with Astro, TypeScript, and SCSS."
+} = Astro.props;
+
+// Performance hints - Split fonts for lazy loading
+const defaultFontUrl = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=optional";
+const accessibilityFontsUrl = "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&family=Source+Serif+Pro:wght@400;600;700&family=Lora:wght@400;500;600;700&display=swap";
+---
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#ffffff" />
+  
+  <!-- Performance optimizations -->
+  <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="//fonts.gstatic.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+  <!-- Critical font loading - Only Inter initially -->
+  <link rel="preload" href={defaultFontUrl} as="style" />
+  <link href={defaultFontUrl} rel="stylesheet" />
+  
+  <!-- Critical inline styles for instant first paint (no theme overrides) -->
+  <style>
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;font-family:var(--font-primary,Inter,system-ui,-apple-system,sans-serif);line-height:1.6}
+    .cookie-banner{visibility:hidden;opacity:0;position:fixed;bottom:0;left:0;right:0;z-index:9999}
+    .cookie-banner[data-visible="true"]{visibility:visible;opacity:1}
+  </style>
+  
+  <!-- CRITICAL: Load theme/font IMMEDIATELY to prevent flash -->
+  <script is:inline>
+    (function() {
+      try {
+        // Apply saved theme instantly
+        var theme = localStorage.getItem('theme');
+        if (theme) document.documentElement.setAttribute('data-theme', theme);
+        
+        // Apply saved font settings instantly
+        var fontFamily = localStorage.getItem('fontFamily');
+        var fontStyle = localStorage.getItem('fontStyle');
+        if (fontFamily) document.documentElement.setAttribute('data-font-family', fontFamily);
+        if (fontStyle) document.documentElement.setAttribute('data-font-style', fontStyle);
+      } catch(e) {}
+    })();
+  </script>
+  
+  <!-- Accessibility fonts - lazy loading with saved preference check -->
+  <script define:vars={{ accessibilityFontsUrl }}>
+    window.__accessibilityFontsUrl = accessibilityFontsUrl;
+    window.__accessibilityFontsLoaded = false;
+    
+    // Load accessibility fonts function (prevents duplicates)
+    window.__loadAccessibilityFonts = function() {
+      if (window.__accessibilityFontsLoaded) return;
+      window.__accessibilityFontsLoaded = true;
+      
+      var link = document.createElement('link');
+      link.id = 'accessibility-fonts-loaded';
+      link.rel = 'stylesheet';
+      link.href = window.__accessibilityFontsUrl;
+      document.head.appendChild(link);
+    };
+    
+    // Check if user has saved non-default font preference
+    try {
+      var savedFont = localStorage.getItem('fontFamily');
+      if (savedFont && savedFont !== 'default' && savedFont !== 'sans') {
+        window.__loadAccessibilityFonts();
+      }
+    } catch(e) {}
+  </script>
+  
+  <!-- SEO and Social -->
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/favicon.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  
+  <!-- Title -->
+  <title>{title}</title>
+</head>
+<body class="component">
+  <slot />
+  
+  <!-- Bundled JavaScript for all interactive functionality -->
+  <script>
+    // State management utilities
+    function setState(element, state) {
+      if (element) {
+        if (state === null || state === '') {
+          delete element.dataset.state;
+        } else {
+          element.dataset.state = state;
+        }
+      }
+    }
+    
+    function getState(element) {
+      return element ? element.dataset.state : null;
+    }
+    
+    // Load saved font family and style
+    function loadSavedFontSettings() {
+      try {
+        const savedFontFamily = localStorage.getItem('fontFamily');
+        const savedFontStyle = localStorage.getItem('fontStyle');
+
+        if (savedFontFamily) {
+          document.documentElement.setAttribute('data-font-family', savedFontFamily);
+        }
+
+        if (savedFontStyle) {
+          document.documentElement.setAttribute('data-font-style', savedFontStyle);
+        }
+      } catch (e) {
+        console.warn('Font settings could not be loaded:', e);
+      }
+    }
+
+    // Theme Management
+    class ThemeManager {
+      private themes: Array<{id: string, name: string, bg: string, text: string}> = [];
+      private currentTheme: string;
+      
+      constructor() {
+        this.themes = [
+          { id: 'light', name: 'Light', bg: '#ffffff', text: '#1a1a2e' },
+          { id: 'dark', name: 'Dark', bg: '#0f0f23', text: '#eaeaea' },
+          { id: 'sepia', name: 'Sepia', bg: '#f4ecd8', text: '#5b4636' },
+          { id: 'blue', name: 'Blue', bg: '#e6f0ff', text: '#1a3a6e' },
+          { id: 'green', name: 'Green', bg: '#e6ffe6', text: '#1a5c1a' },
+          { id: 'dracula', name: 'Dracula', bg: '#282a36', text: '#f8f8f2' },
+          { id: 'peachoff', name: 'Peachoff', bg: '#fff0e6', text: '#5c3a21' },
+          { id: 'purplegems', name: 'Purplegems', bg: '#f5e6ff', text: '#4a2c6b' },
+          { id: 'blue-professional', name: 'Blue Professional', bg: '#e8f0fe', text: '#1a365d' }
+        ];
+        this.currentTheme = localStorage.getItem('theme') || 'light';
+      }
+
+      init(): void {
+        this.applyTheme(this.currentTheme);
+        this.setupThemeSwitcher();
+        console.log('✅ ThemeManager initialized');
+      }
+
+      applyTheme(themeId: string): void {
+        // Set the theme attribute on html element
+        document.documentElement.setAttribute('data-theme', themeId);
+        localStorage.setItem('theme', themeId);
+        this.currentTheme = themeId;
+        console.log('🎨 Theme applied:', themeId);
+      }
+
+      toggleTheme(): void {
+        const currentIndex = this.themes.findIndex(t => t.id === this.currentTheme);
+        const nextIndex = (currentIndex + 1) % this.themes.length;
+        this.applyTheme(this.themes[nextIndex].id);
+      }
+
+      setupThemeSwitcher(): void {
+        const switcher = document.getElementById('themeSwitcher');
+        if (switcher) {
+          switcher.addEventListener('click', () => this.toggleTheme());
+        }
+        
+        // Setup all theme buttons in accessibility menu
+        document.querySelectorAll('[data-theme]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const themeId = (e.currentTarget as HTMLElement).dataset.theme;
+            if (themeId) {
+              this.applyTheme(themeId);
+            }
+          });
+        });
+      }
+    }
+
+    // Accessibility Management
+    class AccessibilityManager {
+      private themeManager: ThemeManager;
+      private fontFamilies: Array<{id: string, name: string, family: string}> = [];
+      private fontStyles: Array<{id: string, name: string, weight: number}> = [];
+      
+      constructor(themeManager: ThemeManager) {
+        this.themeManager = themeManager;
+        this.fontFamilies = [
+          { id: 'default', name: 'Default (Inter)', family: 'var(--font-sans)' },
+          { id: 'poppins', name: 'Poppins', family: 'var(--font-secondary)' },
+          { id: 'sora', name: 'Sora', family: 'var(--font-display)' },
+          { id: 'mono', name: 'JetBrains Mono', family: 'var(--font-mono)' },
+          { id: 'tinos', name: 'Tinos', family: 'var(--font-tinos)' },
+          { id: 'serif', name: 'Source Serif Pro', family: 'var(--font-source-serif-pro)' },
+          { id: 'lora', name: 'Lora', family: 'var(--font-lora)' }
+        ];
+        this.fontStyles = [
+          { id: 'normal', name: 'Normal', weight: 400 },
+          { id: 'medium', name: 'Medium', weight: 500 },
+          { id: 'semibold', name: 'Semi-Bold', weight: 600 },
+          { id: 'bold', name: 'Bold', weight: 700 }
+        ];
+      }
+
+      init(): void {
+        this.setupFontFamilyButtons();
+        this.setupFontStyleButtons();
+        this.setupAccessibilityMenu();
+        console.log('✅ AccessibilityManager initialized');
+      }
+
+      setupFontFamilyButtons(): void {
+        document.querySelectorAll('.accessibility-menu__font-button').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const family = (e.currentTarget as HTMLElement).dataset.fontFamily;
+            if (family) {
+              // Load fonts if needed for non-default fonts
+              if (family !== 'sans' && family !== 'default') {
+                this.loadAccessibilityFonts();
+              }
+              document.documentElement.setAttribute('data-font-family', family);
+              localStorage.setItem('fontFamily', family);
+            }
+          });
+        });
+      }
+
+      setupFontStyleButtons(): void {
+        document.querySelectorAll('.accessibility-menu__font-style-button').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const style = (e.currentTarget as HTMLElement).dataset.fontStyle;
+            if (style) {
+              document.documentElement.setAttribute('data-font-style', style);
+              localStorage.setItem('fontStyle', style);
+            }
+          });
+        });
+      }
+
+      loadAccessibilityFonts(): void {
+        // Use global function to prevent duplicates
+        if ((window as any).__loadAccessibilityFonts) {
+          (window as any).__loadAccessibilityFonts();
+        }
+      }
+
+      setupAccessibilityMenu(): void {
+        const menu = document.getElementById('accessibilityMenu');
+        const toggle = document.getElementById('accessibilityToggle');
+        const mobileToggle = document.getElementById('mobileAccessibilityToggle');
+        const close = document.getElementById('accessibilityMenuClose');
+        const reset = document.getElementById('accessibilityMenuReset');
+
+        // Load accessibility fonts when menu opens
+        const loadFontsOnOpen = () => this.loadAccessibilityFonts();
+
+        // Toggle menu function
+        const toggleMenu = () => {
+          if (menu) {
+            const isOpen = menu.dataset.state === 'open';
+            if (isOpen) {
+              setState(menu, null);
+              menu.setAttribute('aria-hidden', 'true');
+            } else {
+              setState(menu, 'open');
+              menu.setAttribute('aria-hidden', 'false');
+            }
+          }
+        };
+
+        // Toggle menu using data-state (not hidden class)
+        if (toggle && menu) {
+          toggle.addEventListener('click', () => {
+            loadFontsOnOpen();
+            toggleMenu();
+          });
+        }
+
+        // Mobile toggle
+        if (mobileToggle && menu) {
+          mobileToggle.addEventListener('click', () => {
+            loadFontsOnOpen();
+            toggleMenu();
+          });
+        }
+
+        // Close menu
+        if (close && menu) {
+          close.addEventListener('click', () => {
+            setState(menu, null);
+            menu.setAttribute('aria-hidden', 'true');
+          });
+        }
+
+        // Reset settings
+        if (reset) {
+          reset.addEventListener('click', () => {
+            localStorage.removeItem('fontFamily');
+            localStorage.removeItem('fontStyle');
+            document.documentElement.removeAttribute('data-font-family');
+            document.documentElement.removeAttribute('data-font-style');
+            location.reload();
+          });
+        }
+      }
+    }
+
+    // Mobile Navigation
+    class MobileNavigation {
+      private toggle: HTMLElement | null = null;
+      private nav: HTMLElement | null = null;
+      private overlay: HTMLElement | null = null;
+      private header: HTMLElement | null = null;
+      private toggleIcon: HTMLElement | null = null;
+      private lastFocusedElement: HTMLElement | null = null;
+      private focusableElements: HTMLElement[] = [];
+
+      constructor() {
+        this.toggle = document.getElementById('mobileToggle');
+        this.nav = document.getElementById('mainNav');
+        this.overlay = document.getElementById('mobileOverlay');
+        // Cache header and icon to avoid reflows
+        this.header = this.nav?.closest('.header') as HTMLElement || null;
+        this.toggleIcon = this.toggle?.querySelector('.header__mobile-toggle-icon') as HTMLElement || null;
+      }
+
+      init(): void {
+        // Check if all required elements exist
+        if (!this.toggle || !this.nav || !this.overlay) {
+          console.log('ℹ️ MobileNavigation elements not found, skipping initialization');
+          return;
+        }
+
+        // Add toggle event listener
+        this.toggle.addEventListener('click', () => this.toggleNav());
+
+        // Add overlay click listener
+        this.overlay.addEventListener('click', () => this.closeNav());
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e: KeyboardEvent) => {
+          if (e.key === 'Escape' && getState(this.nav) === 'open') {
+            this.closeNav();
+          }
+        });
+
+        // Close on link click
+        const links = this.nav.querySelectorAll('a');
+        links.forEach((link) => {
+          link.addEventListener('click', () => this.closeNav(), { once: true });
+        });
+
+        console.log('✅ MobileNavigation initialized');
+      }
+
+      private updateFocusableElements(): void {
+        if (!this.nav) return;
+        const selector = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+        this.focusableElements = Array.from(this.nav.querySelectorAll(selector)) as HTMLElement[];
+      }
+
+      private toggleNav(): void {
+        const isOpen = getState(this.nav) === 'open';
+        if (isOpen) {
+          this.closeNav();
+        } else {
+          this.openNav();
+        }
+      }
+
+      private openNav(): void {
+        if (!this.nav || !this.overlay || !this.toggle) return;
+        
+        this.lastFocusedElement = document.activeElement as HTMLElement;
+
+        // Set states (using cached elements to avoid reflows)
+        setState(this.nav, 'open');
+        setState(this.overlay, 'active');
+        if (this.header) setState(this.header, 'nav-open');
+
+        // Update toggle
+        this.toggle.setAttribute('aria-expanded', 'true');
+        if (this.toggleIcon) setState(this.toggleIcon, 'active');
+
+        // Lock scroll
+        document.body.style.overflow = 'hidden';
+
+        // Focus first element in nav
+        this.updateFocusableElements();
+        if (this.focusableElements.length > 0) {
+          setTimeout(() => this.focusableElements[0].focus(), 100);
+        }
+      }
+
+      private closeNav(): void {
+        if (!this.nav || !this.overlay || !this.toggle) return;
+
+        // Clear states (using cached elements to avoid reflows)
+        setState(this.nav, null);
+        setState(this.overlay, null);
+        if (this.header) setState(this.header, null);
+
+        // Update toggle
+        this.toggle.setAttribute('aria-expanded', 'false');
+        if (this.toggleIcon) setState(this.toggleIcon, null);
+
+        // Restore scroll
+        document.body.style.overflow = '';
+
+        // Restore focus
+        if (this.lastFocusedElement) {
+          this.lastFocusedElement.focus();
+        }
+      }
+    }
+
+    // Scroll Utilities - optimized to prevent reflows
+    class ScrollUtilities {
+      private scrollIndicator: HTMLElement | null = null;
+      private header: HTMLElement | null = null;
+      private ticking: boolean = false;
+      private scrollHeight: number = 0;
+      private windowHeight: number = 0;
+
+      constructor() {
+        this.scrollIndicator = document.getElementById('scrollIndicator');
+        this.header = document.querySelector('.header') as HTMLElement;
+      }
+
+      private updateDimensions(): void {
+        this.scrollHeight = document.documentElement.scrollHeight;
+        this.windowHeight = window.innerHeight;
+      }
+
+      init(): void {
+        // Defer to after paint to avoid blocking
+        setTimeout(() => {
+          this.updateDimensions();
+          this.setupScrollEffects();
+        }, 0);
+        window.addEventListener('resize', () => this.updateDimensions(), { passive: true });
+        console.log('✅ ScrollUtilities initialized');
+      }
+
+      private setupScrollEffects(): void {
+        window.addEventListener('scroll', () => {
+          if (!this.ticking) {
+            requestAnimationFrame(() => {
+              const currentScroll = window.pageYOffset;
+              
+              // Scroll indicator - use cached dimensions
+              const scrollPercent = (currentScroll / (this.scrollHeight - this.windowHeight)) * 100;
+              if (this.scrollIndicator) {
+                this.scrollIndicator.style.width = `${Math.min(scrollPercent, 100)}%`;
+              }
+              
+              // Header state - use cached element
+              if (this.header) {
+                if (currentScroll > 50) {
+                  this.header.dataset.scrolled = 'true';
+                } else {
+                  delete this.header.dataset.scrolled;
+                }
+              }
+              
+              this.ticking = false;
+            });
+            this.ticking = true;
+          }
+        }, { passive: true });
+      }
+    }
+
+    // Code Block Copy
+    class CodeBlockCopy {
+      private copyButtons: NodeListOf<Element> | null = null;
+
+      constructor() {
+        this.copyButtons = document.querySelectorAll('.code-block__copy');
+      }
+
+      init(): void {
+        if (!this.copyButtons || this.copyButtons.length === 0) {
+          console.log('ℹ️ No code blocks found, skipping CodeBlockCopy init');
+          return;
+        }
+        
+        this.copyButtons.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const codeBlock = (e.currentTarget as HTMLElement).closest('.code-block');
+            if (codeBlock) {
+              const code = (codeBlock as HTMLElement).querySelector('code');
+              if (code) {
+                navigator.clipboard.writeText(code.textContent || '').then(() => {
+                  (e.currentTarget as HTMLElement).textContent = 'Copied!';
+                  setTimeout(() => {
+                    (e.currentTarget as HTMLElement).innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+                  }, 2000);
+                });
+              }
+            }
+          });
+        });
+
+        console.log('✅ CodeBlockCopy initialized');
+      }
+    }
+
+    // Form Handler
+    class FormHandler {
+      private forms: NodeListOf<HTMLFormElement> | null = null;
+
+      constructor() {
+        this.forms = document.querySelectorAll('form');
+      }
+
+      init(): void {
+        if (!this.forms || this.forms.length === 0) {
+          console.log('ℹ️ No forms found, skipping FormHandler init');
+          return;
+        }
+        
+        this.forms.forEach(form => {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            console.log('Form submitted:', Object.fromEntries(formData));
+          });
+        });
+
+        console.log('✅ FormHandler initialized');
+      }
+    }
+
+    // Header Controller (Scroll Detection & Mobile Navigation)
+    class HeaderController {
+      private header: HTMLElement | null = null;
+      private mobileToggle: HTMLElement | null = null;
+      private mobileOverlay: HTMLElement | null = null;
+      private mobileMenu: HTMLElement | null = null;
+      private lastScrollY: number = 0;
+      private isScrolled: boolean = false;
+      private scrollY: number = 0;
+      private locked: boolean = false;
+
+      constructor() {
+        this.header = document.getElementById('siteHeader');
+        this.mobileToggle = document.getElementById('mobileToggle');
+        this.mobileOverlay = document.getElementById('mobileOverlay');
+        this.mobileMenu = document.getElementById('mobileMenu');
+      }
+
+      init(): void {
+        if (!this.header) {
+          console.log('ℹ️ HeaderController: No header element found');
+          return;
+        }
+
+        console.log('✅ HeaderController initialized');
+
+        this.setupScrollDetection();
+        this.setupMobileNavigation();
+      }
+
+      private setupScrollDetection(): void {
+        const updateScrollState = () => {
+          const currentScrollY = window.scrollY;
+
+          if (currentScrollY > 50 && !this.isScrolled) {
+            this.isScrolled = true;
+            this.header?.setAttribute('data-scrolled', 'true');
+          } else if (currentScrollY <= 50 && this.isScrolled) {
+            this.isScrolled = false;
+            this.header?.removeAttribute('data-scrolled');
+          }
+
+          this.lastScrollY = currentScrollY;
+        };
+
+        window.addEventListener('scroll', updateScrollState, { passive: true });
+        updateScrollState();
+      }
+
+      private setupMobileNavigation(): void {
+        if (!this.mobileToggle || !this.mobileOverlay || !this.mobileMenu || !this.header) {
+          return;
+        }
+
+        // Lock scroll without causing layout shift
+        const lockScroll = () => {
+          if (this.locked) return;
+          this.locked = true;
+          this.scrollY = window.scrollY;
+          document.body.style.position = 'fixed';
+          document.body.style.top = `-${this.scrollY}px`;
+          document.body.style.width = '100%';
+          document.body.style.overflow = 'hidden';
+        };
+
+        // Unlock scroll smoothly
+        const unlockScroll = () => {
+          if (!this.locked) return;
+          this.locked = false;
+          document.body.style.position = '';
+          document.body.style.top = '';
+          document.body.style.width = '';
+          document.body.style.overflow = '';
+          window.scrollTo(0, this.scrollY);
+        };
+
+        const openMobileNav = () => {
+          this.header.setAttribute('data-mobile-open', 'true');
+          this.mobileOverlay.setAttribute('data-state', 'active');
+          lockScroll();
+          this.mobileToggle.setAttribute('aria-expanded', 'true');
+
+          const firstFocusable = this.mobileMenu.querySelector<HTMLElement>(
+            'a, button, input, [tabindex]:not([tabindex="-1"])'
+          );
+          firstFocusable?.focus();
+        };
+
+        const closeMobileNav = () => {
+          this.header.removeAttribute('data-mobile-open');
+          this.mobileOverlay.removeAttribute('data-state');
+          unlockScroll();
+          this.mobileToggle.setAttribute('aria-expanded', 'false');
+          this.mobileToggle.focus();
+        };
+
+        this.mobileToggle.addEventListener('click', () => {
+          const isOpen = this.header.getAttribute('data-mobile-open') === 'true';
+          isOpen ? closeMobileNav() : openMobileNav();
+        });
+
+        this.mobileOverlay.addEventListener('click', closeMobileNav);
+
+        document.addEventListener('keydown', (e: KeyboardEvent) => {
+          if (e.key === 'Escape' && this.header.getAttribute('data-mobile-open') === 'true') {
+            closeMobileNav();
+          }
+        });
+
+        // Close mobile nav when any link is tapped (supports both click and touch)
+        this.mobileMenu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', closeMobileNav);
+          link.addEventListener('touchend', (e) => {
+            // Small delay to allow navigation to start
+            setTimeout(closeMobileNav, 100);
+          }, { passive: true });
+        });
+      }
+    }
+
+    // Button System - Advanced interactions
+    class ButtonSystem {
+      private options: { enableMouseTracking: boolean; enableRipple: boolean; };
+      private initialized: boolean = false;
+      
+      constructor() {
+        this.options = {
+          enableMouseTracking: true,
+          enableRipple: true
+        };
+      }
+      
+      init(): void {
+        if (this.initialized) return;
+        
+        // Only enable mouse tracking on desktop (no touch)
+        const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        if (this.options.enableMouseTracking && !isTouch) {
+          this.setupMouseTracking();
+        }
+        
+        if (this.options.enableRipple) {
+          this.setupRippleEffect();
+        }
+        
+        this.initialized = true;
+        console.log('✅ ButtonSystem initialized');
+      }
+      
+      private setupMouseTracking(): void {
+        document.querySelectorAll('.button').forEach(btn => {
+          btn.addEventListener('mousemove', (e: MouseEvent) => {
+            const rect = (btn as HTMLElement).getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            (btn as HTMLElement).style.setProperty('--mouse-x', x + '%');
+            (btn as HTMLElement).style.setProperty('--mouse-y', y + '%');
+          });
+        });
+      }
+      
+      private setupRippleEffect(): void {
+        document.querySelectorAll('.button').forEach(button => {
+          button.addEventListener('click', function(this: HTMLElement, e: MouseEvent) {
+            if (this.classList.contains('button--loading') || 
+                this.classList.contains('button--loading-dots')) {
+              return;
+            }
+            
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+            
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            
+            this.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 600);
+          });
+        });
+      }
+    }
+
+    // Initialize all modules when DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        loadSavedFontSettings();
+
+        // Initialize modules
+        const themeManager = new ThemeManager();
+        const accessibilityManager = new AccessibilityManager(themeManager);
+        const mobileNav = new MobileNavigation();
+        const scrollUtils = new ScrollUtilities();
+        const codeBlockCopy = new CodeBlockCopy();
+        const formHandler = new FormHandler();
+        const headerController = new HeaderController();
+        const buttonSystem = new ButtonSystem();
+
+        console.log('🚀 All modules initializing...');
+
+        // Initialize with error handling
+        themeManager.init();
+        accessibilityManager.init();
+        mobileNav.init();
+        scrollUtils.init();
+        codeBlockCopy.init();
+        formHandler.init();
+        headerController.init();
+        buttonSystem.init();
+
+        console.log('✅ Krafi.org loaded successfully!');
+      } catch (error) {
+        console.error('❌ Failed to initialize application:', error);
+      }
+    });
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    <style>
+      .js-only { display: none !important; }
+    </style>
+  </noscript>
+</body>
+</html>
+
+<style is:global lang="scss">
+  @use '../styles/main.scss';
+</style>

@@ -1,0 +1,129 @@
+/* Accessible Theme - WCAG AAA Compliant High Contrast */
+[data-theme="accessible"] {
+  /* Backgrounds - Maximum contrast */
+  --theme-bg-primary: #ffffff;
+  --theme-bg-surface: #ffffff;
+  --theme-bg-surface-secondary: #f5f5f5;
+  --theme-bg-surface-tertiary: #e5e5e5;
+
+  /* Text - Maximum contrast for low vision */
+  --theme-text-primary: #000000;
+  /* Pure black - Contrast: 21:1 */
+  --theme-text-secondary: #171717;
+  /* Near black - Contrast: 18:1 */
+  --theme-text-muted: #404040;
+  /* Dark gray - Contrast: 9.5:1 */
+  --theme-text-inverse: #ffffff;
+
+  /* Primary - High contrast blue */
+  --theme-color-primary: #0052cc;
+  /* Contrast: 7.1:1 */
+  --theme-color-primary-hover: #003d99;
+  --theme-color-primary-light: #2563eb;
+  --theme-color-primary-rgb: 0, 82, 204;
+  --theme-color-on-primary: #ffffff;
+
+  /* Secondary */
+  --theme-color-secondary: #171717;
+  --theme-color-secondary-rgb: 23, 23, 23;
+  --theme-color-secondary-hover: #000000;
+  --theme-color-on-secondary: #ffffff;
+
+  /* Accent */
+  --theme-color-accent: #0052cc;
+  --theme-color-on-accent: #ffffff;
+
+  /* Semantic Colors - High contrast, colorblind-friendly */
+  --theme-color-success: #006400;
+  --theme-color-success-rgb: 0, 100, 0;
+  /* Dark green - distinct shape/icon recommended */
+  --theme-color-on-success: #ffffff;
+  --theme-color-warning: #b45309;
+  --theme-color-warning-rgb: 180, 83, 9;
+  /* Orange - not pure yellow for visibility */
+  --theme-color-on-warning: #ffffff;
+  --theme-color-error: #b91c1c;
+  --theme-color-error-rgb: 185, 28, 28;
+  /* Dark red */
+  --theme-color-on-error: #ffffff;
+  --theme-color-info: #0052cc;
+  --theme-color-info-rgb: 0, 82, 204;
+  /* Blue */
+  --theme-color-on-info: #ffffff;
+
+  /* Borders - Visible borders */
+  --theme-border-primary: #a3a3a3;
+  --theme-border-muted: #d4d4d4;
+  --theme-border-strong: #525252;
+
+  /* Focus ring - Extra visible */
+  --theme-focus-ring: #0052cc;
+  --theme-focus-ring-width: 3px;
+  
+  /* Glow and Shadow - Minimal for accessibility */
+  --glow-intensity: 0.1;
+  --shadow-color: 0, 0, 0;
+
+  /* Color Category Variants */
+  --cat-hue: 205;
+  --tag-hue: 275;
+  --author-hue: 335;
+  --year-hue: 28;
+  --super-cat-hue: 115;
+  --pop-hue: 175;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode - Override all themes */
+@media (prefers-contrast: more) {
+
+  :root,
+  [data-theme] {
+    --theme-bg-primary: #ffffff;
+    --theme-bg-surface: #ffffff;
+    --theme-bg-surface-secondary: #f5f5f5;
+    --theme-bg-surface-tertiary: #e5e5e5;
+    --theme-text-primary: #000000;
+    --theme-text-secondary: #171717;
+    --theme-text-muted: #404040;
+    --theme-text-inverse: #ffffff;
+    --theme-color-primary: #0052cc;
+    --theme-color-primary-hover: #003d99;
+    --theme-border-primary: #000000;
+    --theme-border-muted: #737373;
+    --theme-border-strong: #000000;
+  }
+}
+
+/* Dark mode high contrast */
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+
+  :root,
+  [data-theme] {
+    --theme-bg-primary: #000000;
+    --theme-bg-surface: #000000;
+    --theme-bg-surface-secondary: #171717;
+    --theme-bg-surface-tertiary: #262626;
+    --theme-text-primary: #ffffff;
+    --theme-text-secondary: #f5f5f5;
+    --theme-text-muted: #a3a3a3;
+    --theme-text-inverse: #000000;
+    --theme-color-primary: #60a5fa;
+    --theme-color-primary-hover: #93c5fd;
+    --theme-border-primary: #ffffff;
+    --theme-border-muted: #737373;
+    --theme-border-strong: #ffffff;
+  }
+}

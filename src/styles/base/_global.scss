@@ -1,0 +1,110 @@
+// Global styles
+
+// Font-face fallback adjustments to prevent CLS
+@font-face {
+    font-family: 'Inter';
+    font-display: swap;
+    size-adjust: 100%;
+    ascent-override: 90%;
+    descent-override: 20%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    font-display: swap;
+    size-adjust: 105%;
+    ascent-override: 92%;
+    descent-override: 22%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Sora';
+    font-display: swap;
+    size-adjust: 102%;
+    ascent-override: 90%;
+    descent-override: 20%;
+    line-gap-override: 0%;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+}
+
+html[data-font-family="secondary"] {
+    --font-primary: var(--font-secondary);
+}
+
+html[data-font-family="display"] {
+    --font-primary: var(--font-display);
+}
+
+html[data-font-family="mono"] {
+    --font-primary: var(--font-mono);
+}
+
+html[data-font-family="technical"] {
+    --font-primary: var(--font-technical);
+}
+
+html[data-font-family="tinos"] {
+    --font-primary: var(--font-tinos);
+}
+
+html[data-font-family="source-serif-pro"] {
+    --font-primary: var(--font-source-serif-pro);
+}
+
+html[data-font-family="lora"] {
+    --font-primary: var(--font-lora);
+}
+
+body {
+    font-family: var(--font-primary, var(--font-sans));
+    font-size: var(--text-font-size-base);
+    line-height: var(--text-line-height-normal);
+    color: var(--theme-text-primary);
+    background-color: var(--theme-bg-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: var(--font-weight-body);
+    font-style: var(--font-style-primary);
+    overflow-x: clip;
+}
+
+::selection {
+    background-color: var(--theme-color-primary);
+    color: var(--theme-text-inverse);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: var(--font-weight-heading);
+    color: var(--theme-text-primary);
+}
+
+:focus-visible {
+    outline: 2px solid var(--theme-color-primary);
+    outline-offset: 2px;
+}
+
+/* Smooth transitions for theme switching */
+body,
+.card,
+.button,
+.header,
+.footer,
+.input,
+.alert {
+    transition:
+        background-color var(--transition-duration-normal),
+        color var(--transition-duration-normal),
+        border-color var(--transition-duration-normal);
+}

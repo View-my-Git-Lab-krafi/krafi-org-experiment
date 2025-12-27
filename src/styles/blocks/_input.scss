@@ -1,0 +1,186 @@
+/* Input Component */
+.input {
+  width: 100%;
+  padding: var(--spacing-3) var(--spacing-4);
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--theme-border-primary);
+  background-color: var(--theme-bg-surface);
+  color: var(--theme-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-font-size-base);
+  transition: var(--transition-duration-normal);
+}
+
+.input::placeholder {
+  color: var(--theme-text-muted);
+}
+
+/* Focus state */
+.input:focus {
+  outline: none;
+  border-color: var(--theme-color-primary);
+  box-shadow: 0 0 0 3px rgba(var(--theme-color-primary-rgb, 59, 130, 246), 0.2);
+}
+
+/* Hover state */
+.input:hover:not(:focus):not(:disabled) {
+  border-color: var(--theme-border-strong);
+}
+
+/* Disabled state */
+.input:disabled {
+  background-color: var(--theme-bg-surface-secondary);
+  color: var(--theme-text-muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Readonly state */
+.input:read-only {
+  background-color: var(--theme-bg-surface-secondary);
+  cursor: default;
+}
+
+/* Size variants */
+.input--sm {
+  padding: var(--spacing-2) var(--spacing-3);
+  font-size: var(--text-font-size-sm);
+}
+
+.input--lg {
+  padding: var(--spacing-4) var(--spacing-5);
+  font-size: var(--text-font-size-lg);
+}
+
+/* Validation states */
+.input--success {
+  border-color: var(--theme-color-success);
+}
+
+.input--success:focus {
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+}
+
+.input--warning {
+  border-color: var(--theme-color-warning);
+}
+
+.input--warning:focus {
+  box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.2);
+}
+
+.input--error {
+  border-color: var(--theme-color-error);
+}
+
+.input--error:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+/* Form group */
+.form-group {
+  margin-bottom: var(--spacing-4);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--spacing-2);
+  font-weight: 500;
+  color: var(--theme-text-primary);
+  font-size: var(--text-font-size-sm);
+}
+
+.form-label--required::after {
+  content: '*';
+  color: var(--theme-color-error);
+  margin-left: var(--spacing-1);
+}
+
+.form-hint {
+  display: block;
+  margin-top: var(--spacing-2);
+  font-size: var(--text-font-size-sm);
+  color: var(--theme-text-muted);
+}
+
+.form-error {
+  display: block;
+  margin-top: var(--spacing-2);
+  font-size: var(--text-font-size-sm);
+  color: var(--theme-color-error);
+}
+
+/* Input with icon */
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper .input {
+  padding-left: var(--spacing-10);
+}
+
+.input-wrapper--right .input {
+  padding-left: var(--spacing-4);
+  padding-right: var(--spacing-10);
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  left: var(--spacing-3);
+  transform: translateY(-50%);
+  color: var(--theme-text-muted);
+  pointer-events: none;
+}
+
+.input-wrapper--right .input-icon {
+  left: auto;
+  right: var(--spacing-3);
+}
+
+/* Textarea */
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Select */
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right var(--spacing-3) center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: var(--spacing-10);
+}
+
+/* Checkbox and Radio */
+.checkbox,
+.radio {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--theme-border-primary);
+  background-color: var(--theme-bg-surface);
+  cursor: pointer;
+  transition: var(--transition-duration-normal);
+}
+
+.checkbox {
+  border-radius: var(--border-radius-sm);
+}
+
+.radio {
+  border-radius: var(--border-radius-full);
+}
+
+.checkbox:checked,
+.radio:checked {
+  border-color: var(--theme-color-primary);
+  background-color: var(--theme-color-primary);
+}
+
+.checkbox:focus,
+.radio:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(var(--theme-color-primary-rgb, 59, 130, 246), 0.2);
+}

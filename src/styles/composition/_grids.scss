@@ -1,0 +1,133 @@
+/* Grid composition utilities - Generated with SASS loops */
+
+.grid {
+  display: grid;
+}
+
+.inline-grid {
+  display: inline-grid;
+}
+
+/* Column templates */
+$grid-cols: (1, 2, 3, 4, 5, 6, 12);
+
+@each $n in $grid-cols {
+  .grid-cols-#{$n} {
+    grid-template-columns: repeat($n, minmax(0, 1fr));
+  }
+}
+
+.grid-cols-none {
+  grid-template-columns: none;
+}
+
+/* Row templates */
+$grid-rows: (1, 2, 3, 4, 6);
+
+@each $n in $grid-rows {
+  .grid-rows-#{$n} {
+    grid-template-rows: repeat($n, minmax(0, 1fr));
+  }
+}
+
+.grid-rows-none {
+  grid-template-rows: none;
+}
+
+/* Column span */
+.col-auto {
+  grid-column: auto;
+}
+
+@for $i from 1 through 6 {
+  .col-span-#{$i} {
+    grid-column: span $i / span $i;
+  }
+}
+
+.col-span-full {
+  grid-column: 1 / -1;
+}
+
+/* Row span */
+.row-auto {
+  grid-row: auto;
+}
+
+@for $i from 1 through 4 {
+  .row-span-#{$i} {
+    grid-row: span $i / span $i;
+  }
+}
+
+.row-span-full {
+  grid-row: 1 / -1;
+}
+
+/* Grid flow */
+$grid-flows: (
+  'row': row,
+  'col': column,
+  'dense': dense,
+  'row-dense': row dense,
+  'col-dense': column dense
+);
+
+@each $name, $value in $grid-flows {
+  .grid-flow-#{$name} {
+    grid-auto-flow: $value;
+  }
+}
+
+/* Place content */
+$place-contents: (
+  'center': center,
+  'start': start,
+  'end': end,
+  'between': space-between,
+  'around': space-around,
+  'evenly': space-evenly,
+  'stretch': stretch
+);
+
+@each $name, $value in $place-contents {
+  .place-content-#{$name} {
+    place-content: $value;
+  }
+}
+
+/* Place items */
+$place-items: (center, start, end, stretch);
+
+@each $value in $place-items {
+  .place-items-#{$value} {
+    place-items: $value;
+  }
+}
+
+/* Responsive grid columns */
+$breakpoints: (
+  'sm': 640px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1280px
+);
+
+$responsive-cols: (
+  'sm': (1, 2, 3, 4),
+  'md': (1, 2, 3, 4, 5, 6),
+  'lg': (1, 2, 3, 4, 5, 6, 12),
+  'xl': (2, 3, 4, 5, 6)
+);
+
+@each $bp, $min-width in $breakpoints {
+  $cols: map-get($responsive-cols, $bp);
+  
+  @media (min-width: $min-width) {
+    @each $n in $cols {
+      .#{$bp}\:grid-cols-#{$n} {
+        grid-template-columns: repeat($n, minmax(0, 1fr));
+      }
+    }
+  }
+}

@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Button System - Tech Blog</title>
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===================================
+       CSS CUSTOM PROPERTIES (THEMES)
+       =================================== */
+
+    /* LIGHT THEME */
+    [data-theme="light"] {
+      --theme-bg-primary: #ffffff;
+      --theme-bg-surface: #f8fafc;
+      --theme-bg-surface-secondary: #f1f5f9;
+      --theme-text-primary: #1e293b;
+      --theme-text-secondary: #475569;
+      --theme-text-muted: #64748b;
+      --theme-color-primary: #2563eb;
+      --theme-color-primary-rgb: 37, 99, 235;
+      --theme-color-on-primary: #ffffff;
+      --theme-color-secondary: #475569;
+      --theme-color-secondary-rgb: 71, 85, 105;
+      --theme-color-on-secondary: #ffffff;
+      --theme-color-success: #059669;
+      --theme-color-success-rgb: 5, 150, 105;
+      --theme-color-on-success: #ffffff;
+      --theme-color-warning: #d97706;
+      --theme-color-warning-rgb: 217, 119, 6;
+      --theme-color-on-warning: #ffffff;
+      --theme-color-error: #dc2626;
+      --theme-color-error-rgb: 220, 38, 38;
+      --theme-color-on-error: #ffffff;
+      --theme-color-info: #0891b2;
+      --theme-color-info-rgb: 8, 145, 178;
+      --theme-color-on-info: #ffffff;
+      --theme-border-primary: #e2e8f0;
+      --glow-intensity: 0.15;
+      --shadow-color: 0, 0, 0;
+    }
+
+    /* DARK THEME */
+    [data-theme="dark"] {
+      --theme-bg-primary: #0f172a;
+      --theme-bg-surface: #1e293b;
+      --theme-bg-surface-secondary: #334155;
+      --theme-text-primary: #f8fafc;
+      --theme-text-secondary: #e2e8f0;
+      --theme-text-muted: #94a3b8;
+      --theme-color-primary: #3b82f6;
+      --theme-color-primary-rgb: 59, 130, 246;
+      --theme-color-on-primary: #ffffff;
+      --theme-color-secondary: #64748b;
+      --theme-color-secondary-rgb: 100, 116, 139;
+      --theme-color-on-secondary: #ffffff;
+      --theme-color-success: #10b981;
+      --theme-color-success-rgb: 16, 185, 129;
+      --theme-color-on-success: #ffffff;
+      --theme-color-warning: #f59e0b;
+      --theme-color-warning-rgb: 245, 158, 11;
+      --theme-color-on-warning: #0f172a;
+      --theme-color-error: #ef4444;
+      --theme-color-error-rgb: 239, 68, 68;
+      --theme-color-on-error: #ffffff;
+      --theme-color-info: #06b6d4;
+      --theme-color-info-rgb: 6, 182, 212;
+      --theme-color-on-info: #0f172a;
+      --theme-border-primary: #475569;
+      --glow-intensity: 0.4;
+      --shadow-color: 0, 0, 0;
+    }
+
+    /* DRACULA THEME */
+    [data-theme="dracula"] {
+      --theme-bg-primary: #282a36;
+      --theme-bg-surface: #343746;
+      --theme-bg-surface-secondary: #44475a;
+      --theme-text-primary: #f8f8f2;
+      --theme-text-secondary: #e2e8f0;
+      --theme-text-muted: #a0aec0;
+      --theme-color-primary: #bd93f9;
+      --theme-color-primary-rgb: 189, 147, 249;
+      --theme-color-on-primary: #282a36;
+      --theme-color-secondary: #6272a4;
+      --theme-color-secondary-rgb: 98, 114, 164;
+      --theme-color-on-secondary: #f8f8f2;
+      --theme-color-success: #50fa7b;
+      --theme-color-success-rgb: 80, 250, 123;
+      --theme-color-on-success: #282a36;
+      --theme-color-warning: #ffb86c;
+      --theme-color-warning-rgb: 255, 184, 108;
+      --theme-color-on-warning: #282a36;
+      --theme-color-error: #ff5555;
+      --theme-color-error-rgb: 255, 85, 85;
+      --theme-color-on-error: #282a36;
+      --theme-color-info: #8be9fd;
+      --theme-color-info-rgb: 139, 233, 253;
+      --theme-color-on-info: #282a36;
+      --theme-border-primary: #565b70;
+      --glow-intensity: 0.5;
+      --shadow-color: 0, 0, 0;
+    }
+
+    /* GREEN FOREST THEME */
+    [data-theme="green-forest"] {
+      --theme-bg-primary: #f0fdf4;
+      --theme-bg-surface: #dcfce7;
+      --theme-bg-surface-secondary: #bbf7d0;
+      --theme-text-primary: #14532d;
+      --theme-text-secondary: #166534;
+      --theme-text-muted: #15803d;
+      --theme-color-primary: #16a34a;
+      --theme-color-primary-rgb: 22, 163, 74;
+      --theme-color-on-primary: #ffffff;
+      --theme-color-secondary: #14532d;
+      --theme-color-secondary-rgb: 20, 83, 45;
+      --theme-color-on-secondary: #ffffff;
+      --theme-color-success: #15803d;
+      --theme-color-success-rgb: 21, 128, 61;
+      --theme-color-on-success: #ffffff;
+      --theme-color-warning: #b45309;
+      --theme-color-warning-rgb: 180, 83, 9;
+      --theme-color-on-warning: #ffffff;
+      --theme-color-error: #b91c1c;
+      --theme-color-error-rgb: 185, 28, 28;
+      --theme-color-on-error: #ffffff;
+      --theme-color-info: #0369a1;
+      --theme-color-info-rgb: 3, 105, 161;
+      --theme-color-on-info: #ffffff;
+      --theme-border-primary: #86efac;
+      --glow-intensity: 0.2;
+      --shadow-color: 22, 163, 74;
+    }
+
+    /* BLUE PROFESSIONAL THEME */
+    [data-theme="blue-professional"] {
+      --theme-bg-primary: #ffffff;
+      --theme-bg-surface: #f8fafc;
+      --theme-bg-surface-secondary: #f1f5f9;
+      --theme-text-primary: #0f172a;
+      --theme-text-secondary: #334155;
+      --theme-text-muted: #64748b;
+      --theme-color-primary: #1e40af;
+      --theme-color-primary-rgb: 30, 64, 175;
+      --theme-color-on-primary: #ffffff;
+      --theme-color-secondary: #475569;
+      --theme-color-secondary-rgb: 71, 85, 105;
+      --theme-color-on-secondary: #ffffff;
+      --theme-color-success: #15803d;
+      --theme-color-success-rgb: 21, 128, 61;
+      --theme-color-on-success: #ffffff;
+      --theme-color-warning: #b45309;
+      --theme-color-warning-rgb: 180, 83, 9;
+      --theme-color-on-warning: #ffffff;
+      --theme-color-error: #b91c1c;
+      --theme-color-error-rgb: 185, 28, 28;
+      --theme-color-on-error: #ffffff;
+      --theme-color-info: #0369a1;
+      --theme-color-info-rgb: 3, 105, 161;
+      --theme-color-on-info: #ffffff;
+      --theme-border-primary: #e2e8f0;
+      --glow-intensity: 0.12;
+      --shadow-color: 30, 64, 175;
+    }
+
+    /* PURPLEGEMS THEME */
+    [data-theme="purplegems"] {
+      --theme-bg-primary: #faf5ff;
+      --theme-bg-surface: #f3e8ff;
+      --theme-bg-surface-secondary: #e9d5ff;
+      --theme-text-primary: #3b0764;
+      --theme-text-secondary: #581c87;
+      --theme-text-muted: #7e22ce;
+      --theme-color-primary: #8b5cf6;
+      --theme-color-primary-rgb: 139, 92, 246;
+      --theme-color-on-primary: #ffffff;
+      --theme-color-secondary: #581c87;
+      --theme-color-secondary-rgb: 88, 28, 135;
+      --theme-color-on-secondary: #ffffff;
+      --theme-color-success: #15803d;
+      --theme-color-success-rgb: 21, 128, 61;
+      --theme-color-on-success: #ffffff;
+      --theme-color-warning: #b45309;
+      --theme-color-warning-rgb: 180, 83, 9;
+      --theme-color-on-warning: #ffffff;
+      --theme-color-error: #b91c1c;
+      --theme-color-error-rgb: 185, 28, 28;
+      --theme-color-on-error: #ffffff;
+      --theme-color-info: #0369a1;
+      --theme-color-info-rgb: 3, 105, 161;
+      --theme-color-on-info: #ffffff;
+      --theme-border-primary: #c4b5fd;
+      --glow-intensity: 0.25;
+      --shadow-color: 139, 92, 246;
+    }
+
+    /* PEACHOFF THEME */
+    [data-theme="peachoff"] {
+      --theme-bg-primary: #fef7f0;
+      --theme-bg-surface: #fdf2e8;
+      --theme-bg-surface-secondary: #f9e8d7;
+      --theme-text-primary: #3d2314;
+      --theme-text-secondary: #5c3d2e;
+      --theme-text-muted: #7a5a47;
+      --theme-color-primary: #ea580c;
+      --theme-color-primary-rgb: 234, 88, 12;
+      --theme-color-on-primary: #ffffff;
+      --theme-color-secondary: #78350f;
+      --theme-color-secondary-rgb: 120, 53, 15;
+      --theme-color-on-secondary: #ffffff;
+      --theme-color-success: #15803d;
+      --theme-color-success-rgb: 21, 128, 61;
+      --theme-color-on-success: #ffffff;
+      --theme-color-warning: #b45309;
+      --theme-color-warning-rgb: 180, 83, 9;
+      --theme-color-on-warning: #ffffff;
+      --theme-color-error: #b91c1c;
+      --theme-color-error-rgb: 185, 28, 28;
+      --theme-color-on-error: #ffffff;
+      --theme-color-info: #0369a1;
+      --theme-color-info-rgb: 3, 105, 161;
+      --theme-color-on-info: #ffffff;
+      --theme-border-primary: #e8d4c0;
+      --glow-intensity: 0.2;
+      --shadow-color: 234, 88, 12;
+    }
+
+    /* ACCESSIBLE THEME */
+    [data-theme="accessible"] {
+      --theme-bg-primary: #ffffff;
+      --theme-bg-surface: #ffffff;
+      --theme-bg-surface-secondary: #f5f5f5;
+      --theme-text-primary: #000000;
+      --theme-text-secondary: #171717;
+      --theme-text-muted: #404040;
+      --theme-color-primary: #0052cc;
+      --theme-color-primary-rgb: 0, 82, 204;
+      --theme-color-on-primary: #ffffff;
+      --theme-color-secondary: #171717;
+      --theme-color-secondary-rgb: 23, 23, 23;
+      --theme-color-on-secondary: #ffffff;
+      --theme-color-success: #006400;
+      --theme-color-success-rgb: 0, 100, 0;
+      --theme-color-on-success: #ffffff;
+      --theme-color-warning: #b45309;
+      --theme-color-warning-rgb: 180, 83, 9;
+      --theme-color-on-warning: #ffffff;
+      --theme-color-error: #b91c1c;
+      --theme-color-error-rgb: 185, 28, 28;
+      --theme-color-on-error: #ffffff;
+      --theme-color-info: #0052cc;
+      --theme-color-info-rgb: 0, 82, 204;
+      --theme-color-on-info: #ffffff;
+      --theme-border-primary: #a3a3a3;
+      --glow-intensity: 0.1;
+      --shadow-color: 0, 0, 0;
+    }
+
+    /* ===================================
+       BASE STYLES & RESET
+       =================================== */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--theme-bg-primary);
+      color: var(--theme-text-primary);
+      padding: 2rem;
+      line-height: 1.6;
+      transition: background 0.4s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    /* ===================================
+       TYPOGRAPHY
+       =================================== */
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--theme-color-primary), var(--theme-color-secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin: 2.5rem 0 1rem;
+      color: var(--theme-text-secondary);
+      border-bottom: 2px solid var(--theme-border-primary);
+      padding-bottom: 0.5rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h3 {
+      font-size: 0.8rem;
+      margin: 1.5rem 0 0.75rem;
+      color: var(--theme-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .subtitle {
+      color: var(--theme-text-muted);
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    /* ===================================
+       LAYOUT COMPONENTS
+       =================================== */
+
+    .theme-toggle {
+      position: sticky;
+      top: 0;
+      background: rgba(var(--shadow-color), 0.02);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 1rem 1.5rem;
+      margin: -2rem -2rem 2rem -2rem;
+      border-bottom: 1px solid var(--theme-border-primary);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .theme-toggle label {
+      font-weight: 600;
+      color: var(--theme-text-primary);
+      font-size: 0.9rem;
+    }
+
+    .theme-toggle select {
+      padding: 0.625rem 1.25rem;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--theme-border-primary);
+      background: var(--theme-bg-primary);
+      color: var(--theme-text-primary);
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle select:hover {
+      border-color: var(--theme-color-primary);
+    }
+
+    .theme-badge {
+      display: inline-block;
+      padding: 0.375rem 1rem;
+      background: linear-gradient(135deg, var(--theme-color-primary), rgba(var(--theme-color-primary-rgb), 0.8));
+      color: var(--theme-color-on-primary);
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 2px 8px rgba(var(--theme-color-primary-rgb), 0.3);
+    }
+
+    .demo-section {
+      background: var(--theme-bg-surface);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 12px rgba(var(--shadow-color), 0.05);
+    }
+
+    .demo-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--theme-text-secondary);
+    }
+
+    .code {
+      background: var(--theme-bg-surface-secondary);
+      color: var(--theme-text-primary);
+      padding: 0.875rem 1.25rem;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      margin-top: 0.75rem;
+      border: 1px solid var(--theme-border-primary);
+    }
+
+    /* ===================================
+       BUTTON CORE STYLES
+       =================================== */
+
+    .button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.4;
+      min-height: 44px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--theme-color-primary) 0%, rgba(var(--theme-color-primary-rgb), 0.85) 100%);
+      color: var(--theme-color-on-primary);
+      box-shadow:
+        0 2px 4px rgba(var(--shadow-color), 0.1),
+        0 4px 12px rgba(var(--theme-color-primary-rgb), var(--glow-intensity)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      isolation: isolate;
+      letter-spacing: 0.01em;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    /* Button pseudo-elements for effects */
+    .button::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .button::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.4) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Button states */
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 4px 8px rgba(var(--shadow-color), 0.15),
+        0 8px 24px rgba(var(--theme-color-primary-rgb), calc(var(--glow-intensity) + 0.15)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .button:hover::before {
+      opacity: 1;
+    }
+
+    .button:hover::after {
+      opacity: 0.6;
+    }
+
+    .button:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow:
+        0 1px 2px rgba(var(--shadow-color), 0.1),
+        0 2px 8px rgba(var(--theme-color-primary-rgb), var(--glow-intensity));
+    }
+
+    .button:focus-visible {
+      outline: 3px solid rgba(var(--theme-color-primary-rgb), 0.5);
+      outline-offset: 2px;
+    }
+
+    .button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      pointer-events: none;
+      filter: grayscale(30%);
+    }
+
+    /* ===================================
+       BUTTON VARIANTS
+       =================================== */
+
+    /* Solid variants */
+    .button--primary {
+      background: linear-gradient(135deg, var(--theme-color-primary) 0%, rgba(var(--theme-color-primary-rgb), 0.85) 100%);
+      color: var(--theme-color-on-primary);
+      box-shadow:
+        0 2px 4px rgba(var(--shadow-color), 0.1),
+        0 4px 12px rgba(var(--theme-color-primary-rgb), var(--glow-intensity)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .button--secondary {
+      background: linear-gradient(135deg, var(--theme-color-secondary) 0%, rgba(var(--theme-color-secondary-rgb), 0.85) 100%);
+      color: var(--theme-color-on-secondary);
+      box-shadow:
+        0 2px 4px rgba(var(--shadow-color), 0.1),
+        0 4px 12px rgba(var(--theme-color-secondary-rgb), var(--glow-intensity)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .button--secondary:hover {
+      box-shadow:
+        0 4px 8px rgba(var(--shadow-color), 0.15),
+        0 8px 24px rgba(var(--theme-color-secondary-rgb), calc(var(--glow-intensity) + 0.1)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .button--success {
+      background: linear-gradient(135deg, var(--theme-color-success) 0%, rgba(var(--theme-color-success-rgb), 0.85) 100%);
+      color: var(--theme-color-on-success);
+      box-shadow:
+        0 2px 4px rgba(var(--shadow-color), 0.1),
+        0 4px 12px rgba(var(--theme-color-success-rgb), var(--glow-intensity)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .button--success:hover {
+      box-shadow:
+        0 4px 8px rgba(var(--shadow-color), 0.15),
+        0 8px 24px rgba(var(--theme-color-success-rgb), calc(var(--glow-intensity) + 0.1)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .button--warning {
+      background: linear-gradient(135deg, var(--theme-color-warning) 0%, rgba(var(--theme-color-warning-rgb), 0.85) 100%);
+      color: var(--theme-color-on-warning);
+      box-shadow:
+        0 2px 4px rgba(var(--shadow-color), 0.1),
+        0 4px 12px rgba(var(--theme-color-warning-rgb), var(--glow-intensity)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .button--warning:hover {
+      box-shadow:
+        0 4px 8px rgba(var(--shadow-color), 0.15),
+        0 8px 24px rgba(var(--theme-color-warning-rgb), calc(var(--glow-intensity) + 0.1)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .button--error {
+      background: linear-gradient(135deg, var(--theme-color-error) 0%, rgba(var(--theme-color-error-rgb), 0.85) 100%);
+      color: var(--theme-color-on-error);
+      box-shadow:
+        0 2px 4px rgba(var(--shadow-color), 0.1),
+        0 4px 12px rgba(var(--theme-color-error-rgb), var(--glow-intensity)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .button--error:hover {
+      box-shadow:
+        0 4px 8px rgba(var(--shadow-color), 0.15),
+        0 8px 24px rgba(var(--theme-color-error-rgb), calc(var(--glow-intensity) + 0.1)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .button--info {
+      background: linear-gradient(135deg, var(--theme-color-info) 0%, rgba(var(--theme-color-info-rgb), 0.85) 100%);
+      color: var(--theme-color-on-info);
+      box-shadow:
+        0 2px 4px rgba(var(--shadow-color), 0.1),
+        0 4px 12px rgba(var(--theme-color-info-rgb), var(--glow-intensity)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .button--info:hover {
+      box-shadow:
+        0 4px 8px rgba(var(--shadow-color), 0.15),
+        0 8px 24px rgba(var(--theme-color-info-rgb), calc(var(--glow-intensity) + 0.1)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* Outline variants */
+    .button--outline {
+      background: transparent;
+      border: 2px solid var(--theme-color-primary);
+      color: var(--theme-color-primary);
+      box-shadow: 0 2px 8px rgba(var(--theme-color-primary-rgb), 0.08);
+    }
+
+    .button--outline::before {
+      background: var(--theme-color-primary);
+      z-index: -1;
+    }
+
+    .button--outline:hover {
+      color: var(--theme-color-on-primary);
+      box-shadow: 0 4px 20px rgba(var(--theme-color-primary-rgb), 0.3);
+    }
+
+    .button--outline:hover::before { opacity: 1; }
+
+    .button--outline-secondary {
+      background: transparent;
+      border: 2px solid var(--theme-color-secondary);
+      color: var(--theme-color-secondary);
+      box-shadow: 0 2px 8px rgba(var(--theme-color-secondary-rgb), 0.08);
+    }
+
+    .button--outline-secondary::before {
+      background: var(--theme-color-secondary);
+      z-index: -1;
+    }
+
+    .button--outline-secondary:hover {
+      color: var(--theme-color-on-secondary);
+      box-shadow: 0 4px 20px rgba(var(--theme-color-secondary-rgb), 0.3);
+    }
+
+    .button--outline-secondary:hover::before { opacity: 1; }
+
+    .button--outline-success {
+      background: transparent;
+      border: 2px solid var(--theme-color-success);
+      color: var(--theme-color-success);
+    }
+
+    .button--outline-success::before {
+      background: var(--theme-color-success);
+      z-index: -1;
+    }
+
+    .button--outline-success:hover {
+      color: var(--theme-color-on-success);
+      box-shadow: 0 4px 20px rgba(var(--theme-color-success-rgb), 0.3);
+    }
+
+    .button--outline-success:hover::before { opacity: 1; }
+
+    .button--outline-error {
+      background: transparent;
+      border: 2px solid var(--theme-color-error);
+      color: var(--theme-color-error);
+    }
+
+    .button--outline-error::before {
+      background: var(--theme-color-error);
+      z-index: -1;
+    }
+
+    .button--outline-error:hover {
+      color: var(--theme-color-on-error);
+      box-shadow: 0 4px 20px rgba(var(--theme-color-error-rgb), 0.3);
+    }
+
+    .button--outline-error:hover::before { opacity: 1; }
+
+    /* Glass variants */
+    .button--glass {
+      background: rgba(var(--theme-color-primary-rgb), 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(var(--theme-color-primary-rgb), 0.2);
+      color: var(--theme-color-primary);
+      box-shadow: 0 4px 16px rgba(var(--shadow-color), 0.08);
+    }
+
+    .button--glass:hover {
+      background: rgba(var(--theme-color-primary-rgb), 0.2);
+      border-color: rgba(var(--theme-color-primary-rgb), 0.35);
+      box-shadow: 0 8px 32px rgba(var(--theme-color-primary-rgb), 0.2);
+    }
+
+    .button--glass-success {
+      background: rgba(var(--theme-color-success-rgb), 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(var(--theme-color-success-rgb), 0.2);
+      color: var(--theme-color-success);
+      box-shadow: 0 4px 16px rgba(var(--shadow-color), 0.08);
+    }
+
+    .button--glass-success:hover {
+      background: rgba(var(--theme-color-success-rgb), 0.2);
+      border-color: rgba(var(--theme-color-success-rgb), 0.35);
+      box-shadow: 0 8px 32px rgba(var(--theme-color-success-rgb), 0.2);
+    }
+
+    .button--glass-error {
+      background: rgba(var(--theme-color-error-rgb), 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(var(--theme-color-error-rgb), 0.2);
+      color: var(--theme-color-error);
+      box-shadow: 0 4px 16px rgba(var(--shadow-color), 0.08);
+    }
+
+    .button--glass-error:hover {
+      background: rgba(var(--theme-color-error-rgb), 0.2);
+      border-color: rgba(var(--theme-color-error-rgb), 0.35);
+      box-shadow: 0 8px 32px rgba(var(--theme-color-error-rgb), 0.2);
+    }
+
+    .button--glass-warning {
+      background: rgba(var(--theme-color-warning-rgb), 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(var(--theme-color-warning-rgb), 0.2);
+      color: var(--theme-color-warning);
+      box-shadow: 0 4px 16px rgba(var(--shadow-color), 0.08);
+    }
+
+    .button--glass-warning:hover {
+      background: rgba(var(--theme-color-warning-rgb), 0.2);
+      border-color: rgba(var(--theme-color-warning-rgb), 0.35);
+      box-shadow: 0 8px 32px rgba(var(--theme-color-warning-rgb), 0.2);
+    }
+
+    /* Ghost variants - Text only by default */
+    .button--ghost {
+      background: transparent;
+      border: none;
+      color: var(--theme-color-primary);
+      box-shadow: none;
+      border-radius: 10px;
+      padding: 0;
+      min-height: auto;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .button--ghost:hover {
+      background: rgba(var(--theme-color-primary-rgb), 0.1);
+      padding: 0.5rem 1rem;
+      min-height: 36px;
+      box-shadow: 0 2px 8px rgba(var(--theme-color-primary-rgb), 0.1);
+    }
+
+    .button--ghost-success {
+      background: transparent;
+      border: none;
+      color: var(--theme-color-success);
+      box-shadow: none;
+      border-radius: 10px;
+      padding: 0;
+      min-height: auto;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .button--ghost-success:hover {
+      background: rgba(var(--theme-color-success-rgb), 0.1);
+      padding: 0.5rem 1rem;
+      min-height: 36px;
+      box-shadow: 0 2px 8px rgba(var(--theme-color-success-rgb), 0.1);
+    }
+
+    .button--ghost-error {
+      background: transparent;
+      border: none;
+      color: var(--theme-color-error);
+      box-shadow: none;
+      border-radius: 10px;
+      padding: 0;
+      min-height: auto;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .button--ghost-error:hover {
+      background: rgba(var(--theme-color-error-rgb), 0.1);
+      padding: 0.5rem 1rem;
+      min-height: 36px;
+      box-shadow: 0 2px 8px rgba(var(--theme-color-error-rgb), 0.1);
+    }
+
+    .button--ghost-warning {
+      background: transparent;
+      border: none;
+      color: var(--theme-color-warning);
+      box-shadow: none;
+      border-radius: 10px;
+      padding: 0;
+      min-height: auto;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .button--ghost-warning:hover {
+      background: rgba(var(--theme-color-warning-rgb), 0.1);
+      padding: 0.5rem 1rem;
+      min-height: 36px;
+      box-shadow: 0 2px 8px rgba(var(--theme-color-warning-rgb), 0.1);
+    }
+
+    /* Link variant */
+    .button--link {
+      background: transparent;
+      border: none;
+      color: var(--theme-color-primary);
+      padding: 0.25rem 0.5rem;
+      min-height: auto;
+      box-shadow: none;
+    }
+
+    .button--link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0.5rem;
+      right: 0.5rem;
+      height: 2px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+
+    .button--link:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .button--link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* ===================================
+       BUTTON SIZES
+       =================================== */
+
+    .button--xs {
+      padding: 0.375rem 0.75rem;
+      font-size: 0.75rem;
+      min-height: 32px;
+      border-radius: 6px;
+    }
+
+    .button--sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.8125rem;
+      min-height: 36px;
+      border-radius: 8px;
+    }
+
+    .button--lg {
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      min-height: 52px;
+      border-radius: 12px;
+    }
+
+    .button--xl {
+      padding: 1.25rem 2.5rem;
+      font-size: 1.125rem;
+      min-height: 60px;
+      border-radius: 14px;
+    }
+
+    .button--full {
+      width: 100%;
+    }
+
+    .button--icon {
+      padding: 0.75rem;
+      aspect-ratio: 1;
+      min-width: 44px;
+    }
+
+    .button--icon.button--xs {
+      padding: 0.375rem;
+      min-width: 32px;
+    }
+
+    .button--icon.button--sm {
+      padding: 0.5rem;
+      min-width: 36px;
+    }
+
+    .button--icon.button--lg {
+      padding: 1rem;
+      min-width: 52px;
+    }
+
+    /* ===================================
+       BUTTON STATES & EFFECTS
+       =================================== */
+
+    /* Ripple effect */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      transform: scale(0);
+      animation: ripple-animation 0.6s ease-out;
+      pointer-events: none;
+    }
+
+    @keyframes ripple-animation {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* Loading states */
+    .button--loading {
+      position: relative;
+      color: transparent !important;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .button--loading * {
+      visibility: hidden;
+    }
+
+    .button--loading::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s linear infinite;
+    }
+
+    /* Dots loading animation */
+    .button--loading-dots::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      gap: 4px;
+    }
+
+    .button--loading-dots::before {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+      border-radius: 50%;
+      top: 50%;
+      left: calc(50% - 8px);
+      transform: translateY(-50%);
+      animation: dot-pulse 1.4s ease-in-out infinite;
+    }
+
+    .button--loading-dots::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translateY(-50%);
+      animation: dot-pulse 1.4s ease-in-out infinite 0.2s;
+    }
+
+    .button--loading-dots span {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+      border-radius: 50%;
+      top: 50%;
+      left: calc(50% + 8px);
+      transform: translateY(-50%);
+      animation: dot-pulse 1.4s ease-in-out infinite 0.4s;
+    }
+
+    @keyframes spin {
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    @keyframes dot-pulse {
+      0%, 80%, 100% {
+        transform: translateY(-50%) scale(0.8);
+        opacity: 0.5;
+      }
+      40% {
+        transform: translateY(-50%) scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* ===================================
+       PAGINATION COMPONENT
+       =================================== */
+
+    .pagination-container {
+      background: var(--theme-bg-surface);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(var(--shadow-color), 0.05);
+    }
+
+    .pagination-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .pagination-info {
+      color: var(--theme-text-secondary);
+      font-size: 0.875rem;
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .page-size-selector,
+    .jump-to-page {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    .page-size-selector select,
+    .jump-to-page input {
+      padding: 0.375rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--theme-border-primary);
+      background: var(--theme-bg-primary);
+      color: var(--theme-text-primary);
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .jump-to-page input {
+      width: 60px;
+      text-align: center;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .pagination .button {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 0.875rem;
+    }
+
+    .pagination .button.active {
+      background: linear-gradient(135deg, var(--theme-color-primary) 0%, rgba(var(--theme-color-primary-rgb), 0.85) 100%);
+      color: var(--theme-color-on-primary);
+      box-shadow:
+        0 2px 4px rgba(var(--shadow-color), 0.1),
+        0 4px 12px rgba(var(--theme-color-primary-rgb), var(--glow-intensity));
+    }
+
+    .pagination-ellipsis {
+      padding: 0.5rem 0.25rem;
+      color: var(--theme-text-muted);
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .pagination-stats {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--theme-border-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      color: var(--theme-text-muted);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .pagination-progress {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .progress-bar {
+      width: 200px;
+      height: 6px;
+      background: var(--theme-bg-surface-secondary);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--theme-color-primary), var(--theme-color-secondary));
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+
+    /* ===================================
+       TABLE STYLES
+       =================================== */
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.875rem;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(var(--shadow-color), 0.06);
+    }
+
+    th, td {
+      padding: 1rem;
+      border: 1px solid var(--theme-border-primary);
+      text-align: left;
+    }
+
+    th {
+      background: var(--theme-bg-surface-secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+    }
+
+    td:nth-child(2) {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--theme-color-primary);
+    }
+
+    tr:hover td {
+      background: var(--theme-bg-surface);
+    }
+
+    /* ===================================
+       RESPONSIVE DESIGN
+       =================================== */
+
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .pagination-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .pagination-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .progress-bar {
+        width: 100%;
+      }
+
+      .pagination-stats {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Toggle -->
+  <header class="theme-toggle">
+    <label for="theme-select">Theme:</label>
+    <select id="theme-select" aria-label="Select theme">
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+      <option value="dracula">Dracula</option>
+      <option value="green-forest">Green Forest</option>
+      <option value="blue-professional">Blue Professional</option>
+      <option value="purplegems">Purple Gems</option>
+      <option value="peachoff">Peach Off</option>
+      <option value="accessible">Accessible (AAA)</option>
+    </select>
+    <span class="theme-badge" id="theme-badge" aria-hidden="true">light</span>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <h1>Advanced Button System</h1>
+    <p class="subtitle">Professional, robust, and modern buttons with advanced interactions and effects</p>
+
+    <!-- Solid Buttons -->
+    <section>
+      <h2>Solid Buttons</h2>
+      <div class="button-row" role="group" aria-label="Solid button variants">
+        <button class="button">Default</button>
+        <button class="button button--primary">Primary</button>
+        <button class="button button--secondary">Secondary</button>
+        <button class="button button--success">Success</button>
+        <button class="button button--warning">Warning</button>
+        <button class="button button--error">Error</button>
+        <button class="button button--info">Info</button>
+      </div>
+    </section>
+
+    <!-- Outline Buttons -->
+    <section>
+      <h2>Outline Buttons</h2>
+      <div class="button-row" role="group" aria-label="Outline button variants">
+        <button class="button button--outline">Outline</button>
+        <button class="button button--outline-secondary">Secondary</button>
+        <button class="button button--outline-success">Success</button>
+        <button class="button button--outline-error">Error</button>
+      </div>
+    </section>
+
+    <!-- Glass Buttons -->
+    <section>
+      <h2>Glass Buttons</h2>
+      <div class="button-row" role="group" aria-label="Glass button variants">
+        <button class="button button--glass">Glass Primary</button>
+        <button class="button button--glass-success">Glass Success</button>
+        <button class="button button--glass-error">Glass Error</button>
+        <button class="button button--glass-warning">Glass Warning</button>
+      </div>
+    </section>
+
+    <!-- Ghost Buttons -->
+    <section>
+      <h2>Ghost Buttons (Text Only by Default)</h2>
+      <div class="button-row" role="group" aria-label="Ghost button variants">
+        <button class="button button--ghost">Ghost Primary</button>
+        <button class="button button--ghost-success">Ghost Success</button>
+        <button class="button button--ghost-error">Ghost Error</button>
+        <button class="button button--ghost-warning">Ghost Warning</button>
+        <button class="button button--link">Link Style</button>
+      </div>
+    </section>
+
+    <!-- Button Sizes -->
+    <section>
+      <h2>Sizes</h2>
+      <div class="button-row" role="group" aria-label="Button sizes">
+        <button class="button button--primary button--xs">Extra Small</button>
+        <button class="button button--primary button--sm">Small</button>
+        <button class="button button--primary">Default</button>
+        <button class="button button--primary button--lg">Large</button>
+        <button class="button button--primary button--xl">Extra Large</button>
+      </div>
+
+      <h3>Full Width</h3>
+      <div class="button-row" style="max-width: 400px;">
+        <button class="button button--primary button--full button--lg">Subscribe to Newsletter</button>
+      </div>
+
+      <h3>Icon Buttons</h3>
+      <div class="button-row" role="group" aria-label="Icon buttons">
+        <button class="button button--primary button--icon button--xs" title="Like" aria-label="Like">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </button>
+        <button class="button button--primary button--icon button--sm" title="Share" aria-label="Share">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+        </button>
+        <button class="button button--primary button--icon" title="Bookmark" aria-label="Bookmark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+        </button>
+        <button class="button button--outline button--icon" title="Settings" aria-label="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Loading States -->
+    <section>
+      <h2>Enhanced Loading States</h2>
+      <div class="button-row" role="group" aria-label="Loading states">
+        <button class="button button--primary">Normal</button>
+        <button class="button button--primary" disabled>Disabled</button>
+        <button class="button button--primary button--loading" aria-label="Loading">Spinner Loading</button>
+        <button class="button button--success button--loading-dots" aria-label="Loading">
+          <span></span>Dots Loading
+        </button>
+        <button class="button button--error button--loading" aria-label="Loading">Error Loading</button>
+      </div>
+    </section>
+
+    <!-- Advanced Pagination -->
+    <section>
+      <h2>Advanced Pagination System</h2>
+
+      <div class="pagination-container">
+        <div class="pagination-header">
+          <div class="pagination-info">
+            <strong>Results:</strong> 201-300 of 2,847 items
+          </div>
+          <div class="pagination-controls">
+            <div class="page-size-selector">
+              <label for="page-size">Items per page:</label>
+              <select id="page-size" aria-label="Items per page">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50" selected>50</option>
+                <option value="100">100</option>
+              </select>
+            </div>
+            <div class="jump-to-page">
+              <label for="jump-page">Go to page:</label>
+              <input type="number" id="jump-page" min="1" max="57" value="5" aria-label="Jump to page">
+              <button class="button button--outline button--sm" id="jump-btn">Go</button>
+            </div>
+          </div>
+        </div>
+
+        <nav class="pagination" role="navigation" aria-label="Pagination">
+          <button class="button button--outline" title="First page" aria-label="First page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="11 17 6 12 11 7"/>
+              <polyline points="18 17 13 12 18 7"/>
+            </svg>
+          </button>
+          <button class="button button--outline" title="Previous page" aria-label="Previous page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <button class="button button--outline" aria-label="Page 1">1</button>
+          <button class="button button--outline" aria-label="Page 2">2</button>
+          <button class="button button--outline" aria-label="Page 3">3</button>
+          <button class="button button--outline" aria-label="Page 4">4</button>
+          <button class="button button--outline active" aria-label="Current page, page 5" aria-current="page">5</button>
+          <button class="button button--outline" aria-label="Page 6">6</button>
+          <button class="button button--outline" aria-label="Page 7">7</button>
+          <button class="button button--outline" aria-label="Page 8">8</button>
+          <span class="pagination-ellipsis" aria-hidden="true">...</span>
+          <button class="button button--outline" aria-label="Page 55">55</button>
+          <button class="button button--outline" aria-label="Page 56">56</button>
+          <button class="button button--outline" aria-label="Page 57">57</button>
+          <button class="button button--outline" title="Next page" aria-label="Next page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+          <button class="button button--outline" title="Last page" aria-label="Last page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="13 17 18 12 13 7"/>
+              <polyline points="6 17 11 12 6 7"/>
+            </svg>
+          </button>
+        </nav>
+
+        <div class="pagination-stats">
+          <div>Page <strong>5</strong> of <strong>57</strong></div>
+          <div class="pagination-progress">
+            <span>Progress:</span>
+            <div class="progress-bar" role="progressbar" aria-valuenow="8.77" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" style="width: 8.77%"></div>
+            </div>
+            <span>8.77%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-section">
+        <div class="demo-title">Compact Pagination</div>
+        <nav class="pagination" role="navigation" aria-label="Compact pagination">
+          <button class="button button--glass" aria-label="Previous page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <button class="button button--glass active" aria-label="Current page, page 3" aria-current="page">3</button>
+          <button class="button button--glass" aria-label="Page 4">4</button>
+          <button class="button button--glass" aria-label="Page 5">5</button>
+          <button class="button button--glass" aria-label="Next page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Blog Actions -->
+    <section>
+      <h2>Blog Actions</h2>
+      <div class="button-row" role="group" aria-label="Blog action buttons">
+        <button class="button button--primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          Like
+        </button>
+        <button class="button button--outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          Comment
+        </button>
+        <button class="button button--glass">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          Share
+        </button>
+        <button class="button button--ghost">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+          Save
+        </button>
+      </div>
+    </section>
+
+    <!-- Quick Reference Table -->
+    <section>
+      <h2>Quick Reference</h2>
+      <table role="table" aria-label="Button types reference">
+        <thead>
+          <tr>
+            <th scope="col">Type</th>
+            <th scope="col">Class</th>
+            <th scope="col">Use Case</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Primary</td>
+            <td><code>.button--primary</code></td>
+            <td>Main CTA, submit forms</td>
+          </tr>
+          <tr>
+            <td>Success</td>
+            <td><code>.button--success</code></td>
+            <td>Publish, confirm actions</td>
+          </tr>
+          <tr>
+            <td>Error</td>
+            <td><code>.button--error</code></td>
+            <td>Delete, destructive actions</td>
+          </tr>
+          <tr>
+            <td>Outline</td>
+            <td><code>.button--outline</code></td>
+            <td>Secondary emphasis</td>
+          </tr>
+          <tr>
+            <td>Glass</td>
+            <td><code>.button--glass</code></td>
+            <td>Modern overlays, cards</td>
+          </tr>
+          <tr>
+            <td>Ghost</td>
+            <td><code>.button--ghost</code></td>
+            <td>Text-only, minimal UI</td>
+          </tr>
+          <tr>
+            <td>Icon</td>
+            <td><code>.button--icon</code></td>
+            <td>Icon-only actions</td>
+          </tr>
+          <tr>
+            <td>Loading</td>
+            <td><code>.button--loading</code></td>
+            <td>Processing state</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * Button System - Organized and maintainable JavaScript
+     * Uses modern ES6+ features and follows best practices
+     */
+
+    // ===================================
+    // CONFIGURATION AND CONSTANTS
+    // ===================================
+
+    const CONFIG = {
+      ANIMATION_DURATION: 600,
+      LOADING_SIMULATION_TIME: 3000,
+      RIPPLE_MAX_SIZE: 200,
+      THEMES: [
+        'light', 'dark', 'dracula', 'green-forest',
+        'blue-professional', 'purplegems', 'peachoff', 'accessible'
+      ]
+    };
+
+    const SELECTORS = {
+      themeSelect: '#theme-select',
+      themeBadge: '#theme-badge',
+      button: '.button',
+      pagination: '.pagination',
+      pageSizeSelect: '#page-size',
+      jumpPageInput: '#jump-page',
+      jumpButton: '#jump-btn',
+      progressFill: '.progress-fill'
+    };
+
+    const CLASSES = {
+      loading: 'button--loading',
+      loadingDots: 'button--loading-dots',
+      active: 'active',
+      ripple: 'ripple'
+    };
+
+    // ===================================
+    // UTILITY FUNCTIONS
+    // ===================================
+
+    /**
+     * Debounce function to limit function calls
+     * @param {Function} func - Function to debounce
+     * @param {number} wait - Wait time in milliseconds
+     * @returns {Function} Debounced function
+     */
+    const debounce = (func, wait) => {
+      let timeout;
+      return function executedFunction(...args) {
+        const later = () => {
+          clearTimeout(timeout);
+          func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+      };
+    };
+
+    /**
+     * Check if element is visible in viewport
+     * @param {Element} element - Element to check
+     * @returns {boolean} Whether element is visible
+     */
+    const isElementVisible = (element) => {
+      const rect = element.getBoundingClientRect();
+      return (
+        rect.top >= 0 &&
+        rect.left >= 0 &&
+        rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+      );
+    };
+
+    /**
+     * Generate random number within range
+     * @param {number} min - Minimum value
+     * @param {number} max - Maximum value
+     * @returns {number} Random number
+     */
+    const randomInRange = (min, max) => {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    };
+
+    // ===================================
+    // THEME MANAGER
+    // ===================================
+
+    class ThemeManager {
+      constructor() {
+        this.themeSelect = document.querySelector(SELECTORS.themeSelect);
+        this.themeBadge = document.querySelector(SELECTORS.themeBadge);
+        this.init();
+      }
+
+      init() {
+        this.loadSavedTheme();
+        this.bindEvents();
+      }
+
+      loadSavedTheme() {
+        const savedTheme = localStorage.getItem('selectedTheme') || 'light';
+        this.setTheme(savedTheme);
+        this.themeSelect.value = savedTheme;
+      }
+
+      setTheme(themeName) {
+        document.documentElement.setAttribute('data-theme', themeName);
+        this.themeBadge.textContent = themeName;
+        localStorage.setItem('selectedTheme', themeName);
+      }
+
+      bindEvents() {
+        this.themeSelect.addEventListener('change', (e) => {
+          this.setTheme(e.target.value);
+        });
+      }
+    }
+
+    // ===================================
+    // BUTTON EFFECTS MANAGER
+    // ===================================
+
+    class ButtonEffectsManager {
+      constructor() {
+        this.buttons = document.querySelectorAll(SELECTORS.button);
+        this.init();
+      }
+
+      init() {
+        this.bindMouseTracking();
+        this.bindRippleEffect();
+      }
+
+      bindMouseTracking() {
+        this.buttons.forEach(button => {
+          button.addEventListener('mousemove', debounce((e) => {
+            const rect = button.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+            button.style.setProperty('--mouse-x', `${x}%`);
+            button.style.setProperty('--mouse-y', `${y}%`);
+          }, 10));
+        });
+      }
+
+      bindRippleEffect() {
+        this.buttons.forEach(button => {
+          button.addEventListener('click', (e) => {
+            this.createRipple(e, button);
+          });
+        });
+      }
+
+      createRipple(event, button) {
+        const ripple = document.createElement('span');
+        ripple.classList.add(CLASSES.ripple);
+
+        const rect = button.getBoundingClientRect();
+        const size = Math.min(CONFIG.RIPPLE_MAX_SIZE, Math.max(rect.width, rect.height));
+        const x = event.clientX - rect.left - size / 2;
+        const y = event.clientY - rect.top - size / 2;
+
+        ripple.style.width = `${size}px`;
+        ripple.style.height = `${size}px`;
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+
+        button.appendChild(ripple);
+
+        setTimeout(() => {
+          ripple.remove();
+        }, CONFIG.ANIMATION_DURATION);
+      }
+    }
+
+    // ===================================
+    // PAGINATION MANAGER
+    // ===================================
+
+    class PaginationManager {
+      constructor() {
+        this.paginationContainers = document.querySelectorAll(SELECTORS.pagination);
+        this.pageSizeSelect = document.querySelector(SELECTORS.pageSizeSelect);
+        this.jumpPageInput = document.querySelector(SELECTORS.jumpPageInput);
+        this.jumpButton = document.querySelector(SELECTORS.jumpButton);
+        this.progressFill = document.querySelector(SELECTORS.progressFill);
+
+        this.currentPage = 5;
+        this.totalPages = 57;
+        this.totalItems = 2847;
+        this.pageSize = 50;
+
+        this.init();
+      }
+
+      init() {
+        this.bindPaginationEvents();
+        this.bindControlEvents();
+        this.updateProgress();
+      }
+
+      bindPaginationEvents() {
+        this.paginationContainers.forEach(container => {
+          container.addEventListener('click', (e) => {
+            const button = e.target.closest(SELECTORS.button);
+            if (!button || button.disabled) return;
+
+            const buttonText = button.textContent.trim();
+
+            if (!isNaN(buttonText)) {
+              this.goToPage(parseInt(buttonText));
+            } else if (button.querySelector('svg')) {
+              this.handleNavigationButton(button);
+            }
+          });
+        });
+      }
+
+      bindControlEvents() {
+        this.pageSizeSelect?.addEventListener('change', (e) => {
+          this.pageSize = parseInt(e.target.value);
+          this.resetToFirstPage();
+          console.log('Page size changed to:', this.pageSize);
+        });
+
+        this.jumpButton?.addEventListener('click', () => {
+          this.handleJumpToPage();
+        });
+
+        this.jumpPageInput?.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            this.handleJumpToPage();
+          }
+        });
+      }
+
+      handleNavigationButton(button) {
+        const svg = button.querySelector('svg');
+        const isLastButton = svg?.querySelectorAll('polyline').length === 2;
+
+        if (isLastButton) {
+          // Check if it's first or last based on position
+          const rect = button.getBoundingClientRect();
+          const containerRect = button.closest('.pagination').getBoundingClientRect();
+          const isLeftSide = rect.left < containerRect.left + containerRect.width / 2;
+
+          if (isLeftSide) {
+            this.goToFirstPage();
+          } else {
+            this.goToLastPage();
+          }
+        } else {
+          // Previous or Next
+          const isPrevious = button.closest('.pagination').querySelector(SELECTORS.button) === button;
+          if (isPrevious) {
+            this.goToPreviousPage();
+          } else {
+            this.goToNextPage();
+          }
+        }
+      }
+
+      handleJumpToPage() {
+        const page = parseInt(this.jumpPageInput.value);
+        if (page >= 1 && page <= this.totalPages) {
+          this.goToPage(page);
+        } else {
+          this.showError('Invalid page number');
+        }
+      }
+
+      goToPage(pageNumber) {
+        if (pageNumber < 1 || pageNumber > this.totalPages) return;
+
+        this.currentPage = pageNumber;
+        this.updateActivePage();
+        this.updateProgress();
+        this.updatePaginationInfo();
+
+        console.log('Navigated to page:', pageNumber);
+      }
+
+      goToFirstPage() {
+        this.goToPage(1);
+      }
+
+      goToLastPage() {
+        this.goToPage(this.totalPages);
+      }
+
+      goToPreviousPage() {
+        this.goToPage(Math.max(1, this.currentPage - 1));
+      }
+
+      goToNextPage() {
+        this.goToPage(Math.min(this.totalPages, this.currentPage + 1));
+      }
+
+      resetToFirstPage() {
+        this.goToPage(1);
+      }
+
+      updateActivePage() {
+        this.paginationContainers.forEach(container => {
+          container.querySelectorAll(SELECTORS.button).forEach(button => {
+            const buttonText = button.textContent.trim();
+            if (!isNaN(buttonText)) {
+              button.classList.toggle(CLASSES.active, parseInt(buttonText) === this.currentPage);
+              button.setAttribute('aria-current',
+                parseInt(buttonText) === this.currentPage ? 'page' : 'false'
+              );
+            }
+          });
+        });
+      }
+
+      updateProgress() {
+        const progress = (this.currentPage / this.totalPages) * 100;
+        if (this.progressFill) {
+          this.progressFill.style.width = `${progress}%`;
+          this.progressFill.parentElement.setAttribute('aria-valuenow', progress.toFixed(2));
+        }
+
+        // Update progress text
+        const progressText = document.querySelector('.pagination-progress span:last-child');
+        if (progressText) {
+          progressText.textContent = `${progress.toFixed(2)}%`;
+        }
+      }
+
+      updatePaginationInfo() {
+        const startItem = (this.currentPage - 1) * this.pageSize + 1;
+        const endItem = Math.min(this.currentPage * this.pageSize, this.totalItems);
+
+        const infoElement = document.querySelector('.pagination-info');
+        if (infoElement) {
+          infoElement.innerHTML = `<strong>Results:</strong> ${startItem}-${endItem} of ${this.totalItems.toLocaleString()} items`;
+        }
+
+        const statsElement = document.querySelector('.pagination-stats div:first-child');
+        if (statsElement) {
+          statsElement.innerHTML = `Page <strong>${this.currentPage}</strong> of <strong>${this.totalPages}</strong>`;
+        }
+
+        if (this.jumpPageInput) {
+          this.jumpPageInput.value = this.currentPage;
+        }
+      }
+
+      showError(message) {
+        console.error(message);
+        // Could implement a toast notification here
+      }
+    }
+
+    // ===================================
+    // LOADING STATE MANAGER
+    // ===================================
+
+    class LoadingStateManager {
+      constructor() {
+        this.loadingButtons = document.querySelectorAll(`.${CLASSES.loading}, .${CLASSES.loadingDots}`);
+        this.init();
+      }
+
+      init() {
+        this.simulateLoadingStates();
+      }
+
+      simulateLoadingStates() {
+        this.loadingButtons.forEach(button => {
+          setTimeout(() => {
+            button.classList.remove(CLASSES.loading, CLASSES.loadingDots);
+            const span = button.querySelector('span');
+            if (span) span.remove();
+          }, CONFIG.LOADING_SIMULATION_TIME);
+        });
+      }
+    }
+
+    // ===================================
+    // APPLICATION INITIALIZATION
+    // ===================================
+
+    /**
+     * Main application class
+     */
+    class ButtonSystemApp {
+      constructor() {
+        this.managers = {};
+        this.init();
+      }
+
+      init() {
+        // Wait for DOM to be ready
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', () => this.initializeManagers());
+        } else {
+          this.initializeManagers();
+        }
+      }
+
+      initializeManagers() {
+        try {
+          this.managers.theme = new ThemeManager();
+          this.managers.effects = new ButtonEffectsManager();
+          this.managers.pagination = new PaginationManager();
+          this.managers.loading = new LoadingStateManager();
+
+          console.log('Button System initialized successfully');
+        } catch (error) {
+          console.error('Failed to initialize Button System:', error);
+        }
+      }
+
+      /**
+       * Get manager instance
+     * @param {string} name - Manager name
+     * @returns {Object|null} Manager instance
+     */
+      getManager(name) {
+        return this.managers[name] || null;
+      }
+    }
+
+    // ===================================
+    // GLOBAL INITIALIZATION
+    // ===================================
+
+    // Create global app instance
+    window.ButtonSystem = new ButtonSystemApp();
+
+    // Expose utilities for potential external use
+    window.ButtonSystemUtils = {
+      debounce,
+      randomInRange,
+      isElementVisible
+    };
+  </script>
+</body>
+</html>

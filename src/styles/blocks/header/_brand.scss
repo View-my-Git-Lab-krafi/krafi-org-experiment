@@ -1,0 +1,92 @@
+@use "../../abstracts/mixins" as *;
+
+// ============================================================================
+// Brand Identity Section
+// ============================================================================
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  text-decoration: none;
+  color: var(--theme-text-primary);
+  flex-shrink: 0;
+  transition: var(--header-transition);
+
+  &:hover {
+    .site-brand__logo {
+      transform: scale(1.05);
+    }
+
+    .site-brand__name {
+      color: var(--theme-color-primary);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-color-primary);
+    outline-offset: 4px;
+    border-radius: var(--border-radius-md);
+  }
+}
+
+.site-brand__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--border-radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--header-transition);
+  flex-shrink: 0;
+  
+  // Ensure SVG fills the container properly
+  & svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  @include respond-to("md") {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.site-brand__logo-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.site-brand__content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.site-brand__name {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-font-size-lg);
+  line-height: 1.2;
+  transition: color 0.2s ease;
+}
+
+.site-brand__tagline {
+  font-size: var(--text-font-size-xs);
+  color: var(--theme-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: var(--font-weight-medium);
+
+  // Hide on mobile header only (show in mobile-brand)
+  .site-brand & {
+    @media (max-width: 1024px) {
+      display: none;
+    }
+  }
+  
+  // Always show in mobile brand
+  .mobile-brand & {
+    display: block;
+  }
+}
