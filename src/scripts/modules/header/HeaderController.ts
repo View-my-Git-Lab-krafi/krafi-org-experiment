@@ -4,7 +4,6 @@
  */
 export class HeaderController {
   private header: HTMLElement | null;
-  private lastScrollY: number = 0;
   private isScrolled: boolean = false;
   private scrollThreshold: number;
 
@@ -34,8 +33,6 @@ export class HeaderController {
         this.isScrolled = false;
         this.header?.removeAttribute('data-scrolled');
       }
-
-      this.lastScrollY = currentScrollY;
     };
 
     window.addEventListener('scroll', updateScrollState, { passive: true });

@@ -66,7 +66,11 @@ export class MobileNavigation {
   }
 
   private toggleNav(): void {
-    this.isOpen() ? this.closeNav() : this.openNav();
+    if (this.isOpen()) {
+      this.closeNav();
+    } else {
+      this.openNav();
+    }
   }
 
   private openNav(): void {

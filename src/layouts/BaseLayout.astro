@@ -28,17 +28,43 @@ const accessibilityFontsUrl = "https://fonts.googleapis.com/css2?family=Poppins:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   
-  <!-- Critical font loading - Only Inter initially -->
-  <link rel="preload" href={defaultFontUrl} as="style" />
-  <link href={defaultFontUrl} rel="stylesheet" />
+  <!-- Load fonts asynchronously with display=swap to prevent blocking -->
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  </noscript>
   
-  <!-- Critical inline styles for instant first paint (no theme overrides) -->
-  <style>
-    *{box-sizing:border-box}
-    html{-webkit-text-size-adjust:100%}
-    body{margin:0;font-family:var(--font-primary,Inter,system-ui,-apple-system,sans-serif);line-height:1.6}
+  <!-- Critical inline styles for instant first paint (above-the-fold content) -->
+  <style is:inline>
+    /* Reset and base - minimal for LCP */
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;background:#fff;color:#1a1a2e}
+    
+    /* Critical header styles */
+    .header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-bottom:1px solid #e5e7eb}
+    .header__inner{max-width:1200px;margin:0 auto;padding:0.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+    .header__logo{font-size:1.5rem;font-weight:700;color:#1a1a2e;text-decoration:none}
+    .header__tagline{display:none;font-size:0.75rem;color:#6b7280;margin-left:0.5rem}
+    
+    /* Hero section - critical for LCP */
+    .sample-header{padding:8rem 1.5rem 4rem;max-width:1200px;margin:0 auto;text-align:center}
+    .sample-title{font-size:clamp(2rem,5vw,3rem);font-weight:700;margin:0 0 1rem;color:#1a1a2e;line-height:1.2}
+    .sample-subtitle{font-size:1.125rem;color:#6b7280;margin:0;max-width:600px;margin-left:auto;margin-right:auto}
+    
+    /* Announcement banner */
+    .demo-announcement{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:1rem 1.5rem;text-align:center;font-size:0.9375rem}
+    .demo-announcement a{color:#fff;font-weight:600}
+    
+    /* Utility classes */
+    .component{isolation:isolate}
     .cookie-banner{visibility:hidden;opacity:0;position:fixed;bottom:0;left:0;right:0;z-index:9999}
     .cookie-banner[data-visible="true"]{visibility:visible;opacity:1}
+    
+    /* Skip link for accessibility */
+    .skip-link{position:absolute;top:-40px;left:0;background:#000;color:#fff;padding:8px;z-index:10000}
+    .skip-link:focus{top:0}
   </style>
   
   <!-- CRITICAL: Load theme/font IMMEDIATELY to prevent flash -->
@@ -46,15 +72,15 @@ const accessibilityFontsUrl = "https://fonts.googleapis.com/css2?family=Poppins:
     (function() {
       try {
         // Apply saved theme instantly
-        var theme = localStorage.getItem('theme');
+        const theme = localStorage.getItem('theme');
         if (theme) document.documentElement.setAttribute('data-theme', theme);
         
         // Apply saved font settings instantly
-        var fontFamily = localStorage.getItem('fontFamily');
-        var fontStyle = localStorage.getItem('fontStyle');
+        const fontFamily = localStorage.getItem('fontFamily');
+        const fontStyle = localStorage.getItem('fontStyle');
         if (fontFamily) document.documentElement.setAttribute('data-font-family', fontFamily);
         if (fontStyle) document.documentElement.setAttribute('data-font-style', fontStyle);
-      } catch(e) {}
+      } catch(_e) { /* Theme loading error - non-critical */ }
     })();
   </script>
   
@@ -68,7 +94,7 @@ const accessibilityFontsUrl = "https://fonts.googleapis.com/css2?family=Poppins:
       if (window.__accessibilityFontsLoaded) return;
       window.__accessibilityFontsLoaded = true;
       
-      var link = document.createElement('link');
+      const link = document.createElement('link');
       link.id = 'accessibility-fonts-loaded';
       link.rel = 'stylesheet';
       link.href = window.__accessibilityFontsUrl;
@@ -77,11 +103,11 @@ const accessibilityFontsUrl = "https://fonts.googleapis.com/css2?family=Poppins:
     
     // Check if user has saved non-default font preference
     try {
-      var savedFont = localStorage.getItem('fontFamily');
+      const savedFont = localStorage.getItem('fontFamily');
       if (savedFont && savedFont !== 'default' && savedFont !== 'sans') {
         window.__loadAccessibilityFonts();
       }
-    } catch(e) {}
+    } catch(_e) { /* Font check error - non-critical */ }
   </script>
   
   <!-- SEO and Social -->
@@ -101,6 +127,9 @@ const accessibilityFontsUrl = "https://fonts.googleapis.com/css2?family=Poppins:
   <title>{title}</title>
 </head>
 <body class="component">
+  <!-- Skip to main content for accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  
   <slot />
   
   <!-- Bundled JavaScript for all interactive functionality -->
@@ -649,7 +678,11 @@ const accessibilityFontsUrl = "https://fonts.googleapis.com/css2?family=Poppins:
 
         this.mobileToggle.addEventListener('click', () => {
           const isOpen = this.header.getAttribute('data-mobile-open') === 'true';
-          isOpen ? closeMobileNav() : openMobileNav();
+          if (isOpen) {
+            closeMobileNav();
+          } else {
+            openMobileNav();
+          }
         });
 
         this.mobileOverlay.addEventListener('click', closeMobileNav);
@@ -663,7 +696,7 @@ const accessibilityFontsUrl = "https://fonts.googleapis.com/css2?family=Poppins:
         // Close mobile nav when any link is tapped (supports both click and touch)
         this.mobileMenu.querySelectorAll('a').forEach((link) => {
           link.addEventListener('click', closeMobileNav);
-          link.addEventListener('touchend', (e) => {
+          link.addEventListener('touchend', (_e) => {
             // Small delay to allow navigation to start
             setTimeout(closeMobileNav, 100);
           }, { passive: true });

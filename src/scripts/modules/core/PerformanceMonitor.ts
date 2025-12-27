@@ -18,7 +18,7 @@ interface WebVitals {
   ttfb?: number; // Time to First Byte
 }
 
-class PerformanceMonitor {
+export class PerformanceMonitor {
   private metrics: Map<string, PerformanceMetrics> = new Map();
   private webVitals: WebVitals = {};
   private startTime = performance.now();

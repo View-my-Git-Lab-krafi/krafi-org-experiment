@@ -1,0 +1,8 @@
+# Cloudflare Pages Configuration
+# Build command: pnpm run build:cloudflare
+
+# SPA routing - redirect all requests to index.html for client-side routing
+/* /index.html 200
+
+# Cache headers for static assets
+/assets/* Cache-Control: public, max-age=31536000, immutable

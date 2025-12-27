@@ -1,4 +1,5 @@
 /* Color Utilities - Generated with SASS loops */
+@use "sass:map";
 
 /* Background Colors */
 $bg-colors: (primary, surface, surface-secondary, surface-tertiary);
@@ -48,7 +49,7 @@ $border-colors: (primary, muted, strong);
 }
 
 /* Additional Theme Colors - by theme prefix */
-$theme-colors: (cyan, orange, pink, red, yellow, purple, green);
+$theme-colors: ('cyan', 'orange', 'pink', 'red', 'yellow', 'purple', 'green');
 
 @each $prefix in (light, dark, dracula) {
   @each $color in $theme-colors {
@@ -62,7 +63,7 @@ $theme-colors: (cyan, orange, pink, red, yellow, purple, green);
 }
 
 /* Peachoff Theme Colors */
-$peach-colors: (coral, amber, salmon, brown, cream, terracotta, mocha);
+$peach-colors: ('coral', 'amber', 'salmon', 'brown', 'cream', 'terracotta', 'mocha');
 
 @each $color in $peach-colors {
   .theme-color-peach-#{$color} {
@@ -74,7 +75,7 @@ $peach-colors: (coral, amber, salmon, brown, cream, terracotta, mocha);
 }
 
 /* Purplegems Theme Colors */
-$purple-colors: (magenta, lavender, plum, orchid, violet, indigo, pink);
+$purple-colors: ('magenta', 'lavender', 'plum', 'orchid', 'violet', 'indigo', 'pink');
 
 @each $color in $purple-colors {
   .theme-color-purple-#{$color} {
@@ -139,9 +140,9 @@ $category-colors: (
 );
 
 @each $name, $config in $category-colors {
-  $hue: map-get($config, hue);
-  $sat: map-get($config, sat);
-  $light: map-get($config, light);
+  $hue: map.get($config, hue);
+  $sat: map.get($config, sat);
+  $light: map.get($config, light);
 
   .color-#{$name} {
     color: hsl(var(#{$hue}), $sat, $light) !important;
@@ -174,9 +175,9 @@ $gradient-categories: (
 );
 
 @each $name, $config in $gradient-categories {
-  $hue: map-get($config, hue);
-  $sat: map-get($config, sat);
-  $sat2: map-get($config, sat2);
+  $hue: map.get($config, hue);
+  $sat: map.get($config, sat);
+  $sat2: map.get($config, sat2);
 
   .gradient-#{$name} {
     background: linear-gradient(135deg,
