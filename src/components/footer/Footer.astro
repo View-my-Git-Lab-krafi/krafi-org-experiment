@@ -1,0 +1,198 @@
+---
+// src/components/footer/Footer.astro
+// Enhanced footer component for tech blogging website
+// Features: Three-part layout, social links, newsletter signup, site links
+// Styles: src/styles/blocks/footer/
+
+import BrandLogo from '../header/BrandLogo.astro';
+import { getIcon } from '../../scripts/utils/icons.js';
+import { SOCIAL_LINKS } from '../../config/site';
+
+interface FooterLink {
+  label: string;
+  href: string;
+  description?: string;
+}
+
+interface Props {
+  siteName?: string;
+  tagline?: string;
+  description?: string;
+  footerLinks?: Array<{
+    title: string;
+    links: FooterLink[];
+  }>;
+  showNewsletter?: boolean;
+}
+
+const {
+  siteName = "Krafi.org",
+  tagline = "Tech & Innovation",
+  description = "Exploring the frontiers of technology, development, and digital innovation. Building tools and resources for the modern web.",
+  footerLinks = [
+    {
+      title: "Resources",
+      links: [
+        { label: "Documentation", href: "#docs", description: "Guides and API references" },
+        { label: "Tutorials", href: "#tutorials", description: "Step-by-step learning paths" },
+        { label: "Examples", href: "#examples", description: "Code samples and demos" },
+        { label: "Tools", href: "#tools", description: "Developer utilities" },
+      ],
+    },
+    {
+      title: "Company",
+      links: [
+        { label: "About", href: "#about", description: "Our mission and team" },
+        { label: "Blog", href: "#blog", description: "Latest news and updates" },
+        { label: "Careers", href: "#careers", description: "Join our team" },
+        { label: "Contact", href: "#contact", description: "Get in touch" },
+      ],
+    },
+    {
+      title: "Legal",
+      links: [
+        { label: "Privacy Policy", href: "#privacy", description: "How we handle your data" },
+        { label: "Terms of Service", href: "#terms", description: "Usage terms and conditions" },
+        { label: "Cookie Policy", href: "#cookies", description: "Cookie usage information" },
+      ],
+    },
+  ],
+  showNewsletter = true,
+} = Astro.props;
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer" id="siteFooter">
+  <div class="site-footer__inner">
+    <!-- Top Section: Brand & Newsletter -->
+    <div class="site-footer__top">
+      <!-- Brand Section -->
+      <div class="site-footer__brand">
+        <a href="/" class="footer-brand" aria-label={`${siteName} - Home`}>
+          <div class="footer-brand__logo">
+            <BrandLogo />
+          </div>
+          <div class="footer-brand__content">
+            <span class="footer-brand__name">{siteName}</span>
+            <span class="footer-brand__tagline">{tagline}</span>
+          </div>
+        </a>
+        <p class="site-footer__description">{description}</p>
+        <div class="site-footer__social">
+          {SOCIAL_LINKS.map((social) => (
+            <a
+              href={social.href}
+              class="button button--icon button--ghost-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.label}
+              data-tooltip={`Follow us on ${social.label}`}
+            >
+              <span set:html={getIcon(social.icon)} />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Newsletter Section -->
+      {showNewsletter && (
+        <div class="site-footer__newsletter">
+          <div class="newsletter">
+            <div class="newsletter__content">
+              <div class="newsletter__header">
+                <div class="newsletter__icon-wrapper">
+                  <span set:html={getIcon("mail")} />
+                </div>
+                <h3 class="newsletter__title">Stay Updated</h3>
+                <p class="newsletter__description">Get the latest articles, tutorials, and updates delivered to your inbox.</p>
+              </div>
+              <form class="newsletter__form" action="/api/newsletter" method="POST">
+                <div class="newsletter__input-wrapper">
+                  <input
+                    type="email"
+                    id="newsletter-email"
+                    class="newsletter__input"
+                    placeholder="Enter your email"
+                    aria-label="Email address for newsletter"
+                    required
+                  />
+                  <span class="newsletter__input-icon" set:html={getIcon("mail")} />
+                </div>
+                <button type="submit" class="button button--primary button--md newsletter__button">
+                  <span>Subscribe</span>
+                  <span class="newsletter__button-icon" set:html={getIcon("arrow")} />
+                </button>
+              </form>
+              <div class="newsletter__footer">
+                <label class="newsletter__checkbox-wrapper">
+                  <input type="checkbox" id="newsletter-consent" class="newsletter__checkbox" required />
+                  <span class="newsletter__checkbox-label">
+                    I agree to receive updates and accept the <a href="#privacy">Privacy Policy</a>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+
+    <!-- Middle Section: Navigation Links -->
+    <div class="site-footer__middle">
+      {footerLinks.map((section) => (
+        <nav class="footer-nav" aria-label="{section.title} navigation">
+          <h3 class="footer-nav__title">{section.title}</h3>
+          <ul class="footer-nav__list">
+            {section.links.map((link) => (
+              <li class="footer-nav__item">
+                <a
+                  href={link.href}
+                  class="footer-nav__link"
+                  data-tooltip={link.description || link.label}
+                >
+                  <span class="footer-nav__label">{link.label}</span>
+                  {link.description && (
+                    <span class="footer-nav__description">{link.description}</span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    <!-- Bottom Section: Copyright & Legal -->
+    <div class="site-footer__bottom">
+      <div class="site-footer__copyright">
+        <p>&copy; {currentYear} {siteName}. All rights reserved.</p>
+      </div>
+      <div class="site-footer__legal">
+        <p>Built with modern web technologies. Performance optimized.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Cookie Consent Banner -->
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-labelledby="cookieTitle" aria-describedby="cookieDesc">
+    <div class="cookie-banner__container">
+        <div class="cookie-banner__content">
+            <div class="cookie-banner__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path>
+                </svg>
+            </div>
+            <div class="cookie-banner__text">
+                <h3 id="cookieTitle">We Value Your Privacy</h3>
+                <p id="cookieDesc">We use cookies to enhance your browsing experience and remember your preferences (theme, font settings).</p>
+            </div>
+        </div>
+        <div class="cookie-banner__actions">
+            <button class="button button--ghost button--sm" id="cookieReject">Decline</button>
+            <button class="button button--primary button--sm" id="cookieAccept">Accept All</button>
+        </div>
+    </div>
+</div>

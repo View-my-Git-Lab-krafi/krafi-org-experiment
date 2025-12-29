@@ -27,8 +27,7 @@ src/scripts/
 │   │
 │   └── core/                         ← Core utilities
 │       ├── index.ts
-│       ├── ScrollUtilities.ts        ← Scroll progress, back-to-top
-│       └── PerformanceMonitor.ts     ← Performance tracking
+│       └── ScrollUtilities.ts        ← Scroll progress, back-to-top
 │
 └── utils/                            ← Shared utilities
     ├── debug.ts                      ← Debug logging
@@ -42,7 +41,7 @@ src/scripts/
 | `header/` | Header interactions | HeaderController, MobileNavigation, Tooltip |
 | `accessibility/` | Theme & a11y features | AccessibilityManager, ThemeManager |
 | `ui/` | UI component interactions | CodeBlockCopy, FormHandler |
-| `core/` | Core page utilities | ScrollUtilities, PerformanceMonitor |
+| `core/` | Core page utilities | ScrollUtilities |
 
 ## Import Patterns
 
@@ -66,7 +65,7 @@ import { ThemeManager, AccessibilityManager } from './scripts/modules/accessibil
 import { CodeBlockCopy, FormHandler } from './scripts/modules/ui';
 
 // Core modules
-import { ScrollUtilities, PerformanceMonitor } from './scripts/modules/core';
+import { ScrollUtilities } from './scripts/modules/core';
 ```
 
 ### Import Specific Module
@@ -161,14 +160,6 @@ Scroll progress indicator and back-to-top button.
 ```typescript
 const scrollUtils = new ScrollUtilities();
 scrollUtils.init();
-```
-
-#### PerformanceMonitor
-Performance tracking and metrics.
-
-```typescript
-const perfMonitor = new PerformanceMonitor();
-perfMonitor.init();
 ```
 
 ## Shared Utilities

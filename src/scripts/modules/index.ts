@@ -1,22 +1,32 @@
 /**
  * Modules - Main Entry Point
  * Exports all application modules organized by category
- * 
+ *
  * Structure:
- * - header/        → Header, mobile nav, tooltips
- * - accessibility/ → Theme, accessibility menu
- * - ui/            → Code blocks, forms
- * - core/          → Scroll utilities, performance
+ * - Theme management and switching
+ * - Accessibility menu and font settings
+ * - Mobile navigation
+ * - Scroll utilities
+ * - UI components (code blocks, forms, buttons)
  */
 
-// Header modules
-export * from './header';
+// Theme management
+export { ThemeManager } from "./theme-manager";
 
-// Accessibility & Theme modules
-export * from './accessibility';
+// Accessibility & font settings
+export { AccessibilityManager } from "./accessibility";
 
-// UI component modules
-export * from './ui';
+// Mobile navigation
+export { MobileNavigation } from "./mobile-nav";
 
-// Core utilities
-export * from './core';
+// Scroll utilities
+export { ScrollUtilities } from "./scroll-utils";
+
+// UI components
+export { CodeBlockCopy, FormHandler, ButtonSystem } from "./ui-components";
+
+// Cookie consent
+export { initCookieConsent } from "./cookie-consent";
+
+// Accessibility fonts loader
+export { initAccessibilityFonts } from "./accessibility-fonts";

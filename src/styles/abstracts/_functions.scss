@@ -25,9 +25,9 @@
 
 @function get-contrast($color) {
   @if (lightness($color) > 60) {
-    @return #000000;
+    @return black;
   } @else {
-    @return #ffffff;
+    @return white;
   }
 }
 

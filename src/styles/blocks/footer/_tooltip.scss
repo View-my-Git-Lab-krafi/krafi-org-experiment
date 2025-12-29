@@ -1,0 +1,55 @@
+@use "../../abstracts/mixins" as *;
+
+// ============================================================================
+// Footer-specific Tooltip Styling
+// ============================================================================
+// These styles customize the global tooltip when used in the footer context
+
+.tooltip {
+  // Footer-specific positioning adjustment
+  .site-footer & {
+    --tooltip-offset-y: 16px;
+  }
+  
+  // Ensure tooltip appears above all footer elements
+  .site-footer & {
+    z-index: calc(var(--z-index-dropdown) + 100);
+  }
+}
+
+// ============================================================================
+// Footer Link Enhancement
+// ============================================================================
+
+.footer-nav__link {
+  // Visual indicator that link has a description
+  &[data-tooltip] {
+    &::before {
+      content: '';
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 4px;
+      background-color: var(--theme-color-primary);
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+}
+
+.site-footer__social-link {
+  // Social link hover enhancement
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(var(--theme-color-primary-rgb, 37, 99, 235), 0.3);
+  }
+}

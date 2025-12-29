@@ -17,14 +17,13 @@ export default defineConfig({
           'astro-vendor': ['astro'],
           'styles-vendor': ['sass', 'autoprefixer', 'postcss'],
           
-          // Feature chunks
-          'theme-system': ['src/scripts/modules/ThemeManager.ts'],
-          'accessibility': ['src/scripts/modules/AccessibilityManager.ts'],
-          'navigation': ['src/scripts/modules/MobileNavigation.ts'],
-          'scroll-utils': ['src/scripts/modules/ScrollUtilities.ts'],
-          'code-blocks': ['src/scripts/modules/CodeBlockCopy.ts'],
-          'forms': ['src/scripts/modules/FormHandler.ts'],
-          'performance': ['src/scripts/modules/PerformanceMonitor.ts'],
+          // Feature chunks - using new modular structure
+          'theme-system': ['src/scripts/modules/theme-manager.ts'],
+          'accessibility': ['src/scripts/modules/accessibility.ts'],
+          'navigation': ['src/scripts/modules/mobile-nav.ts'],
+          'scroll-utils': ['src/scripts/modules/scroll-utils.ts'],
+          'ui-components': ['src/scripts/modules/ui-components.ts'],
+          'config': ['src/scripts/config/themes.ts', 'src/scripts/config/fonts.ts'],
           
           // CSS chunks
           'core-styles': ['src/styles/main.scss'],
@@ -74,7 +73,10 @@ export default defineConfig({
       '@': resolve(__dirname, './src'),
       '@styles': resolve(__dirname, './src/styles'),
       '@scripts': resolve(__dirname, './src/scripts'),
-      '@components': resolve(__dirname, './src/components')
+      '@components': resolve(__dirname, './src/components'),
+      '@utils': resolve(__dirname, './src/scripts/utils'),
+      '@config': resolve(__dirname, './src/scripts/config'),
+      '@modules': resolve(__dirname, './src/scripts/modules')
     }
   },
   
@@ -89,13 +91,6 @@ export default defineConfig({
         require('autoprefixer'),
         require('postcss-nesting')
       ]
-    },
-    
-    // Preprocessor options
-    preprocessorOptions: {
-      scss: {
-        additionalData: `@import "src/styles/abstracts/variables.scss";`
-      }
     }
   },
   

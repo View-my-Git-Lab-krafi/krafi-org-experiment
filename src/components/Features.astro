@@ -1,0 +1,62 @@
+---
+// src/components/Features.astro
+// Reusable features section component
+// Used by: index.astro, about.astro
+
+import { getIcon } from '../scripts/utils/icons.js';
+
+interface Feature {
+  title: string;
+  description: string;
+  icon: string;
+  href: string;
+}
+
+interface Props {
+  id?: string;
+  features?: Feature[];
+}
+
+const {
+  id = "features",
+  features = [
+    {
+      title: "Modern Web",
+      description: "Building cutting-edge web applications with the latest technologies and best practices.",
+      icon: "globe",
+      href: "#modern-web"
+    },
+    {
+      title: "Open Source",
+      description: "Contributing to and maintaining open source projects that empower developers worldwide.",
+      icon: "code",
+      href: "#open-source"
+    },
+    {
+      title: "Design Systems",
+      description: "Creating scalable, maintainable design systems using Cube CSS architecture.",
+      icon: "palette",
+      href: "#design-systems"
+    }
+  ]
+} = Astro.props;
+---
+
+<section id={id} class="features-container">
+  <div class="surface surface--lg">
+    <div class="features-grid">
+      {features.map((feature) => (
+        <a href={feature.href} class="feature-card">
+          <div class="feature-card-header">
+            <span class="feature-card-icon" set:html={getIcon(feature.icon)} />
+            <div class="feature-card-text">
+              <h3 class="feature-card-title">{feature.title}</h3>
+            </div>
+            <span class="feature-card-arrow" set:html={getIcon("arrow")} />
+          </div>
+          <p class="feature-card-description">{feature.description}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

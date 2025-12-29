@@ -5,6 +5,7 @@
   --theme-bg-surface: #fdf2e8;
   --theme-bg-surface-secondary: #f9e8d7;
   --theme-bg-surface-tertiary: #f0dac5;
+  --theme-bg-surface-rgb: 253, 242, 232;
 
   /* Text - Dark browns for good contrast on peach */
   --theme-text-primary: #3d2314;
@@ -40,18 +41,33 @@
   --theme-color-success-rgb: 21, 128, 61;
   /* GREEN for success */
   --theme-color-on-success: #ffffff;
+  --theme-color-success-soft-bg: rgba(21, 128, 61, 0.12);
+  --theme-color-success-soft-text: #15803d;
+  --theme-color-success-soft-border: rgba(21, 128, 61, 0.25);
+
   --theme-color-warning: #b45309;
   --theme-color-warning-rgb: 180, 83, 9;
   /* Amber for warning */
   --theme-color-on-warning: #ffffff;
+  --theme-color-warning-soft-bg: rgba(180, 83, 9, 0.12);
+  --theme-color-warning-soft-text: #b45309;
+  --theme-color-warning-soft-border: rgba(180, 83, 9, 0.25);
+
   --theme-color-error: #b91c1c;
   --theme-color-error-rgb: 185, 28, 28;
   /* Red for error */
   --theme-color-on-error: #ffffff;
+  --theme-color-error-soft-bg: rgba(185, 28, 28, 0.12);
+  --theme-color-error-soft-text: #b91c1c;
+  --theme-color-error-soft-border: rgba(185, 28, 28, 0.25);
+
   --theme-color-info: #0369a1;
   --theme-color-info-rgb: 3, 105, 161;
   /* Blue for info */
   --theme-color-on-info: #ffffff;
+  --theme-color-info-soft-bg: rgba(3, 105, 161, 0.12);
+  --theme-color-info-soft-text: #0369a1;
+  --theme-color-info-soft-border: rgba(3, 105, 161, 0.25);
 
   /* Borders */
   --theme-border-primary: #e8d4c0;
@@ -60,7 +76,7 @@
 
   /* Focus ring */
   --theme-focus-ring: #c2410c;
-  
+
   /* Glow and Shadow */
   --glow-intensity: 0.2;
   --shadow-color: 194, 65, 12;

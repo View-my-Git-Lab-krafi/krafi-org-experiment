@@ -1,0 +1,83 @@
+---
+// src/components/Hero.astro
+// Reusable hero section component
+// Used by: index.astro, about.astro
+
+import { getIcon } from '../scripts/utils/icons.js';
+import { SOCIAL_LINKS } from '../config/site';
+
+interface Props {
+  name?: string;
+  tagline?: string;
+  description?: string;
+  profileImage?: string;
+  showSocial?: boolean;
+  showButtons?: boolean;
+}
+
+const {
+  name = "Krafi",
+  tagline = "Tech & Innovation",
+  description = "Welcome to Krafi.org! My name is Rafi. I am studying Information Technology at RUDN University in Moscow, Russia. This is not just a community—it's a reflection of my journey in the world of Free and Open Source Software (FOSS). We're a non-profit, open-source collective dedicated to creating projects that solve real-world problems.",
+  profileImage = "/authors/rafi/Rafi_profile1.webp",
+  showSocial = true,
+  showButtons = true,
+} = Astro.props;
+---
+
+<section class="hero-container">
+  <div class="hero-layout">
+    <!-- Image Section -->
+    <div class="hero-image-section">
+      <div class="surface surface--lg">
+        <div class="hero-image-wrapper">
+          <div class="hero-image-container">
+            <img
+              src={profileImage}
+              alt={`${name} - ${tagline}`}
+              class="hero-image"
+              width="400"
+              height="400"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+        {showSocial && (
+          <div class="hero-social">
+            {SOCIAL_LINKS.map((social) => (
+              <a
+                href={social.href}
+                class="hero-social-link"
+                target="_blank"
+                rel="noopenerferrer"
+                aria-label={social.label}
+              >
+                <span set:html={getIcon(social.icon)} />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+
+    <!-- Content Section -->
+    <div class="hero-content-section">
+      <div class="surface surface--lg">
+        <h1 class="hero-heading">{name}</h1>
+        <p class="hero-tagline">{tagline}</p>
+        <p class="hero-description">{description}</p>
+        {showButtons && (
+          <div class="hero-buttons">
+            <a href="/tools" class="hero-button">
+              <span>Explore Tools</span>
+            </a>
+            <a href="#features" class="hero-button hero-button--outline">
+              <span>Learn More</span>
+            </a>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

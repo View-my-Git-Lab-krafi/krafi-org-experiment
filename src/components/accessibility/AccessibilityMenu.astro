@@ -1,0 +1,134 @@
+---
+// src/components/accessibility/AccessibilityMenu.astro
+// Accessibility menu component using standard button variants
+// Styles: src/styles/blocks/accessibility-menu/
+
+import { THEMES, FONT_FAMILIES, FONT_STYLES } from '../../data/themes.ts';
+
+interface Props {
+  siteName?: string;
+}
+
+const { siteName: _siteName = "Krafi.org" } = Astro.props;
+
+const themes = THEMES;
+const fontFamilies = FONT_FAMILIES;
+const fontStyles = FONT_STYLES;
+---
+---
+
+<div class="accessibility-menu__backdrop" id="accessibilityMenuBackdrop"></div>
+
+<aside
+  class="accessibility-menu"
+  id="accessibilityMenu"
+  role="dialog"
+  aria-label="Accessibility settings"
+  aria-hidden="true"
+  data-state="closed"
+>
+  <div class="accessibility-menu__panel">
+    <header class="accessibility-menu__header">
+      <h2 class="accessibility-menu__title">Accessibility & Theme</h2>
+      <button
+        type="button"
+        class="accessibility-menu__close button button--ghost button--icon"
+        id="accessibilityMenuClose"
+        aria-label="Close accessibility menu"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div class="accessibility-menu__content">
+      <!-- Theme Section -->
+      <section class="accessibility-menu__section">
+        <h3 class="accessibility-menu__section-title">Theme</h3>
+        <div class="accessibility-menu__theme-grid">
+          {themes.map((theme) => (
+            <button
+              type="button"
+              class="accessibility-menu__theme-button"
+              data-theme={theme.id}
+              aria-label={`${theme.name} theme`}
+              title={theme.name}
+            >
+              <span
+                class="accessibility-menu__theme-preview"
+                style={`background-color: ${theme.bg}; color: ${theme.text}`}
+              >
+                <span class="accessibility-menu__theme-letter">Aa</span>
+              </span>
+              <span class="accessibility-menu__theme-name">{theme.name}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <!-- Font Family Section -->
+      <section class="accessibility-menu__section">
+        <h3 class="accessibility-menu__section-title">Font Family</h3>
+        <div class="accessibility-menu__font-grid">
+          {fontFamilies.map((font) => (
+            <button
+              type="button"
+              class="accessibility-menu__font-button button button--outline"
+              data-font-family={font.id}
+              aria-label={`${font.name} font`}
+            >
+              <span
+                class="accessibility-menu__font-preview"
+                style={`font-family: ${font.family}`}
+              >
+                Aa
+              </span>
+              <span class="accessibility-menu__font-name">{font.name}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <!-- Font Weight and Style Section -->
+      <section class="accessibility-menu__section">
+        <h3 class="accessibility-menu__section-title">Font Weight & Style</h3>
+        <div class="accessibility-menu__style-grid">
+          {fontStyles.map((style) => (
+            <button
+              type="button"
+              class="accessibility-menu__font-style-button button button--outline"
+              data-font-style={style.id}
+              aria-label={`${style.name}`}
+            >
+              <span style={`font-weight: ${style.weight}; font-style: ${style.style || 'normal'}`}>Aa</span>
+              <span class="accessibility-menu__style-name">{style.name}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <!-- Reset Section -->
+      <section class="accessibility-menu__section accessibility-menu__section--actions">
+        <button
+          type="button"
+          class="accessibility-menu__reset button button--outline button--full"
+          id="accessibilityMenuReset"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          Reset to defaults
+        </button>
+      </section>
+    </div>
+
+    <footer class="accessibility-menu__footer">
+      <p class="accessibility-menu__footer-text">
+        Your preferences are saved automatically.
+      </p>
+    </footer>
+  </div>
+</aside>

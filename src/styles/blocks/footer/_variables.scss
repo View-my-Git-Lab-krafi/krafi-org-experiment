@@ -1,0 +1,35 @@
+// ============================================================================
+// Footer Variables - CSS Custom Properties
+// ============================================================================
+// All footer-specific design tokens and configurable values
+
+:root {
+  // Dimensions
+  --footer-padding-y: var(--spacing-16);
+  --footer-padding-y-mobile: var(--spacing-8);
+  --footer-gap: var(--spacing-10);
+  --footer-gap-mobile: var(--spacing-6);
+
+  // Backgrounds & Effects
+  --footer-bg: var(--theme-bg-surface-tertiary);
+  --footer-bg-overlay: rgba(var(--theme-bg-surface-rgb), 0.98);
+  --footer-border-color: var(--theme-border-primary);
+
+  // Transitions
+  --footer-transition: all 0.3s ease;
+
+  // Navigation
+  --footer-nav-column-gap: var(--spacing-8);
+  --footer-nav-row-gap: var(--spacing-4);
+
+  // Social Icons
+  --footer-social-size: 40px;
+  --footer-social-spacing: var(--spacing-3);
+
+  // Newsletter
+  --footer-newsletter-bg: linear-gradient(135deg, var(--theme-color-primary), var(--theme-color-accent));
+  --footer-newsletter-radius: var(--border-radius-lg);
+
+  // Mobile Touch Targets
+  --footer-touch-target-min: 44px;
+}

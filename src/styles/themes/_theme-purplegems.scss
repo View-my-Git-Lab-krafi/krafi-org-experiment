@@ -5,6 +5,7 @@
   --theme-bg-surface: #f3e8ff;
   --theme-bg-surface-secondary: #e9d5ff;
   --theme-bg-surface-tertiary: #d8b4fe;
+  --theme-bg-surface-rgb: 243, 232, 255;
 
   /* Text - Deep purples for contrast on light purple */
   --theme-text-primary: #3b0764;
@@ -74,7 +75,7 @@
 
   /* Focus ring */
   --theme-focus-ring: #7c3aed;
-  
+
   /* Glow and Shadow */
   --glow-intensity: 0.25;
   --shadow-color: 124, 58, 237;

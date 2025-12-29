@@ -39,7 +39,7 @@
   justify-content: center;
   transition: var(--header-transition);
   flex-shrink: 0;
-  
+
   // Ensure SVG fills the container properly
   & svg {
     width: 100%;
@@ -84,7 +84,7 @@
       display: none;
     }
   }
-  
+
   // Always show in mobile brand
   .mobile-brand & {
     display: block;

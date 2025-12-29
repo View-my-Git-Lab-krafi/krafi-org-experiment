@@ -1,3 +1,21 @@
+/**
+ * Navigation Component Styles
+ * 
+ * Styles for navigation components including tabs, breadcrumbs, and
+ * pagination. Provides consistent navigation styling throughout the site.
+ * 
+ * @author Krafi Development Team
+ * @version 1.0.0
+ * @created 2025-12-28
+ * @lastModified 2025-12-28
+ * @copyright © 2025 Krafi. All rights reserved.
+ * 
+ * @example
+ * ```scss
+ * @use "../../styles/blocks/navigation";
+ * ```
+ */
+
 /* Navigation Component */
 .navigation {
     display: flex;

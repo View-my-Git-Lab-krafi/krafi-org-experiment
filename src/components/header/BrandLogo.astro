@@ -10,38 +10,38 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<svg 
+<svg
   class={`brand-logo ${className || ''}`}
-  viewBox="0 0 1024 1024" 
+  viewBox="0 0 1024 1024"
   xmlns="http://www.w3.org/2000/svg"
   aria-hidden="true"
   role="img"
 >
   <g transform="translate(0.000000,1024.000000) scale(0.100000,-0.100000)">
     <!-- Border with breathing animation -->
-    <rect 
+    <rect
       class="brand-logo__border"
-      x="400" 
-      y="400" 
-      width="9200" 
-      height="9200" 
-      rx="1400" 
+      x="400"
+      y="400"
+      width="9200"
+      height="9200"
+      rx="1400"
     />
-    
+
     <!-- Inner paths with color morphing animation -->
-    <path 
+    <path
       class="brand-logo__path"
       d="M3732 7702 c-27 -11 -177 -131 -419 -337 -599 -508 -717 -610 -756 -650 -91 -93 -101 -258 -22 -361 27 -35 177 -166 516 -450 91 -76 260 -218 375 -315 116 -97 230 -187 255 -200 35 -19 60 -24 119 -24 90 0 138 22 197 89 66 75 80 171 38 259 -20 42 -47 66 -521 458 -170 142 -319 268 -332 282 -30 32 -39 94 -19 133 20 38 33 50 475 423 204 172 381 328 392 345 59 96 44 211 -38 295 -68 71 -165 91 -260 53z"
     />
-    <path 
+    <path
       class="brand-logo__path"
       d="M6325 7701 c-129 -59 -180 -191 -124 -322 22 -50 117 -135 705 -627 67 -56 133 -115 147 -132 32 -38 42 -81 27 -123 -11 -36 -17 -41 -465 -412 -132 -109 -272 -225 -311 -258 -84 -69 -113 -117 -121 -192 -19 -178 163 -316 342 -260 60 19 161 100 835 671 349 296 352 298 380 354 35 66 34 176 -2 245 -38 72 -10 47 -846 750 -350 294 -358 301 -402 314 -54 16 -119 13 -165 -8z"
     />
-    <path 
+    <path
       class="brand-logo__path"
       d="M4612 5890 c-52 -12 -109 -56 -139 -107 -25 -43 -28 -58 -28 -134 0 -78 3 -90 30 -134 19 -31 49 -61 79 -80 l49 -30 509 -3 c325 -2 523 1 547 8 57 15 102 50 136 104 27 44 30 58 30 130 0 112 -39 180 -130 229 -39 22 -48 22 -545 24 -278 1 -520 -2 -538 -7z"
     />
-    <path 
+    <path
       class="brand-logo__path"
       d="M1781 5130 c-92 -34 -159 -94 -199 -180 -35 -75 -35 -166 2 -275 67 -199 250 -511 442 -750 117 -146 379 -406 534 -530 572 -459 1269 -762 1975 -859 369 -51 800 -51 1155 0 592 86 1140 297 1664 641 600 394 1073 928 1281 1448 81 203 72 300 -38 410 -87 86 -147 109 -287 110 -99 0 -109 -2 -172 -33 -83 -41 -116 -80 -168 -198 -119 -270 -287 -512 -520 -744 -253 -254 -497 -427 -835 -595 -236 -117 -417 -187 -615 -239 -264 -70 -502 -104 -780 -113 -850 -27 -1685 260 -2285 783 -301 263 -522 553 -656 860 -72 166 -104 204 -209 253 -75 34 -210 40 -289 11z"
     />
@@ -52,7 +52,7 @@ const { class: className } = Astro.props;
   /* ==========================================================================
      Brand Logo - Theme-aware animated SVG
      ========================================================================== */
-  
+
   .brand-logo {
     width: 100%;
     height: 100%;
@@ -60,39 +60,39 @@ const { class: className } = Astro.props;
     shape-rendering: geometricPrecision;
     flex-shrink: 0;
   }
-  
+
   /* ==========================================================================
      Color Integration with Theme System
      ========================================================================== */
-  
+
   .brand-logo__path {
     fill: none;
     stroke-linecap: round;
     stroke-linejoin: round;
     /* Use theme CSS variables - alternate between primary and accent */
     stroke: var(--theme-color-primary);
-    animation: 
+    animation:
       morph-stroke var(--anim-duration, 8s) ease-in-out infinite,
       breathe-thickness var(--anim-duration, 8s) ease-in-out infinite;
     transition: stroke 0.3s ease;
   }
-  
+
   .brand-logo__border {
     fill: none;
     stroke-linecap: round;
     stroke-linejoin: round;
     /* Border uses the accent color */
     stroke: var(--theme-color-accent);
-    animation: 
+    animation:
       morph-border var(--anim-duration, 8s) ease-in-out infinite,
       breathe-thickness var(--anim-duration, 8s) ease-in-out infinite;
     transition: stroke 0.3s ease;
   }
-  
+
   /* ==========================================================================
      Animation Keyframes
      ========================================================================== */
-  
+
   /* Stroke color morphing - paths alternate between theme colors */
   @keyframes morph-stroke {
     0%, 100% {
@@ -102,7 +102,7 @@ const { class: className } = Astro.props;
       stroke: var(--theme-color-accent);
     }
   }
-  
+
   /* Border color morphing - opposite of paths */
   @keyframes morph-border {
     0%, 100% {
@@ -112,7 +112,7 @@ const { class: className } = Astro.props;
       stroke: var(--theme-color-primary);
     }
   }
-  
+
   /* Border breathing animation - thickness variation */
   @keyframes breathe-thickness {
     0%, 100% {
@@ -122,64 +122,64 @@ const { class: className } = Astro.props;
       stroke-width: var(--border-max, 450);
     }
   }
-  
+
   /* ==========================================================================
      Responsive Behavior
      ========================================================================== */
-  
+
   .brand-logo {
     /* SVG naturally scales with container */
     max-width: 100%;
     height: auto;
   }
-  
+
   /* ==========================================================================
      Accessibility: Reduced Motion
      ========================================================================== */
-  
+
   @media (prefers-reduced-motion: reduce) {
     .brand-logo__path,
     .brand-logo__border {
       animation: none;
       transition: none;
     }
-    
+
     /* Use primary color for static display */
     .brand-logo__path {
       stroke: var(--theme-color-primary);
     }
-    
+
     .brand-logo__border {
       stroke: var(--theme-color-accent);
       stroke-width: var(--border-min, 120);
     }
   }
-  
+
   /* ==========================================================================
      High Contrast Mode
      ========================================================================== */
-  
+
   @media (prefers-contrast: high) {
     .brand-logo__path {
       stroke-width: 200;
       stroke: currentColor;
     }
-    
+
     .brand-logo__border {
       stroke-width: 200;
       stroke: currentColor;
     }
-    
+
     .brand-logo__path,
     .brand-logo__border {
       animation: none;
     }
   }
-  
+
   /* ==========================================================================
      Dark Mode Adjustments
      ========================================================================== */
-  
+
   @media (prefers-color-scheme: dark) {
     .brand-logo__path,
     .brand-logo__border {

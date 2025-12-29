@@ -5,8 +5,10 @@
 // ============================================================================
 
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: var(--z-index-fixed);
   width: 100%;
   border-bottom: 1px solid var(--header-border-color);

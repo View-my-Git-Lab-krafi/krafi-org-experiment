@@ -8,13 +8,23 @@
 @use "base/reset";
 @use "base/global";
 
-/* 3. Composition */
+/* 3. Themes - Must load before blocks so theme variables are available */
+@use "themes/theme-variables";
+@use "themes/theme-dark";
+@use "themes/theme-dracula";
+@use "themes/theme-peachoff";
+@use "themes/theme-purplegems";
+@use "themes/theme-blue-professional";
+@use "themes/theme-green-forest";
+@use "themes/theme-accessible";
+
+/* 4. Composition */
 @use "composition/containers";
 @use "composition/grids";
 @use "composition/layout";
 @use "composition/spacing" as composition-spacing;
 
-/* 4. Blocks */
+/* 5. Blocks */
 @use "blocks/demo";
 @use "blocks/accessibility-menu";
 @use "blocks/code-block";
@@ -25,24 +35,15 @@
 @use "blocks/input";
 @use "blocks/card";
 @use "blocks/header/index" as header;
-@use "blocks/footer";
+@use "blocks/footer/index" as footer;
 @use "blocks/alert";
 @use "blocks/progress-bar";
 @use "blocks/tag";
 @use "blocks/theme-switcher";
 @use "blocks/sample-content";
 @use "blocks/posts";
-
-/* 5. Themes */
-@use "themes/theme-variables";
-@use "themes/theme-light";
-@use "themes/theme-dark";
-@use "themes/theme-dracula";
-@use "themes/theme-peachoff";
-@use "themes/theme-purplegems";
-@use "themes/theme-blue-professional";
-@use "themes/theme-green-forest";
-@use "themes/theme-accessible";
+@use "blocks/hero";
+@use "blocks/surface";
 
 /* 6. Fonts */
 @use "fonts/font-families";

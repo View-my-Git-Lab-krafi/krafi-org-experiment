@@ -1,0 +1,153 @@
+@use "../../abstracts/mixins" as *;
+
+// ============================================================================
+// Footer Main Container
+// ============================================================================
+
+.site-footer {
+  position: relative;
+  width: 100%;
+  background-color: var(--footer-bg);
+  border-top: 1px solid var(--footer-border-color);
+  margin-top: auto;
+  font-family: inherit;
+  font-style: inherit;
+  isolation: isolate;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--footer-gap-mobile);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--spacing-8) var(--spacing-5);
+
+  @include respond-to("md") {
+    gap: var(--footer-gap);
+    padding: var(--spacing-10) var(--spacing-6);
+  }
+
+  @include respond-to("lg") {
+    padding: var(--footer-padding-y) var(--spacing-8);
+  }
+}
+
+// ============================================================================
+// Top Section: Brand & Newsletter
+// ============================================================================
+
+.site-footer__top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+
+  @include respond-to("md") {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--spacing-10);
+  }
+
+  @include respond-to("lg") {
+    gap: var(--spacing-16);
+  }
+}
+
+// Brand subsection
+.site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  flex: 1;
+
+  @include respond-to("md") {
+    flex-shrink: 0;
+    max-width: 280px;
+  }
+
+  @include respond-to("lg") {
+    max-width: 320px;
+  }
+}
+
+// Newsletter subsection
+.site-footer__newsletter {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+// ============================================================================
+// Middle Section: Navigation Columns
+// ============================================================================
+
+.site-footer__middle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  padding-top: var(--spacing-8);
+  border-top: 1px solid var(--footer-border-color);
+
+  @include respond-to("sm") {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-6);
+  }
+
+  @include respond-to("md") {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-8);
+    padding-top: var(--spacing-10);
+  }
+
+  @include respond-to("lg") {
+    gap: var(--footer-nav-column-gap);
+  }
+}
+
+// ============================================================================
+// Bottom Section: Copyright & Legal
+// ============================================================================
+
+.site-footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding-top: var(--spacing-6);
+  border-top: 1px solid var(--footer-border-color);
+  text-align: center;
+
+  @include respond-to("sm") {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-6);
+    text-align: left;
+  }
+}
+
+.site-footer__copyright {
+  font-size: var(--text-font-size-xs);
+  color: var(--theme-text-secondary);
+
+  @include respond-to("sm") {
+    font-size: var(--text-font-size-sm);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.site-footer__legal {
+  font-size: var(--text-font-size-xs);
+  color: var(--theme-text-muted);
+
+  @include respond-to("sm") {
+    font-size: var(--text-font-size-sm);
+  }
+
+  p {
+    margin: 0;
+  }
+}

@@ -5,6 +5,7 @@
   --theme-bg-surface: #343746;
   --theme-bg-surface-secondary: #44475a;
   --theme-bg-surface-tertiary: #565b70;
+  --theme-bg-surface-rgb: 52, 55, 70;
 
   /* Text - High contrast on dark backgrounds */
   --theme-text-primary: #f8f8f2;
@@ -74,7 +75,7 @@
 
   /* Focus ring */
   --theme-focus-ring: #bd93f9;
-  
+
   /* Glow and Shadow - Enhanced for Dracula */
   --glow-intensity: 0.5;
   --shadow-color: 0, 0, 0;

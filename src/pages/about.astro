@@ -1,0 +1,18 @@
+---
+// src/pages/about.astro
+// About page with full hero and features
+// Reuses: Hero.astro, Features.astro
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Features from '../components/Features.astro';
+
+const title = "About - Krafi.org";
+const description = "Learn more about Krafi.org and our mission in the world of Free and Open Source Software.";
+---
+
+<BaseLayout title={title} description={description}>
+  <Hero />
+
+  <Features />
+</BaseLayout>

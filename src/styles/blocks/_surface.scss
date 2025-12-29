@@ -1,0 +1,438 @@
+@use "../abstracts/mixins" as *;
+
+/**
+ * Surface Component
+ *
+ * A reusable content wrapper that provides themed background,
+ * border, and rounded corners. Part of the Cube CSS blocks layer.
+ *
+ * Usage with classes:
+ * ```html
+ * <div class="surface">
+ *   <!-- Your content here -->
+ * </div>
+ *
+ * <!-- With variants -->
+ * <div class="surface surface--elevated">
+ *   <!-- Elevated surface -->
+ * </div>
+ *
+ * <!-- With custom padding -->
+ * <div class="surface surface--lg">
+ *   <!-- Large padding -->
+ * </div>
+ * ```
+ *
+ * Usage with mixins:
+ * ```scss
+ * @use "../../styles/blocks/surface" as surface;
+ *
+ * .my-component {
+ *   @include surface.base;
+ *   @include surface.padding-lg;
+ * }
+ * ```
+ *
+ * @author Krafi Development Team
+ * @version 1.0.0
+ * @created 2025-12-28
+ * @lastModified 2025-12-28
+ * @copyright © 2025 Krafi. All rights reserved.
+ */
+
+// ============================================================================
+// Surface Mixins - For use with @include
+// ============================================================================
+
+@mixin base {
+  width: 100%;
+  border-radius: var(--border-radius-lg, 16px);
+  background: linear-gradient(
+    135deg,
+    var(--theme-bg-surface) 0%,
+    var(--theme-bg-surface-secondary) 100%
+  );
+  border: 1px solid var(--theme-border-muted);
+  padding: var(--spacing-6, 1.5rem);
+
+  @include respond-to("md") {
+    padding: var(--spacing-8, 2rem);
+  }
+}
+
+@mixin padding-xs {
+  padding: var(--spacing-3, 0.75rem);
+
+  @include respond-to("md") {
+    padding: var(--spacing-4, 1rem);
+  }
+}
+
+@mixin padding-sm {
+  padding: var(--spacing-4, 1rem);
+
+  @include respond-to("md") {
+    padding: var(--spacing-5, 1.25rem);
+  }
+}
+
+@mixin padding-md {
+  padding: var(--spacing-6, 1.5rem);
+
+  @include respond-to("md") {
+    padding: var(--spacing-8, 2rem);
+  }
+}
+
+@mixin padding-lg {
+  padding: var(--spacing-8, 2rem);
+
+  @include respond-to("md") {
+    padding: var(--spacing-10, 2.5rem);
+  }
+}
+
+@mixin padding-xl {
+  padding: var(--spacing-12, 3rem);
+
+  @include respond-to("md") {
+    padding: var(--spacing-16, 4rem);
+  }
+}
+
+@mixin padding-none {
+  padding: 0;
+}
+
+@mixin style-default {
+  background: linear-gradient(
+    135deg,
+    var(--theme-bg-surface) 0%,
+    var(--theme-bg-surface-secondary) 100%
+  );
+  border-color: var(--theme-border-muted);
+}
+
+@mixin style-flat {
+  background: var(--theme-bg-surface);
+  border-color: var(--theme-border-primary);
+}
+
+@mixin style-elevated {
+  background: linear-gradient(
+    135deg,
+    var(--theme-bg-surface) 0%,
+    var(--theme-bg-surface-secondary) 100%
+  );
+  border-color: var(--theme-border-muted);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.06),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+@mixin style-outlined {
+  background: transparent;
+  border: 2px solid var(--theme-border-primary);
+}
+
+@mixin style-filled {
+  background: var(--theme-bg-surface-secondary);
+  border-color: var(--theme-border-muted);
+}
+
+@mixin style-primary {
+  background: linear-gradient(
+    135deg,
+    var(--theme-bg-surface) 0%,
+    rgba(var(--theme-color-primary-rgb), 0.05) 100%
+  );
+  border-color: rgba(var(--theme-color-primary-rgb), 0.2);
+}
+
+@mixin style-accent {
+  background: linear-gradient(
+    135deg,
+    var(--theme-bg-surface) 0%,
+    rgba(var(--theme-color-accent-rgb), 0.05) 100%
+  );
+  border-color: rgba(var(--theme-color-accent-rgb), 0.2);
+}
+
+@mixin radius-sm {
+  border-radius: var(--border-radius-sm, 6px);
+}
+
+@mixin radius-md {
+  border-radius: var(--border-radius-md, 8px);
+}
+
+@mixin radius-lg {
+  border-radius: var(--border-radius-lg, 12px);
+}
+
+@mixin radius-xl {
+  border-radius: var(--border-radius-xl, 16px);
+}
+
+@mixin radius-full {
+  border-radius: var(--border-radius-full, 9999px);
+}
+
+@mixin radius-none {
+  border-radius: 0;
+}
+
+@mixin interactive {
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 12px 24px rgba(0, 0, 0, 0.08),
+      0 6px 12px rgba(0, 0, 0, 0.04);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.06),
+      0 2px 4px rgba(0, 0, 0, 0.02);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+// ============================================================================
+// Surface CSS Classes - Using the mixins
+// ============================================================================
+
+// ============================================================================
+// Surface - Base
+// ============================================================================
+
+.surface {
+  width: 100%;
+  border-radius: var(--border-radius-lg, 16px);
+  background: linear-gradient(
+    135deg,
+    var(--theme-bg-surface) 0%,
+    var(--theme-bg-surface-secondary) 100%
+  );
+  border: 1px solid var(--theme-border-muted);
+  padding: var(--spacing-6, 1.5rem);
+
+  @include respond-to("md") {
+    padding: var(--spacing-8, 2rem);
+  }
+}
+
+// ============================================================================
+// Surface - Padding Variants
+// ============================================================================
+
+.surface--xs {
+  padding: var(--spacing-3, 0.75rem);
+
+  @include respond-to("md") {
+    padding: var(--spacing-4, 1rem);
+  }
+}
+
+.surface--sm {
+  padding: var(--spacing-4, 1rem);
+
+  @include respond-to("md") {
+    padding: var(--spacing-5, 1.25rem);
+  }
+}
+
+.surface--md {
+  padding: var(--spacing-6, 1.5rem);
+
+  @include respond-to("md") {
+    padding: var(--spacing-8, 2rem);
+  }
+}
+
+.surface--lg {
+  padding: var(--spacing-8, 2rem);
+
+  @include respond-to("md") {
+    padding: var(--spacing-10, 2.5rem);
+  }
+}
+
+.surface--xl {
+  padding: var(--spacing-12, 3rem);
+
+  @include respond-to("md") {
+    padding: var(--spacing-16, 4rem);
+  }
+}
+
+.surface--none {
+  padding: 0;
+}
+
+// ============================================================================
+// Surface - Style Variants
+// ============================================================================
+
+// Default surface with gradient background
+.surface--default {
+  background: linear-gradient(
+    135deg,
+    var(--theme-bg-surface) 0%,
+    var(--theme-bg-surface-secondary) 100%
+  );
+  border-color: var(--theme-border-muted);
+}
+
+// Flat surface without gradient
+.surface--flat {
+  background: var(--theme-bg-surface);
+  border-color: var(--theme-border-primary);
+}
+
+// Elevated surface with stronger shadow
+.surface--elevated {
+  background: linear-gradient(
+    135deg,
+    var(--theme-bg-surface) 0%,
+    var(--theme-bg-surface-secondary) 100%
+  );
+  border-color: var(--theme-border-muted);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.06),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+// Outlined surface (no background)
+.surface--outlined {
+  background: transparent;
+  border: 2px solid var(--theme-border-primary);
+}
+
+// Filled surface with secondary background
+.surface--filled {
+  background: var(--theme-bg-surface-secondary);
+  border-color: var(--theme-border-muted);
+}
+
+// ============================================================================
+// Surface - Accent Variants
+// ============================================================================
+
+.surface--primary {
+  background: linear-gradient(
+    135deg,
+    var(--theme-bg-surface) 0%,
+    rgba(var(--theme-color-primary-rgb), 0.05) 100%
+  );
+  border-color: rgba(var(--theme-color-primary-rgb), 0.2);
+}
+
+.surface--accent {
+  background: linear-gradient(
+    135deg,
+    var(--theme-bg-surface) 0%,
+    rgba(var(--theme-color-accent-rgb), 0.05) 100%
+  );
+  border-color: rgba(var(--theme-color-accent-rgb), 0.2);
+}
+
+// ============================================================================
+// Surface - Radius Variants
+// ============================================================================
+
+.surface--radius-sm {
+  border-radius: var(--border-radius-sm, 6px);
+}
+
+.surface--radius-md {
+  border-radius: var(--border-radius-md, 8px);
+}
+
+.surface--radius-lg {
+  border-radius: var(--border-radius-lg, 12px);
+}
+
+.surface--radius-xl {
+  border-radius: var(--border-radius-xl, 16px);
+}
+
+.surface--radius-full {
+  border-radius: var(--border-radius-full, 9999px);
+}
+
+.surface--radius-none {
+  border-radius: 0;
+}
+
+// ============================================================================
+// Surface - Interactive
+// ============================================================================
+
+.surface--interactive {
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 12px 24px rgba(0, 0, 0, 0.08),
+      0 6px 12px rgba(0, 0, 0, 0.04);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.06),
+      0 2px 4px rgba(0, 0, 0, 0.02);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+// ============================================================================
+// Surface - Nested Content Pattern
+// ============================================================================
+
+// For use when surface contains direct children that need spacing
+.surface__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4, 1rem);
+}
+
+// ============================================================================
+// Surface - Grid Wrapper Pattern
+// ============================================================================
+
+// When surface contains a grid, use this wrapper for proper spacing
+.surface__grid {
+  display: grid;
+  gap: var(--spacing-4, 1rem);
+
+  @include respond-to("md") {
+    gap: var(--spacing-6, 1.5rem);
+  }
+}
+
+// ============================================================================
+// Surface - API Export
+// ============================================================================
+
+// CSS Custom Properties for dynamic styling
+:root {
+  --surface-border-width: 1px;
+  --surface-transition-duration: 0.3s;
+  --surface-transition-timing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}

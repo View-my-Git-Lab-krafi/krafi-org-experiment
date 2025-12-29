@@ -7,20 +7,20 @@
   // Dimensions
   --header-height: 72px;
   --header-height-scrolled: 64px;
-  
-  // Backgrounds & Effects
+
+  // Backgrounds & Effects - uses theme variables for FOUC prevention
   --header-glass-bg: rgba(var(--theme-bg-surface-rgb), 0.85);
   --header-glass-bg-scrolled: rgba(var(--theme-bg-surface-rgb), 0.95);
   --header-blur: 16px;
   --header-border-color: var(--theme-border-primary);
-  
+
   // Transitions
   --header-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  
+
   // Navigation
   --nav-item-spacing: var(--spacing-1);
   --dropdown-min-width: 220px;
-  
+
   // Mobile
   --mobile-nav-width: 320px;
 }

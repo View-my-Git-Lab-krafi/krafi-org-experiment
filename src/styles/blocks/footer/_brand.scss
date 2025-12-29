@@ -1,0 +1,131 @@
+@use "../../abstracts/mixins" as *;
+
+// ============================================================================
+// Footer Brand Section
+// ============================================================================
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  text-decoration: none;
+  color: var(--theme-text-primary);
+  width: fit-content;
+  transition: var(--footer-transition);
+  padding: var(--spacing-2) 0;
+  margin: calc(var(--spacing-2) * -1);
+  border-radius: var(--border-radius-md);
+
+  &:hover {
+    .footer-brand__logo {
+      transform: scale(1.05);
+    }
+
+    .footer-brand__name {
+      color: var(--theme-color-primary);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-color-primary);
+    outline-offset: 4px;
+  }
+}
+
+.footer-brand__logo {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--border-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--footer-transition);
+  flex-shrink: 0;
+  overflow: hidden;
+
+  & svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  @include respond-to("sm") {
+    width: 40px;
+    height: 40px;
+  }
+
+  @include respond-to("md") {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.footer-brand__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.footer-brand__name {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-font-size-base);
+  line-height: 1.2;
+  transition: color 0.2s ease;
+
+  @include respond-to("sm") {
+    font-size: var(--text-font-size-lg);
+  }
+}
+
+.footer-brand__tagline {
+  font-size: var(--text-font-size-xs);
+  color: var(--theme-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+
+  @include respond-to("sm") {
+    max-width: none;
+  }
+}
+
+// ============================================================================
+// Footer Description
+// ============================================================================
+
+.site-footer__description {
+  color: var(--theme-text-secondary);
+  line-height: var(--line-height-relaxed);
+  font-size: var(--text-font-size-sm);
+  margin: 0;
+  max-width: 100%;
+
+  @include respond-to("sm") {
+    max-width: 320px;
+  }
+
+  @include respond-to("md") {
+    max-width: 400px;
+  }
+}
+
+// ============================================================================
+// Footer Social Icons
+// ============================================================================
+
+.site-footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-2);
+
+  @include respond-to("sm") {
+    gap: var(--footer-social-spacing);
+    margin-top: var(--spacing-3);
+  }
+}

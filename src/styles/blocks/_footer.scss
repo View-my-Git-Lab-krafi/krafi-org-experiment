@@ -1,3 +1,27 @@
+/**
+ * Footer Block Styles
+ * 
+ * Styles for the site footer component including brand section, newsletter,
+ * navigation links, social links, and legal information.
+ * 
+ * @author Krafi Development Team
+ * @version 1.0.0
+ * @created 2025-12-28
+ * @lastModified 2025-12-28
+ * @copyright © 2025 Krafi. All rights reserved.
+ * 
+ * Related Components:
+ * - Footer.astro: The footer component
+ * - _brand.scss: Brand-specific styles
+ * - _navigation.scss: Navigation styles
+ * - _newsletter.scss: Newsletter form styles
+ * 
+ * @example
+ * ```scss
+ * @use "../../styles/blocks/footer";
+ * ```
+ */
+
 // Robust footer component with multiple sections
 .footer {
   background-color: var(--theme-bg-surface-tertiary);

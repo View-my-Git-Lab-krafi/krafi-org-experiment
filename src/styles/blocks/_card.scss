@@ -1,3 +1,25 @@
+/**
+ * Card Component Styles
+ * 
+ * Styles for the card component including base styles, color variants,
+ * size variants, and interactive states. Cards are used throughout
+ * the application for content containers.
+ * 
+ * @author Krafi Development Team
+ * @version 1.0.0
+ * @created 2025-12-28
+ * @lastModified 2025-12-28
+ * @copyright © 2025 Krafi. All rights reserved.
+ * 
+ * Related Components:
+ * - Cards in demo pages and article layouts
+ * 
+ * @example
+ * ```scss
+ * @use "../../styles/blocks/card";
+ * ```
+ */
+
 /* Card Component */
 .card {
   background-color: var(--theme-bg-surface);
