@@ -1,0 +1,411 @@
+/* ============================================================================
+   Center Composition Utilities
+   ============================================================================
+   Centering utilities following CUBE CSS composition layer.
+   ============================================================================ */
+
+/**
+ * Center content both horizontally and vertically.
+ */
+.center {
+  display: grid;
+  place-items: center;
+  place-content: center;
+}
+
+/**
+ * Center content horizontally only.
+ */
+.center-horizontal {
+  display: flex;
+  justify-content: center;
+}
+
+/**
+ * Center content vertically only.
+ */
+.center-vertical {
+  display: flex;
+  align-items: center;
+}
+
+/**
+ * Box layout - content wrapper with padding and border.
+ */
+.box {
+  padding: var(--box-padding, var(--spacing-6));
+  background-color: var(--box-bg, var(--theme-bg-surface));
+  border: 1px solid var(--box-border, var(--theme-border-primary));
+  border-radius: var(--box-radius, var(--border-radius-lg));
+}
+
+/**
+ * Box variant with stronger border.
+ */
+.box--bordered {
+  --box-border: var(--theme-border-strong);
+}
+
+/**
+ * Box variant with shadow.
+ */
+.box--shadow {
+  box-shadow: var(--shadow-md);
+}
+
+/**
+ * Box variant for elevated appearance.
+ */
+.box--elevated {
+  background-color: var(--theme-bg-surface);
+  border-color: var(--theme-border-muted);
+  box-shadow: var(--shadow-lg);
+}
+
+/**
+ * Center inline content with text-align.
+ */
+.text-center {
+  text-align: center;
+}
+
+/**
+ * Center a block element with auto margins.
+ */
+.auto-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/**
+ * Center an absolutely positioned element.
+ */
+.absolute-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/**
+ * Center with maximum width constraint.
+ */
+.centered {
+  max-width: var(--centered-max-width, 65ch);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--centered-padding, var(--spacing-4));
+  padding-right: var(--centered-padding, var(--spacing-4));
+}
+
+/**
+ * Stack children vertically with equal spacing.
+ */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--spacing-4));
+}
+
+/**
+ * Stack variant with responsive gap.
+ */
+.stack--responsive {
+  gap: var(--spacing-4);
+
+  @media (min-width: 768px) {
+    gap: var(--spacing-6);
+  }
+}
+
+/**
+ * Stack variant for compact spacing.
+ */
+.stack--compact {
+  --stack-gap: var(--spacing-2);
+}
+
+/**
+ * Stack variant for loose spacing.
+ */
+.stack--loose {
+  --stack-gap: var(--spacing-8);
+}
+
+/**
+ * Stack variant with dividers between items.
+ */
+.stack--dividers {
+  > * + * {
+    border-top: 1px solid var(--theme-border-primary);
+    padding-top: var(--stack-gap, var(--spacing-4));
+  }
+}
+
+/**
+ * Inline stack (wraps like inline-block).
+ */
+.inline-stack {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--stack-gap, var(--spacing-4));
+}
+
+/**
+ * Switcher - transforms to grid at breakpoints.
+ */
+.switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--switcher-gap, var(--spacing-4));
+}
+
+.switcher > * {
+  flex-grow: 1;
+  flex-basis: calc((var(--switcher-threshold, 30rem) - 100%) * 999);
+}
+
+.switcher > :nth-last-child(n + 3) {
+  flex-basis: 100%;
+}
+
+/**
+ * Matrix - responsive grid with auto-fit columns.
+ */
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--matrix-min, 200px), 1fr));
+  gap: var(--matrix-gap, var(--spacing-4));
+}
+
+/**
+ * Matrix with fixed minimum column width.
+ */
+.matrix--fixed {
+  grid-template-columns: repeat(auto-fit, minmax(var(--matrix-min, 250px), 1fr));
+}
+
+/**
+ * Breadcrumb separator.
+ */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--breadcrumb-gap, var(--spacing-2));
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumb__item {
+  display: flex;
+  align-items: center;
+  gap: var(--breadcrumb-gap, var(--spacing-2));
+
+  + .breadcrumb__item::before {
+    content: var(--breadcrumb-separator, "/");
+    color: var(--theme-text-muted);
+    padding: 0 var(--spacing-2);
+  }
+}
+
+/**
+ * Avatar wrapper for consistent sizing.
+ */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--avatar-size, 40px);
+  height: var(--avatar-size, 40px);
+  border-radius: var(--avatar-radius, 50%);
+  background-color: var(--theme-bg-surface-secondary);
+  color: var(--theme-text-primary);
+  font-weight: var(--font-weight-medium);
+  font-size: calc(var(--avatar-size, 40px) * 0.4);
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/**
+ * Avatar sizes.
+ */
+.avatar--xs {
+  --avatar-size: 24px;
+}
+
+.avatar--sm {
+  --avatar-size: 32px;
+}
+
+.avatar--lg {
+  --avatar-size: 56px;
+}
+
+.avatar--xl {
+  --avatar-size: 80px;
+}
+
+.avatar--2xl {
+  --avatar-size: 112px;
+}
+
+/**
+ * Badge wrapper for positioning.
+ */
+.badge-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.badge-wrapper__badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(25%, -25%);
+}
+
+/**
+ * Flag - image next to text content.
+ */
+.flag {
+  display: flex;
+  align-items: var(--flag-align, center);
+  gap: var(--flag-gap, var(--spacing-4));
+}
+
+.flag__image {
+  flex-shrink: 0;
+  width: var(--flag-image-width, auto);
+  max-width: var(--flag-image-max-width, none);
+}
+
+.flag__body {
+  flex: 1;
+}
+
+/**
+ * Flag with image on right.
+ */
+.flag--reverse {
+  flex-direction: row-reverse;
+}
+
+/**
+ * Icon button wrapper.
+ */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-button-size, 40px);
+  height: var(--icon-button-size, 40px);
+  padding: 0;
+  border-radius: var(--icon-button-radius, var(--border-radius-md));
+  background: transparent;
+  border: none;
+  color: var(--theme-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-duration-normal);
+
+  &:hover {
+    background-color: var(--theme-bg-surface-secondary);
+    color: var(--theme-text-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-focus-ring);
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: 1.25em;
+    height: 1.25em;
+  }
+}
+
+/**
+ * Icon button sizes.
+ */
+.icon-button--sm {
+  --icon-button-size: 32px;
+}
+
+.icon-button--lg {
+  --icon-button-size: 56px;
+}
+
+.icon-button--xl {
+  --icon-button-size: 72px;
+}
+
+/**
+ * Section wrapper with spacing.
+ */
+.section {
+  padding: var(--section-padding-y, var(--spacing-8)) var(--section-padding-x, var(--spacing-4));
+  max-width: var(--section-max-width, 1200px);
+  margin: 0 auto;
+
+  @media (min-width: 768px) {
+    --section-padding-x: var(--spacing-8);
+  }
+}
+
+/**
+ * Section with background.
+ */
+.section--bg {
+  background-color: var(--theme-bg-surface);
+}
+
+/**
+ * Section with borders.
+ */
+.section--bordered {
+  border-top: 1px solid var(--theme-border-primary);
+  border-bottom: 1px solid var(--theme-border-primary);
+}
+
+/**
+ * Container with max-width.
+ */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width, 1200px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-padding, var(--spacing-4));
+  padding-right: var(--container-padding, var(--spacing-4));
+
+  @media (min-width: 768px) {
+    --container-padding: var(--spacing-6);
+  }
+}
+
+/**
+ * Container for narrow content.
+ */
+.container--narrow {
+  --container-max-width: 65ch;
+}
+
+/**
+ * Container for wide content.
+ */
+.container--wide {
+  --container-max-width: 1400px;
+}
+
+/**
+ * Container for full width.
+ */
+.container--full {
+  max-width: none;
+}

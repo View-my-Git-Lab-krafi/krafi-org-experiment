@@ -3,15 +3,17 @@
 // ============================================================================
 
 .scroll-indicator {
-    --scroll-percent: 0%;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    width: var(--scroll-percent);
-    background: linear-gradient(90deg, var(--theme-color-primary), var(--theme-color-accent));
-    z-index: 10001;
-    transition: width 0.1s ease-out;
-    pointer-events: none;
+  --scroll-percent: 0%;
+  position: absolute;
+  bottom: 0px; // Ensure it's at the very bottom edge
+  left: 0;
+  right: 0;
+  height: 3px;
+  width: var(--scroll-percent);
+  background: linear-gradient(90deg,
+      var(--theme-color-primary),
+      var(--theme-color-accent));
+  z-index: 20; // Ensure it sits above header content
+  transition: width 0.1s ease-out;
+  pointer-events: none;
 }

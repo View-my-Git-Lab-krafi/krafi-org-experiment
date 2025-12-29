@@ -1,117 +1,117 @@
 /* Flexbox utilities - Generated with SASS loops */
 
 .flex {
-  display: flex !important;
+  display: flex;
 }
 
 .inline-flex {
-  display: inline-flex !important;
+  display: inline-flex;
 }
 
 /* Flex direction */
 $flex-directions: (
-  'col': column,
-  'row': row,
-  'col-reverse': column-reverse,
-  'row-reverse': row-reverse
+  "col": column,
+  "row": row,
+  "col-reverse": column-reverse,
+  "row-reverse": row-reverse,
 );
 
 @each $name, $value in $flex-directions {
   .flex-#{$name} {
-    flex-direction: $value !important;
+    flex-direction: $value;
   }
 }
 
 /* Flex wrap */
 $flex-wraps: (
-  'wrap': wrap,
-  'nowrap': nowrap,
-  'wrap-reverse': wrap-reverse
+  "wrap": wrap,
+  "nowrap": nowrap,
+  "wrap-reverse": wrap-reverse,
 );
 
 @each $name, $value in $flex-wraps {
   .flex-#{$name} {
-    flex-wrap: $value !important;
+    flex-wrap: $value;
   }
 }
 
 /* Align items */
 $align-items: (
-  'start': flex-start,
-  'center': center,
-  'end': flex-end,
-  'baseline': baseline,
-  'stretch': stretch
+  "start": flex-start,
+  "center": center,
+  "end": flex-end,
+  "baseline": baseline,
+  "stretch": stretch,
 );
 
 @each $name, $value in $align-items {
   .items-#{$name} {
-    align-items: $value !important;
+    align-items: $value;
   }
 }
 
 /* Justify content */
 $justify-content: (
-  'start': flex-start,
-  'center': center,
-  'end': flex-end,
-  'between': space-between,
-  'around': space-around,
-  'evenly': space-evenly
+  "start": flex-start,
+  "center": center,
+  "end": flex-end,
+  "between": space-between,
+  "around": space-around,
+  "evenly": space-evenly,
 );
 
 @each $name, $value in $justify-content {
   .justify-#{$name} {
-    justify-content: $value !important;
+    justify-content: $value;
   }
 }
 
 /* Align self */
 $align-self: (
-  'auto': auto,
-  'start': flex-start,
-  'center': center,
-  'end': flex-end,
-  'stretch': stretch
+  "auto": auto,
+  "start": flex-start,
+  "center": center,
+  "end": flex-end,
+  "stretch": stretch,
 );
 
 @each $name, $value in $align-self {
   .self-#{$name} {
-    align-self: $value !important;
+    align-self: $value;
   }
 }
 
 /* Flex items */
 .flex-1 {
-  flex: 1 1 0% !important;
+  flex: 1 1 0%;
 }
 
 .flex-auto {
-  flex: 1 1 auto !important;
+  flex: 1 1 auto;
 }
 
 .flex-initial {
-  flex: 0 1 auto !important;
+  flex: 0 1 auto;
 }
 
 .flex-none {
-  flex: none !important;
+  flex: none;
 }
 
 .flex-grow {
-  flex-grow: 1 !important;
+  flex-grow: 1;
 }
 
 .flex-grow-0 {
-  flex-grow: 0 !important;
+  flex-grow: 0;
 }
 
 .flex-shrink {
-  flex-shrink: 1 !important;
+  flex-shrink: 1;
 }
 
 .flex-shrink-0 {
-  flex-shrink: 0 !important;
+  flex-shrink: 0;
 }
 
 /* Gap utilities */
@@ -119,7 +119,7 @@ $gap-sizes: (1, 2, 3, 4, 5, 6, 8, 10, 12);
 
 @each $size in $gap-sizes {
   .gap-#{$size} {
-    gap: var(--spacing-#{$size}) !important;
+    gap: var(--spacing-#{$size});
   }
 }
 
@@ -128,32 +128,32 @@ $gap-x-sizes: (1, 2, 3, 4, 6, 8);
 
 @each $size in $gap-x-sizes {
   .gap-x-#{$size} {
-    column-gap: var(--spacing-#{$size}) !important;
+    column-gap: var(--spacing-#{$size});
   }
 }
 
 /* Row gap */
 @each $size in $gap-x-sizes {
   .gap-y-#{$size} {
-    row-gap: var(--spacing-#{$size}) !important;
+    row-gap: var(--spacing-#{$size});
   }
 }
 
 /* Order */
 .order-first {
-  order: -9999 !important;
+  order: -9999;
 }
 
 .order-last {
-  order: 9999 !important;
+  order: 9999;
 }
 
 .order-none {
-  order: 0 !important;
+  order: 0;
 }
 
 @for $i from 1 through 3 {
   .order-#{$i} {
-    order: $i !important;
+    order: $i;
   }
 }

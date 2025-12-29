@@ -1,25 +1,3 @@
-/**
- * Card Component Styles
- * 
- * Styles for the card component including base styles, color variants,
- * size variants, and interactive states. Cards are used throughout
- * the application for content containers.
- * 
- * @author Krafi Development Team
- * @version 1.0.0
- * @created 2025-12-28
- * @lastModified 2025-12-28
- * @copyright © 2025 Krafi. All rights reserved.
- * 
- * Related Components:
- * - Cards in demo pages and article layouts
- * 
- * @example
- * ```scss
- * @use "../../styles/blocks/card";
- * ```
- */
-
 /* Card Component */
 .card {
   background-color: var(--theme-bg-surface);
@@ -30,68 +8,96 @@
   transition: var(--transition-duration-normal);
   position: relative;
   overflow: hidden;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Interactive variant */
+  &--interactive {
+    cursor: pointer;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  /* Color variants */
+  &--primary {
+    border-color: var(--theme-color-primary);
+    border-left-width: 4px;
+  }
+
+  &--secondary {
+    border-color: var(--theme-color-secondary);
+    background-color: var(--theme-bg-surface-secondary);
+  }
+
+  &--success {
+    border-color: var(--theme-color-success);
+    border-left-width: 4px;
+  }
+
+  &--warning {
+    border-color: var(--theme-color-warning);
+    border-left-width: 4px;
+  }
+
+  &--error {
+    border-color: var(--theme-color-error);
+    border-left-width: 4px;
+  }
+
+  &--info {
+    border-color: var(--theme-color-info);
+    border-left-width: 4px;
+  }
+
+  /* Size variants */
+  &--sm {
+    padding: var(--spacing-4);
+  }
+
+  &--lg {
+    padding: var(--spacing-8);
+  }
+
+  /* Elevated variant */
+  &--elevated {
+    box-shadow: var(--shadow-lg);
+    border: none;
+  }
+
+  /* Flat variant */
+  &--flat {
+    box-shadow: none;
+    border: 1px solid var(--theme-border-primary);
+  }
+
+  /* Gradient variant */
+  &--gradient {
+    background: linear-gradient(
+      135deg,
+      var(--theme-color-primary),
+      var(--theme-color-accent)
+    );
+    color: var(--theme-text-inverse);
+    border: none;
+
+    .card__title,
+    .card__body,
+    .card__subtitle {
+      color: inherit;
+    }
+  }
 }
 
-/* Hover state */
-.card:hover {
-  box-shadow: var(--shadow-md);
-}
-
-/* Interactive card */
-.card--interactive {
-  cursor: pointer;
-}
-
-.card--interactive:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-}
-
-.card--interactive:active {
-  transform: translateY(0);
-}
-
-/* Color variants */
-.card--primary {
-  border-color: var(--theme-color-primary);
-  border-left-width: 4px;
-}
-
-.card--secondary {
-  border-color: var(--theme-color-secondary);
-  background-color: var(--theme-bg-surface-secondary);
-}
-
-.card--success {
-  border-color: var(--theme-color-success);
-  border-left-width: 4px;
-}
-
-.card--warning {
-  border-color: var(--theme-color-warning);
-  border-left-width: 4px;
-}
-
-.card--error {
-  border-color: var(--theme-color-error);
-  border-left-width: 4px;
-}
-
-.card--info {
-  border-color: var(--theme-color-info);
-  border-left-width: 4px;
-}
-
-/* Size variants */
-.card--sm {
-  padding: var(--spacing-4);
-}
-
-.card--lg {
-  padding: var(--spacing-8);
-}
-
-/* Card header */
+/* Card Elements */
 .card__header {
   display: flex;
   align-items: center;
@@ -115,13 +121,11 @@
   margin-top: var(--spacing-1);
 }
 
-/* Card body */
 .card__body {
   color: var(--theme-text-secondary);
   line-height: var(--text-line-height-relaxed);
 }
 
-/* Card footer */
 .card__footer {
   display: flex;
   align-items: center;
@@ -132,74 +136,75 @@
   border-top: 1px solid var(--theme-border-primary);
 }
 
-/* Card image */
 .card__image {
   margin: calc(var(--spacing-6) * -1);
   margin-bottom: var(--spacing-4);
   border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
   overflow: hidden;
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
 }
 
-.card__image img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* Card badge */
 .card__badge {
   position: absolute;
   top: var(--spacing-3);
   right: var(--spacing-3);
 }
 
-/* Elevated card */
-.card--elevated {
-  box-shadow: var(--shadow-lg);
-  border: none;
-}
-
-/* Flat card */
-.card--flat {
-  box-shadow: none;
-  border: 1px solid var(--theme-border-primary);
-}
-
-/* Gradient card */
-.card--gradient {
-  background: linear-gradient(135deg, var(--theme-color-primary), var(--theme-color-accent));
-  color: var(--theme-text-inverse);
-  border: none;
-}
-
-.card--gradient .card__title,
-.card--gradient .card__body,
-.card--gradient .card__subtitle {
-  color: inherit;
-}
-
-/* Card Actions */
+/**
+ * Action within card footer - use .action component instead
+ * This class kept for backward compatibility
+ */
 .card__action {
-  background-color: var(--theme-bg-surface);
-  color: var(--theme-color-primary);
-  border: 1px solid var(--theme-border-primary);
-  font-weight: var(--font-weight-button);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-4);
+  border-radius: var(--border-radius-md);
+  font-weight: 600;
+  font-family: var(--font-sans);
   cursor: pointer;
   transition: var(--transition-duration-normal);
-}
+  border: 1px solid transparent;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--theme-bg-surface);
+  color: var(--theme-color-primary);
 
-.card__action:hover {
-  background-color: var(--theme-color-primary);
-  color: var(--theme-text-inverse);
-  border-color: var(--theme-color-primary);
+  &:focus-visible {
+    outline: 2px solid var(--theme-color-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:not(:disabled):hover {
+    background-color: var(--theme-color-primary);
+    color: var(--theme-text-inverse);
+    border-color: var(--theme-color-primary);
+    transform: translateY(-1px);
+  }
+
+  &:not(:disabled):active {
+    transform: translateY(0);
+  }
 }
 
 .card__action--secondary {
   color: var(--theme-text-secondary);
-}
 
-.card__action--secondary:hover {
-  background-color: var(--theme-color-secondary);
-  color: var(--theme-text-inverse);
-  border-color: var(--theme-color-secondary);
+  &:not(:disabled):hover {
+    background-color: var(--theme-color-secondary);
+    color: var(--theme-text-inverse);
+    border-color: var(--theme-color-secondary);
+  }
 }

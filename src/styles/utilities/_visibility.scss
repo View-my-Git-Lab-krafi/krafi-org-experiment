@@ -1,5 +1,51 @@
+/* ============================================================================
+   Visibility Utilities
+   ============================================================================
+   Following CUBE CSS utilities layer - display and visibility controls.
+   ============================================================================ */
 
-.hidden { display: none !important; }
-.visible { display: block !important; }
-.invisible { visibility: hidden !important; }
-.display_flex {display: flex !important;}
+/* Display */
+.hidden {
+  display: none !important;
+}
+.visible {
+  display: block !important;
+}
+.display-block {
+  display: block !important;
+}
+.display-inline {
+  display: inline !important;
+}
+.display-inline-block {
+  display: inline-block !important;
+}
+.display-flex {
+  display: flex !important;
+}
+.display-inline-flex {
+  display: inline-flex !important;
+}
+.display-grid {
+  display: grid !important;
+}
+.display-inline-grid {
+  display: inline-grid !important;
+}
+.display-table {
+  display: table !important;
+}
+.display-contents {
+  display: contents !important;
+}
+
+/* Visibility */
+.invisible {
+  visibility: hidden !important;
+}
+.visible-visible {
+  visibility: visible !important;
+}
+.collapse {
+  visibility: collapse !important;
+}

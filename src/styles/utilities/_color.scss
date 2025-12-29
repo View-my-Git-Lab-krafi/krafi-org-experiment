@@ -6,7 +6,7 @@ $bg-colors: (primary, surface, surface-secondary, surface-tertiary);
 
 @each $name in $bg-colors {
   .theme-bg-#{$name} {
-    background-color: var(--theme-bg-#{$name}) !important;
+    background-color: var(--theme-bg-#{$name});
   }
 }
 
@@ -15,7 +15,7 @@ $text-colors: (primary, secondary, muted, inverse);
 
 @each $name in $text-colors {
   .theme-text-#{$name} {
-    color: var(--theme-text-#{$name}) !important;
+    color: var(--theme-text-#{$name});
   }
 }
 
@@ -24,96 +24,112 @@ $border-colors: (primary, muted, strong);
 
 @each $name in $border-colors {
   .theme-border-#{$name} {
-    border-color: var(--theme-border-#{$name}) !important;
+    border-color: var(--theme-border-#{$name});
   }
 }
 
 /* Theme Colors - Primary, Secondary, Accent */
 @each $type in (primary, secondary, accent) {
   .theme-color-#{$type} {
-    color: var(--theme-color-#{$type}) !important;
+    color: var(--theme-color-#{$type});
   }
   .theme-color-#{$type}-bg {
-    background-color: var(--theme-color-#{$type}) !important;
+    background-color: var(--theme-color-#{$type});
   }
 }
 
 .theme-color-primary-hover {
-  background-color: var(--theme-color-primary-hover) !important;
+  background-color: var(--theme-color-primary-hover);
 }
 .theme-color-primary-light {
-  background-color: var(--theme-color-primary-light) !important;
+  background-color: var(--theme-color-primary-light);
 }
 .theme-color-secondary-hover {
-  background-color: var(--theme-color-secondary-hover) !important;
+  background-color: var(--theme-color-secondary-hover);
 }
 
 /* Additional Theme Colors - by theme prefix */
-$theme-colors: ('cyan', 'orange', 'pink', 'red', 'yellow', 'purple', 'green');
+$theme-colors: ("cyan", "orange", "pink", "red", "yellow", "purple", "green");
 
 @each $prefix in (light, dark, dracula) {
   @each $color in $theme-colors {
     .theme-color-#{$prefix}-#{$color} {
-      color: var(--theme-color-#{$prefix}-#{$color}) !important;
+      color: var(--theme-color-#{$prefix}-#{$color});
     }
     .theme-color-#{$prefix}-#{$color}-bg {
-      background-color: var(--theme-color-#{$prefix}-#{$color}) !important;
+      background-color: var(--theme-color-#{$prefix}-#{$color});
     }
   }
 }
 
 /* Peachoff Theme Colors */
-$peach-colors: ('coral', 'amber', 'salmon', 'brown', 'cream', 'terracotta', 'mocha');
+$peach-colors: (
+  "coral",
+  "amber",
+  "salmon",
+  "brown",
+  "cream",
+  "terracotta",
+  "mocha"
+);
 
 @each $color in $peach-colors {
   .theme-color-peach-#{$color} {
-    color: var(--theme-color-peach-#{$color}) !important;
+    color: var(--theme-color-peach-#{$color});
   }
   .theme-color-peach-#{$color}-bg {
-    background-color: var(--theme-color-peach-#{$color}) !important;
+    background-color: var(--theme-color-peach-#{$color});
   }
 }
 
 /* Purplegems Theme Colors */
-$purple-colors: ('magenta', 'lavender', 'plum', 'orchid', 'violet', 'indigo', 'pink');
+$purple-colors: (
+  "magenta",
+  "lavender",
+  "plum",
+  "orchid",
+  "violet",
+  "indigo",
+  "pink"
+);
 
 @each $color in $purple-colors {
   .theme-color-purple-#{$color} {
-    color: var(--theme-color-purple-#{$color}) !important;
+    color: var(--theme-color-purple-#{$color});
   }
   .theme-color-purple-#{$color}-bg {
-    background-color: var(--theme-color-purple-#{$color}) !important;
+    background-color: var(--theme-color-purple-#{$color});
   }
 }
 
 /* Blue Professional & Green Forest Theme Colors */
 @each $theme in (blue-professional, green-forest) {
   .theme-color-#{$theme} {
-    color: var(--theme-color-primary) !important;
+    color: var(--theme-color-primary);
   }
   .theme-color-#{$theme}-bg {
-    background-color: var(--theme-color-primary) !important;
+    background-color: var(--theme-color-primary);
   }
   .theme-color-#{$theme}-hover {
-    background-color: var(--theme-color-primary-hover) !important;
+    background-color: var(--theme-color-primary-hover);
   }
   .theme-color-#{$theme}-light {
-    background-color: var(--theme-color-primary-light) !important;
+    background-color: var(--theme-color-primary-light);
   }
   .theme-color-#{$theme}-secondary {
-    color: var(--theme-color-secondary) !important;
+    color: var(--theme-color-secondary);
   }
   .theme-color-#{$theme}-secondary-bg {
-    background-color: var(--theme-color-secondary) !important;
+    background-color: var(--theme-color-secondary);
   }
   .theme-color-#{$theme}-secondary-hover {
-    background-color: var(--theme-color-secondary-hover) !important;
+    background-color: var(--theme-color-secondary-hover);
   }
   .theme-color-#{$theme}-accent {
-    color: var(--theme-color-accent) !important;
+    color: var(--theme-color-accent);
   }
   .theme-color-#{$theme}-accent-bg {
-    background-color: var(--theme-color-accent) !important;
+    background-color: var(--theme-color-accent);
   }
 }
 
@@ -122,21 +138,45 @@ $status-colors: (success, warning, error, info);
 
 @each $status in $status-colors {
   .theme-color-#{$status} {
-    color: var(--theme-color-#{$status}) !important;
+    color: var(--theme-color-#{$status});
   }
   .theme-color-#{$status}-bg {
-    background-color: var(--theme-color-#{$status}) !important;
+    background-color: var(--theme-color-#{$status});
   }
 }
 
 /* Cube CSS - Color Categories System */
 $category-colors: (
-  'cat': (hue: --cat-hue, sat: 65%, light: 50%),
-  'tag': (hue: --tag-hue, sat: 70%, light: 55%),
-  'author': (hue: --author-hue, sat: 75%, light: 60%),
-  'year': (hue: --year-hue, sat: 80%, light: 55%),
-  'super-cat': (hue: --super-cat-hue, sat: 65%, light: 50%),
-  'pop': (hue: --pop-hue, sat: 70%, light: 50%)
+  "cat": (
+    hue: --cat-hue,
+    sat: 65%,
+    light: 50%,
+  ),
+  "tag": (
+    hue: --tag-hue,
+    sat: 70%,
+    light: 55%,
+  ),
+  "author": (
+    hue: --author-hue,
+    sat: 75%,
+    light: 60%,
+  ),
+  "year": (
+    hue: --year-hue,
+    sat: 80%,
+    light: 55%,
+  ),
+  "super-cat": (
+    hue: --super-cat-hue,
+    sat: 65%,
+    light: 50%,
+  ),
+  "pop": (
+    hue: --pop-hue,
+    sat: 70%,
+    light: 50%,
+  ),
 );
 
 @each $name, $config in $category-colors {
@@ -145,33 +185,57 @@ $category-colors: (
   $light: map.get($config, light);
 
   .color-#{$name} {
-    color: hsl(var(#{$hue}), $sat, $light) !important;
+    color: hsl(var(#{$hue}), $sat, $light);
   }
   .color-#{$name}-bg {
-    background-color: hsl(var(#{$hue}), $sat, $light) !important;
+    background-color: hsl(var(#{$hue}), $sat, $light);
   }
   .color-#{$name}-light {
-    color: hsl(var(#{$hue}), $sat, $light + 10%) !important;
+    color: hsl(var(#{$hue}), $sat, $light + 10%);
   }
   .color-#{$name}-light-bg {
-    background-color: hsl(var(#{$hue}), $sat, $light + 10%) !important;
+    background-color: hsl(var(#{$hue}), $sat, $light + 10%);
   }
   .color-#{$name}-dark {
-    color: hsl(var(#{$hue}), $sat, $light - 10%) !important;
+    color: hsl(var(#{$hue}), $sat, $light - 10%);
   }
   .color-#{$name}-dark-bg {
-    background-color: hsl(var(#{$hue}), $sat, $light - 10%) !important;
+    background-color: hsl(var(#{$hue}), $sat, $light - 10%);
   }
 }
 
 /* Gradient Utilities */
 $gradient-categories: (
-  'cat': (hue: --cat-hue, sat: 65%, sat2: 55%),
-  'tag': (hue: --tag-hue, sat: 70%, sat2: 60%),
-  'author': (hue: --author-hue, sat: 75%, sat2: 65%),
-  'year': (hue: --year-hue, sat: 80%, sat2: 70%),
-  'super-cat': (hue: --super-cat-hue, sat: 65%, sat2: 55%),
-  'pop': (hue: --pop-hue, sat: 70%, sat2: 60%)
+  "cat": (
+    hue: --cat-hue,
+    sat: 65%,
+    sat2: 55%,
+  ),
+  "tag": (
+    hue: --tag-hue,
+    sat: 70%,
+    sat2: 60%,
+  ),
+  "author": (
+    hue: --author-hue,
+    sat: 75%,
+    sat2: 65%,
+  ),
+  "year": (
+    hue: --year-hue,
+    sat: 80%,
+    sat2: 70%,
+  ),
+  "super-cat": (
+    hue: --super-cat-hue,
+    sat: 65%,
+    sat2: 55%,
+  ),
+  "pop": (
+    hue: --pop-hue,
+    sat: 70%,
+    sat2: 60%,
+  ),
 );
 
 @each $name, $config in $gradient-categories {
@@ -180,25 +244,28 @@ $gradient-categories: (
   $sat2: map.get($config, sat2);
 
   .gradient-#{$name} {
-    background: linear-gradient(135deg,
+    background: linear-gradient(
+      135deg,
       hsla(var(#{$hue}), $sat, 60%, 0.12) 0%,
       hsla(var(#{$hue}), $sat2, 70%, 0.18) 100%
     );
-    border: 1px solid hsla(var(#{$hue}), $sat2 - 5%, 55%, 0.2) !important;
-    box-shadow: 0 1px 3px hsla(var(#{$hue}), $sat2 - 10%, 50%, 0.08) !important;
+    border: 1px solid hsla(var(#{$hue}), $sat2 - 5%, 55%, 0.2);
+    box-shadow: 0 1px 3px hsla(var(#{$hue}), $sat2 - 10%, 50%, 0.08);
   }
 
   .gradient-#{$name}-strong {
-    background: linear-gradient(135deg,
+    background: linear-gradient(
+      135deg,
       hsla(var(#{$hue}), $sat, 55%, 0.22) 0%,
       hsla(var(#{$hue}), $sat2, 65%, 0.28) 100%
     );
-    transform: translateY(-1px) !important;
+    transform: translateY(-1px);
   }
 }
 
 .gradient-cat-vibrant {
-  background: linear-gradient(135deg,
+  background: linear-gradient(
+    135deg,
     hsla(var(--cat-hue), 60%, 50%, 0.35) 0%,
     hsla(var(--cat-hue), 50%, 60%, 0.4) 100%
   );
@@ -207,8 +274,9 @@ $gradient-categories: (
 /* Dynamic Color Generation */
 @for $i from 1 through 2 {
   .color-hash-#{$i} {
-    --hue-var: var(--cat-hue#{$i}, var(--cat-hue)) !important;
-    background: linear-gradient(135deg,
+    --hue-var: var(--cat-hue#{$i}, var(--cat-hue));
+    background: linear-gradient(
+      135deg,
       hsla(var(--hue-var), 70%, 50%, 0.9),
       hsla(calc(var(--hue-var) + 20), 70%, 50%, 0.7)
     );

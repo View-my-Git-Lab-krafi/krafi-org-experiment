@@ -33,6 +33,7 @@
   /* Accent */
   --theme-color-accent: #22d3ee;
   /* Cyan */
+  --theme-color-accent-rgb: 34, 211, 238;
   --theme-color-on-accent: #0f172a;
 
   /* Semantic Colors - Brighter for dark backgrounds */
@@ -79,12 +80,4 @@
   /* Glow and Shadow */
   --glow-intensity: 0.4;
   --shadow-color: 0, 0, 0;
-
-  /* Color Category Variants */
-  --cat-hue: 200;
-  --tag-hue: 270;
-  --author-hue: 330;
-  --year-hue: 25;
-  --super-cat-hue: 110;
-  --pop-hue: 170;
 }

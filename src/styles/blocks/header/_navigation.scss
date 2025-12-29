@@ -26,7 +26,7 @@
 
   // Dropdown trigger
   &--has-dropdown {
-    > .site-nav__link {
+    >.site-nav__link {
       padding-right: var(--spacing-3);
     }
   }
@@ -47,7 +47,8 @@
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   white-space: nowrap;
   position: relative;
-  background-color: transparent;
+  background-color: transparent; // Default state
+  backdrop-filter: blur(0px); // Reset blur context for children
 
   // Hover state with float effect
   &:hover {

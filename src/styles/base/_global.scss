@@ -2,89 +2,104 @@
 
 // Font-face fallback adjustments to prevent CLS
 @font-face {
-    font-family: 'Inter';
-    font-display: swap;
-    size-adjust: 100%;
-    ascent-override: 90%;
-    descent-override: 20%;
-    line-gap-override: 0%;
+  font-family: "Inter";
+  font-display: swap;
+  size-adjust: 100%;
+  ascent-override: 90%;
+  descent-override: 20%;
+  line-gap-override: 0%;
 }
 
 @font-face {
-    font-family: 'Poppins';
-    font-display: swap;
-    size-adjust: 105%;
-    ascent-override: 92%;
-    descent-override: 22%;
-    line-gap-override: 0%;
+  font-family: "Poppins";
+  font-display: swap;
+  size-adjust: 105%;
+  ascent-override: 92%;
+  descent-override: 22%;
+  line-gap-override: 0%;
 }
 
 @font-face {
-    font-family: 'Sora';
-    font-display: swap;
-    size-adjust: 102%;
-    ascent-override: 90%;
-    descent-override: 20%;
-    line-gap-override: 0%;
+  font-family: "Sora";
+  font-display: swap;
+  size-adjust: 102%;
+  ascent-override: 90%;
+  descent-override: 20%;
+  line-gap-override: 0%;
 }
 
 html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-    overflow-x: clip;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+/* Dark mode support - automatic based on system preference */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --theme-bg-primary: #0f172a;
+    --theme-bg-surface: #1e293b;
+    --theme-bg-surface-secondary: #334155;
+    --theme-bg-surface-tertiary: #475569;
+    --theme-text-primary: #f8fafc;
+    --theme-text-secondary: #e2e8f0;
+    --theme-text-muted: #94a3b8;
+    --theme-border-primary: #475569;
+    --theme-color-primary: #60a5fa;
+  }
 }
 
 /* Default font family */
 html[data-font-family="default"],
 html[data-font-family="sans"] {
-    --font-primary: var(--font-sans);
+  --font-primary: var(--font-sans);
 }
 
 html[data-font-family="poppins"] {
-    --font-primary: var(--font-secondary);
+  --font-primary: var(--font-secondary);
 }
 
 html[data-font-family="sora"] {
-    --font-primary: var(--font-display);
+  --font-primary: var(--font-display);
 }
 
 html[data-font-family="mono"] {
-    --font-primary: var(--font-mono);
+  --font-primary: var(--font-mono);
 }
 
 html[data-font-family="technical"] {
-    --font-primary: var(--font-technical);
+  --font-primary: var(--font-technical);
 }
 
 html[data-font-family="tinos"] {
-    --font-primary: var(--font-tinos);
+  --font-primary: var(--font-tinos);
 }
 
 html[data-font-family="serif"],
 html[data-font-family="source-serif-pro"] {
-    --font-primary: var(--font-source-serif-pro);
+  --font-primary: var(--font-source-serif-pro);
 }
 
 html[data-font-family="lora"] {
-    --font-primary: var(--font-lora);
+  --font-primary: var(--font-lora);
 }
 
 body {
-    font-family: var(--font-primary, var(--font-sans));
-    font-size: var(--text-font-size-base);
-    line-height: var(--text-line-height-normal);
-    color: var(--theme-text-primary);
-    background-color: var(--theme-bg-primary);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    font-weight: var(--font-weight-body);
-    font-style: var(--font-style-primary);
-    overflow-x: clip;
+  font-family: var(--font-primary, var(--font-sans));
+  font-size: var(--text-font-size-base);
+  line-height: var(--text-line-height-normal);
+  color: var(--theme-text-primary);
+  background-color: var(--theme-bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: var(--font-weight-body);
+  font-style: var(--font-style-primary);
+  font-style: var(--font-style-primary);
 }
 
 ::selection {
-    background-color: var(--theme-color-primary);
-    color: var(--theme-text-inverse);
+  background-color: var(--theme-color-primary);
+  color: var(--theme-text-inverse);
 }
 
 h1,
@@ -93,13 +108,13 @@ h3,
 h4,
 h5,
 h6 {
-    font-weight: var(--font-weight-heading);
-    color: var(--theme-text-primary);
+  font-weight: var(--font-weight-heading);
+  color: var(--theme-text-primary);
 }
 
 :focus-visible {
-    outline: 2px solid var(--theme-color-primary);
-    outline-offset: 2px;
+  outline: 2px solid var(--theme-color-primary);
+  outline-offset: 2px;
 }
 
 /* Smooth transitions for theme switching */
@@ -110,8 +125,8 @@ body,
 .footer,
 .input,
 .alert {
-    transition:
-        background-color var(--transition-duration-normal),
-        color var(--transition-duration-normal),
-        border-color var(--transition-duration-normal);
+  transition:
+    background-color var(--transition-duration-normal),
+    color var(--transition-duration-normal),
+    border-color var(--transition-duration-normal);
 }

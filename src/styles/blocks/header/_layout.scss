@@ -5,7 +5,7 @@
 // ============================================================================
 
 .site-header {
-  position: fixed;
+  position: sticky !important;
   top: 0;
   left: 0;
   right: 0;
@@ -13,7 +13,7 @@
   width: 100%;
   border-bottom: 1px solid var(--header-border-color);
   transition: var(--header-transition);
-  
+
   // Force inheritance of global font settings from body
   font-family: inherit;
   font-style: inherit;
@@ -32,7 +32,7 @@
   }
 
   // State: Mobile menu open
-  &[data-mobile-open="true"] {
+  &[data-state="nav-open"] {
     z-index: calc(var(--z-index-modal) + 10);
   }
 

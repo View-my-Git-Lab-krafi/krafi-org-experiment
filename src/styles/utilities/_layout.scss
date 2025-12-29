@@ -5,7 +5,7 @@ $positions: (relative, absolute, fixed, sticky);
 
 @each $pos in $positions {
   .#{$pos} {
-    position: $pos !important;
+    position: $pos;
   }
 }
 
@@ -14,7 +14,7 @@ $sides: (top, right, bottom, left);
 
 @each $side in $sides {
   .#{$side}-0 {
-    #{$side}: 0 !important;
+    #{$side}: 0;
   }
 }
 
@@ -23,6 +23,6 @@ $z-indices: (dropdown, sticky, fixed, modal-backdrop, modal, popover, tooltip);
 
 @each $name in $z-indices {
   .z-#{$name} {
-    z-index: var(--z-index-#{$name}) !important;
+    z-index: var(--z-index-#{$name});
   }
 }

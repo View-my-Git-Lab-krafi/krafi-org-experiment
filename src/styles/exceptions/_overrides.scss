@@ -1,2 +1,1362 @@
-/* Overrides for specific components or utilities */
-/* Add any specific overrides here */
+/* ============================================================================
+   CUBE CSS Exceptions Layer
+   ============================================================================
+   Exceptions are styles that override the default behavior of elements.
+   These are utility-like patterns that don't fit into composition or utilities.
+   Following CUBE CSS methodology by Andy Bell.
+   ============================================================================ */
+
+/* ============================================================================
+   Screen Reader Utilities
+   ============================================================================ */
+
+/**
+ * Visually hidden but accessible to screen readers.
+ * Use for labels, instructions, or live regions.
+ */
+.sr-only,
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/**
+ * Visually hidden but makes focusable when focused.
+ * Use for skip links or expandable descriptions.
+ */
+.sr-only-focusable:focus,
+.visually-hidden-focusable:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: inherit;
+  margin: inherit;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* ============================================================================
+   Text Exceptions
+   ============================================================================ */
+
+/**
+ * Prevents text from wrapping, forcing single line.
+ */
+.text-nowrap {
+  white-space: nowrap;
+}
+
+/**
+ * Breaks long words to prevent overflow.
+ */
+.text-break {
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/**
+ * Improves text rendering balance.
+ * Good for headings and short text blocks.
+ */
+.text-balance {
+  text-wrap: balance;
+}
+
+/**
+ * Prevents widows (single words on last line).
+ */
+.text-widow {
+  text-wrap: avoid;
+}
+
+/**
+ * Truncates text with ellipsis at specified line count.
+ */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ============================================================================
+   Layout Exceptions
+   ============================================================================ */
+
+/**
+ * Full-width container that breaks out of max-width.
+ */
+.full-bleed {
+  width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+/**
+ * Container that centers content with maximum width.
+ */
+.centered-content {
+  max-width: var(--content-max-width, 65ch);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/**
+ * Sticky to top when scrolling.
+ */
+.sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-index-sticky);
+}
+
+/**
+ * Fixed to bottom of viewport.
+ */
+.fixed-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-index-fixed);
+}
+
+/* ============================================================================
+   Focus Exceptions
+   ============================================================================ */
+
+/**
+ * Remove default outline, add custom focus indicator.
+ */
+.focus-ring {
+  outline: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-focus-ring, #2563eb);
+    outline-offset: 2px;
+  }
+}
+
+/**
+ * Focus within parent for complex interactive components.
+ */
+.focus-within-ring:focus-within {
+  outline: 2px solid var(--theme-focus-ring, #2563eb);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   State Exceptions
+   ============================================================================ */
+
+/**
+ * Disabled state with reduced opacity and pointer-events.
+ */
+.disabled,
+[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/**
+ * Loading state with spinner indicator.
+ */
+.loading {
+  position: relative;
+  pointer-events: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 50%;
+    width: 1em;
+    height: 1em;
+    margin: -0.5em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/**
+ * Loading skeleton shimmer effect.
+ */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--theme-bg-surface-tertiary, #e2e8f0) 25%,
+    var(--theme-bg-surface-secondary, #f1f5f9) 50%,
+    var(--theme-bg-surface-tertiary, #e2e8f0) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  color: transparent;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ============================================================================
+   Interactive Exceptions
+   ============================================================================ */
+
+/**
+ * Interactive element with transform on active.
+ */
+.clickable:active {
+  transform: scale(0.98);
+}
+
+/**
+ * Drag and drop handle indicator.
+ */
+.drag-handle {
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+/**
+ * Disable text selection (use sparingly).
+ */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/**
+ * Allow text selection.
+ */
+.allow-select {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* ============================================================================
+   Print Exceptions
+   ============================================================================ */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-before {
+    page-break-before: always;
+  }
+
+  .print-break-after {
+    page-break-after: always;
+  }
+
+  .print-avoid {
+    page-break-inside: avoid;
+  }
+}
+
+/* ============================================================================
+   Content Visibility Exceptions
+   ============================================================================ */
+
+/**
+ * Improve rendering performance for off-screen content.
+ */
+.content-visible-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto;
+}
+
+.content-visible-visible {
+  content-visibility: visible;
+}
+
+.content-visible-hidden {
+  content-visibility: hidden;
+}
+
+/**
+ * Render hint for large lists.
+ */
+.render-hint-inline-size {
+  contain-intrinsic-size: 1px 500px;
+}
+
+/* ============================================================================
+   Aspect Ratio Exceptions
+   ============================================================================ */
+
+/**
+ * Common aspect ratios for media elements.
+ */
+.aspect-video {
+  aspect-ratio: 16 / 9;
+}
+
+.aspect-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.aspect-portrait {
+  aspect-ratio: 3 / 4;
+}
+
+.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+
+.aspect-golden {
+  aspect-ratio: 1.618 / 1;
+}
+
+/* ============================================================================
+   Overlay Exceptions
+   ============================================================================ */
+
+/**
+ * Full-screen overlay for modals, loading states.
+ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-index-modal-backdrop, 1040);
+}
+
+.overlay--transparent {
+  background: transparent;
+}
+
+/**
+ * Backdrop blur overlay.
+ */
+.overlay--blur {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+}
+
+/* ============================================================================
+   Scroll Behavior Exceptions
+   ============================================================================ */
+
+/**
+ * Smooth scroll container with overflow.
+ */
+.smooth-scroll {
+  scroll-behavior: smooth;
+  overflow-y: auto;
+}
+
+/**
+ * Hide scrollbar but keep functionality.
+ */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/**
+ * Custom scrollbar styling.
+ */
+.custom-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--theme-border-primary) transparent;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--theme-border-primary);
+    border-radius: 4px;
+
+    &:hover {
+      background: var(--theme-border-strong);
+    }
+  }
+}
+
+/* ============================================================================
+   Pointer Events Exceptions
+   ============================================================================ */
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+.pointer-events-auto {
+  pointer-events: auto;
+}
+
+.pointer-events-box-none {
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+/* ============================================================================
+   Overflow Exceptions
+   ============================================================================ */
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.overflow-visible {
+  overflow: visible;
+}
+
+.overflow-auto {
+  overflow: auto;
+}
+
+.overflow-x-hidden {
+  overflow-x: hidden;
+}
+
+.overflow-x-auto {
+  overflow-x: auto;
+}
+
+.overflow-y-hidden {
+  overflow-y: hidden;
+}
+
+.overflow-y-auto {
+  overflow-y: auto;
+}
+
+/* ============================================================================
+   Border Radius Exceptions
+   ============================================================================ */
+
+.rounded-none {
+  border-radius: 0;
+}
+
+.rounded-sm {
+  border-radius: var(--border-radius-sm, 0.25rem);
+}
+
+.rounded-base {
+  border-radius: var(--border-radius-base, 0.25rem);
+}
+
+.rounded-md {
+  border-radius: var(--border-radius-md, 0.375rem);
+}
+
+.rounded-lg {
+  border-radius: var(--border-radius-lg, 0.5rem);
+}
+
+.rounded-xl {
+  border-radius: var(--border-radius-xl, 0.75rem);
+}
+
+.rounded-2xl {
+  border-radius: var(--border-radius-2xl, 1rem);
+}
+
+.rounded-full {
+  border-radius: var(--border-radius-full, 9999px);
+}
+
+/* ============================================================================
+   Shadow Exceptions
+   ============================================================================ */
+
+.shadow-xs {
+  box-shadow: var(--shadow-xs);
+}
+
+.shadow-sm {
+  box-shadow: var(--shadow-sm);
+}
+
+.shadow-md {
+  box-shadow: var(--shadow-md);
+}
+
+.shadow-lg {
+  box-shadow: var(--shadow-lg);
+}
+
+.shadow-xl {
+  box-shadow: var(--shadow-xl);
+}
+
+.shadow-2xl {
+  box-shadow: var(--shadow-2xl);
+}
+
+.shadow-none {
+  box-shadow: none;
+}
+
+/* ============================================================================
+   Transition Exceptions
+   ============================================================================ */
+
+.transition-none {
+  transition: none;
+}
+
+.transition-fast {
+  transition: all var(--transition-duration-fast, 0.15s);
+}
+
+.transition-normal {
+  transition: all var(--transition-duration-normal, 0.2s);
+}
+
+.transition-slow {
+  transition: all var(--transition-duration-slow, 0.3s);
+}
+
+/* ============================================================================
+   Transform Exceptions
+   ============================================================================ */
+
+.transform-center {
+  transform: translate(-50%, -50%);
+}
+
+.transform-y-center {
+  transform: translateY(-50%);
+}
+
+.transform-x-center {
+  transform: translateX(-50%);
+}
+
+.transform-scale-95 {
+  transform: scale(0.95);
+}
+
+.transform-scale-105 {
+  transform: scale(1.05);
+}
+
+.transform-rotate-90 {
+  transform: rotate(90deg);
+}
+
+.transform-rotate-180 {
+  transform: rotate(180deg);
+}
+
+.transform-flip-x {
+  transform: scaleX(-1);
+}
+
+.transform-flip-y {
+  transform: scaleY(-1);
+}
+
+/* ============================================================================
+   Isolation Exceptions
+   ============================================================================ */
+
+.isolate {
+  isolation: isolate;
+}
+
+.isolation-auto {
+  isolation: auto;
+}
+
+/* ============================================================================
+   Opacity Exceptions
+   ============================================================================ */
+
+.opacity-0 {
+  opacity: 0;
+}
+
+.opacity-10 {
+  opacity: 0.1;
+}
+
+.opacity-20 {
+  opacity: 0.2;
+}
+
+.opacity-25 {
+  opacity: 0.25;
+}
+
+.opacity-50 {
+  opacity: 0.5;
+}
+
+.opacity-75 {
+  opacity: 0.75;
+}
+
+.opacity-90 {
+  opacity: 0.9;
+}
+
+.opacity-100 {
+  opacity: 1;
+}
+
+/* ============================================================================
+   Will Change Exceptions
+   ============================================================================ */
+
+.will-change-auto {
+  will-change: auto;
+}
+
+.will-change-scroll {
+  will-change: scroll-position;
+}
+
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+.will-change-contents {
+  will-change: contents;
+}
+
+/* ============================================================================
+   Skip Link Exception
+   ============================================================================ */
+
+/**
+ * Skip link for keyboard users to bypass navigation.
+ * Hidden by default, visible on focus.
+ */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  right: 0;
+  z-index: 99999;
+  padding: var(--spacing-3) var(--spacing-4);
+  background-color: var(--theme-color-primary);
+  color: var(--theme-color-on-primary, #ffffff);
+  font-weight: var(--font-weight-semibold, 600);
+  text-decoration: none;
+  text-align: center;
+  transition: top 0.3s ease;
+
+  &:focus {
+    top: 0;
+    outline: 2px solid var(--theme-focus-ring, var(--theme-color-primary));
+    outline-offset: 2px;
+  }
+}
+
+/**
+ * Skip link with left positioning.
+ */
+.skip-link--left {
+  left: var(--spacing-4);
+  right: auto;
+  text-align: left;
+}
+
+/**
+ * Skip link that targets main content.
+ */
+.skip-link--main {
+  &:focus {
+    top: 0;
+    /* Scroll to main content when focused */
+    scroll-margin-top: calc(var(--header-height, 72px) + var(--spacing-4));
+  }
+}
+
+/* ============================================================================
+   CSS Logical Properties Exceptions
+   ============================================================================ */
+/**
+ * CSS Logical Properties for internationalization support.
+ * Use these instead of physical properties for better RTL support.
+ */
+
+/* Margin - Logical */
+.margin-inline-auto {
+  margin-inline: auto;
+}
+
+.margin-inline-start {
+  margin-inline-start: var(--spacing-4);
+}
+
+.margin-inline-end {
+  margin-inline-end: var(--spacing-4);
+}
+
+.margin-block-start {
+  margin-block-start: var(--spacing-4);
+}
+
+.margin-block-end {
+  margin-block-end: var(--spacing-4);
+}
+
+.margin-block-auto {
+  margin-block: auto;
+}
+
+/* Padding - Logical */
+.padding-inline {
+  padding-inline: var(--spacing-4);
+}
+
+.padding-inline-sm {
+  padding-inline: var(--spacing-2);
+}
+
+.padding-inline-lg {
+  padding-inline: var(--spacing-6);
+}
+
+.padding-block {
+  padding-block: var(--spacing-4);
+}
+
+.padding-block-sm {
+  padding-block: var(--spacing-2);
+}
+
+.padding-block-lg {
+  padding-block: var(--spacing-6);
+}
+
+/* Border - Logical */
+.border-inline {
+  border-inline: 1px solid var(--theme-border-primary);
+}
+
+.border-inline-start {
+  border-inline-start: 2px solid var(--theme-color-primary);
+}
+
+.border-inline-end {
+  border-inline-end: 2px solid var(--theme-color-primary);
+}
+
+.border-block-start {
+  border-block-start: 2px solid var(--theme-color-primary);
+}
+
+.border-block-end {
+  border-block-end: 2px solid var(--theme-color-primary);
+}
+
+.border-radius-smooth {
+  border-start-start-radius: var(--border-radius-lg);
+  border-start-end-radius: var(--border-radius-lg);
+  border-end-end-radius: var(--border-radius-lg);
+  border-end-start-radius: var(--border-radius-lg);
+}
+
+/* Text Align - Logical */
+.text-align-start {
+  text-align: start;
+}
+
+.text-align-end {
+  text-align: end;
+}
+
+/* Float - Logical */
+.float-start {
+  float: inline-start;
+}
+
+.float-end {
+  float: inline-end;
+}
+
+/* Clear - Logical */
+.clear-start {
+  clear: inline-start;
+}
+
+.clear-end {
+  clear: inline-end;
+}
+
+/* ============================================================================
+   Container Query Exceptions
+   ============================================================================ */
+
+/**
+ * Container query wrapper.
+ * Use with @container classes for responsive component patterns.
+ */
+.cq-wrapper {
+  container-type: inline-size;
+  container-name: var(--cq-name, unset);
+}
+
+/**
+ * Container query utilities.
+ */
+@container {
+  .cq-pad {
+    padding: var(--spacing-4);
+  }
+
+  .cq-pad-sm {
+    padding: var(--spacing-2);
+  }
+
+  .cq-pad-lg {
+    padding: var(--spacing-6);
+  }
+
+  .cq-full {
+    width: 100%;
+  }
+
+  .cq-auto {
+    width: auto;
+  }
+
+  .cq-center {
+    margin-inline: auto;
+  }
+
+  .cq-text-center {
+    text-align: center;
+  }
+
+  .cq-text-start {
+    text-align: start;
+  }
+}
+
+/* Named containers */
+.cq-wrapper--sm {
+  container-name: sm;
+}
+
+.cq-wrapper--md {
+  container-name: md;
+}
+
+.cq-wrapper--lg {
+  container-name: lg;
+}
+
+.cq-wrapper--xl {
+  container-name: xl;
+}
+
+/* ============================================================================
+   :has() Selector Exceptions
+   ============================================================================ */
+
+/**
+ * Parent-based styling with :has() selector.
+ * Use when child state affects parent styling.
+ */
+
+/**
+ * Has a focused child.
+ */
+.has-focus-within:focus-within {
+  outline: 2px solid var(--theme-focus-ring, var(--theme-color-primary));
+  outline-offset: 2px;
+}
+
+/**
+ * Has a valid child input.
+ */
+.has-valid-input:has(input:valid) {
+  border-color: var(--theme-color-success);
+}
+
+/**
+ * Has an invalid child input.
+ */
+.has-invalid-input:has(input:invalid) {
+  border-color: var(--theme-color-error);
+}
+
+/**
+ * Has a checked child (e.g., checkbox or radio).
+ */
+.has-checked:has(input:checked) {
+  background-color: var(--theme-bg-surface-secondary);
+}
+
+/**
+ * Has a disabled child.
+ */
+.has-disabled:has(:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/**
+ * Has a child with placeholder.
+ */
+.has-placeholder:has(::placeholder) {
+  color: var(--theme-text-muted);
+}
+
+/**
+ * Parent with first child.
+ */
+.has-first-child:has(:first-child) {
+  padding-top: 0;
+}
+
+/**
+ * Parent with last child.
+ */
+.has-last-child:has(:last-child) {
+  padding-bottom: 0;
+}
+
+/**
+ * Has only one child.
+ */
+.has-only-child:has(:only-child) {
+  margin: 0;
+}
+
+/**
+ * Has a child in hover state.
+ */
+.has-hover:has(:hover) {
+  /* Note: :has(:hover) triggers when ANY child is hovered */
+}
+
+/* ============================================================================
+   Data Attribute Exceptions
+   ============================================================================ */
+
+/**
+ * State-based data attributes.
+ */
+
+/* Expanded state */
+[data-expanded="true"] {
+  display: block;
+}
+
+[data-expanded="false"] {
+  display: none;
+}
+
+[data-expanded="true"].is-hidden {
+  display: none;
+}
+
+/* Open state */
+[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+}
+
+[data-open="false"] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Active state */
+[data-active="true"] {
+  background-color: var(--theme-color-primary);
+  color: var(--theme-color-on-primary);
+}
+
+[data-active="false"] {
+  background-color: transparent;
+  color: var(--theme-text-secondary);
+}
+
+/* Selected state */
+[data-selected="true"] {
+  border-color: var(--theme-color-primary);
+  box-shadow: 0 0 0 2px rgba(var(--theme-color-primary-rgb), 0.2);
+}
+
+[data-selected="false"] {
+  border-color: var(--theme-border-primary);
+  box-shadow: none;
+}
+
+/* Disabled state via data attribute */
+[data-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Loading state */
+[data-loading="true"] {
+  position: relative;
+  pointer-events: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 50%;
+    width: 1em;
+    height: 1em;
+    margin: -0.5em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+  }
+}
+
+/* State indicators */
+[data-state="on"] {
+  display: inline-flex;
+}
+
+[data-state="off"] {
+  display: none;
+}
+
+/* ============================================================================
+   Aspect Ratio Shortcuts
+   ============================================================================ */
+
+.aspect-ratio-auto {
+  aspect-ratio: auto;
+}
+
+.aspect-ratio-1-1 {
+  aspect-ratio: 1 / 1;
+}
+
+.aspect-ratio-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.aspect-ratio-3-4 {
+  aspect-ratio: 3 / 4;
+}
+
+.aspect-ratio-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.aspect-ratio-9-16 {
+  aspect-ratio: 9 / 16;
+}
+
+.aspect-ratio-21-9 {
+  aspect-ratio: 21 / 9;
+}
+
+.aspect-ratio-9-21 {
+  aspect-ratio: 9 / 21;
+}
+
+/* ============================================================================
+   Object Fit Exceptions
+   ============================================================================ */
+
+.object-contain {
+  object-fit: contain;
+}
+
+.object-cover {
+  object-fit: cover;
+}
+
+.object-fill {
+  object-fit: fill;
+}
+
+.object-none {
+  object-fit: none;
+}
+
+.object-scale-down {
+  object-fit: scale-down;
+}
+
+/* ============================================================================
+   Position Exceptions
+   ============================================================================ */
+
+.position-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.position-center-y {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.position-center-x {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.position-cover {
+  position: absolute;
+  inset: 0;
+}
+
+.position-relative {
+  position: relative;
+}
+
+/* ============================================================================
+   Cursor Exceptions
+   ============================================================================ */
+
+.cursor-auto {
+  cursor: auto;
+}
+
+.cursor-default {
+  cursor: default;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.cursor-wait {
+  cursor: wait;
+}
+
+.cursor-text {
+  cursor: text;
+}
+
+.cursor-move {
+  cursor: move;
+}
+
+.cursor-help {
+  cursor: help;
+}
+
+.cursor-not-allowed {
+  cursor: not-allowed;
+}
+
+.cursor-grab {
+  cursor: grab;
+}
+
+.cursor-grabbing {
+  cursor: grabbing;
+}
+
+/* ============================================================================
+   Selection Exceptions
+   ============================================================================ */
+
+.select-none {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.select-text {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.select-all {
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+/* ============================================================================
+   Line Height Exceptions
+   ============================================================================ */
+
+.leading-none {
+  line-height: 1;
+}
+
+.leading-tight {
+  line-height: 1.25;
+}
+
+.leading-snug {
+  line-height: 1.375;
+}
+
+.leading-normal {
+  line-height: 1.5;
+}
+
+.leading-relaxed {
+  line-height: 1.625;
+}
+
+.leading-loose {
+  line-height: 2;
+}
+
+/* ============================================================================
+   White Space Exceptions
+   ============================================================================ */
+
+.whitespace-normal {
+  white-space: normal;
+}
+
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+
+.whitespace-pre {
+  white-space: pre;
+}
+
+.whitespace-pre-line {
+  white-space: pre-line;
+}
+
+.whitespace-pre-wrap {
+  white-space: pre-wrap;
+}
+
+/* ============================================================================
+   Word Break Exceptions
+   ============================================================================ */
+
+.break-normal {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.break-words {
+  overflow-wrap: break-word;
+}
+
+.break-all {
+  word-break: break-all;
+}
+
+.break-keep {
+  word-break: keep-all;
+}
+
+/* ============================================================================
+   Text Overflow Exceptions
+   ============================================================================ */
+
+.overflow-ellipsis {
+  text-overflow: ellipsis;
+}
+
+.overflow-clip {
+  text-overflow: clip;
+}
+
+/* ============================================================================
+   List Style Exceptions
+   ============================================================================ */
+
+.list-none {
+  list-style: none;
+}
+
+.list-disc {
+  list-style: disc;
+}
+
+.list-decimal {
+  list-style: decimal;
+}
+
+.list-square {
+  list-style: square;
+}
+
+.list-circle {
+  list-style: circle;
+}
+
+.list-inside {
+  list-style-position: inside;
+}
+
+.list-outside {
+  list-style-position: outside;
+}

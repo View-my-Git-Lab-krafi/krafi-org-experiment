@@ -1,0 +1,148 @@
+@use "../abstracts/mixins" as *;
+
+// ============================================================================
+// Brand Logo - Theme-aware animated SVG
+// ============================================================================
+
+/**
+ * BrandLogo Component
+ * Animated SVG logo with theme-aware colors
+ * @uses --theme-color-primary, --theme-color-accent
+ */
+
+.brand-logo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  shape-rendering: geometricPrecision;
+  flex-shrink: 0;
+}
+
+// ============================================================================
+// Color Integration with Theme System
+// ============================================================================
+
+.brand-logo__path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke: var(--theme-color-primary);
+  animation:
+    morph-stroke var(--anim-duration, 8s) ease-in-out infinite,
+    breathe-thickness var(--anim-duration, 8s) ease-in-out infinite;
+  transition: stroke 0.3s ease;
+}
+
+.brand-logo__border {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke: var(--theme-color-accent);
+  animation:
+    morph-border var(--anim-duration, 8s) ease-in-out infinite,
+    breathe-thickness var(--anim-duration, 8s) ease-in-out infinite;
+  transition: stroke 0.3s ease;
+}
+
+// ============================================================================
+// Animation Keyframes
+// ============================================================================
+
+@keyframes morph-stroke {
+  0%, 100% {
+    stroke: var(--theme-color-primary);
+  }
+  50% {
+    stroke: var(--theme-color-accent);
+  }
+}
+
+@keyframes morph-border {
+  0%, 100% {
+    stroke: var(--theme-color-accent);
+  }
+  50% {
+    stroke: var(--theme-color-primary);
+  }
+}
+
+@keyframes breathe-thickness {
+  0%, 100% {
+    stroke-width: var(--border-min, 120);
+  }
+  50% {
+    stroke-width: var(--border-max, 450);
+  }
+}
+
+// ============================================================================
+// Responsive Behavior
+// ============================================================================
+
+.brand-logo {
+  max-width: 100%;
+  height: auto;
+}
+
+// ============================================================================
+// Accessibility: Reduced Motion
+// ============================================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo__path,
+  .brand-logo__border {
+    animation: none;
+    transition: none;
+  }
+
+  .brand-logo__path {
+    stroke: var(--theme-color-primary);
+  }
+
+  .brand-logo__border {
+    stroke: var(--theme-color-accent);
+    stroke-width: var(--border-min, 120);
+  }
+}
+
+// ============================================================================
+// High Contrast Mode
+// ============================================================================
+
+@media (prefers-contrast: high) {
+  .brand-logo__path {
+    stroke-width: 200;
+    stroke: currentColor;
+  }
+
+  .brand-logo__border {
+    stroke-width: 200;
+    stroke: currentColor;
+  }
+
+  .brand-logo__path,
+  .brand-logo__border {
+    animation: none;
+  }
+}
+
+// ============================================================================
+// Dark Mode Adjustments
+// ============================================================================
+
+@media (prefers-color-scheme: dark) {
+  .brand-logo__path,
+  .brand-logo__border {
+    filter: brightness(1.1);
+  }
+}
+
+// ============================================================================
+// Animation Variables (CSS Custom Properties)
+// ============================================================================
+
+:root {
+  --anim-duration: 8s;
+  --border-min: 120;
+  --border-max: 450;
+}

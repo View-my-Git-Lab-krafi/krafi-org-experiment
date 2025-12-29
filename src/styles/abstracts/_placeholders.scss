@@ -42,16 +42,16 @@
   text-decoration: none;
   position: relative;
   overflow: hidden;
-  
+
   &:disabled {
     opacity: 0.6;
     cursor: not-allowed;
   }
-  
+
   &:not(:disabled):hover {
     transform: translateY(-1px);
   }
-  
+
   &:not(:disabled):active {
     transform: translateY(0);
   }
@@ -66,7 +66,7 @@
   transition: var(--transition-duration-normal);
   position: relative;
   overflow: hidden;
-  
+
   &:hover {
     box-shadow: var(--shadow-md);
   }
@@ -83,11 +83,11 @@
   font-family: var(--font-sans);
   font-size: var(--text-font-size-base);
   transition: var(--transition-duration-normal);
-  
+
   &::placeholder {
     color: var(--theme-text-muted);
   }
-  
+
   &:invalid {
     border-color: var(--theme-color-error);
   }
@@ -98,12 +98,12 @@
   text-decoration: none;
   font-weight: 500;
   transition: var(--transition-duration-normal);
-  
+
   &:hover {
     color: var(--theme-color-primary-hover);
     text-decoration: underline;
   }
-  
+
   &:focus-visible {
     @extend %focus-visible;
   }
@@ -118,11 +118,11 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--spacing-4);
-  
+
   @media (min-width: 768px) {
     padding: 0 var(--spacing-6);
   }
-  
+
   @media (min-width: 1024px) {
     padding: 0 var(--spacing-8);
   }
@@ -131,22 +131,54 @@
 %scrollbar {
   scrollbar-width: thin;
   scrollbar-color: var(--theme-border-muted) transparent;
-  
+
   &::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
-  
+
   &::-webkit-scrollbar-track {
     background: transparent;
   }
-  
+
   &::-webkit-scrollbar-thumb {
     background-color: var(--theme-border-muted);
     border-radius: var(--border-radius-full);
-    
+
     &:hover {
       background-color: var(--theme-border-strong);
     }
+  }
+}
+
+/* Hover lift effect - common pattern for interactive elements */
+%hover-lift {
+  transition:
+    transform var(--transition-duration-normal),
+    box-shadow var(--transition-duration-normal);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* Hover focus ring effect */
+%hover-focus-ring {
+  transition:
+    box-shadow var(--transition-duration-fast),
+    outline var(--transition-duration-fast);
+
+  &:hover {
+    box-shadow: 0 0 0 3px rgba(var(--theme-color-primary-rgb), 0.2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-color-primary);
+    outline-offset: 2px;
   }
 }

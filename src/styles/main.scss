@@ -22,10 +22,11 @@
 @use "composition/containers";
 @use "composition/grids";
 @use "composition/layout";
+@use "composition/center";
 @use "composition/spacing" as composition-spacing;
 
 /* 5. Blocks */
-@use "blocks/demo";
+@use "blocks/action";
 @use "blocks/accessibility-menu";
 @use "blocks/code-block";
 @use "blocks/navigation";
@@ -40,7 +41,6 @@
 @use "blocks/progress-bar";
 @use "blocks/tag";
 @use "blocks/theme-switcher";
-@use "blocks/sample-content";
 @use "blocks/posts";
 @use "blocks/hero";
 @use "blocks/surface";

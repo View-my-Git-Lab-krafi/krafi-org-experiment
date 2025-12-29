@@ -1,32 +1,404 @@
-// Cube CSS - Breakpoints (SCSS variables for media queries)
+@use "sass:meta";
+@use "sass:map";
+
+// ============================================================================
+// CUBE CSS Mixins - Type-Safe Utilities
+// ============================================================================
+// Following Andy Bell's CUBE CSS methodology with enhanced type checking.
+// Use @use "sass:meta" for runtime type validation.
+// ============================================================================
+
+// ============================================================================
+// Breakpoints
+// ============================================================================
+
 $breakpoint-sm: 640px;
 $breakpoint-md: 768px;
 $breakpoint-lg: 1024px;
 $breakpoint-xl: 1280px;
 $breakpoint-2xl: 1536px;
 
-// Mixins for common patterns
+$breakpoints: (
+  "sm": $breakpoint-sm,
+  "md": $breakpoint-md,
+  "lg": $breakpoint-lg,
+  "xl": $breakpoint-xl,
+  "2xl": $breakpoint-2xl,
+);
+
+// ============================================================================
+// Responsive Mixin with Type Validation
+// ============================================================================
+
+/// Responsive breakpoint mixin with type safety
+/// @param {String} $breakpoint - Breakpoint name ('sm', 'md', 'lg', 'xl', '2xl')
+/// @throws Error if breakpoint is not valid
 @mixin respond-to($breakpoint) {
-  @if $breakpoint == "sm" {
-    @media (min-width: $breakpoint-sm) { @content; }
+  // Type validation
+  @if meta.type-of($breakpoint) != "string" {
+    @error "respond-to() expects a string, got #{meta.type-of($breakpoint)}";
   }
-  @else if $breakpoint == "md" {
-    @media (min-width: $breakpoint-md) { @content; }
+
+  // Value validation
+  @if not map.has-key($breakpoints, $breakpoint) {
+    @error "respond-to() received invalid breakpoint '#{$breakpoint}'. Valid values: #{map.keys($breakpoints)}";
   }
-  @else if $breakpoint == "lg" {
-    @media (min-width: $breakpoint-lg) { @content; }
-  }
-  @else if $breakpoint == "xl" {
-    @media (min-width: $breakpoint-xl) { @content; }
-  }
-  @else if $breakpoint == "2xl" {
-    @media (min-width: $breakpoint-2xl) { @content; }
+
+  $min-width: map.get($breakpoints, $breakpoint);
+  @media (min-width: $min-width) {
+    @content;
   }
 }
 
+/// Maximum width breakpoint (mobile-first alternative)
+/// @param {String} $breakpoint - Breakpoint name
+@mixin respond-below($breakpoint) {
+  @if meta.type-of($breakpoint) != "string" {
+    @error "respond-below() expects a string, got #{meta.type-of($breakpoint)}";
+  }
+
+  @if not map.has-key($breakpoints, $breakpoint) {
+    @error "respond-below() received invalid breakpoint '#{$breakpoint}'";
+  }
+
+  $max-width: map.get($breakpoints, $breakpoint) - 1px;
+  @media (max-width: $max-width) {
+    @content;
+  }
+}
+
+/// Between two breakpoints
+/// @param {String} $from - Lower breakpoint
+/// @param {String} $to - Upper breakpoint
+@mixin respond-between($from, $to) {
+  @if meta.type-of($from) != "string" or meta.type-of($to) != "string" {
+    @error "respond-between() expects strings, got #{meta.type-of($from)} and #{meta.type-of($to)}";
+  }
+
+  $from-width: map.get($breakpoints, $from);
+  $to-width: map.get($breakpoints, $to) - 1px;
+
+  @media (min-width: $from-width) and (max-width: $to-width) {
+    @content;
+  }
+}
+
+// ============================================================================
+// Container Query Mixin
+// ============================================================================
+
+/// Container query wrapper
+/// @param {String} $name [null] - Optional container name
+@mixin container($name: null) {
+  container-type: inline-size;
+
+  @if $name != null {
+    container-name: $name;
+  }
+
+  @content;
+}
+
+// ============================================================================
+// Color Mixins
+// ============================================================================
+
+/// Generate gradient background
+/// @param {Number} $hue - Base hue value
+/// @param {Number} $saturation - Saturation percentage
+/// @param {Number} $lightness - Lightness percentage
+/// @param {Number} $alpha - Alpha value (0-1)
 @mixin gradient-bg($hue, $saturation, $lightness, $alpha) {
-  background: linear-gradient(135deg, 
+  background: linear-gradient(
+    135deg,
     hsla($hue, $saturation, $lightness, $alpha) 0%,
-    hsla(calc($hue + 20), $saturation, calc($lightness + 10%), calc($alpha + 0.1)) 100%
+    hsla(
+        calc($hue + 20),
+        $saturation,
+        calc($lightness + 10%),
+        calc($alpha + 0.1)
+      )
+      100%
   );
+}
+
+/// Generate theme-aware gradient
+/// @param {String} $theme-color - Theme color variable name
+@mixin theme-gradient($theme-color) {
+  background: linear-gradient(
+    135deg,
+    var(#{$theme-color}) 0%,
+    rgba(var(#{$theme-color}-rgb, 37, 99, 235), 0.85) 100%
+  );
+}
+
+// ============================================================================
+// Focus Mixins
+// ============================================================================
+
+/// Accessible focus outline
+/// @param {Color} $color [var(--theme-focus-ring)]
+/// @param {Number} $offset [2px]
+/// @param {Number} $width [2px]
+@mixin focus-outline(
+  $color: var(--theme-focus-ring),
+  $offset: 2px,
+  $width: 2px
+) {
+  outline: $width solid $color;
+  outline-offset: $offset;
+}
+
+/// Focus visible only (accessibility best practice)
+/// @param {Color} $color
+/// @param {Number} $offset
+@mixin focus-visible($color: var(--theme-focus-ring), $offset: 2px) {
+  &:focus-visible {
+    outline: 2px solid $color;
+    outline-offset: $offset;
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+// ============================================================================
+// Typography Mixins
+// ============================================================================
+
+/// Fluid typography clamp
+/// @param {Number} $min-size - Minimum font size (rem)
+/// @param {Number} $max-size - Maximum font size (rem)
+/// @param {Number} $min-width [320px] - Minimum viewport width
+/// @param {Number} $max-width [1200px] - Maximum viewport width
+@mixin fluid-type($min-size, $max-size, $min-width: 320px, $max-width: 1200px) {
+  $slope: calc(($max-size - $min-size) / ($max-width - $min-width));
+  $y-intercept: calc($min-size - $slope * $min-width);
+
+  font-size: clamp(
+    #{$min-size},
+    #{$y-intercept + $slope * 100vw},
+    #{$max-size}
+  );
+}
+
+// ============================================================================
+// Layout Mixins
+// ============================================================================
+
+/// Center content both vertically and horizontally
+@mixin center {
+  display: grid;
+  place-items: center;
+  place-content: center;
+}
+
+/// Center content vertically
+@mixin center-y {
+  display: flex;
+  align-items: center;
+}
+
+/// Center content horizontally
+@mixin center-x {
+  display: flex;
+  justify-content: center;
+}
+
+/// Aspect ratio box
+/// @param {Number} $width
+/// @param {Number} $height
+@mixin aspect-ratio($width, $height) {
+  aspect-ratio: #{$width} / #{$height};
+}
+
+// ============================================================================
+// Animation Mixins
+// ============================================================================
+
+/// Transition with type validation
+/// @param {String|List} $properties - CSS properties to transition
+/// @param {String} $duration [var(--transition-duration-normal)]
+/// @param {String} $timing [ease-out]
+/// @param {String} $delay [null]
+@mixin transition(
+  $properties,
+  $duration: var(--transition-duration-normal),
+  $timing: ease-out,
+  $delay: null
+) {
+  $transitions: ();
+
+  @each $property in $properties {
+    @if meta.type-of($property) != "string" {
+      @error "transition() properties must be strings, got #{meta.type-of($property)}";
+    }
+    $transitions: append(
+      $transitions,
+      #{$property} #{$duration} #{$timing} #{$delay}
+    );
+  }
+
+  transition: $transitions;
+}
+
+/// Animation with type safety
+/// @param {String} $name - Animation name
+/// @param {String} $duration
+/// @param {String} $timing [ease-in-out]
+/// @param {Number} $delay [0]
+/// @param {Number} $count [1]
+/// @param {String} $direction [normal]
+@mixin animate(
+  $name,
+  $duration,
+  $timing: ease-in-out,
+  $delay: 0,
+  $count: 1,
+  $direction: normal
+) {
+  animation: $name $duration $timing $delay $count $direction;
+}
+
+// ============================================================================
+// Theme Mixins
+// ============================================================================
+
+/// Theme-aware color with fallback
+/// @param {String} $property - CSS property
+/// @param {String} $theme-var - Theme variable name
+/// @param {Color} $fallback [null] - Fallback color
+@mixin theme-color($property, $theme-var, $fallback: null) {
+  #{$property}: var(#{$theme-var}, $fallback);
+}
+
+/// Responsive theme adjustments
+@mixin dark-mode {
+  @media (prefers-color-scheme: dark) {
+    @content;
+  }
+}
+
+/// High contrast mode
+@mixin high-contrast {
+  @media (prefers-contrast: more) {
+    @content;
+  }
+}
+
+/// Reduced motion preference
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// ============================================================================
+// State Mixins
+// ============================================================================
+
+/// Hover state with fallback
+/// @param {Boolean} $touch [true] - Include :active for touch devices
+@mixin hover($touch: true) {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+
+  @if $touch {
+    &:active {
+      @content;
+    }
+  }
+}
+
+/// Disabled state
+@mixin disabled {
+  &:disabled,
+  &[disabled] {
+    @content;
+  }
+}
+
+/// Loading state
+@mixin loading {
+  &.is-loading,
+  &[data-loading="true"] {
+    @content;
+  }
+}
+
+// ============================================================================
+// Utility Mixins
+// ============================================================================
+
+/// Screen reader only content
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/// Clearfix for floated elements
+@mixin clearfix {
+  &::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+}
+
+/// Visually hidden but focusable
+@mixin sr-only-focusable {
+  @include sr-only;
+
+  &:focus,
+  &:focus-visible {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: inherit;
+    margin: inherit;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+}
+
+// ============================================================================
+// Spacing Mixins
+// ============================================================================
+
+/// Generate spacing utilities
+/// @param {String} $property - CSS property (margin, padding)
+/// @param {Map} $sizes - Map of size names to values
+@mixin spacing($property, $sizes) {
+  @each $name, $value in $sizes {
+    &-#{$name} {
+      #{$property}: var(--spacing-#{$value}, #{$value * 0.25rem});
+    }
+  }
+}
+
+/// Responsive spacing
+/// @param {String} $property
+/// @param {Map} $sizes
+@mixin spacing-responsive($property, $sizes) {
+  @each $name, $value in $sizes {
+    &-#{$name} {
+      #{$property}: var(--spacing-#{$value});
+
+      @include respond-to("md") {
+        #{$property}: var(--spacing-#{$value + 1});
+      }
+    }
+  }
 }

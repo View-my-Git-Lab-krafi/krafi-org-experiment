@@ -31,6 +31,7 @@
 
   /* Accent */
   --theme-color-accent: #0891b2;
+  --theme-color-accent-rgb: 8, 145, 178;
   --theme-color-on-accent: #1a1a1a;
 
   /* Semantic Colors */
@@ -76,12 +77,4 @@
 
   /* Component defaults - prevent FOUC */
   --header-height: 72px;
-
-  /* Color Category Variants */
-  --cat-hue: 210;
-  --tag-hue: 280;
-  --author-hue: 340;
-  --year-hue: 30;
-  --super-cat-hue: 120;
-  --pop-hue: 180;
 }

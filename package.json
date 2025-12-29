@@ -13,7 +13,8 @@
     "check": "astro check",
     "analyze": "node scripts/build-analyzer.js",
     "test:meta": "npx tsx scripts/test-meta.ts",
-    "lint": "eslint src --ext .ts,.astro,.mjs,.js",
+    "lint": "eslint src --ext .ts,.astro,.mjs,.js && stylelint \"src/styles/**/*.scss\"",
+    "lint:css": "stylelint \"src/styles/**/*.scss\"",
     "format": "prettier --write src",
     "type-check": "tsc --noEmit"
   },

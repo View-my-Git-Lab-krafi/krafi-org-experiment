@@ -67,6 +67,7 @@ export default defineConfig({
           /loading/,
           /disabled/,
           /pressed/,
+          /scroll-indicator$/,
         ],
         deep: [
           /accessibility/,
