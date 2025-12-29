@@ -200,7 +200,7 @@
 
   // When banner is active AND preferences are shown
   .is-active[data-preferences="true"] &,
-  .cookie-banner.is-active[data-expanded="true"] & {
+  .cookie-banner.is-active[data-preferences="true"] & {
     visibility: visible;
     opacity: 1;
     max-height: 50vh; // Limit expanded height

@@ -15,7 +15,6 @@ export function initCookieConsent(): void {
     const settingsBtn = document.getElementById("cookieSettings");
 
     // Preferences Panel Elements
-    const prefsPanel = document.getElementById("cookiePreferences");
     const closePrefsBtn = document.getElementById("closeCookiePrefs");
     const savePrefsBtn = document.getElementById("saveCookiePrefs");
     const functionalCheckbox = document.getElementById(
@@ -24,8 +23,8 @@ export function initCookieConsent(): void {
 
     // Helper to hide banner with animation
     const hideBanner = () => {
-      // Collapse first (slide down)
-      banner.removeAttribute("data-expanded");
+      // Collapse preferences first
+      banner.setAttribute("data-preferences", "false");
 
       // Wait for animation then hide completely
       setTimeout(() => {
@@ -36,12 +35,6 @@ export function initCookieConsent(): void {
     // Helper to show banner
     const showBanner = () => {
       banner.classList.add("is-active");
-
-      // Force reflow
-      void banner.offsetHeight;
-
-      // Trigger animation
-      banner.setAttribute("data-visible", "true");
     };
 
     // Check if consent already given
@@ -50,8 +43,7 @@ export function initCookieConsent(): void {
     if (consent) {
       // Ensure it's hidden explicitly
       banner.classList.remove("is-active");
-      banner.removeAttribute("data-visible");
-      banner.removeAttribute("data-expanded");
+      banner.setAttribute("data-preferences", "false");
     } else {
       // Delay showing so it's not LCP element
       setTimeout(() => {
@@ -82,21 +74,19 @@ export function initCookieConsent(): void {
       // Ensure banner is visible first (in case consent was already given)
       banner.classList.add("is-active");
       void banner.offsetHeight;
-      banner.setAttribute("data-visible", "true");
 
       // Expand banner upwards to show preferences
-      banner.setAttribute("data-expanded", "true");
+      banner.setAttribute("data-preferences", "true");
     });
 
     // Action: Close Preferences (collapses banner)
     closePrefsBtn?.addEventListener("click", () => {
       // Collapse the banner
-      banner.removeAttribute("data-expanded");
+      banner.setAttribute("data-preferences", "false");
 
       // Hide banner after animation completes
       setTimeout(() => {
         banner.classList.remove("is-active");
-        banner.removeAttribute("data-visible");
       }, 300);
     });
 
@@ -116,7 +106,7 @@ export function initCookieConsent(): void {
       }
 
       // Close panel and hide banner
-      banner.removeAttribute("data-expanded");
+      banner.setAttribute("data-preferences", "false");
       hideBanner();
     });
   } catch (e) {
