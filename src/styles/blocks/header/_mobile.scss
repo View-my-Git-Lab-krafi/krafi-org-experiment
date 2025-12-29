@@ -11,16 +11,16 @@
   visibility: hidden;
   transition: all 0.3s ease;
   z-index: calc(var(--z-index-modal) - 1);
-  
+
   // Touch support
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 
-  [data-mobile-open="true"] & {
+  &[data-state="active"] {
     opacity: 1;
     visibility: visible;
   }
-  
+
   // Hide on desktop
   @media (min-width: 1025px) {
     display: none !important;
@@ -41,21 +41,25 @@
   background-color: var(--theme-bg-surface);
   box-shadow: var(--shadow-2xl);
   transform: translateX(100%);
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.4s;
+  transition:
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s 0.4s;
   z-index: var(--z-index-modal);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
-  
+
   // Hide completely when closed (prevents scroll leak)
   visibility: hidden;
 
-  [data-mobile-open="true"] & {
+  &[data-state="open"] {
     transform: translateX(0);
     visibility: visible;
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0s;
+    transition:
+      transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0s 0s;
   }
-  
+
   // Hide on desktop
   @media (min-width: 1025px) {
     display: none !important;
@@ -119,7 +123,9 @@
 
   &:focus {
     background-color: var(--theme-bg-surface);
-    box-shadow: 0 0 0 4px hsla(var(--theme-color-primary-rgb), 0.1), 0 8px 25px rgba(var(--theme-color-primary-rgb), 0.2);
+    box-shadow:
+      0 0 0 4px hsla(var(--theme-color-primary-rgb), 0.1),
+      0 8px 25px rgba(var(--theme-color-primary-rgb), 0.2);
     outline: none;
     transform: translateY(-1px);
   }
@@ -160,7 +166,7 @@
   text-decoration: none;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   background-color: transparent;
-  
+
   // Touch support
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
