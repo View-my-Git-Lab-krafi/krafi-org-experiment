@@ -106,3 +106,14 @@
   overflow-x: auto;
   margin: var(--spacing-4, 1rem) 0;
 }
+
+// ============================================================================
+// Sample Card - Card wrapper for demo components
+// ============================================================================
+
+.sample-card {
+  background-color: var(--theme-bg-surface);
+  border: 1px solid var(--theme-border-primary);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-6);
+}
