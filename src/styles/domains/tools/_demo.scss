@@ -195,3 +195,93 @@
   color: var(--theme-text-muted);
   font-size: var(--text-font-size-sm, 0.875rem);
 }
+
+// ============================================================================
+// Color Swatch Theme Variants - Proper contrast using theme variables
+// ============================================================================
+
+.demo-color-swatch {
+  // Theme color variants with proper on-color contrast
+  &--primary {
+    background-color: var(--theme-color-primary);
+    color: var(--theme-color-on-primary);
+  }
+
+  &--secondary {
+    background-color: var(--theme-color-secondary);
+    color: var(--theme-color-on-secondary);
+  }
+
+  &--accent {
+    background-color: var(--theme-color-accent);
+    color: var(--theme-color-on-accent);
+  }
+
+  &--success {
+    background-color: var(--theme-color-success);
+    color: var(--theme-color-on-success);
+  }
+
+  &--warning {
+    background-color: var(--theme-color-warning);
+    color: var(--theme-color-on-warning);
+  }
+
+  &--error {
+    background-color: var(--theme-color-error);
+    color: var(--theme-color-on-error);
+  }
+
+  &--info {
+    background-color: var(--theme-color-info);
+    color: var(--theme-color-on-info);
+  }
+
+  // Category color variants using HSL hue variables
+  &--cat {
+    background-color: hsl(var(--cat-hue), 70%, 90%);
+    color: hsl(var(--cat-hue), 70%, 25%);
+  }
+
+  &--tag {
+    background-color: hsl(var(--tag-hue), 70%, 90%);
+    color: hsl(var(--tag-hue), 70%, 25%);
+  }
+
+  &--author {
+    background-color: hsl(var(--author-hue), 70%, 90%);
+    color: hsl(var(--author-hue), 70%, 25%);
+  }
+
+  &--year {
+    background-color: hsl(var(--year-hue), 70%, 90%);
+    color: hsl(var(--year-hue), 70%, 25%);
+  }
+
+  &--super-cat {
+    background-color: hsl(var(--super-cat-hue), 70%, 90%);
+    color: hsl(var(--super-cat-hue), 70%, 25%);
+  }
+
+  &--pop {
+    background-color: hsl(var(--pop-hue), 70%, 90%);
+    color: hsl(var(--pop-hue), 70%, 25%);
+  }
+}
+
+// ============================================================================
+// Demo Color Grid - Enhanced responsiveness
+// ============================================================================
+
+.demo-color-grid {
+  // Ensure swatches have proper min-width for readability
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+
+  @include respond-to("sm") {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  @include respond-to("lg") {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}

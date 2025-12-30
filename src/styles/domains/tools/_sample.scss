@@ -117,3 +117,130 @@
   border-radius: var(--border-radius-lg);
   padding: var(--spacing-6);
 }
+
+// ============================================================================
+// Sample Section - Vertical rhythm and spacing
+// ============================================================================
+
+.sample-section {
+  margin-bottom: var(--spacing-12);
+
+  @include respond-to("lg") {
+    margin-bottom: var(--spacing-16);
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  // Section header for better hierarchy
+  & > header {
+    margin-bottom: var(--spacing-6);
+
+    @include respond-to("lg") {
+      margin-bottom: var(--spacing-8);
+    }
+  }
+}
+
+// ============================================================================
+// Typography Scale List - Better than flex column
+// ============================================================================
+
+.demo-typography-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  margin: 0;
+
+  dt {
+    font-weight: 600;
+    color: var(--theme-text-primary);
+  }
+
+  dd {
+    margin: 0;
+    color: var(--theme-text-secondary);
+    font-size: var(--text-font-size-sm);
+    font-family: var(--font-mono);
+  }
+}
+
+// ============================================================================
+// Table of Contents - Navigation for long page
+// ============================================================================
+
+.sample-toc {
+  background-color: var(--theme-bg-surface);
+  border: 1px solid var(--theme-border-primary);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-4);
+  margin-bottom: var(--spacing-8);
+  position: sticky;
+  top: calc(var(--header-height, 72px) + var(--spacing-4));
+  z-index: 50;
+  max-height: calc(100vh - var(--header-height, 72px) - var(--spacing-16));
+  overflow-y: auto;
+
+  @include respond-to("lg") {
+    padding: var(--spacing-6);
+  }
+}
+
+.sample-toc__title {
+  font-size: var(--text-font-size-sm);
+  font-weight: 600;
+  color: var(--theme-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 var(--spacing-3);
+  padding-bottom: var(--spacing-2);
+  border-bottom: 1px solid var(--theme-border-primary);
+}
+
+.sample-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.sample-toc__item {
+  margin: 0;
+}
+
+.sample-toc__link {
+  display: block;
+  padding: var(--spacing-2) var(--spacing-3);
+  color: var(--theme-text-secondary);
+  text-decoration: none;
+  border-radius: var(--border-radius-md);
+  font-size: var(--text-font-size-sm);
+  transition: all var(--transition-duration-fast);
+
+  &:hover {
+    color: var(--theme-text-primary);
+    background-color: var(--theme-bg-surface-secondary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-color-primary);
+    outline-offset: 2px;
+  }
+
+  // Indent for subsection
+  .sample-toc__sublist & {
+    padding-left: var(--spacing-6);
+    font-size: var(--text-font-size-xs);
+    color: var(--theme-text-muted);
+  }
+}
+
+// Nested TOC sublist
+.sample-toc__sublist {
+  list-style: none;
+  padding: 0;
+  margin: var(--spacing-1) 0;
+}
