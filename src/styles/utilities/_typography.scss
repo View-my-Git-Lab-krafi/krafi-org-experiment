@@ -1,6 +1,40 @@
-/* Typography Utilities - Generated with SASS loops */
+/* ============================================================================
+   Typography Utilities - Generated with SASS loops
+   ============================================================================
+   Single-purpose classes for typography control.
+   Following CUBE CSS Utilities layer principles.
+   ============================================================================ */
 
-/* Font sizes */
+/* Font sizes - Simplified naming (alias to text-font-size-*) */
+.text-xs {
+  font-size: var(--text-font-size-xs);
+}
+.text-sm {
+  font-size: var(--text-font-size-sm);
+}
+.text-base {
+  font-size: var(--text-font-size-base);
+}
+.text-lg {
+  font-size: var(--text-font-size-lg);
+}
+.text-xl {
+  font-size: var(--text-font-size-xl);
+}
+.text-2xl {
+  font-size: var(--text-font-size-2xl);
+}
+.text-3xl {
+  font-size: var(--text-font-size-3xl);
+}
+.text-4xl {
+  font-size: var(--text-font-size-4xl);
+}
+.text-5xl {
+  font-size: var(--text-font-size-5xl);
+}
+
+/* Font sizes - Long form naming */
 $font-sizes: (xs, sm, base, lg, xl, 2xl, 3xl, 4xl, 5xl);
 
 @each $size in $font-sizes {
@@ -13,6 +47,10 @@ $font-sizes: (xs, sm, base, lg, xl, 2xl, 3xl, 4xl, 5xl);
 $line-heights: (tight, snug, normal, relaxed, loose);
 
 @each $name in $line-heights {
+  .leading-#{$name} {
+    line-height: var(--text-line-height-#{$name});
+  }
+
   .text-line-height-#{$name} {
     line-height: var(--text-line-height-#{$name});
   }
@@ -22,82 +60,121 @@ $line-heights: (tight, snug, normal, relaxed, loose);
 $letter-spacings: (tight, normal, wide);
 
 @each $name in $letter-spacings {
+  .tracking-#{$name} {
+    letter-spacing: var(--text-letter-spacing-#{$name});
+  }
+
   .text-letter-spacing-#{$name} {
     letter-spacing: var(--text-letter-spacing-#{$name});
   }
 }
 
-/* Font weights */
-$font-weights: (
-  "thin": 100,
-  "extralight": 200,
-  "light": 300,
-  "normal": 400,
-  "medium": 500,
-  "semibold": 600,
-  "bold": 700,
-  "extrabold": 800,
-  "black": 900,
-);
-
-@each $name, $weight in $font-weights {
-  .font-#{$name} {
-    font-weight: $weight;
-  }
+/* Font weights - Using CSS custom properties */
+.font-thin {
+  font-weight: var(--font-weight-thin);
+}
+.font-extralight {
+  font-weight: var(--font-weight-extralight, 200);
+}
+.font-light {
+  font-weight: var(--font-weight-light, 300);
+}
+.font-normal {
+  font-weight: var(--font-weight-normal, 400);
+}
+.font-medium {
+  font-weight: var(--font-weight-medium, 500);
+}
+.font-semibold {
+  font-weight: var(--font-weight-semibold, 600);
+}
+.font-bold {
+  font-weight: var(--font-weight-bold, 700);
+}
+.font-extrabold {
+  font-weight: var(--font-weight-extrabold, 800);
+}
+.font-black {
+  font-weight: var(--font-weight-black, 900);
 }
 
 /* Font families */
-$font-families: (sans, secondary, display, mono, technical);
-
-@each $name in $font-families {
-  .font-#{$name} {
-    font-family: var(--font-#{$name});
-  }
+.font-sans {
+  font-family: var(--font-sans);
+}
+.font-secondary {
+  font-family: var(--font-secondary);
+}
+.font-display {
+  font-family: var(--font-display);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+.font-technical {
+  font-family: var(--font-technical);
+}
+.font-tinos {
+  font-family: var(--font-tinos);
+}
+.font-source-serif-pro {
+  font-family: var(--font-source-serif-pro);
+}
+.font-lora {
+  font-family: var(--font-lora);
 }
 
 /* Text alignment */
-$text-aligns: (left, center, right, justify);
-
-@each $align in $text-aligns {
-  .text-#{$align} {
-    text-align: $align;
-  }
+.text-left {
+  text-align: left;
+}
+.text-center {
+  text-align: center;
+}
+.text-right {
+  text-align: right;
+}
+.text-justify {
+  text-align: justify;
+}
+.text-start {
+  text-align: start;
+}
+.text-end {
+  text-align: end;
 }
 
 /* Text transform */
-$text-transforms: (
-  "uppercase": uppercase,
-  "lowercase": lowercase,
-  "capitalize": capitalize,
-  "normal-case": none,
-);
-
-@each $name, $value in $text-transforms {
-  .#{$name} {
-    text-transform: $value;
-  }
+.uppercase {
+  text-transform: uppercase;
+}
+.lowercase {
+  text-transform: lowercase;
+}
+.capitalize {
+  text-transform: capitalize;
+}
+.normal-case {
+  text-transform: none;
 }
 
 /* Font style */
 .italic {
   font-style: italic;
 }
-
 .not-italic {
   font-style: normal;
 }
 
 /* Text decoration */
-$text-decorations: (
-  "underline": underline,
-  "line-through": line-through,
-  "no-underline": none,
-);
-
-@each $name, $value in $text-decorations {
-  .#{$name} {
-    text-decoration: $value;
-  }
+.underline {
+  text-decoration: underline;
+}
+.line-through {
+  text-decoration: line-through;
+}
+.no-underline {
+  text-decoration: none;
 }
 
 /* Text overflow */
@@ -110,24 +187,25 @@ $text-decorations: (
 .text-ellipsis {
   text-overflow: ellipsis;
 }
-
 .text-clip {
   text-overflow: clip;
 }
 
 /* Whitespace */
-$whitespaces: (
-  "normal": normal,
-  "nowrap": nowrap,
-  "pre": pre,
-  "pre-line": pre-line,
-  "pre-wrap": pre-wrap,
-);
-
-@each $name, $value in $whitespaces {
-  .whitespace-#{$name} {
-    white-space: $value;
-  }
+.whitespace-normal {
+  white-space: normal;
+}
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+.whitespace-pre {
+  white-space: pre;
+}
+.whitespace-pre-line {
+  white-space: pre-line;
+}
+.whitespace-pre-wrap {
+  white-space: pre-wrap;
 }
 
 /* Word break */
@@ -139,44 +217,87 @@ $whitespaces: (
 .break-words {
   overflow-wrap: break-word;
 }
-
 .break-all {
   word-break: break-all;
 }
+.break-keep {
+  word-break: keep-all;
+}
 
 /* Vertical alignment */
-$vertical-aligns: (
-  "baseline": baseline,
-  "top": top,
-  "middle": middle,
-  "bottom": bottom,
-  "text-top": text-top,
-  "text-bottom": text-bottom,
-);
-
-@each $name, $value in $vertical-aligns {
-  .align-#{$name} {
-    vertical-align: $value;
-  }
+.align-baseline {
+  vertical-align: baseline;
+}
+.align-top {
+  vertical-align: top;
+}
+.align-middle {
+  vertical-align: middle;
+}
+.align-bottom {
+  vertical-align: bottom;
+}
+.align-text-top {
+  vertical-align: text-top;
+}
+.align-text-bottom {
+  vertical-align: text-bottom;
+}
+.align-sub {
+  vertical-align: sub;
+}
+.align-super {
+  vertical-align: super;
 }
 
 /* List style */
-$list-types: (
-  "none": none,
-  "disc": disc,
-  "decimal": decimal,
-);
-
-@each $name, $value in $list-types {
-  .list-#{$name} {
-    list-style-type: $value;
-  }
+.list-none {
+  list-style-type: none;
+}
+.list-disc {
+  list-style-type: disc;
+}
+.list-decimal {
+  list-style-type: decimal;
+}
+.list-square {
+  list-style-type: square;
+}
+.list-circle {
+  list-style-type: circle;
+}
+.list-inside {
+  list-style-position: inside;
+}
+.list-outside {
+  list-style-position: outside;
 }
 
-$list-positions: (inside, outside);
+/* Line clamp utilities */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 
-@each $pos in $list-positions {
-  .list-#{$pos} {
-    list-style-position: $pos;
-  }
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }

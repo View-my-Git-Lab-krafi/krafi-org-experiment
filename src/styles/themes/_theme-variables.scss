@@ -1,80 +1,9 @@
-// Base theme variables - Used as defaults at :root level
-// These values are the "light theme" defaults applied immediately
-// Theme-specific files ([data-theme="dark"], etc.) override these
+/* ============================================================================
+   Theme Variables Index
+   ============================================================================
+   This file re-exports theme tokens from abstracts.
+   Kept for backward compatibility - themes now use abstract tokens.
+   ============================================================================ */
 
-:root {
-  /* Backgrounds */
-  --theme-bg-primary: #ffffff;
-  --theme-bg-surface: #f8fafc;
-  --theme-bg-surface-secondary: #f1f5f9;
-  --theme-bg-surface-tertiary: #e2e8f0;
-  --theme-bg-surface-rgb: 248, 250, 252;
-
-  /* Text - All meet WCAG AA 4.5:1 contrast ratio */
-  --theme-text-primary: #1e293b;
-  --theme-text-secondary: #475569;
-  --theme-text-muted: #64748b;
-  --theme-text-inverse: #ffffff;
-
-  /* Primary - Blue */
-  --theme-color-primary: #2563eb;
-  --theme-color-primary-hover: #1d4ed8;
-  --theme-color-primary-light: #93c5fd;
-  --theme-color-primary-rgb: 37, 99, 235;
-  --theme-color-on-primary: #ffffff;
-
-  /* Secondary */
-  --theme-color-secondary: #475569;
-  --theme-color-secondary-hover: #334155;
-  --theme-color-secondary-rgb: 71, 85, 105;
-  --theme-color-on-secondary: #ffffff;
-
-  /* Accent */
-  --theme-color-accent: #0891b2;
-  --theme-color-accent-rgb: 8, 145, 178;
-  --theme-color-on-accent: #1a1a1a;
-
-  /* Semantic Colors */
-  --theme-color-success: #15803d;
-  --theme-color-success-rgb: 21, 128, 61;
-  --theme-color-on-success: #ffffff;
-  --theme-color-success-soft-bg: #dcfce7;
-  --theme-color-success-soft-text: #166534;
-  --theme-color-success-soft-border: #86efac;
-
-  --theme-color-warning: #ca8a04;
-  --theme-color-warning-rgb: 202, 138, 4;
-  --theme-color-on-warning: #1a1a1a;
-  --theme-color-warning-soft-bg: #fef3c7;
-  --theme-color-warning-soft-text: #92400e;
-  --theme-color-warning-soft-border: #fcd34d;
-
-  --theme-color-error: #dc2626;
-  --theme-color-error-rgb: 220, 38, 38;
-  --theme-color-on-error: #ffffff;
-  --theme-color-error-soft-bg: #fee2e2;
-  --theme-color-error-soft-text: #991b1b;
-  --theme-color-error-soft-border: #fca5a5;
-
-  --theme-color-info: #0369a1;
-  --theme-color-info-rgb: 3, 105, 161;
-  --theme-color-on-info: #ffffff;
-  --theme-color-info-soft-bg: #dbeafe;
-  --theme-color-info-soft-text: #1e40af;
-  --theme-color-info-soft-border: #93c5fd;
-
-  /* Borders */
-  --theme-border-primary: #e2e8f0;
-  --theme-border-muted: #f1f5f9;
-  --theme-border-strong: #94a3b8;
-
-  /* Focus ring */
-  --theme-focus-ring: #2563eb;
-
-  /* Glow and Shadow */
-  --glow-intensity: 0.15;
-  --shadow-color: 0, 0, 0;
-
-  /* Component defaults - prevent FOUC */
-  --header-height: 72px;
-}
+// Re-export theme tokens from abstracts for backward compatibility
+@use "../abstracts/theme" as *;

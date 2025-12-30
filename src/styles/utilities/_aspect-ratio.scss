@@ -1,0 +1,58 @@
+/* ============================================================================
+   Aspect Ratio Utilities
+   ============================================================================
+   Single-purpose classes for controlling aspect ratio.
+   Following CUBE CSS Utilities layer principles.
+   ============================================================================ */
+
+.aspect-auto {
+  aspect-ratio: auto;
+}
+
+.aspect-ratio-1-1 {
+  aspect-ratio: 1 / 1;
+}
+
+.aspect-ratio-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.aspect-ratio-3-4 {
+  aspect-ratio: 3 / 4;
+}
+
+.aspect-ratio-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.aspect-ratio-9-16 {
+  aspect-ratio: 9 / 16;
+}
+
+.aspect-ratio-21-9 {
+  aspect-ratio: 21 / 9;
+}
+
+.aspect-ratio-9-21 {
+  aspect-ratio: 9 / 21;
+}
+
+.aspect-video {
+  aspect-ratio: 16 / 9;
+}
+
+.aspect-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.aspect-portrait {
+  aspect-ratio: 3 / 4;
+}
+
+.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+
+.aspect-golden {
+  aspect-ratio: 1.618 / 1;
+}

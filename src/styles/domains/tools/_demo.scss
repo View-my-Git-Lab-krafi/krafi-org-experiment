@@ -1,0 +1,197 @@
+@use "../../abstracts/mixins" as *;
+
+// ============================================================================
+// Demo Components - Styling for tools.astro showcase page
+// ============================================================================
+// Note: .scroll-indicator already exists in blocks/header/_scroll-indicator.scss
+// ============================================================================
+// Announcement Banner
+// ============================================================================
+
+.demo-announcement {
+  background: linear-gradient(
+    135deg,
+    var(--theme-color-primary),
+    var(--theme-color-accent)
+  );
+  color: var(--theme-text-primary);
+  padding: var(--spacing-4, 1rem) var(--spacing-6, 1.5rem);
+  text-align: center;
+  font-size: var(--text-font-size-sm, 0.875rem);
+  border-bottom: 1px solid var(--theme-border-primary);
+
+  a {
+    color: var(--theme-text-inverse);
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// ============================================================================
+// Demo Grid
+// ============================================================================
+
+.demo-grid {
+  display: grid;
+  gap: var(--spacing-4, 1rem);
+
+  // Responsive grid columns
+  grid-template-columns: repeat(1, 1fr);
+
+  @include respond-to("sm") {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to("lg") {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  // Variants
+  &--2-col {
+    grid-template-columns: repeat(1, 1fr);
+
+    @include respond-to("md") {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &--bordered {
+    gap: var(--spacing-2, 0.5rem);
+  }
+}
+
+// ============================================================================
+// Typography Scale Showcase
+// ============================================================================
+
+.demo-typography-scale {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2, 0.5rem);
+  font-family: var(--font-sans);
+}
+
+// ============================================================================
+// Color Grid Showcase
+// ============================================================================
+
+.demo-color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: var(--spacing-2, 0.5rem);
+
+  &--bordered {
+    gap: 1px;
+    background: var(--theme-border-primary);
+    border: 1px solid var(--theme-border-primary);
+    border-radius: var(--border-radius-md, 0.375rem);
+    overflow: hidden;
+
+    & > * {
+      background: var(--theme-bg-surface);
+      padding: var(--spacing-4, 1rem);
+    }
+  }
+}
+
+// ============================================================================
+// Color Swatch
+// ============================================================================
+
+.demo-color-swatch {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-3, 0.75rem);
+  border-radius: var(--border-radius-md, 0.375rem);
+  font-size: var(--text-font-size-xs, 0.75rem);
+  font-weight: 500;
+  text-align: center;
+  transition: transform var(--transition-duration-fast, 0.15s);
+
+  &:hover {
+    transform: scale(1.05);
+  }
+
+  @include respond-to("md") {
+    aspect-ratio: 4 / 3;
+    font-size: var(--text-font-size-sm, 0.875rem);
+  }
+}
+
+// ============================================================================
+// Component Showcase Wrapper
+// ============================================================================
+
+.demo-component-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6, 1.5rem);
+
+  &.mt-8 {
+    margin-top: var(--spacing-8, 2rem);
+  }
+}
+
+// ============================================================================
+// Back to Top Button
+// ============================================================================
+
+.demo-to-top {
+  position: fixed;
+  bottom: var(--spacing-6, 1.5rem);
+  right: var(--spacing-6, 1.5rem);
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all var(--transition-duration-normal, 0.3s);
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  @include respond-below("sm") {
+    bottom: var(--spacing-4, 1rem);
+    right: var(--spacing-4, 1rem);
+  }
+}
+
+// ============================================================================
+// Progress Bar Demo
+// ============================================================================
+
+.demo-progress-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4, 1rem);
+}
+
+// ============================================================================
+// Demo Pagination Specific - Moved from _pagination.scss
+// ============================================================================
+
+.demo-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2, 0.5rem);
+  justify-content: center;
+  align-items: center;
+
+  .button {
+    min-width: 2.5rem;
+    padding: var(--spacing-2, 0.5rem) var(--spacing-3, 0.75rem);
+  }
+}
+
+.demo-pagination-info {
+  padding: var(--spacing-2, 0.5rem);
+  color: var(--theme-text-muted);
+  font-size: var(--text-font-size-sm, 0.875rem);
+}

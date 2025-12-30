@@ -1,7 +1,8 @@
 /* Import order following Cube CSS methodology */
 
-/* 1. Abstracts */
+/* 1. Abstracts - Design tokens, mixins, functions */
 @use "abstracts/variables" as *;
+@use "abstracts/theme" as *;
 @use "abstracts/mixins" as *;
 
 /* 2. Base */
@@ -23,7 +24,7 @@
 @use "composition/grids";
 @use "composition/layout";
 @use "composition/center";
-@use "composition/spacing" as composition-spacing;
+@use "composition/spacing";
 
 /* 5. Blocks */
 @use "blocks/action";
@@ -44,21 +45,15 @@
 @use "blocks/posts";
 @use "blocks/hero";
 @use "blocks/surface";
+@use "blocks/pagination";
 
-/* 6. Fonts */
-@use "fonts/font-families";
-@use "fonts/font-weights";
-@use "fonts/font-sizes";
+/* 5b. Domain-specific styles for tools page */
+@use "domains/tools/demo";
+@use "domains/tools/sample";
 
-/* 7. Utilities */
-@use "utilities/spacing" as utilities-spacing;
-@use "utilities/typography" as utilities-typography;
-@use "utilities/color";
-@use "utilities/visibility";
-@use "utilities/layout" as utilities-layout;
-@use "utilities/animations";
-@use "utilities/flex";
+/* 6. Utilities (includes typography, spacing, colors, etc.) */
+@use "utilities" as *;
 
-/* 8. Exceptions */
+/* 7. Exceptions */
 @use "exceptions/overrides";
 @use "exceptions/print";

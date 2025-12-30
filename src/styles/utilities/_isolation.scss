@@ -1,0 +1,14 @@
+/* ============================================================================
+   Isolation Utilities
+   ============================================================================
+   Single-purpose classes for controlling CSS isolation.
+   Following CUBE CSS Utilities layer principles.
+   ============================================================================ */
+
+.isolate {
+  isolation: isolate;
+}
+
+.isolation-auto {
+  isolation: auto;
+}

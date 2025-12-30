@@ -1,4 +1,9 @@
-/* Spacing Utilities - Generated with SASS loops */
+/* ============================================================================
+   Spacing Utilities - Generated with SASS loops
+   ============================================================================
+   Single-purpose classes for padding and margin.
+   Following CUBE CSS Utilities layer principles.
+   ============================================================================ */
 
 $spacing-sizes: (0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24);
 $spacing-sizes-small: (0, 1, 2, 3, 4, 5, 6, 8, 10, 12);
@@ -9,9 +14,9 @@ $spacing-sizes-side-small: (0, 1, 2, 3, 4, 6, 8);
 @each $size in $spacing-sizes {
   .p-#{$size} {
     @if $size == 0 {
-      padding: 0 !important;
+      padding: 0;
     } @else {
-      padding: var(--spacing-#{$size}) !important;
+      padding: var(--spacing-#{$size});
     }
   }
 }
@@ -20,11 +25,11 @@ $spacing-sizes-side-small: (0, 1, 2, 3, 4, 6, 8);
 @each $size in $spacing-sizes-small {
   .px-#{$size} {
     @if $size == 0 {
-      padding-left: 0 !important;
-      padding-right: 0 !important;
+      padding-left: 0;
+      padding-right: 0;
     } @else {
-      padding-left: var(--spacing-#{$size}) !important;
-      padding-right: var(--spacing-#{$size}) !important;
+      padding-left: var(--spacing-#{$size});
+      padding-right: var(--spacing-#{$size});
     }
   }
 }
@@ -33,11 +38,11 @@ $spacing-sizes-side-small: (0, 1, 2, 3, 4, 6, 8);
 @each $size in $spacing-sizes-small {
   .py-#{$size} {
     @if $size == 0 {
-      padding-top: 0 !important;
-      padding-bottom: 0 !important;
+      padding-top: 0;
+      padding-bottom: 0;
     } @else {
-      padding-top: var(--spacing-#{$size}) !important;
-      padding-bottom: var(--spacing-#{$size}) !important;
+      padding-top: var(--spacing-#{$size});
+      padding-bottom: var(--spacing-#{$size});
     }
   }
 }
@@ -46,16 +51,16 @@ $spacing-sizes-side-small: (0, 1, 2, 3, 4, 6, 8);
 @each $size in $spacing-sizes-side {
   .pt-#{$size} {
     @if $size == 0 {
-      padding-top: 0 !important;
+      padding-top: 0;
     } @else {
-      padding-top: var(--spacing-#{$size}) !important;
+      padding-top: var(--spacing-#{$size});
     }
   }
   .pb-#{$size} {
     @if $size == 0 {
-      padding-bottom: 0 !important;
+      padding-bottom: 0;
     } @else {
-      padding-bottom: var(--spacing-#{$size}) !important;
+      padding-bottom: var(--spacing-#{$size});
     }
   }
 }
@@ -63,16 +68,16 @@ $spacing-sizes-side-small: (0, 1, 2, 3, 4, 6, 8);
 @each $size in $spacing-sizes-side-small {
   .pl-#{$size} {
     @if $size == 0 {
-      padding-left: 0 !important;
+      padding-left: 0;
     } @else {
-      padding-left: var(--spacing-#{$size}) !important;
+      padding-left: var(--spacing-#{$size});
     }
   }
   .pr-#{$size} {
     @if $size == 0 {
-      padding-right: 0 !important;
+      padding-right: 0;
     } @else {
-      padding-right: var(--spacing-#{$size}) !important;
+      padding-right: var(--spacing-#{$size});
     }
   }
 }
@@ -81,100 +86,100 @@ $spacing-sizes-side-small: (0, 1, 2, 3, 4, 6, 8);
 @each $size in $spacing-sizes {
   .m-#{$size} {
     @if $size == 0 {
-      margin: 0 !important;
+      margin: 0;
     } @else {
-      margin: var(--spacing-#{$size}) !important;
+      margin: var(--spacing-#{$size});
     }
   }
 }
 
 .m-auto {
-  margin: auto !important;
+  margin: auto;
 }
 
 /* Margin - horizontal */
 @each $size in (0, 1, 2, 3, 4, 6, 8) {
   .mx-#{$size} {
     @if $size == 0 {
-      margin-left: 0 !important;
-      margin-right: 0 !important;
+      margin-left: 0;
+      margin-right: 0;
     } @else {
-      margin-left: var(--spacing-#{$size}) !important;
-      margin-right: var(--spacing-#{$size}) !important;
+      margin-left: var(--spacing-#{$size});
+      margin-right: var(--spacing-#{$size});
     }
   }
 }
 
 .mx-auto {
-  margin-left: auto !important;
-  margin-right: auto !important;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Margin - vertical */
 @each $size in (0, 1, 2, 3, 4, 6, 8) {
   .my-#{$size} {
     @if $size == 0 {
-      margin-top: 0 !important;
-      margin-bottom: 0 !important;
+      margin-top: 0;
+      margin-bottom: 0;
     } @else {
-      margin-top: var(--spacing-#{$size}) !important;
-      margin-bottom: var(--spacing-#{$size}) !important;
+      margin-top: var(--spacing-#{$size});
+      margin-bottom: var(--spacing-#{$size});
     }
   }
 }
 
 .my-auto {
-  margin-top: auto !important;
-  margin-bottom: auto !important;
+  margin-top: auto;
+  margin-bottom: auto;
 }
 
 /* Margin - individual sides */
 @each $size in $spacing-sizes-side {
   .mt-#{$size} {
     @if $size == 0 {
-      margin-top: 0 !important;
+      margin-top: 0;
     } @else {
-      margin-top: var(--spacing-#{$size}) !important;
+      margin-top: var(--spacing-#{$size});
     }
   }
   .mb-#{$size} {
     @if $size == 0 {
-      margin-bottom: 0 !important;
+      margin-bottom: 0;
     } @else {
-      margin-bottom: var(--spacing-#{$size}) !important;
+      margin-bottom: var(--spacing-#{$size});
     }
   }
 }
 
 .mt-auto {
-  margin-top: auto !important;
+  margin-top: auto;
 }
 
 .mb-auto {
-  margin-bottom: auto !important;
+  margin-bottom: auto;
 }
 
 @each $size in $spacing-sizes-side-small {
   .ml-#{$size} {
     @if $size == 0 {
-      margin-left: 0 !important;
+      margin-left: 0;
     } @else {
-      margin-left: var(--spacing-#{$size}) !important;
+      margin-left: var(--spacing-#{$size});
     }
   }
   .mr-#{$size} {
     @if $size == 0 {
-      margin-right: 0 !important;
+      margin-right: 0;
     } @else {
-      margin-right: var(--spacing-#{$size}) !important;
+      margin-right: var(--spacing-#{$size});
     }
   }
 }
 
 .ml-auto {
-  margin-left: auto !important;
+  margin-left: auto;
 }
 
 .mr-auto {
-  margin-right: auto !important;
+  margin-right: auto;
 }

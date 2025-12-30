@@ -1,0 +1,73 @@
+/* ============================================================================
+   Overflow Utilities
+   ============================================================================
+   Single-purpose classes for controlling overflow behavior.
+   Following CUBE CSS Utilities layer principles.
+   ============================================================================ */
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.overflow-visible {
+  overflow: visible;
+}
+
+.overflow-auto {
+  overflow: auto;
+}
+
+.overflow-x-hidden {
+  overflow-x: hidden;
+}
+
+.overflow-x-auto {
+  overflow-x: auto;
+}
+
+.overflow-y-hidden {
+  overflow-y: hidden;
+}
+
+.overflow-y-auto {
+  overflow-y: auto;
+}
+
+/* Scrollbar utilities */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.custom-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--theme-border-primary) transparent;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--theme-border-primary);
+    border-radius: 4px;
+
+    &:hover {
+      background: var(--theme-border-strong);
+    }
+  }
+}
+
+.smooth-scroll {
+  scroll-behavior: smooth;
+  overflow-y: auto;
+}

@@ -1,5 +1,7 @@
 /* Grid composition utilities - Generated with SASS loops */
 @use "sass:map";
+@use "sass:meta";
+@use "../abstracts/mixins" as *;
 
 .grid {
   display: grid;
@@ -67,11 +69,11 @@ $grid-rows: (1, 2, 3, 4, 6);
 
 /* Grid flow */
 $grid-flows: (
-  'row': row,
-  'col': column,
-  'dense': dense,
-  'row-dense': row dense,
-  'col-dense': column dense
+  "row": row,
+  "col": column,
+  "dense": dense,
+  "row-dense": row dense,
+  "col-dense": column dense,
 );
 
 @each $name, $value in $grid-flows {
@@ -82,13 +84,13 @@ $grid-flows: (
 
 /* Place content */
 $place-contents: (
-  'center': center,
-  'start': start,
-  'end': end,
-  'between': space-between,
-  'around': space-around,
-  'evenly': space-evenly,
-  'stretch': stretch
+  "center": center,
+  "start": start,
+  "end": end,
+  "between": space-between,
+  "around": space-around,
+  "evenly": space-evenly,
+  "stretch": stretch,
 );
 
 @each $name, $value in $place-contents {
@@ -107,24 +109,41 @@ $place-items: (center, start, end, stretch);
 }
 
 /* Responsive grid columns */
-$breakpoints: (
-  'sm': 640px,
-  'md': 768px,
-  'lg': 1024px,
-  'xl': 1280px
-);
-
 $responsive-cols: (
-  'sm': (1, 2, 3, 4),
-  'md': (1, 2, 3, 4, 5, 6),
-  'lg': (1, 2, 3, 4, 5, 6, 12),
-  'xl': (2, 3, 4, 5, 6)
+  "sm": (
+    1,
+    2,
+    3,
+    4,
+  ),
+  "md": (
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+  ),
+  "lg": (
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    12,
+  ),
+  "xl": (
+    2,
+    3,
+    4,
+    5,
+    6,
+  ),
 );
 
-@each $bp, $min-width in $breakpoints {
-  $cols: map.get($responsive-cols, $bp);
-  
-  @media (min-width: $min-width) {
+@each $bp, $cols in $responsive-cols {
+  @include respond-to($bp) {
     @each $n in $cols {
       .#{$bp}\:grid-cols-#{$n} {
         grid-template-columns: repeat($n, minmax(0, 1fr));

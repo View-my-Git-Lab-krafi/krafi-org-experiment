@@ -1,0 +1,38 @@
+/* ============================================================================
+   Utilities Index
+   ============================================================================
+   All utility classes organized by purpose.
+   Following CUBE CSS Utilities layer principles.
+   ============================================================================ */
+
+// Layout utilities
+@use "spacing";
+@use "typography";
+@use "color";
+@use "flex";
+@use "layout";
+@use "visibility";
+@use "animations";
+
+// New modular utilities
+@use "opacity";
+@use "cursor";
+@use "position";
+@use "transform";
+@use "border-radius";
+@use "shadow";
+@use "transition";
+@use "overflow";
+@use "aspect-ratio";
+@use "object-fit";
+@use "selection";
+@use "line-height";
+@use "white-space";
+@use "word-break";
+@use "list-style";
+@use "text-overflow";
+@use "will-change";
+@use "isolation";
+@use "pointer-events";
+@use "content-visibility";
+@use "text-wrap";

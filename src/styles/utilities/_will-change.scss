@@ -1,0 +1,26 @@
+/* ============================================================================
+   Will Change Utilities
+   ============================================================================
+   Single-purpose classes for controlling will-change property.
+   Following CUBE CSS Utilities layer principles.
+   ============================================================================ */
+
+.will-change-auto {
+  will-change: auto;
+}
+
+.will-change-scroll {
+  will-change: scroll-position;
+}
+
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+.will-change-contents {
+  will-change: contents;
+}

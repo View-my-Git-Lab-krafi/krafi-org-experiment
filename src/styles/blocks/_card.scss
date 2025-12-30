@@ -156,55 +156,18 @@
 }
 
 /**
- * Action within card footer - use .action component instead
- * This class kept for backward compatibility
+ * Card Action - wrapper for button composition
+ * Use <button class="button"> or <a class="button button--primary"> inside card footers
+ * This class is kept for layout/spacing purposes only
  */
 .card__action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-2);
-  padding: var(--spacing-3) var(--spacing-4);
-  border-radius: var(--border-radius-md);
-  font-weight: 600;
-  font-family: var(--font-sans);
-  cursor: pointer;
-  transition: var(--transition-duration-normal);
-  border: 1px solid transparent;
   text-decoration: none;
-  position: relative;
-  overflow: hidden;
-  background-color: var(--theme-bg-surface);
-  color: var(--theme-color-primary);
-
-  &:focus-visible {
-    outline: 2px solid var(--theme-color-primary);
-    outline-offset: 2px;
-  }
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-
-  &:not(:disabled):hover {
-    background-color: var(--theme-color-primary);
-    color: var(--theme-text-inverse);
-    border-color: var(--theme-color-primary);
-    transform: translateY(-1px);
-  }
-
-  &:not(:disabled):active {
-    transform: translateY(0);
-  }
 }
 
-.card__action--secondary {
-  color: var(--theme-text-secondary);
-
-  &:not(:disabled):hover {
-    background-color: var(--theme-color-secondary);
-    color: var(--theme-text-inverse);
-    border-color: var(--theme-color-secondary);
-  }
-}
+/**
+ * Secondary action variant within card
+ */

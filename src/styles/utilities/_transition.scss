@@ -1,0 +1,22 @@
+/* ============================================================================
+   Transition Utilities
+   ============================================================================
+   Single-purpose classes for controlling CSS transitions.
+   Following CUBE CSS Utilities layer principles.
+   ============================================================================ */
+
+.transition-none {
+  transition: none;
+}
+
+.transition-fast {
+  transition: all var(--transition-duration-fast, 0.15s);
+}
+
+.transition-normal {
+  transition: all var(--transition-duration-normal, 0.2s);
+}
+
+.transition-slow {
+  transition: all var(--transition-duration-slow, 0.3s);
+}

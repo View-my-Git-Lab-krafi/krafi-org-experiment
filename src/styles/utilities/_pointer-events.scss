@@ -1,0 +1,22 @@
+/* ============================================================================
+   Pointer Events Utilities
+   ============================================================================
+   Single-purpose classes for controlling pointer events.
+   Following CUBE CSS Utilities layer principles.
+   ============================================================================ */
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+.pointer-events-auto {
+  pointer-events: auto;
+}
+
+.pointer-events-box-none {
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}

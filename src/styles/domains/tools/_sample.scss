@@ -1,0 +1,144 @@
+@use "../../abstracts/mixins" as *;
+
+// ============================================================================
+// Sample Components - Styling for tools.astro documentation page
+// ============================================================================
+
+// ============================================================================
+// Sample Content Wrapper
+// ============================================================================
+
+.sample-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--spacing-6, 1.5rem);
+
+  @include respond-to("lg") {
+    padding: var(--spacing-8, 2rem);
+  }
+}
+
+// ============================================================================
+// Sample Header
+// ============================================================================
+
+.sample-header {
+  text-align: center;
+  padding: var(--spacing-8, 2rem) var(--spacing-4, 1rem);
+  margin-bottom: var(--spacing-8, 2rem);
+  border-bottom: 1px solid var(--theme-border-primary);
+}
+
+.sample-title {
+  font-size: var(--text-font-size-2xl, 1.5rem);
+  font-weight: 600;
+  color: var(--theme-text-primary);
+  margin: 0 0 var(--spacing-2, 0.5rem);
+  line-height: 1.3;
+
+  @include respond-to("md") {
+    font-size: var(--text-font-size-3xl, 1.875rem);
+  }
+}
+
+.sample-subtitle {
+  font-size: var(--text-font-size-lg, 1.125rem);
+  color: var(--theme-text-secondary);
+  margin: 0;
+  line-height: 1.6;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// ============================================================================
+// Sample Section
+// ============================================================================
+
+.sample-section {
+  margin-bottom: var(--spacing-12, 3rem);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.sample-text {
+  font-size: var(--text-font-size-base, 1rem);
+  color: var(--theme-text-secondary);
+  line-height: 1.7;
+  margin: 0 0 var(--spacing-4, 1rem);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// ============================================================================
+// Sample Card
+// ============================================================================
+
+.sample-card {
+  background: var(--theme-bg-surface);
+  border: 1px solid var(--theme-border-primary);
+  border-radius: var(--border-radius-lg, 0.5rem);
+  padding: var(--spacing-5, 1.25rem);
+
+  @include respond-to("md") {
+    padding: var(--spacing-6, 1.5rem);
+  }
+
+  & + .sample-card {
+    margin-top: var(--spacing-4, 1rem);
+  }
+
+  // Nested title spacing
+  & > .sample-title {
+    margin-bottom: var(--spacing-4, 1rem);
+  }
+
+  // Nested grid spacing
+  & > .demo-grid {
+    margin-top: var(--spacing-4, 1rem);
+  }
+}
+
+// ============================================================================
+// Sample Form Elements
+// ============================================================================
+
+.sample-checkbox,
+.sample-radio {
+  width: var(--spacing-4, 1rem);
+  height: var(--spacing-4, 1rem);
+  cursor: pointer;
+  accent-color: var(--theme-color-primary);
+}
+
+// ============================================================================
+// Sample Code Block
+// ============================================================================
+
+.sample-code {
+  background: var(--theme-bg-surface-secondary);
+  border: 1px solid var(--theme-border-primary);
+  border-radius: var(--border-radius-md, 0.375rem);
+  padding: var(--spacing-4, 1rem);
+  font-family: var(--font-mono);
+  font-size: var(--text-font-size-sm, 0.875rem);
+  overflow-x: auto;
+  margin: var(--spacing-4, 1rem) 0;
+}
+
+// ============================================================================
+// Section Title
+// ============================================================================
+
+.sample-section-title {
+  font-size: var(--text-font-size-xl, 1.25rem);
+  font-weight: 600;
+  color: var(--theme-text-primary);
+  margin: 0 0 var(--spacing-4, 1rem);
+  padding-bottom: var(--spacing-2, 0.5rem);
+  border-bottom: 1px solid var(--theme-border-primary);
+}

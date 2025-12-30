@@ -1,0 +1,49 @@
+/* ============================================================================
+   Border Radius Utilities
+   ============================================================================
+   Single-purpose classes for controlling border radius.
+   Following CUBE CSS Utilities layer principles.
+   ============================================================================ */
+
+.rounded-none {
+  border-radius: 0;
+}
+
+.rounded-sm {
+  border-radius: var(--border-radius-sm, 0.125rem);
+}
+
+.rounded-base {
+  border-radius: var(--border-radius-base, 0.25rem);
+}
+
+.rounded-md {
+  border-radius: var(--border-radius-md, 0.375rem);
+}
+
+.rounded-lg {
+  border-radius: var(--border-radius-lg, 0.5rem);
+}
+
+.rounded-xl {
+  border-radius: var(--border-radius-xl, 0.75rem);
+}
+
+.rounded-2xl {
+  border-radius: var(--border-radius-2xl, 1rem);
+}
+
+.rounded-3xl {
+  border-radius: var(--border-radius-3xl, 1.5rem);
+}
+
+.rounded-full {
+  border-radius: var(--border-radius-full, 9999px);
+}
+
+.rounded-smooth {
+  border-start-start-radius: var(--border-radius-lg);
+  border-start-end-radius: var(--border-radius-lg);
+  border-end-end-radius: var(--border-radius-lg);
+  border-end-start-radius: var(--border-radius-lg);
+}

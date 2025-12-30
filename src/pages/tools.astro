@@ -10,11 +10,13 @@ const {
 } = Astro.props;
 
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+
 ---
 
 <BaseLayout title={title} description={description}>
     <!-- Scroll Progress Indicator -->
-    <div class="demo-scroll-indicator" id="scrollIndicator"></div>
+    <div class="scroll-indicator" id="scrollIndicator" role="progressbar" aria-label="Scroll progress"></div>
 
     <!-- Main Content -->
     <main class="sample-content">

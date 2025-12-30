@@ -5,7 +5,7 @@
 // ============================================================================
 
 .site-header {
-  position: sticky !important;
+  position: sticky;
   top: 0;
   left: 0;
   right: 0;
@@ -38,7 +38,7 @@
 
   // Pseudo-element for background + blur (contained, won't affect fixed children)
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     z-index: -1;

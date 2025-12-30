@@ -94,7 +94,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   font-weight: var(--font-weight-body);
   font-style: var(--font-style-primary);
-  font-style: var(--font-style-primary);
 }
 
 ::selection {
@@ -129,4 +128,9 @@ body,
     background-color var(--transition-duration-normal),
     color var(--transition-duration-normal),
     border-color var(--transition-duration-normal);
+}
+
+/* JavaScript-dependent elements - hidden when JS is disabled */
+.js-only {
+  display: none !important;
 }
