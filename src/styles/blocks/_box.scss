@@ -1,0 +1,36 @@
+/**
+ * Box Component
+ *
+ * A content wrapper component with optional styling variants.
+ * This is a Block layer component.
+ */
+
+.box {
+  padding: var(--box-padding, var(--spacing-6));
+  background-color: var(--box-bg, var(--theme-bg-surface));
+  border: 1px solid var(--box-border, var(--theme-border-primary));
+  border-radius: var(--box-radius, var(--border-radius-lg));
+}
+
+/**
+ * Box variant with stronger border.
+ */
+.box--bordered {
+  --box-border: var(--theme-border-strong);
+}
+
+/**
+ * Box variant with shadow.
+ */
+.box--shadow {
+  box-shadow: var(--shadow-md);
+}
+
+/**
+ * Box variant for elevated appearance.
+ */
+.box--elevated {
+  background-color: var(--theme-bg-surface);
+  border-color: var(--theme-border-muted);
+  box-shadow: var(--shadow-lg);
+}

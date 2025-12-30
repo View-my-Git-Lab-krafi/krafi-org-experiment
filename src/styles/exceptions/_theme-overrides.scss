@@ -1,0 +1,62 @@
+/**
+ * Theme Overrides - Exceptions Layer
+ *
+ * Theme-specific conditional styles that override default behavior.
+ * These are Exceptions layer rules that apply based on theme attributes.
+ */
+
+/* Dark mode support - automatic based on system preference */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --theme-bg-primary: #0f172a;
+    --theme-bg-surface: #1e293b;
+    --theme-bg-surface-secondary: #334155;
+    --theme-bg-surface-tertiary: #475569;
+    --theme-text-primary: #f8fafc;
+    --theme-text-secondary: #e2e8f0;
+    --theme-text-muted: #94a3b8;
+    --theme-border-primary: #475569;
+    --theme-color-primary: #60a5fa;
+  }
+}
+
+/* Font family assignments via data attribute */
+html[data-font-family="default"],
+html[data-font-family="system"],
+html[data-font-family="sans"] {
+  --font-primary: var(--font-sans);
+}
+
+html[data-font-family="poppins"] {
+  --font-primary: var(--font-secondary);
+}
+
+html[data-font-family="sora"] {
+  --font-primary: var(--font-display);
+}
+
+html[data-font-family="mono"] {
+  --font-primary: var(--font-mono);
+}
+
+html[data-font-family="technical"] {
+  --font-primary: var(--font-technical);
+}
+
+html[data-font-family="tinos"] {
+  --font-primary: var(--font-tinos);
+}
+
+html[data-font-family="serif"],
+html[data-font-family="source-serif-pro"] {
+  --font-primary: var(--font-source-serif-pro);
+}
+
+html[data-font-family="lora"] {
+  --font-primary: var(--font-lora);
+}
+
+/* JavaScript-dependent elements - hidden when JS is disabled */
+.js-only {
+  display: none !important;
+}

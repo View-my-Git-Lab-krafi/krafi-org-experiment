@@ -59,9 +59,11 @@ The `main.scss` file imports files in a specific order. **This order matters.**
 /* 4. Composition - Layout patterns */
 @use "composition/containers";
 @use "composition/grids";
+@use "composition/hero";
 
 /* 5. Blocks - Component styles (BEM naming) */
 @use "blocks/card";
+@use "blocks/feature-card";
 @use "blocks/button";
 
 /* 6. Utilities - Single-purpose helper classes */
@@ -85,7 +87,8 @@ src/styles/abstracts/
 ├── _variables.scss    # CSS custom properties (design tokens)
 ├── _theme.scss        # Theme design tokens (colors, backgrounds, borders)
 ├── _mixins.scss       # Reusable SASS mixins
-└── _functions.scss    # Utility SASS functions
+├── _functions.scss    # Utility SASS functions
+└── _placeholders.scss # Reusable placeholder selectors
 ```
 
 ### Design Tokens (`_variables.scss`)
@@ -254,7 +257,8 @@ src/styles/composition/
 ├── _grids.scss        # Grid utilities
 ├── _layout.scss       # Layout utilities
 ├── _center.scss       # Centering utilities
-└── _spacing.scss      # Space between children patterns
+├── _spacing.scss      # Space between children patterns
+└── _hero.scss         # Hero-specific layout patterns
 ```
 
 ### Containers
@@ -285,6 +289,27 @@ src/styles/composition/
 .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
 ```
 
+### Hero Layout
+
+```scss
+.hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--hero-padding-y) var(--spacing-6);
+}
+
+.hero-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+
+  @include respond-to("lg") {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+```
+
 ### Composition Pattern: Stack
 
 ```scss
@@ -309,29 +334,39 @@ src/styles/composition/
 
 ```
 src/styles/blocks/
-├── _card.scss          # Simple block (single file)
-├── _button.scss        # Simple block (single file)
-├── _navigation.scss    # Simple block (single file)
-├── buttons/            # Complex block (subdirectory)
+├── _card.scss           # Card component
+├── _feature-card.scss   # Feature card component
+├── _alert.scss          # Alert component
+├── _button.scss         # Button component (deprecated, use buttons/)
+├── _navigation.scss     # Navigation component
+├── _hero.scss           # Hero-specific block styles
+├── buttons/             # Complex button block
+│   ├── _index.scss
 │   ├── _base.scss
 │   ├── _variants.scss
 │   ├── _sizes.scss
-│   └── _index.scss
-├── header/             # Complex block (subdirectory)
+│   ├── _states.scss
+│   ├── _groups.scss
+│   └── _soft.scss
+├── header/              # Complex header block
+│   ├── _index.scss
 │   ├── _variables.scss
 │   ├── _layout.scss
 │   ├── _brand.scss
 │   ├── _navigation.scss
+│   ├── _actions.scss
 │   ├── _mobile.scss
-│   └── _index.scss
-└── footer/             # Complex block (subdirectory)
+│   └── _scroll-indicator.scss
+└── footer/              # Complex footer block
+    ├── _index.scss
     ├── _variables.scss
     ├── _container.scss
     ├── _brand.scss
     ├── _navigation.scss
     ├── _newsletter.scss
     ├── _social.scss
-    └── _index.scss
+    ├── _tooltip.scss
+    └── _cookie-banner.scss
 ```
 
 ### Block Organization
@@ -365,6 +400,8 @@ src/styles/blocks/
   border-radius: var(--border-radius-lg);
   padding: var(--spacing-6);
   border: 1px solid var(--theme-border-primary);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-duration-normal);
 
   &--interactive {
     cursor: pointer;
@@ -458,6 +495,8 @@ src/styles/utilities/
 ├── _layout.scss             # Layout utilities
 ├── _visibility.scss         # Display, visibility
 ├── _animations.scss         # Animation utilities
+├── _accessibility.scss      # Screen reader, focus, skip link utilities
+├── _container-queries.scss  # Container query utilities
 ├── _opacity.scss            # Opacity utilities
 ├── _cursor.scss             # Cursor utilities
 ├── _position.scss           # Position utilities
@@ -469,16 +508,16 @@ src/styles/utilities/
 ├── _aspect-ratio.scss       # Aspect ratio utilities
 ├── _object-fit.scss         # Object-fit utilities
 ├── _selection.scss          # User selection utilities
-├── _line-height.scss        # Line height utilities
-├── _white-space.scss        # White-space utilities
-├── _word-break.scss         # Word break utilities
 ├── _list-style.scss         # List style utilities
 ├── _text-overflow.scss      # Text overflow utilities
 ├── _will-change.scss        # Will-change utilities
 ├── _isolation.scss          # Isolation utilities
 ├── _pointer-events.scss     # Pointer events utilities
 ├── _content-visibility.scss # Content visibility utilities
-└── _text-wrap.scss          # Text wrap utilities
+├── _layout-helpers.scss     # Full-bleed, centered-content
+├── _logical.scss            # CSS Logical Properties (RTL)
+├── _overlay.scss            # Overlay utilities
+└── _state.scss              # Loading, skeleton, drag states
 ```
 
 ### Utility Naming Convention
@@ -491,6 +530,8 @@ src/styles/utilities/
 | Flex | `flex-` | `flex-col`, `flex-wrap`, `items-center` |
 | Layout | `grid-`, `container` | `grid-cols-3`, `container` |
 | Display | None | `block`, `inline`, `hidden` |
+| Accessibility | `.sr-only`, `.focus-ring` | Screen reader utilities |
+| Container Queries | `.cq-wrapper`, `.cq-pad` | Container query utilities |
 
 ### Example Utilities
 
@@ -515,6 +556,24 @@ src/styles/utilities/
 /* Colors */
 .theme-bg-primary { background-color: var(--theme-bg-primary); }
 .theme-text-primary { color: var(--theme-text-primary); }
+
+/* Accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Container Queries */
+.cq-wrapper {
+  container-type: inline-size;
+  container-name: var(--cq-name, unset);
+}
 ```
 
 ---
@@ -533,61 +592,48 @@ src/styles/exceptions/
 
 ### What Goes in Exceptions
 
-1. **State patterns** - `data-` attributes, `:hover`, `:focus`
-2. **Accessibility** - Screen reader utilities, skip links
-3. **Print styles** - `@media print`
-4. **RTL support** - Logical properties for internationalization
-5. **Container queries** - `@container` patterns
+1. **State patterns** - `:has()` selectors, data attribute overrides
+2. **Print styles** - `@media print`
+3. **Parent-based styling** - Styles triggered by child state
+
+### What NOT to Put in Exceptions
+
+- Generic utilities (use `utilities/`)
+- Container query utilities (use `utilities/_container-queries.scss`)
+- Accessibility utilities (use `utilities/_accessibility.scss`)
 
 ### State-Based Exceptions
 
 ```scss
+/* :has() parent selectors */
+.has-focus-within:focus-within {
+  outline: 2px solid var(--theme-focus-ring);
+}
+
+.has-valid-input:has(input:valid) {
+  border-color: var(--theme-color-success);
+}
+
+.has-invalid-input:has(input:invalid) {
+  border-color: var(--theme-color-error);
+}
+
 /* Data attribute states */
 [data-expanded="true"] { display: block; }
 [data-expanded="false"] { display: none; }
 
-/* Focus states */
-.focus-ring {
-  outline: none;
-
-  &:focus-visible {
-    outline: 2px solid var(--theme-focus-ring);
-    outline-offset: 2px;
-  }
+[data-active="true"] {
+  background-color: var(--theme-color-primary);
+  color: var(--theme-color-on-primary);
 }
 
-/* Loading state */
-.loading {
+[data-loading="true"] {
   position: relative;
   pointer-events: none;
 
   &::after {
     content: "";
     /* Spinner styles */
-  }
-}
-```
-
-### Accessibility Exceptions
-
-```scss
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-}
-
-.skip-link {
-  position: absolute;
-  top: -100%;
-
-  &:focus {
-    top: 0;
   }
 }
 ```
@@ -603,21 +649,6 @@ src/styles/exceptions/
   body {
     font-size: 12pt;
     color: black;
-  }
-}
-```
-
-### Container Query Exceptions
-
-```scss
-.cq-wrapper {
-  container-type: inline-size;
-  container-name: card;
-}
-
-@container card {
-  .cq-text-center {
-    text-align: center;
   }
 }
 ```
@@ -672,6 +703,12 @@ src/styles/exceptions/
 4. **Group logically** - Add to existing file or create new one
 5. **Use SASS loops** - For generating multiple variants
 
+### Adding New Layout Patterns
+
+1. **Layout pattern** - Create in `src/styles/composition/_name.scss`
+2. **Hero-specific** - Use `composition/_hero.scss`
+3. **Use composition** - Don't put layout in blocks layer
+
 ### Adding New Themes
 
 1. **Create theme file** - `src/styles/themes/_theme-name.scss`
@@ -683,14 +720,13 @@ src/styles/exceptions/
 
 1. **Keep exceptions clean** - Only state patterns, not utilities
 2. **Move utilities to utilities** - Don't add to exceptions
-3. **Use abstraction wisely** - Don't over-abstract
-4. **Test thoroughly** - Check all responsive states
+3. **Move layout to composition** - Don't put layout in blocks
+4. **Use abstraction wisely** - Don't over-abstract
+5. **Test thoroughly** - Check all responsive states
 
 ---
 
-## Quick Reference
-
-### File to Layer Mapping
+## File to Layer Mapping
 
 | File Path | Layer | Purpose |
 |-----------|-------|---------|

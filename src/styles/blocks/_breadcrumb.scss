@@ -1,0 +1,28 @@
+/**
+ * Breadcrumb Component
+ *
+ * Navigation breadcrumb trail.
+ * This is a Block layer component.
+ */
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--breadcrumb-gap, var(--spacing-2));
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumb__item {
+  display: flex;
+  align-items: center;
+  gap: var(--breadcrumb-gap, var(--spacing-2));
+
+  + .breadcrumb__item::before {
+    content: var(--breadcrumb-separator, "/");
+    color: var(--theme-text-muted);
+    padding: 0 var(--spacing-2);
+  }
+}

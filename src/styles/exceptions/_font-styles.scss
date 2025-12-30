@@ -1,0 +1,63 @@
+/**
+ * Font Style Exceptions
+ *
+ * Pure CSS-driven typography using data attributes.
+ * This is an Exceptions layer file - it overrides default typography behavior.
+ * Loaded in the Exceptions layer.
+ */
+
+/* Normal weight */
+html[data-font-style="normal"] {
+  --font-weight-base: var(--font-weight-regular);
+}
+
+/* Thin weight */
+html[data-font-style="thin"] {
+  --font-weight-base: var(--font-weight-thin);
+}
+
+/* Medium weight */
+html[data-font-style="medium"] {
+  --font-weight-base: var(--font-weight-medium);
+}
+
+/* Semibold weight */
+html[data-font-style="semibold"] {
+  --font-weight-base: var(--font-weight-semibold);
+}
+
+/* Bold weight */
+html[data-font-style="bold"] {
+  --font-weight-base: var(--font-weight-bold);
+}
+
+/* Italic style */
+html[data-font-style*="italic"] {
+  --font-style-primary: italic;
+}
+
+/* Combined font styles */
+html[data-font-style="thin-italic"] {
+  --font-weight-base: var(--font-weight-thin);
+  --font-style-primary: italic;
+}
+
+html[data-font-style="regular-italic"] {
+  --font-weight-base: var(--font-weight-regular);
+  --font-style-primary: italic;
+}
+
+html[data-font-style="medium-italic"] {
+  --font-weight-base: var(--font-weight-medium);
+  --font-style-primary: italic;
+}
+
+html[data-font-style="semibold-italic"] {
+  --font-weight-base: var(--font-weight-semibold);
+  --font-style-primary: italic;
+}
+
+html[data-font-style="bold-italic"] {
+  --font-weight-base: var(--font-weight-bold);
+  --font-style-primary: italic;
+}

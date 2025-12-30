@@ -17,7 +17,26 @@
     top: calc(var(--spacing-20) + 72px);
     max-height: calc(100vh - var(--spacing-24) - 72px);
     overflow-y: auto;
-    @extend %scrollbar;
+    scrollbar-width: thin;
+    scrollbar-color: var(--theme-border-muted) transparent;
+
+    &::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: var(--theme-border-muted);
+      border-radius: var(--border-radius-full);
+
+      &:hover {
+        background-color: var(--theme-border-strong);
+      }
+    }
   }
 
   &--collapsible {
@@ -44,7 +63,7 @@
         }
 
         &::after {
-          content: '▼';
+          content: "▼";
           font-size: 0.8em;
           transition: var(--transition-duration-normal);
         }
@@ -57,7 +76,7 @@
       .sidebar__section-content {
         padding: var(--spacing-4);
 
-        .sidebar__section-header.collapsed+& {
+        .sidebar__section-header.collapsed + & {
           display: none;
         }
       }
@@ -100,7 +119,9 @@
 }
 
 .sidebar__section-action {
-  @extend %button-base;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 24px;
   height: 24px;
   padding: 0;
@@ -108,6 +129,10 @@
   background-color: transparent;
   color: var(--theme-text-muted);
   font-size: var(--text-font-size-sm);
+  font-family: var(--font-sans);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-duration-normal);
 
   &:hover {
     background-color: var(--theme-bg-surface-tertiary);
@@ -370,9 +395,17 @@
   }
 
   .sidebar__recent-posts-category {
-    @extend .tag;
-    font-size: var(--text-font-size-xs);
+    display: inline-flex;
+    align-items: center;
     padding: var(--spacing-1) var(--spacing-2);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--text-font-size-xs);
+    font-weight: 600;
+    gap: var(--spacing-1);
+    transition: var(--transition-duration-normal);
+    background-color: var(--theme-bg-surface-secondary);
+    color: var(--theme-text-primary);
+    border: 1px solid var(--theme-border-primary);
   }
 }
 
@@ -392,7 +425,17 @@
   }
 
   .sidebar__tags-cloud-link {
-    @extend .tag;
+    display: inline-flex;
+    align-items: center;
+    padding: var(--spacing-1) var(--spacing-2);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--text-font-size-xs);
+    font-weight: 600;
+    gap: var(--spacing-1);
+    transition: var(--transition-duration-normal);
+    background-color: var(--theme-bg-surface-secondary);
+    color: var(--theme-text-primary);
+    border: 1px solid var(--theme-border-primary);
     text-decoration: none;
     transition: var(--transition-duration-normal);
 
@@ -421,7 +464,11 @@
 
 // Newsletter
 .sidebar__newsletter {
-  background: linear-gradient(135deg, var(--theme-color-primary), var(--theme-color-accent));
+  background: linear-gradient(
+    135deg,
+    var(--theme-color-primary),
+    var(--theme-color-accent)
+  );
   color: var(--theme-text-inverse);
   text-align: center;
 
@@ -442,26 +489,44 @@
   }
 
   .sidebar__newsletter-input {
-    @extend %input-base;
+    width: 100%;
+    padding: var(--spacing-3) var(--spacing-4);
+    border-radius: var(--border-radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     background-color: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.2);
     color: var(--theme-text-inverse);
+    font-family: var(--font-sans);
+    font-size: var(--text-font-size-base);
+    transition: var(--transition-duration-normal);
 
     &::placeholder {
       color: rgba(255, 255, 255, 0.7);
     }
 
     &:focus {
+      outline: none;
       background-color: rgba(255, 255, 255, 0.2);
       border-color: var(--theme-text-inverse);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
     }
   }
 
   .sidebar__newsletter-button {
-    @extend %button-base;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-3) var(--spacing-6);
+    font-family: var(--font-sans);
+    font-size: var(--text-font-size-base);
+    font-weight: 700;
+    line-height: 1.5;
+    text-decoration: none;
+    border-radius: var(--border-radius-md);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-duration-normal);
     background-color: var(--theme-text-inverse);
     color: var(--theme-color-primary);
-    font-weight: 700;
 
     &:hover {
       background-color: var(--theme-bg-surface);

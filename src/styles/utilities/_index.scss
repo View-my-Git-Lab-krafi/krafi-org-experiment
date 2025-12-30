@@ -11,14 +11,18 @@
 @use "color";
 @use "flex";
 @use "layout";
+@use "layout-helpers"; // Layout helper utilities
+@use "overlay"; // Overlay utilities
 @use "visibility";
-@use "animations";
+@use "transitions"; // Transition utilities (renamed from animations)
+@use "prose"; // Article content typography
 
-// Layout helpers (moved from exceptions)
-@use "layout-helpers";
-@use "overlay";
-@use "logical";
-@use "state";
+// Accessibility utilities
+@use "accessibility";
+@use "logical"; // CSS Logical Properties for RTL support
+
+// Container query utilities
+@use "container-queries";
 
 // Component state utilities
 @use "opacity";

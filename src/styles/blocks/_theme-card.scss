@@ -20,7 +20,7 @@
   font-weight: 700;
 }
 
-.color-sample {
+.theme-card__color-sample {
   padding: var(--spacing-4);
   border-radius: var(--border-radius-md);
   margin-bottom: var(--spacing-3);
@@ -30,13 +30,13 @@
   background-color: var(--theme-bg-surface-tertiary);
 }
 
-.color-sample__name {
+.theme-card__color-name {
   font-weight: 600;
   color: var(--theme-text-primary);
   font-size: var(--text-font-size-lg);
 }
 
-.color-sample__code {
+.theme-card__color-code {
   font-family: var(--font-mono);
   padding: var(--spacing-1) var(--spacing-2);
   border-radius: var(--border-radius-sm);

@@ -1,0 +1,216 @@
+/* ============================================================================
+   Feature Card Component
+   ============================================================================
+   Reusable feature card component with icon, title, and description.
+   Following CUBE CSS Blocks layer with BEM naming convention.
+   ============================================================================ */
+@use "../abstracts/mixins" as *;
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: var(--spacing-6);
+  border-radius: var(--border-radius-lg);
+  background: var(--theme-bg-primary);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.04),
+    0 1px 2px rgba(0, 0, 0, 0.02);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border: 1px solid var(--theme-border-muted);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(
+      180deg,
+      var(--theme-text-primary) 0%,
+      var(--theme-text-secondary) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(var(--theme-color-primary-rgb), 0.03) 0%,
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow:
+      0 20px 40px rgba(0, 0, 0, 0.08),
+      0 8px 16px rgba(0, 0, 0, 0.04),
+      0 2px 4px rgba(0, 0, 0, 0.02);
+    border-color: var(--theme-border-muted);
+
+    &::before,
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  &:active {
+    transform: translateY(-2px);
+    box-shadow:
+      0 12px 24px rgba(0, 0, 0, 0.06),
+      0 4px 8px rgba(0, 0, 0, 0.03);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-focus-ring);
+    outline-offset: 2px;
+  }
+
+  @include respond-to("lg") {
+    padding: var(--spacing-8);
+  }
+}
+
+/* Feature card header - icon and text wrapper */
+.feature-card__header {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+}
+
+/* Feature card icon container */
+.feature-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--border-radius-md);
+  background: linear-gradient(
+    135deg,
+    var(--theme-bg-surface) 0%,
+    var(--theme-bg-surface-secondary) 100%
+  );
+  color: var(--theme-text-primary);
+  transition: all 0.3s ease;
+
+  svg {
+    width: 26px;
+    height: 26px;
+    transition: transform 0.3s ease;
+  }
+
+  @include respond-to("lg") {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--border-radius-lg);
+
+    svg {
+      width: 28px;
+      height: 28px;
+    }
+  }
+}
+
+/* Icon hover effect */
+.feature-card:hover .feature-card__icon {
+  background: var(--theme-text-primary);
+  color: var(--theme-text-inverse);
+  transform: scale(1.08);
+
+  svg {
+    transform: scale(1.1);
+  }
+}
+
+/* Feature card text content wrapper */
+.feature-card__text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Feature card title */
+.feature-card__title {
+  font-size: var(--text-font-size-base);
+  font-weight: 600;
+  margin: 0 0 var(--spacing-2);
+  color: var(--theme-text-primary);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+
+  @include respond-to("lg") {
+    font-size: var(--text-font-size-lg);
+  }
+}
+
+/* Feature card description */
+.feature-card__description {
+  font-size: var(--text-font-size-sm);
+  color: var(--theme-text-muted);
+  margin: 0;
+  line-height: 1.5;
+  max-width: 100%;
+
+  @include respond-to("lg") {
+    font-size: var(--text-font-size-base);
+  }
+}
+
+/* Feature card arrow indicator */
+.feature-card__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--theme-text-muted);
+  opacity: 0.6;
+  transition: all 0.3s ease;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+  }
+
+  @include respond-to("lg") {
+    width: 36px;
+    height: 36px;
+
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+}
+
+/* Arrow hover effect */
+.feature-card:hover .feature-card__arrow {
+  color: var(--theme-text-primary);
+  opacity: 1;
+  transform: translateX(6px);
+  background: rgba(var(--theme-color-primary-rgb), 0.08);
+
+  svg {
+    transform: translateX(3px);
+  }
+}

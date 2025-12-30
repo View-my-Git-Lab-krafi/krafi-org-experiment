@@ -1,0 +1,209 @@
+/**
+ * Article Content Typography
+ *
+ * Typography styles for article content areas.
+ * These utility classes handle raw HTML element styling within article content.
+ * Use on wrapper elements like .article__content.
+ */
+
+.prose {
+  /* Typography Scale */
+  font-size: var(--text-font-size-lg);
+  line-height: var(--text-line-height-relaxed);
+  color: var(--theme-text-primary);
+
+  @media (max-width: 768px) {
+    font-size: var(--text-font-size-base);
+  }
+
+  /* Headings */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 700;
+    line-height: var(--text-line-height-tight);
+    margin-top: var(--spacing-8);
+    margin-bottom: var(--spacing-4);
+    color: var(--theme-text-primary);
+
+    &:first-child {
+      margin-top: 0;
+    }
+
+    @media (max-width: 768px) {
+      margin-top: var(--spacing-6);
+    }
+  }
+
+  h1 {
+    font-size: var(--text-font-size-3xl);
+  }
+
+  h2 {
+    font-size: var(--text-font-size-2xl);
+  }
+
+  h3 {
+    font-size: var(--text-font-size-xl);
+  }
+
+  h4 {
+    font-size: var(--text-font-size-lg);
+  }
+
+  h5 {
+    font-size: var(--text-font-size-base);
+  }
+
+  h6 {
+    font-size: var(--text-font-size-sm);
+  }
+
+  /* Paragraphs */
+  p {
+    margin-bottom: var(--spacing-6);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+      margin-bottom: var(--spacing-4);
+    }
+  }
+
+  /* Links */
+  a {
+    color: var(--theme-color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+    transition: var(--transition-duration-normal);
+
+    &:hover {
+      text-decoration-thickness: 3px;
+    }
+  }
+
+  /* Lists */
+  ul,
+  ol {
+    margin-bottom: var(--spacing-6);
+    padding-left: var(--spacing-6);
+
+    @media (max-width: 768px) {
+      padding-left: var(--spacing-4);
+    }
+
+    li {
+      margin-bottom: var(--spacing-2);
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  ul {
+    list-style-type: disc;
+
+    li::marker {
+      color: var(--theme-color-primary);
+    }
+  }
+
+  ol {
+    list-style-type: decimal;
+
+    li::marker {
+      font-weight: 600;
+      color: var(--theme-color-primary);
+    }
+  }
+
+  /* Blockquote */
+  blockquote {
+    margin: var(--spacing-8) 0;
+    padding: var(--spacing-6);
+    border-left: 4px solid var(--theme-color-primary);
+    background-color: var(--theme-bg-surface-secondary);
+    border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  /* Code */
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    padding: 0.2em 0.4em;
+    background-color: var(--theme-bg-surface-secondary);
+    border-radius: var(--border-radius-sm);
+  }
+
+  pre {
+    margin: var(--spacing-6) 0;
+    padding: var(--spacing-4);
+    background-color: var(--theme-bg-surface-secondary);
+    border-radius: var(--border-radius-lg);
+    overflow-x: auto;
+
+    code {
+      padding: 0;
+      background-color: transparent;
+    }
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    margin: var(--spacing-6) 0;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: var(--spacing-3) var(--spacing-4);
+    border: 1px solid var(--theme-border-primary);
+    text-align: left;
+  }
+
+  th {
+    background-color: var(--theme-bg-surface-secondary);
+    font-weight: 600;
+  }
+
+  /* Images and Figures */
+  img,
+  figure {
+    max-width: 100%;
+    height: auto;
+    margin: var(--spacing-6) 0;
+  }
+
+  figure {
+    img {
+      margin: 0;
+    }
+
+    figcaption {
+      font-size: var(--text-font-size-sm);
+      color: var(--theme-text-muted);
+      text-align: center;
+      margin-top: var(--spacing-2);
+    }
+  }
+
+  /* Horizontal Rule */
+  hr {
+    border: none;
+    border-top: 1px solid var(--theme-border-primary);
+    margin: var(--spacing-8) 0;
+  }
+}

@@ -4,12 +4,15 @@
 @use "abstracts/variables" as *;
 @use "abstracts/theme" as *;
 @use "abstracts/mixins" as *;
+@use "abstracts/color-hues"; /* Component-specific hue tokens */
 
 /* 2. Base */
 @use "base/reset";
 @use "base/global";
+@use "base/accessibility"; /* Accessibility: reduced motion, high contrast */
 
 /* 3. Themes - Must load before blocks so theme variables are available */
+@use "themes/theme-default"; /* Default theme for :root */
 @use "themes/theme-variables";
 @use "themes/theme-dark";
 @use "themes/theme-dracula";
@@ -19,18 +22,27 @@
 @use "themes/theme-green-forest";
 @use "themes/theme-accessible";
 
-/* 4. Composition */
+/* 4. Utilities - Must load before composition/blocks so they can use utility classes */
+@use "utilities" as *;
+
+/* 5. Composition */
 @use "composition/containers";
 @use "composition/grids";
 @use "composition/layout";
 @use "composition/center";
 @use "composition/spacing";
+@use "composition/hero" as hero-composition;
 
-/* 5. Blocks */
+/* 6. Blocks */
 @use "blocks/action";
 @use "blocks/accessibility-menu";
+@use "blocks/avatar";
+@use "blocks/box";
+@use "blocks/breadcrumb";
 @use "blocks/code-block";
+@use "blocks/icon-button";
 @use "blocks/navigation";
+@use "blocks/social-link";
 @use "blocks/theme-card";
 @use "blocks/buttons/index" as buttons;
 @use "blocks/tooltip";
@@ -43,17 +55,17 @@
 @use "blocks/tag";
 @use "blocks/theme-switcher";
 @use "blocks/posts";
-@use "blocks/hero";
+@use "blocks/hero" as hero-block;
+@use "blocks/feature-card";
 @use "blocks/surface";
 @use "blocks/pagination";
 
-/* 6. Domain-specific styles for tools page */
+/* 7. Domain-specific styles for tools page */
 @use "domains/tools/demo";
 @use "domains/tools/sample";
 
-/* 7. Utilities (includes typography, spacing, colors, etc.) */
-@use "utilities" as *;
-
-/* 8. Exceptions */
+/* 8. Exceptions - Override rules that apply conditionally */
 @use "exceptions/overrides";
 @use "exceptions/print";
+@use "exceptions/font-styles"; /* Font style attribute overrides */
+@use "exceptions/theme-overrides"; /* Theme-specific and JS-dependent rules */

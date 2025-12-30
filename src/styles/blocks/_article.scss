@@ -1,4 +1,6 @@
 // Robust article component with rich content support
+// Uses utility classes instead of @extend for loose coupling
+
 .article {
   max-width: 800px;
   margin: 0 auto;
@@ -18,10 +20,16 @@
 }
 
 .article__category {
-  @extend .tag;
-  margin-bottom: var(--spacing-4);
+  // Inlined from .tag component instead of @extend for loose coupling
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--border-radius-sm);
   font-size: var(--text-font-size-sm);
   font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  transition: var(--transition-duration-normal);
+  margin-bottom: var(--spacing-4);
   text-transform: uppercase;
   letter-spacing: var(--text-letter-spacing-wide);
 }
@@ -38,11 +46,16 @@
   }
 
   a {
-    @extend %link-base;
     color: inherit;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition:
+      border-color var(--transition-duration-normal),
+      color var(--transition-duration-normal);
 
     &:hover {
       color: var(--theme-color-primary);
+      border-bottom-color: var(--theme-color-primary);
     }
   }
 }
@@ -81,7 +94,7 @@
   gap: var(--spacing-3);
   text-decoration: none;
   color: var(--theme-text-secondary);
-  transition: var(--transition-duration-normal);
+  transition: color var(--transition-duration-normal);
 
   &:hover {
     color: var(--theme-color-primary);
@@ -156,10 +169,20 @@
 }
 
 .article__tag {
-  @extend .tag;
+  // Inlined from .tag component instead of @extend for loose coupling
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--text-font-size-sm);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  transition: var(--transition-duration-normal);
   font-size: var(--text-font-size-sm);
   text-decoration: none;
-  transition: var(--transition-duration-normal);
+  transition:
+    transform var(--transition-duration-normal),
+    box-shadow var(--transition-duration-normal);
 
   &:hover {
     transform: translateY(-1px);
@@ -181,236 +204,10 @@
   }
 }
 
+// Use prose utility class in HTML template for content typography
+// The .prose class handles all typography styling - apply it directly in template
 .article__content {
-  font-size: var(--text-font-size-lg);
-  line-height: var(--text-line-height-relaxed);
-  color: var(--theme-text-primary);
-
-  @media (max-width: 768px) {
-    font-size: var(--text-font-size-base);
-  }
-
-  // Typography
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-weight: 700;
-    line-height: var(--text-line-height-tight);
-    margin-top: var(--spacing-8);
-    margin-bottom: var(--spacing-4);
-    color: var(--theme-text-primary);
-
-    &:first-child {
-      margin-top: 0;
-    }
-
-    @media (max-width: 768px) {
-      margin-top: var(--spacing-6);
-    }
-  }
-
-  h1 {
-    font-size: var(--text-font-size-3xl);
-  }
-
-  h2 {
-    font-size: var(--text-font-size-2xl);
-  }
-
-  h3 {
-    font-size: var(--text-font-size-xl);
-  }
-
-  h4 {
-    font-size: var(--text-font-size-lg);
-  }
-
-  h5 {
-    font-size: var(--text-font-size-base);
-  }
-
-  h6 {
-    font-size: var(--text-font-size-sm);
-  }
-
-  p {
-    margin-bottom: var(--spacing-6);
-
-    &:last-child {
-      margin-bottom: 0;
-    }
-
-    @media (max-width: 768px) {
-      margin-bottom: var(--spacing-4);
-    }
-  }
-
-  a {
-    @extend %link-base;
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 2px;
-
-    &:hover {
-      text-decoration-thickness: 3px;
-    }
-  }
-
-  ul,
-  ol {
-    margin-bottom: var(--spacing-6);
-    padding-left: var(--spacing-6);
-
-    @media (max-width: 768px) {
-      padding-left: var(--spacing-4);
-    }
-
-    li {
-      margin-bottom: var(--spacing-2);
-
-      &:last-child {
-        margin-bottom: 0;
-      }
-    }
-  }
-
-  ul {
-    list-style-type: disc;
-
-    li::marker {
-      color: var(--theme-color-primary);
-    }
-  }
-
-  ol {
-    list-style-type: decimal;
-
-    li::marker {
-      font-weight: 600;
-      color: var(--theme-color-primary);
-    }
-  }
-
-  blockquote {
-    margin: var(--spacing-8) 0;
-    padding: var(--spacing-6) var(--spacing-8);
-    background-color: var(--theme-bg-surface-secondary);
-    border-left: 4px solid var(--theme-color-primary);
-    border-radius: var(--border-radius-lg);
-    font-style: italic;
-    position: relative;
-
-    @media (max-width: 768px) {
-      margin: var(--spacing-6) 0;
-      padding: var(--spacing-4) var(--spacing-6);
-    }
-
-    &::before {
-      content: "" ";
- position: absolute;
-      top: var(--spacing-2);
-      left: var(--spacing-4);
-      font-size: 4rem;
-      color: var(--theme-color-primary);
-      opacity: 0.2;
-      font-family: var(--font-display);
-    }
-
-    p {
-      margin-bottom: 0;
-      position: relative;
-      z-index: 1;
-    }
-
-    cite {
-      display: block;
-      margin-top: var(--spacing-3);
-      font-size: var(--text-font-size-sm);
-      font-style: normal;
-      color: var(--theme-text-muted);
-      text-align: right;
-
-      &::before {
-        content: "— ";
-      }
-    }
-  }
-
-  hr {
-    border: none;
-    height: 1px;
-    background: linear-gradient(to right, transparent, var(--theme-border-primary), transparent);
-    margin: var(--spacing-8) 0;
-
-    @media (max-width: 768px) {
-      margin: var(--spacing-6) 0;
-    }
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: var(--spacing-8) 0;
-    font-size: var(--text-font-size-sm);
-
-    @media (max-width: 768px) {
-      margin: var(--spacing-6) 0;
-      font-size: var(--text-font-size-xs);
-    }
-
-    th,
-    td {
-      padding: var(--spacing-3) var(--spacing-4);
-      text-align: left;
-      border-bottom: 1px solid var(--theme-border-primary);
-    }
-
-    th {
-      font-weight: 600;
-      color: var(--theme-text-primary);
-      background-color: var(--theme-bg-surface-secondary);
-    }
-
-    td {
-      color: var(--theme-text-secondary);
-    }
-
-    tr:hover {
-      background-color: var(--theme-bg-surface-secondary);
-    }
-  }
-
-  img {
-    max-width: 100%;
-    height: auto;
-    border-radius: var(--border-radius-md);
-    margin: var(--spacing-6) 0;
-    box-shadow: var(--shadow-sm);
-  }
-
-  figure {
-    margin: var(--spacing-8) 0;
-
-    @media (max-width: 768px) {
-      margin: var(--spacing-6) 0;
-    }
-
-    img {
-      margin: 0;
-    }
-
-    figcaption {
-      margin-top: var(--spacing-3);
-      font-size: var(--text-font-size-sm);
-      color: var(--theme-text-muted);
-      text-align: center;
-      font-style: italic;
-    }
-  }
+  @extend .prose;
 }
 
 .article__footer {
@@ -446,13 +243,19 @@
 }
 
 .article__share-button {
-  @extend %button-base;
+  display: inline-flex;
+  align-items: center;
   padding: var(--spacing-2) var(--spacing-3);
   font-size: var(--text-font-size-sm);
   border-radius: var(--border-radius-md);
   background-color: var(--theme-bg-surface-secondary);
   color: var(--theme-text-secondary);
   border: 1px solid var(--theme-border-primary);
+  text-decoration: none;
+  transition:
+    background-color var(--transition-duration-normal),
+    color var(--transition-duration-normal),
+    border-color var(--transition-duration-normal);
 
   &:hover {
     background-color: var(--theme-color-primary);
@@ -533,7 +336,7 @@
 
 .article__author-bio-link {
   color: var(--theme-text-muted);
-  transition: var(--transition-duration-normal);
+  transition: color var(--transition-duration-normal);
 
   &:hover {
     color: var(--theme-color-primary);
@@ -567,11 +370,16 @@
 }
 
 .article__related-item {
-  @extend %card-base;
+  display: block;
   padding: var(--spacing-4);
+  background-color: var(--theme-bg-surface);
+  border: 1px solid var(--theme-border-primary);
+  border-radius: var(--border-radius-lg);
   text-decoration: none;
   color: inherit;
-  display: block;
+  transition:
+    transform var(--transition-duration-normal),
+    box-shadow var(--transition-duration-normal);
 
   &:hover {
     transform: translateY(-2px);

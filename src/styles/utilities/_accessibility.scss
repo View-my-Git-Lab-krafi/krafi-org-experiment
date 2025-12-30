@@ -1,0 +1,173 @@
+/* ============================================================================
+   Accessibility Utilities
+   ============================================================================
+   Screen reader utilities, focus states, and accessibility helpers.
+   Following CUBE CSS Utilities layer principles.
+   ============================================================================ */
+
+/* ============================================================================
+   Screen Reader Utilities
+   ============================================================================ */
+
+/**
+ * Visually hidden but accessible to screen readers.
+ * This is the canonical implementation.
+ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/**
+ * Alias for sr-only - kept for backward compatibility.
+ * Inlined styles instead of @extend for loose coupling.
+ */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/**
+ * Visually hidden but makes focusable when focused.
+ * Use for skip links or expandable descriptions.
+ */
+.sr-only-focusable:focus,
+.sr-only-focusable.visually-hidden-focusable:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: inherit;
+  margin: inherit;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/**
+ * Alias for sr-only-focusable - kept for backward compatibility.
+ * Inlined styles instead of @extend for loose coupling.
+ */
+.visually-hidden-focusable {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+
+  &:focus,
+  &:focus-visible {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: inherit;
+    margin: inherit;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+}
+
+/* ============================================================================
+   Focus Utilities
+   ============================================================================ */
+
+/**
+ * Remove default outline, add custom focus indicator.
+ */
+.focus-ring {
+  outline: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-focus-ring, #2563eb);
+    outline-offset: 2px;
+  }
+}
+
+/**
+ * Focus within parent for complex interactive components.
+ */
+.focus-within-ring:focus-within {
+  outline: 2px solid var(--theme-focus-ring, #2563eb);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   Skip Link
+   ============================================================================ */
+
+/**
+ * Skip link for keyboard users to bypass navigation.
+ * Hidden by default, visible on focus.
+ */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  right: 0;
+  z-index: 99999;
+  padding: var(--spacing-3) var(--spacing-4);
+  background-color: var(--theme-color-primary);
+  color: var(--theme-color-on-primary, #ffffff);
+  font-weight: var(--font-weight-semibold, 600);
+  text-decoration: none;
+  text-align: center;
+  transition: top 0.3s ease;
+
+  &:focus {
+    top: 0;
+    outline: 2px solid var(--theme-focus-ring, var(--theme-color-primary));
+    outline-offset: 2px;
+  }
+}
+
+/**
+ * Skip link with left positioning.
+ */
+.skip-link--left {
+  left: var(--spacing-4);
+  right: auto;
+  text-align: left;
+}
+
+/**
+ * Skip link that targets main content.
+ */
+.skip-link--main {
+  &:focus {
+    top: 0;
+    /* Scroll to main content when focused */
+    scroll-margin-top: calc(var(--header-height, 72px) + var(--spacing-4));
+  }
+}
+
+/* ============================================================================
+   Disabled State
+   ============================================================================ */
+
+/**
+ * Disabled state with reduced opacity and pointer-events.
+ */
+.disabled,
+[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}

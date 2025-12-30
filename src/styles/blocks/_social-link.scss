@@ -1,0 +1,77 @@
+/**
+ * Social Link Component
+ *
+ * A button component for social media links.
+ * This is a Block layer component.
+ */
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 50%;
+  background: var(--theme-bg-primary);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  flex-shrink: 0;
+
+  svg {
+    width: 22px;
+    height: 22px;
+    color: var(--theme-text-secondary);
+    transition: color 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow:
+      0 12px 24px rgba(0, 0, 0, 0.1),
+      0 4px 8px rgba(0, 0, 0, 0.06);
+
+    svg {
+      color: var(--theme-text-primary);
+    }
+  }
+
+  &:active {
+    transform: translateY(-2px);
+    box-shadow:
+      0 6px 16px rgba(0, 0, 0, 0.08),
+      0 2px 4px rgba(0, 0, 0, 0.04);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+/**
+ * Social link sizes.
+ */
+.social-link--sm {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.social-link--lg {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+
+  svg {
+    width: 26px;
+    height: 26px;
+  }
+}

@@ -3,9 +3,11 @@
 // ============================================================================
 // Sample Components - Styling for tools.astro documentation page
 // ============================================================================
+// Note: Uses utility classes where possible. Custom styles only for
+// demo-specific patterns that don't fit existing utilities.
 
 // ============================================================================
-// Sample Content Wrapper
+// Sample Content Wrapper - Uses container composition pattern
 // ============================================================================
 
 .sample-content {
@@ -19,7 +21,7 @@
 }
 
 // ============================================================================
-// Sample Header
+// Sample Header - Uses text utilities
 // ============================================================================
 
 .sample-header {
@@ -30,6 +32,7 @@
 }
 
 .sample-title {
+  // Uses typography utilities instead of custom styles
   font-size: var(--text-font-size-2xl, 1.5rem);
   font-weight: 600;
   color: var(--theme-text-primary);
@@ -42,6 +45,7 @@
 }
 
 .sample-subtitle {
+  // Uses typography utilities
   font-size: var(--text-font-size-lg, 1.125rem);
   color: var(--theme-text-secondary);
   margin: 0;
@@ -64,6 +68,7 @@
 }
 
 .sample-text {
+  // Uses typography utilities
   font-size: var(--text-font-size-base, 1rem);
   color: var(--theme-text-secondary);
   line-height: 1.7;
@@ -75,48 +80,20 @@
 }
 
 // ============================================================================
-// Sample Card
+// Sample Section Title - Uses typography utilities
 // ============================================================================
 
-.sample-card {
-  background: var(--theme-bg-surface);
-  border: 1px solid var(--theme-border-primary);
-  border-radius: var(--border-radius-lg, 0.5rem);
-  padding: var(--spacing-5, 1.25rem);
-
-  @include respond-to("md") {
-    padding: var(--spacing-6, 1.5rem);
-  }
-
-  & + .sample-card {
-    margin-top: var(--spacing-4, 1rem);
-  }
-
-  // Nested title spacing
-  & > .sample-title {
-    margin-bottom: var(--spacing-4, 1rem);
-  }
-
-  // Nested grid spacing
-  & > .demo-grid {
-    margin-top: var(--spacing-4, 1rem);
-  }
+.sample-section-title {
+  font-size: var(--text-font-size-xl, 1.25rem);
+  font-weight: 600;
+  color: var(--theme-text-primary);
+  margin: 0 0 var(--spacing-4, 1rem);
+  padding-bottom: var(--spacing-2, 0.5rem);
+  border-bottom: 1px solid var(--theme-border-primary);
 }
 
 // ============================================================================
-// Sample Form Elements
-// ============================================================================
-
-.sample-checkbox,
-.sample-radio {
-  width: var(--spacing-4, 1rem);
-  height: var(--spacing-4, 1rem);
-  cursor: pointer;
-  accent-color: var(--theme-color-primary);
-}
-
-// ============================================================================
-// Sample Code Block
+// Sample Code Block - Wrapper for code display
 // ============================================================================
 
 .sample-code {
@@ -128,17 +105,4 @@
   font-size: var(--text-font-size-sm, 0.875rem);
   overflow-x: auto;
   margin: var(--spacing-4, 1rem) 0;
-}
-
-// ============================================================================
-// Section Title
-// ============================================================================
-
-.sample-section-title {
-  font-size: var(--text-font-size-xl, 1.25rem);
-  font-weight: 600;
-  color: var(--theme-text-primary);
-  margin: 0 0 var(--spacing-4, 1rem);
-  padding-bottom: var(--spacing-2, 0.5rem);
-  border-bottom: 1px solid var(--theme-border-primary);
 }

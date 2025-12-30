@@ -1,6 +1,6 @@
 // Robust utility functions for calculations and transformations
 @function strip-unit($number) {
-  @if type-of($number) == 'number' and not unitless($number) {
+  @if type-of($number) == "number" and not unitless($number) {
     @return $number / ($number * 0 + 1);
   }
   @return $number;
@@ -31,21 +31,14 @@
   }
 }
 
-// Z-index management function
-@function z($layer) {
-  @if map-has-key($z-indexes, $layer) {
-    @return map-get($z-indexes, $layer);
-  }
-  
-  @warn "No layer found for `#{$layer}` in $z-indexes map. Property omitted.";
-  @return null;
-}
-
 // Fluid typography calculation
 @function fluid-type($min-vw, $max-vw, $min-size, $max-size) {
   @return clamp(
     #{$min-size},
-    calc(#{$min-size} + #{strip-unit($max-size - $min-size)} * ((100vw - #{$min-vw}) / #{strip-unit($max-vw - $min-vw)})),
+    calc(
+      #{$min-size} + #{strip-unit($max-size - $min-size)} *
+        ((100vw - #{$min-vw}) / #{strip-unit($max-vw - $min-vw)})
+    ),
     #{$max-size}
   );
 }

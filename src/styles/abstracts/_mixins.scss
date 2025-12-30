@@ -9,21 +9,17 @@
 // ============================================================================
 
 // ============================================================================
-// Breakpoints
+// Breakpoints - Use actual pixel values for media queries
 // ============================================================================
 
-$breakpoint-sm: 640px;
-$breakpoint-md: 768px;
-$breakpoint-lg: 1024px;
-$breakpoint-xl: 1280px;
-$breakpoint-2xl: 1536px;
-
+// Breakpoint map using actual pixel values (not CSS custom properties)
+// CSS custom properties are still available for runtime use
 $breakpoints: (
-  "sm": $breakpoint-sm,
-  "md": $breakpoint-md,
-  "lg": $breakpoint-lg,
-  "xl": $breakpoint-xl,
-  "2xl": $breakpoint-2xl,
+  "sm": 640px,
+  "md": 768px,
+  "lg": 1024px,
+  "xl": 1280px,
+  "2xl": 1536px,
 );
 
 // ============================================================================
