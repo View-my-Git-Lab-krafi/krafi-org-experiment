@@ -16,12 +16,15 @@
   --header-border-color: var(--theme-border-primary);
 
   // Transitions
-  --header-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring-short: cubic-bezier(0.4, 0, 0.2, 1);
+  --header-transition: all 0.3s var(--ease-spring);
 
   // Navigation
   --nav-item-spacing: var(--spacing-1);
-  --dropdown-min-width: 220px;
+  --dropdown-min-width: 13.75rem; // 220px
 
   // Mobile
   --mobile-nav-width: 320px;
+  --mobile-nav-width-max: 85vw;
 }

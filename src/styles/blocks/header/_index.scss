@@ -3,6 +3,30 @@
 // ============================================================================
 // Imports all header partials in the correct order
 // Following CUBE CSS methodology for maintainable, scalable styles
+//
+// ---------------------------------------------------------------------------
+// HEADER BLOCK API
+// ---------------------------------------------------------------------------
+// Available data attributes for JavaScript state management:
+//
+// .site-header
+//   data-scrolled="true|false"  - Indicates if page is scrolled
+//   data-state="nav-open"       - Mobile navigation is open
+//
+// .site-nav__item--has-dropdown
+//   data-dropdown-open="true"   - Dropdown is expanded (mobile)
+//
+// ---------------------------------------------------------------------------
+// CSS CUSTOM PROPERTIES (Design Tokens)
+// ---------------------------------------------------------------------------
+// All header-specific tokens are defined in _variables.scss:
+// - --header-height / --header-height-scrolled
+// - --header-glass-bg / --header-glass-bg-scrolled
+// - --header-blur / --header-border-color
+// - --header-transition / --ease-spring / --ease-spring-short
+// - --nav-item-spacing / --dropdown-min-width
+// - --mobile-nav-width / --mobile-nav-width-max
+// ---------------------------------------------------------------------------
 
 @use "variables";
 @use "layout";

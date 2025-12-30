@@ -1,3 +1,5 @@
+@use "../../abstracts/mixins" as *;
+
 // ============================================================================
 // Desktop Navigation
 // ============================================================================
@@ -7,7 +9,7 @@
   display: flex;
   justify-content: center;
 
-  @media (max-width: 1024px) {
+  @include respond-to("lg") {
     display: none;
   }
 }
@@ -26,7 +28,7 @@
 
   // Dropdown trigger
   &--has-dropdown {
-    >.site-nav__link {
+    > .site-nav__link {
       padding-right: var(--spacing-3);
     }
   }
@@ -44,11 +46,10 @@
   font-size: var(--text-font-size-sm);
   color: var(--theme-text-secondary);
   text-decoration: none;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s var(--ease-spring);
   white-space: nowrap;
   position: relative;
   background-color: transparent; // Default state
-  backdrop-filter: blur(0px); // Reset blur context for children
 
   // Hover state with float effect
   &:hover {
@@ -124,7 +125,7 @@
   padding: var(--spacing-2);
   opacity: 0;
   visibility: hidden;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--ease-spring);
   z-index: var(--z-index-dropdown);
 
   // Show on hover
@@ -136,7 +137,7 @@
 
   // Arrow indicator
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     top: -8px;
     left: 50%;
@@ -169,7 +170,7 @@
   color: var(--theme-text-secondary);
   font-size: var(--text-font-size-sm);
   text-decoration: none;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s var(--ease-spring);
 
   &:hover {
     background-color: var(--theme-bg-surface-secondary);

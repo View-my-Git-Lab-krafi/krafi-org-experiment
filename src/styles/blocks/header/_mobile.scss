@@ -1,3 +1,5 @@
+@use "../../abstracts/mixins" as *;
+
 // ============================================================================
 // Mobile Navigation Overlay
 // ============================================================================
@@ -5,11 +7,12 @@
 .mobile-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(var(--theme-text-primary-rgb, 0, 0, 0), 0.5);
+  background-color: rgba(var(--theme-text-primary-rgb, 0 0 0), 0.5);
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   opacity: 0;
   visibility: hidden;
-  transition: all 0.3s ease;
+  transition: all 0.3s var(--ease-spring);
   z-index: calc(var(--z-index-modal) - 1);
 
   // Touch support
@@ -21,8 +24,8 @@
     visibility: visible;
   }
 
-  // Hide on desktop
-  @media (min-width: 1025px) {
+  // Mobile-only - hide on desktop
+  @include respond-below("lg") {
     display: none !important;
   }
 }
@@ -37,7 +40,7 @@
   right: 0;
   width: var(--mobile-nav-width);
   height: 100vh;
-  max-width: 85vw;
+  max-width: var(--mobile-nav-width-max);
   background-color: var(--theme-bg-surface);
   box-shadow: var(--shadow-2xl);
   transform: translateX(100%);
@@ -60,8 +63,8 @@
       visibility 0s 0s;
   }
 
-  // Hide on desktop
-  @media (min-width: 1025px) {
+  // Mobile-only - hide on desktop
+  @include respond-below("lg") {
     display: none !important;
   }
 }
@@ -164,7 +167,7 @@
   font-weight: var(--font-weight-medium);
   color: var(--theme-text-secondary);
   text-decoration: none;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s var(--ease-spring);
   background-color: transparent;
 
   // Touch support
@@ -228,7 +231,7 @@
   color: var(--theme-text-secondary);
   font-size: var(--text-font-size-sm);
   text-decoration: none;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s var(--ease-spring);
 
   &:hover {
     background-color: var(--theme-bg-surface-secondary);
@@ -291,7 +294,7 @@
   font-weight: var(--font-weight-medium);
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s var(--ease-spring);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 
   &:hover {
