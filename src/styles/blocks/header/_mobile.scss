@@ -88,7 +88,7 @@
   padding: var(--spacing-3);
   border-radius: var(--border-radius-xl);
   border-bottom: 1px solid var(--theme-border-primary);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s var(--ease-spring);
 
   &:hover {
     background-color: var(--theme-bg-surface-secondary);
@@ -113,22 +113,22 @@
   background-color: var(--theme-bg-surface-secondary);
   color: var(--theme-text-primary);
   font-size: var(--text-font-size-base);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s var(--ease-spring);
 
   &::placeholder {
     color: var(--theme-text-muted);
   }
 
   &:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--shadow-md);
   }
 
   &:focus {
     background-color: var(--theme-bg-surface);
     box-shadow:
       0 0 0 4px hsla(var(--theme-color-primary-rgb), 0.1),
-      0 8px 25px rgba(var(--theme-color-primary-rgb), 0.2);
+      var(--shadow-lg);
     outline: none;
     transform: translateY(-1px);
   }
@@ -150,7 +150,7 @@
 .mobile-nav__item {
   border-radius: var(--border-radius-xl);
   overflow: hidden;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s var(--ease-spring);
 
   &:hover {
     transform: translateX(2px);
