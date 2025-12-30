@@ -4,7 +4,7 @@
    Reusable feature card component with icon, title, and description.
    Following CUBE CSS Blocks layer with BEM naming convention.
    ============================================================================ */
-@use "../abstracts/mixins" as *;
+@use "../../abstracts/mixins" as *;
 
 .feature-card {
   display: flex;

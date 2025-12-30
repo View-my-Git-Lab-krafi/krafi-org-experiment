@@ -34,31 +34,23 @@
 @use "composition/hero" as hero-composition;
 
 /* 7. Blocks */
-@use "blocks/action";
-@use "blocks/accessibility-menu";
-@use "blocks/avatar";
-@use "blocks/box";
-@use "blocks/breadcrumb";
-@use "blocks/code-block";
-@use "blocks/icon-button";
-@use "blocks/navigation";
-@use "blocks/social-link";
-@use "blocks/theme-card";
+@use "blocks/accessibility" as *;
+@use "blocks/media";
 @use "blocks/buttons/index" as buttons;
-@use "blocks/tooltip";
-@use "blocks/input";
-@use "blocks/card";
 @use "blocks/header/index" as header;
 @use "blocks/footer/index" as footer;
-@use "blocks/alert";
-@use "blocks/progress-bar";
-@use "blocks/tag";
-@use "blocks/theme-switcher";
-@use "blocks/posts";
+@use "blocks/cards";
+@use "blocks/content";
+@use "blocks/feedback";
+@use "blocks/forms";
 @use "blocks/hero" as hero-block;
-@use "blocks/feature-card";
-@use "blocks/surface";
-@use "blocks/pagination";
+@use "blocks/wrappers";
+@use "blocks/theme";
+@use "blocks/labels";
+@use "blocks/article";
+@use "blocks/comments";
+@use "blocks/search";
+@use "blocks/sidebar";
 
 /* 8. Domain-specific styles for tools page */
 @use "domains/tools/demo";

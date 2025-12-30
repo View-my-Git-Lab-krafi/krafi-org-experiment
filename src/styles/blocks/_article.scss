@@ -206,9 +206,7 @@
 
 // Use prose utility class in HTML template for content typography
 // The .prose class handles all typography styling - apply it directly in template
-.article__content {
-  @extend .prose;
-}
+// @extend .prose; // Commented out - .prose doesn't exist
 
 .article__footer {
   margin-top: var(--spacing-12);
