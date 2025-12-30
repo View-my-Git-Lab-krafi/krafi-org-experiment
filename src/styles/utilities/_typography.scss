@@ -5,7 +5,7 @@
    Following CUBE CSS Utilities layer principles.
    ============================================================================ */
 
-/* Font sizes - Simplified naming (alias to text-font-size-*) */
+/* Font sizes */
 .text-xs {
   font-size: var(--text-font-size-xs);
 }
@@ -34,24 +34,11 @@
   font-size: var(--text-font-size-5xl);
 }
 
-/* Font sizes - Long form naming */
-$font-sizes: (xs, sm, base, lg, xl, 2xl, 3xl, 4xl, 5xl);
-
-@each $size in $font-sizes {
-  .text-font-size-#{$size} {
-    font-size: var(--text-font-size-#{$size});
-  }
-}
-
 /* Line heights */
 $line-heights: (tight, snug, normal, relaxed, loose);
 
 @each $name in $line-heights {
   .leading-#{$name} {
-    line-height: var(--text-line-height-#{$name});
-  }
-
-  .text-line-height-#{$name} {
     line-height: var(--text-line-height-#{$name});
   }
 }
@@ -61,10 +48,6 @@ $letter-spacings: (tight, normal, wide);
 
 @each $name in $letter-spacings {
   .tracking-#{$name} {
-    letter-spacing: var(--text-letter-spacing-#{$name});
-  }
-
-  .text-letter-spacing-#{$name} {
     letter-spacing: var(--text-letter-spacing-#{$name});
   }
 }

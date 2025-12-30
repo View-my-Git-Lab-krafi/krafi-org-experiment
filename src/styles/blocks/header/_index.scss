@@ -4,11 +4,11 @@
 // Imports all header partials in the correct order
 // Following CUBE CSS methodology for maintainable, scalable styles
 
-@forward "variables";
-@forward "layout";
-@forward "brand";
-@forward "navigation";
-@forward "actions";
-@forward "mobile";
-@forward "print";
-@forward "scroll-indicator";
+@use "variables";
+@use "layout";
+@use "brand";
+@use "navigation";
+@use "actions";
+@use "mobile";
+@use "print";
+@use "scroll-indicator";

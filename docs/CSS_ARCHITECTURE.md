@@ -398,6 +398,50 @@ For site-wide components, use the `site-` prefix for consistency:
 
 ---
 
+## Domains (Page-Specific Styles)
+
+**Purpose:** Domain-specific styles for particular pages or sections that don't fit into the general block library.
+
+### When to Use Domains
+
+Use the domains layer when you need:
+- **Page-specific components** that only exist on one page
+- **Showcase/demo styles** for documentation or example pages
+- **Specialized layouts** that are unique to a section
+
+### When NOT to Use Domains
+
+Avoid the domains layer for:
+- **Reusable components** - Use `blocks/` instead
+- **Layout patterns** - Use `composition/` instead
+- **Generic utilities** - Use `utilities/` instead
+
+### Files
+
+```
+src/styles/domains/
+└── tools/
+    ├── _demo.scss    # Demo/showcase page components
+    └── _sample.scss  # Sample/documentation page components
+```
+
+### Example Domain Styling
+
+```scss
+/* Demo page specific component */
+.demo-announcement {
+  background: linear-gradient(
+    135deg,
+    var(--theme-color-primary),
+    var(--theme-color-accent)
+  );
+  padding: var(--spacing-4) var(--spacing-6);
+  text-align: center;
+}
+```
+
+---
+
 ## Utilities (Helper Classes)
 
 **Purpose:** Single-purpose classes that can be applied to any element.
@@ -656,6 +700,7 @@ src/styles/exceptions/
 | `composition/_*.scss` | Composition | Layout patterns |
 | `blocks/_*.scss` | Blocks | Component styles (BEM) |
 | `blocks/name/*.scss` | Blocks | Complex components |
+| `domains/**/_*.scss` | Domains | Page-specific styles |
 | `utilities/_*.scss` | Utilities | Single-purpose helpers |
 | `exceptions/_*.scss` | Exceptions | States, overrides, print |
 
@@ -667,8 +712,9 @@ src/styles/exceptions/
 3. Themes
 4. Composition
 5. Blocks
-6. Utilities
-7. Exceptions
+6. Domains
+7. Utilities
+8. Exceptions
 ```
 
 ---

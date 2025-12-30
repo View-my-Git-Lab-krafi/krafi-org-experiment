@@ -1,15 +1,15 @@
 /**
  * Alert Component Styles
- * 
+ *
  * Styles for alert and notification components including success, warning,
  * error, and info variants. Designed for accessible contrast ratios.
- * 
+ *
  * @author Krafi Development Team
  * @version 1.0.0
  * @created 2025-12-28
  * @lastModified 2025-12-28
  * @copyright © 2025 Krafi. All rights reserved.
- * 
+ *
  * @example
  * ```scss
  * @use "../../styles/blocks/alert";
@@ -75,7 +75,6 @@
   background-color: rgba(0, 0, 0, 0.1);
 }
 
-/* Filled variants - high contrast */
 /* Filled variants - high contrast */
 .alert--success {
   background-color: var(--theme-color-success);

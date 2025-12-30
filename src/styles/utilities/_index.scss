@@ -5,7 +5,7 @@
    Following CUBE CSS Utilities layer principles.
    ============================================================================ */
 
-// Layout utilities
+// Core utilities
 @use "spacing";
 @use "typography";
 @use "color";
@@ -14,7 +14,13 @@
 @use "visibility";
 @use "animations";
 
-// New modular utilities
+// Layout helpers (moved from exceptions)
+@use "layout-helpers";
+@use "overlay";
+@use "logical";
+@use "state";
+
+// Component state utilities
 @use "opacity";
 @use "cursor";
 @use "position";
@@ -26,13 +32,9 @@
 @use "aspect-ratio";
 @use "object-fit";
 @use "selection";
-@use "line-height";
-@use "white-space";
-@use "word-break";
+@use "pointer-events";
+@use "content-visibility";
 @use "list-style";
 @use "text-overflow";
 @use "will-change";
 @use "isolation";
-@use "pointer-events";
-@use "content-visibility";
-@use "text-wrap";

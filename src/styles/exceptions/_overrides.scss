@@ -44,28 +44,6 @@
 }
 
 /* ============================================================================
-   Layout Exceptions (structure overrides)
-   ============================================================================ */
-
-/**
- * Full-width container that breaks out of max-width.
- */
-.full-bleed {
-  width: 100vw;
-  margin-left: 50%;
-  transform: translateX(-50%);
-}
-
-/**
- * Container that centers content with maximum width.
- */
-.centered-content {
-  max-width: var(--content-max-width, 65ch);
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* ============================================================================
    Focus Exceptions (accessibility states)
    ============================================================================ */
 
@@ -103,79 +81,6 @@
   pointer-events: none;
 }
 
-/**
- * Loading state with spinner indicator.
- */
-.loading {
-  position: relative;
-  pointer-events: none;
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 50%;
-    width: 1em;
-    height: 1em;
-    margin: -0.5em;
-    border: 2px solid currentColor;
-    border-right-color: transparent;
-    border-radius: 50%;
-    animation: spin 0.75s linear infinite;
-  }
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/**
- * Loading skeleton shimmer effect.
- */
-.skeleton {
-  background: linear-gradient(
-    90deg,
-    var(--theme-bg-surface-tertiary, #e2e8f0) 25%,
-    var(--theme-bg-surface-secondary, #f1f5f9) 50%,
-    var(--theme-bg-surface-tertiary, #e2e8f0) 75%
-  );
-  background-size: 200% 100%;
-  animation: skeleton-loading 1.5s ease-in-out infinite;
-  color: transparent;
-}
-
-@keyframes skeleton-loading {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-/* ============================================================================
-   Interactive Exceptions (interactive states)
-   ============================================================================ */
-
-/**
- * Interactive element with transform on active.
- */
-.clickable:active {
-  transform: scale(0.98);
-}
-
-/**
- * Drag and drop handle indicator.
- */
-.drag-handle {
-  cursor: grab;
-
-  &:active {
-    cursor: grabbing;
-  }
-}
-
 /* ============================================================================
    Print Exceptions (print overrides)
    ============================================================================ */
@@ -200,35 +105,6 @@
   .print-avoid {
     page-break-inside: avoid;
   }
-}
-
-/* ============================================================================
-   Overlay Exceptions (component overlay states)
-   ============================================================================ */
-
-/**
- * Full-screen overlay for modals, loading states.
- */
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: var(--z-index-modal-backdrop, 1040);
-}
-
-.overlay--transparent {
-  background: transparent;
-}
-
-/**
- * Backdrop blur overlay.
- */
-.overlay--blur {
-  background: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(4px);
 }
 
 /* ============================================================================
@@ -278,112 +154,6 @@
     /* Scroll to main content when focused */
     scroll-margin-top: calc(var(--header-height, 72px) + var(--spacing-4));
   }
-}
-
-/* ============================================================================
-   CSS Logical Properties Exceptions (RTL/internationalization)
-   ============================================================================ */
-/**
- * CSS Logical Properties for internationalization support.
- * Use these instead of physical properties for better RTL support.
- */
-
-/* Margin - Logical */
-.margin-inline-auto {
-  margin-inline: auto;
-}
-
-.margin-inline-start {
-  margin-inline-start: var(--spacing-4);
-}
-
-.margin-inline-end {
-  margin-inline-end: var(--spacing-4);
-}
-
-.margin-block-start {
-  margin-block-start: var(--spacing-4);
-}
-
-.margin-block-end {
-  margin-block-end: var(--spacing-4);
-}
-
-.margin-block-auto {
-  margin-block: auto;
-}
-
-/* Padding - Logical */
-.padding-inline {
-  padding-inline: var(--spacing-4);
-}
-
-.padding-inline-sm {
-  padding-inline: var(--spacing-2);
-}
-
-.padding-inline-lg {
-  padding-inline: var(--spacing-6);
-}
-
-.padding-block {
-  padding-block: var(--spacing-4);
-}
-
-.padding-block-sm {
-  padding-block: var(--spacing-2);
-}
-
-.padding-block-lg {
-  padding-block: var(--spacing-6);
-}
-
-/* Border - Logical */
-.border-inline {
-  border-inline: 1px solid var(--theme-border-primary);
-}
-
-.border-inline-start {
-  border-inline-start: 2px solid var(--theme-color-primary);
-}
-
-.border-inline-end {
-  border-inline-end: 2px solid var(--theme-color-primary);
-}
-
-.border-block-start {
-  border-block-start: 2px solid var(--theme-color-primary);
-}
-
-.border-block-end {
-  border-block-end: 2px solid var(--theme-color-primary);
-}
-
-/* Text Align - Logical */
-.text-align-start {
-  text-align: start;
-}
-
-.text-align-end {
-  text-align: end;
-}
-
-/* Float - Logical */
-.float-start {
-  float: inline-start;
-}
-
-.float-end {
-  float: inline-end;
-}
-
-/* Clear - Logical */
-.clear-start {
-  clear: inline-start;
-}
-
-.clear-end {
-  clear: inline-end;
 }
 
 /* ============================================================================

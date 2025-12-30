@@ -1,0 +1,25 @@
+/* ============================================================================
+   Overlay Utilities
+   Single-purpose overlay helper classes.
+   Following CUBE CSS Utilities layer principles.
+   ============================================================================ */
+
+/* Full-screen overlay for modals, loading states */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-index-modal-backdrop, 1040);
+}
+
+.overlay--transparent {
+  background: transparent;
+}
+
+.overlay--blur {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+}

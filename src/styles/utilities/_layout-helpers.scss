@@ -1,0 +1,19 @@
+/* ============================================================================
+   Layout Utilities
+   Single-purpose layout helper classes.
+   Following CUBE CSS Utilities layer principles.
+   ============================================================================ */
+
+/* Full-bleed container that breaks out of max-width */
+.full-bleed {
+  width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Centered content with optimal reading width */
+.centered-content {
+  max-width: var(--content-max-width, 65ch);
+  margin-left: auto;
+  margin-right: auto;
+}

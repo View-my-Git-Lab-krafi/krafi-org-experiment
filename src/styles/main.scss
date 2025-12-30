@@ -47,13 +47,13 @@
 @use "blocks/surface";
 @use "blocks/pagination";
 
-/* 5b. Domain-specific styles for tools page */
+/* 6. Domain-specific styles for tools page */
 @use "domains/tools/demo";
 @use "domains/tools/sample";
 
-/* 6. Utilities (includes typography, spacing, colors, etc.) */
+/* 7. Utilities (includes typography, spacing, colors, etc.) */
 @use "utilities" as *;
 
-/* 7. Exceptions */
+/* 8. Exceptions */
 @use "exceptions/overrides";
 @use "exceptions/print";

@@ -4,11 +4,11 @@
 // Imports all footer partials in the correct order
 // Following CUBE CSS methodology for maintainable, scalable styles
 
-@forward "variables";
-@forward "container";
-@forward "brand";
-@forward "social";
-@forward "newsletter";
-@forward "navigation";
-@forward "tooltip";
-@forward "cookie-banner";
+@use "variables";
+@use "container";
+@use "brand";
+@use "social";
+@use "newsletter";
+@use "navigation";
+@use "tooltip";
+@use "cookie-banner";

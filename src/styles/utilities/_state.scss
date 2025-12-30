@@ -1,0 +1,66 @@
+/* ============================================================================
+   State Utilities
+   Component state helper classes (loading, skeleton, etc.).
+   Following CUBE CSS Utilities layer principles.
+   ============================================================================ */
+
+/* Loading state with spinner indicator */
+.loading {
+  position: relative;
+  pointer-events: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 50%;
+    width: 1em;
+    height: 1em;
+    margin: -0.5em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Loading skeleton shimmer effect */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--theme-bg-surface-tertiary, #e2e8f0) 25%,
+    var(--theme-bg-surface-secondary, #f1f5f9) 50%,
+    var(--theme-bg-surface-tertiary, #e2e8f0) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  color: transparent;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Clickable interaction */
+.clickable:active {
+  transform: scale(0.98);
+}
+
+/* Drag handle indicator */
+.drag-handle {
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
