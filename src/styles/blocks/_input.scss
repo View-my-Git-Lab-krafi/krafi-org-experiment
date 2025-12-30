@@ -6,7 +6,7 @@
   border: 1px solid var(--theme-border-primary);
   background-color: var(--theme-bg-surface);
   color: var(--theme-text-primary);
-  font-family: var(--font-sans);
+  font-family: var(--font-inter);
   font-size: var(--text-font-size-base);
   transition: var(--transition-duration-normal);
 }
@@ -91,7 +91,7 @@
 }
 
 .form-label--required::after {
-  content: '*';
+  content: "*";
   color: var(--theme-color-error);
   margin-left: var(--spacing-1);
 }

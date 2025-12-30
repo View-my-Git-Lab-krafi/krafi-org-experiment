@@ -28,7 +28,7 @@
 
   // Decorative gradient overlay
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -36,7 +36,7 @@
     bottom: 0;
     background: linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.1) 0%,
+      rgba(var(--theme-bg-surface-rgb), 0.1) 0%,
       transparent 50%
     );
     pointer-events: none;
@@ -63,7 +63,7 @@
   width: 40px;
   height: 40px;
   border-radius: var(--border-radius-md);
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(var(--theme-bg-surface-rgb), 0.15);
   margin-bottom: var(--spacing-4);
 
   @include respond-to("sm") {
@@ -74,6 +74,7 @@
   svg {
     width: 20px;
     height: 20px;
+    color: var(--theme-text-inverse);
 
     @include respond-to("sm") {
       width: 24px;
@@ -104,7 +105,7 @@
 .newsletter__form {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-4);
+  gap: var(--spacing-3);
 
   @include respond-to("sm") {
     flex-direction: row;
@@ -127,7 +128,7 @@
   display: flex;
   color: var(--theme-text-muted);
   pointer-events: none;
-  transition: color 0.2s ease;
+  transition: color var(--transition-duration-fast) ease;
 
   svg {
     width: 18px;
@@ -147,10 +148,10 @@
   font-family: inherit;
   color: var(--theme-text-primary);
   background-color: var(--theme-bg-primary);
-  border: 2px solid rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(var(--theme-bg-surface-rgb), 0.2);
   border-radius: var(--border-radius-md);
   transition: var(--footer-transition);
-  min-height: 48px;
+  min-height: 44px;
   box-sizing: border-box;
 
   &::placeholder {
@@ -158,7 +159,7 @@
   }
 
   &:hover {
-    border-color: rgba(255, 255, 255, 0.4);
+    border-color: rgba(var(--theme-bg-surface-rgb), 0.4);
     background-color: var(--theme-bg-surface);
   }
 
@@ -166,7 +167,7 @@
     outline: none;
     border-color: var(--theme-color-primary);
     background-color: var(--theme-bg-surface);
-    box-shadow: 0 0 0 4px rgba(var(--theme-color-primary-rgb, 37, 99, 235), 0.15);
+    box-shadow: 0 0 0 4px rgba(var(--theme-color-primary-rgb), 0.15);
 
     & + .newsletter__input-icon {
       color: var(--theme-color-primary);
@@ -174,37 +175,15 @@
   }
 }
 
-// Newsletter button - High contrast white style for accessibility
+// Newsletter button - uses existing button system with footer-specific overrides
 .newsletter__button {
   width: 100%;
-  background: #ffffff;
-  color: #1a1a2e;
-  font-weight: 600;
-  border: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-  min-height: 48px;
-  padding: var(--spacing-3) var(--spacing-5);
+  min-height: 44px;
+  white-space: nowrap;
 
   @include respond-to("sm") {
     width: auto;
     flex-shrink: 0;
-  }
-
-  &:hover {
-    background: #f0f0f5;
-    color: #1a1a2e;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-  }
-
-  &:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-  }
-
-  &:focus-visible {
-    outline: 3px solid #ffffff;
-    outline-offset: 2px;
   }
 }
 
@@ -214,7 +193,7 @@
   gap: var(--spacing-3);
   margin-top: var(--spacing-4);
   padding-top: var(--spacing-4);
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 1px solid rgba(var(--theme-bg-surface-rgb), 0.15);
 }
 
 .newsletter__checkbox-wrapper {
@@ -227,16 +206,21 @@
 
 .newsletter__checkbox {
   position: relative;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   margin: 0;
   cursor: pointer;
   appearance: none;
-  background-color: rgba(255, 255, 255, 0.15);
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(var(--theme-bg-surface-rgb), 0.15);
+  border: 2px solid rgba(var(--theme-bg-surface-rgb), 0.3);
   border-radius: var(--border-radius-sm);
   flex-shrink: 0;
   transition: var(--footer-transition);
+
+  @include respond-to("sm") {
+    width: 20px;
+    height: 20px;
+  }
 
   &:checked {
     background-color: var(--theme-color-primary);
@@ -244,19 +228,26 @@
   }
 
   &:checked::after {
-    content: '';
+    content: "";
     position: absolute;
     left: 5px;
     top: 2px;
-    width: 6px;
-    height: 10px;
+    width: 5px;
+    height: 9px;
     border: solid var(--theme-text-inverse);
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
+
+    @include respond-to("sm") {
+      left: 6px;
+      top: 2px;
+      width: 6px;
+      height: 10px;
+    }
   }
 
   &:hover {
-    border-color: rgba(255, 255, 255, 0.6);
+    border-color: rgba(var(--theme-bg-surface-rgb), 0.6);
   }
 
   &:focus-visible {
@@ -267,7 +258,7 @@
 
 .newsletter__checkbox-label {
   font-size: var(--text-font-size-xs);
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(var(--theme-bg-surface-rgb), 0.85);
   line-height: 1.5;
   user-select: none;
   padding-top: 1px;
@@ -279,6 +270,7 @@
   a {
     color: var(--theme-text-inverse);
     text-decoration: underline;
+    text-underline-offset: 2px;
 
     &:hover {
       text-decoration: none;
@@ -287,6 +279,7 @@
     &:focus-visible {
       outline: 2px solid var(--theme-text-inverse);
       outline-offset: 2px;
+      border-radius: var(--border-radius-sm);
     }
   }
 }
@@ -314,24 +307,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(var(--theme-bg-surface-rgb), 0.2);
   margin-bottom: var(--spacing-4);
 
   @include respond-to("sm") {
-    width: 64px;
-    height: 64px;
+    width: 56px;
+    height: 56px;
   }
 
   svg {
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
+    color: var(--theme-text-inverse);
 
     @include respond-to("sm") {
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
     }
   }
 }

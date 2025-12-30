@@ -1,7 +1,7 @@
 @use "../../abstracts/mixins" as *;
 
 // ============================================================================
-// Footer Social Links
+// Footer Social Links - Uses existing button system
 // ============================================================================
 
 .site-footer__social {
@@ -11,33 +11,20 @@
   margin-top: var(--spacing-3);
 
   @include respond-to("sm") {
-    gap: var(--footer-social-spacing);
-  }
-}
-
-// Social links use existing button--icon system
-// Additional adjustments for footer context
-.site-footer__social .button {
-  --button-shadow-color: var(--button-shadow-color);
-  --button-glow-intensity: 0.2;
-  min-width: 44px;
-  min-height: 44px;
-  padding: var(--spacing-2);
-
-  @include respond-to("sm") {
-    min-width: var(--footer-social-size);
-    min-height: var(--footer-social-size);
-    padding: var(--spacing-3);
+    gap: var(--spacing-3);
   }
 
-  // Adjust ghost button for footer social context
-  &.button--ghost-secondary {
-    color: var(--theme-text-secondary);
-    background: transparent;
+  // Footer-specific adjustments for icon buttons
+  .button {
+    // Ensure consistent icon sizing
+    svg {
+      width: 1.125rem;
+      height: 1.125rem;
 
-    &:hover {
-      background: var(--theme-bg-surface-secondary);
-      color: var(--theme-color-primary);
+      @include respond-to("sm") {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
     }
   }
 }

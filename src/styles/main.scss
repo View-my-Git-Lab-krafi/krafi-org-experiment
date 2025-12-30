@@ -1,19 +1,10 @@
-/* Import order following Cube CSS methodology */
+/* Import order - Heavily dependent on themes and fonts first */
 
-/* 1. Abstracts - Design tokens, mixins, functions */
-@use "abstracts/variables" as *;
+/* 1. Theme Structure - Define token structure before values */
 @use "abstracts/theme" as *;
-@use "abstracts/mixins" as *;
-@use "abstracts/color-hues"; /* Component-specific hue tokens */
 
-/* 2. Base */
-@use "base/reset";
-@use "base/global";
-@use "base/accessibility"; /* Accessibility: reduced motion, high contrast */
-
-/* 3. Themes - Must load before blocks so theme variables are available */
+/* 2. Themes - All color values must be available first */
 @use "themes/theme-default"; /* Default theme for :root */
-@use "themes/theme-variables";
 @use "themes/theme-dark";
 @use "themes/theme-dracula";
 @use "themes/theme-peachoff";
@@ -22,10 +13,19 @@
 @use "themes/theme-green-forest";
 @use "themes/theme-accessible";
 
-/* 4. Utilities - Must load before composition/blocks so they can use utility classes */
+/* 3. Abstracts - Design tokens, mixins, functions */
+@use "abstracts/variables" as *;
+@use "abstracts/mixins" as *;
+
+/* 4. Base */
+@use "base/reset";
+@use "base/global";
+@use "base/accessibility"; /* Accessibility: reduced motion, high contrast */
+
+/* 5. Utilities - Must load before composition/blocks so they can use utility classes */
 @use "utilities" as *;
 
-/* 5. Composition */
+/* 6. Composition */
 @use "composition/containers";
 @use "composition/grids";
 @use "composition/layout";
@@ -33,7 +33,7 @@
 @use "composition/spacing";
 @use "composition/hero" as hero-composition;
 
-/* 6. Blocks */
+/* 7. Blocks */
 @use "blocks/action";
 @use "blocks/accessibility-menu";
 @use "blocks/avatar";
@@ -60,11 +60,11 @@
 @use "blocks/surface";
 @use "blocks/pagination";
 
-/* 7. Domain-specific styles for tools page */
+/* 8. Domain-specific styles for tools page */
 @use "domains/tools/demo";
 @use "domains/tools/sample";
 
-/* 8. Exceptions - Override rules that apply conditionally */
+/* 9. Exceptions - Override rules that apply conditionally */
 @use "exceptions/overrides";
 @use "exceptions/print";
 @use "exceptions/font-styles"; /* Font style attribute overrides */

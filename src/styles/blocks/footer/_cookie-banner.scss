@@ -16,10 +16,6 @@
   --cookie-banner-transition-duration: 0.3s;
   --cookie-banner-transition-timing: ease-in-out;
 
-  // Heights (using CSS custom properties for flexibility)
-  --cookie-banner-height-collapsed: auto;
-  --cookie-banner-height-expanded: auto;
-
   // Spacing tokens
   --cookie-banner-padding-x: var(--spacing-4, 1rem);
   --cookie-banner-padding-y: var(--spacing-4, 1rem);

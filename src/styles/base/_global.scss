@@ -2,7 +2,7 @@
 
 // Font-face fallback adjustments to prevent CLS
 @font-face {
-  font-family: "Inter";
+  font-family: "Inter", var(--font-inter);
   font-display: swap;
   size-adjust: 100%;
   ascent-override: 90%;
@@ -11,7 +11,7 @@
 }
 
 @font-face {
-  font-family: "Poppins";
+  font-family: "Poppins", var(--font-poppins);
   font-display: swap;
   size-adjust: 105%;
   ascent-override: 92%;
@@ -20,7 +20,7 @@
 }
 
 @font-face {
-  font-family: "Sora";
+  font-family: "Sora", var(--font-sora);
   font-display: swap;
   size-adjust: 102%;
   ascent-override: 90%;
@@ -35,7 +35,7 @@ html {
 }
 
 body {
-  font-family: var(--font-primary, var(--font-sans));
+  font-family: var(--font-primary, var(--font-inter));
   font-size: var(--text-font-size-base);
   line-height: var(--text-line-height-normal);
   color: var(--theme-text-primary);

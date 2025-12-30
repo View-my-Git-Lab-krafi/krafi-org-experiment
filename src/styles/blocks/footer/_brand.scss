@@ -11,10 +11,10 @@
   text-decoration: none;
   color: var(--theme-text-primary);
   width: fit-content;
-  transition: var(--footer-transition);
   padding: var(--spacing-2) 0;
   margin: calc(var(--spacing-2) * -1);
   border-radius: var(--border-radius-md);
+  transition: color var(--transition-duration-fast) ease;
 
   &:hover {
     .footer-brand__logo {
@@ -39,9 +39,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: var(--footer-transition);
   flex-shrink: 0;
   overflow: hidden;
+  transition: transform var(--transition-duration-fast) ease;
 
   & svg {
     width: 100%;
@@ -71,7 +71,7 @@
   font-weight: var(--font-weight-bold);
   font-size: var(--text-font-size-base);
   line-height: 1.2;
-  transition: color 0.2s ease;
+  transition: color var(--transition-duration-fast) ease;
 
   @include respond-to("sm") {
     font-size: var(--text-font-size-lg);
@@ -115,17 +115,16 @@
 }
 
 // ============================================================================
-// Footer Social Icons
+// Footer Social Container (also defined in _social.scss)
 // ============================================================================
 
 .site-footer__social {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-2);
-  margin-top: var(--spacing-2);
+  margin-top: var(--spacing-3);
 
   @include respond-to("sm") {
-    gap: var(--footer-social-spacing);
-    margin-top: var(--spacing-3);
+    gap: var(--spacing-3);
   }
 }

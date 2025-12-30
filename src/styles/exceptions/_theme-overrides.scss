@@ -24,23 +24,23 @@
 html[data-font-family="default"],
 html[data-font-family="system"],
 html[data-font-family="sans"] {
-  --font-primary: var(--font-sans);
+  --font-primary: var(--font-inter);
 }
 
 html[data-font-family="poppins"] {
-  --font-primary: var(--font-secondary);
+  --font-primary: var(--font-poppins);
 }
 
 html[data-font-family="sora"] {
-  --font-primary: var(--font-display);
+  --font-primary: var(--font-sora);
 }
 
 html[data-font-family="mono"] {
-  --font-primary: var(--font-mono);
+  --font-primary: var(--font-jetbrains-mono);
 }
 
 html[data-font-family="technical"] {
-  --font-primary: var(--font-technical);
+  --font-primary: var(--font-roboto-flex);
 }
 
 html[data-font-family="tinos"] {

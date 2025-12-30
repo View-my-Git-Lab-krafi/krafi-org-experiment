@@ -1,9 +1,0 @@
-/* ============================================================================
-   Theme Variables Index
-   ============================================================================
-   This file re-exports theme tokens from abstracts.
-   Kept for backward compatibility - themes now use abstract tokens.
-   ============================================================================ */
-
-// Re-export theme tokens from abstracts for backward compatibility
-@use "../abstracts/theme" as *;

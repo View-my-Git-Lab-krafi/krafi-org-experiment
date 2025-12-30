@@ -10,7 +10,7 @@
   .site-footer & {
     --tooltip-offset-y: 16px;
   }
-  
+
   // Ensure tooltip appears above all footer elements
   .site-footer & {
     z-index: calc(var(--z-index-dropdown) + 100);
@@ -25,7 +25,7 @@
   // Visual indicator that link has a description
   &[data-tooltip] {
     &::before {
-      content: '';
+      content: "";
       position: absolute;
       right: -8px;
       top: 50%;
@@ -35,9 +35,14 @@
       background-color: var(--theme-color-primary);
       border-radius: 50%;
       opacity: 0;
-      transition: opacity 0.2s ease;
+      transition: opacity var(--transition-duration-fast) ease;
+
+      @include respond-to("md") {
+        right: auto;
+        left: -12px;
+      }
     }
-    
+
     &:hover::before {
       opacity: 1;
     }
@@ -46,10 +51,12 @@
 
 .site-footer__social-link {
   // Social link hover enhancement
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  
+  transition:
+    transform var(--transition-duration-fast) ease,
+    box-shadow var(--transition-duration-fast) ease;
+
   &:hover {
     transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(var(--theme-color-primary-rgb, 37, 99, 235), 0.3);
+    box-shadow: 0 6px 16px rgba(var(--theme-color-primary-rgb), 0.3);
   }
 }

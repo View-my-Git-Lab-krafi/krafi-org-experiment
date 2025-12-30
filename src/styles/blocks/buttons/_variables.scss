@@ -1,72 +1,74 @@
 // ============================================================================
 // Button Variables - Design Tokens
 // ============================================================================
+// Button-specific CSS custom properties.
+// Themes can override these values in their :root scope.
 
 :root {
   // Base button properties
   --button-font-weight: var(--font-weight-semibold, 600);
   --button-font-family: inherit;
-  --button-border-radius: var(--radius-lg, 10px);
+  --button-border-radius: var(--border-radius-lg, 0.5rem);
   --button-border-width: 1px;
   --button-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  
+
   // Glow and shadow
   --button-glow-intensity: var(--glow-intensity, 0.15);
   --button-shadow-color: var(--shadow-color, 0, 0, 0);
-  
+
   // Animation durations
   --button-transition-fast: 0.2s;
   --button-transition-normal: 0.3s;
   --button-transition-slow: 0.4s;
-  
+
   // Border radius scale
-  --button-radius-sm: var(--radius-sm, 6px);
-  --button-radius-md: var(--radius-md, 8px);
-  --button-radius-lg: var(--radius-lg, 10px);
-  --button-radius-xl: var(--radius-xl, 12px);
-  --button-radius-2xl: var(--radius-2xl, 14px);
-  --button-radius-full: 999px;
-  
+  --button-radius-sm: var(--border-radius-sm, 0.125rem);
+  --button-radius-md: var(--border-radius-md, 0.375rem);
+  --button-radius-lg: var(--border-radius-lg, 0.5rem);
+  --button-radius-xl: var(--border-radius-xl, 0.75rem);
+  --button-radius-2xl: var(--border-radius-2xl, 1rem);
+  --button-radius-full: 9999px;
+
   // Border widths
   --button-border-thin: 1px;
   --button-border-medium: 2px;
   --button-border-thick: 3px;
-  
+
   // Size: Extra Small
   --button-xs-padding-y: 0.375rem;
   --button-xs-padding-x: 0.75rem;
-  --button-xs-font-size: 0.75rem;
+  --button-xs-font-size: var(--text-font-size-xs, 0.75rem);
   --button-xs-line-height: 1.4;
   --button-xs-min-height: 32px;
-  
+
   // Size: Small
   --button-sm-padding-y: 0.5rem;
   --button-sm-padding-x: 1rem;
-  --button-sm-font-size: 0.8125rem;
+  --button-sm-font-size: var(--text-font-size-sm, 0.875rem);
   --button-sm-line-height: 1.4;
   --button-sm-min-height: 36px;
-  
+
   // Size: Default (Medium)
   --button-md-padding-y: 0.75rem;
   --button-md-padding-x: 1.5rem;
-  --button-md-font-size: 0.875rem;
+  --button-md-font-size: var(--text-font-size-base, 1rem);
   --button-md-line-height: 1.4;
   --button-md-min-height: 44px;
-  
+
   // Size: Large
   --button-lg-padding-y: 1rem;
   --button-lg-padding-x: 2rem;
-  --button-lg-font-size: 1rem;
+  --button-lg-font-size: var(--text-font-size-lg, 1.125rem);
   --button-lg-line-height: 1.5;
   --button-lg-min-height: 52px;
-  
+
   // Size: Extra Large
   --button-xl-padding-y: 1.25rem;
   --button-xl-padding-x: 2.5rem;
-  --button-xl-font-size: 1.125rem;
+  --button-xl-font-size: var(--text-font-size-xl, 1.25rem);
   --button-xl-line-height: 1.5;
   --button-xl-min-height: 60px;
-  
+
   // States
   --button-disabled-opacity: 0.6;
   --button-hover-transform: translateY(-2px);

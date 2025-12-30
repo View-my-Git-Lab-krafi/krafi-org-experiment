@@ -57,7 +57,7 @@
 .search__input {
   width: 100%;
   padding: var(--spacing-3) var(--spacing-4) var(--spacing-3) var(--spacing-12);
-  font-family: var(--font-sans);
+  font-family: var(--font-inter);
   font-size: var(--text-font-size-base);
   line-height: 1.5;
   border-radius: var(--border-radius-full);
@@ -116,7 +116,7 @@
   border: none;
   background-color: transparent;
   color: var(--theme-text-muted);
-  font-family: var(--font-sans);
+  font-family: var(--font-inter);
   font-size: var(--text-font-size-base);
   cursor: pointer;
   transition: var(--transition-duration-normal);
@@ -448,7 +448,7 @@
   background-color: var(--theme-bg-surface-tertiary);
   border: 1px solid var(--theme-border-primary);
   border-radius: var(--border-radius-sm);
-  font-family: var(--font-mono);
+  font-family: var(--font-jetbrains-mono);
   font-weight: 600;
 }
 
@@ -477,7 +477,7 @@
   border: none;
   background-color: var(--theme-bg-surface-secondary);
   color: var(--theme-text-secondary);
-  font-family: var(--font-sans);
+  font-family: var(--font-inter);
   font-size: var(--text-font-size-base);
   cursor: pointer;
   transition: all var(--transition-duration-normal);

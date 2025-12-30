@@ -1,14 +1,21 @@
+@use "../../abstracts/mixins" as *;
+
 // ============================================================================
 // Footer Variables - CSS Custom Properties
 // ============================================================================
 // All footer-specific design tokens and configurable values
+// Mobile-first approach with desktop overrides
+// ============================================================================
+
+// ============================================================================
+// Core Dimensions
+// ============================================================================
 
 :root {
-  // Dimensions
-  --footer-padding-y: var(--spacing-16);
-  --footer-padding-y-mobile: var(--spacing-8);
-  --footer-gap: var(--spacing-10);
-  --footer-gap-mobile: var(--spacing-6);
+  // Base padding - mobile first
+  --footer-padding-y: var(--spacing-6);
+  --footer-padding-x: var(--spacing-4);
+  --footer-gap: var(--spacing-6);
 
   // Backgrounds & Effects
   --footer-bg: var(--theme-bg-surface-tertiary);
@@ -16,10 +23,10 @@
   --footer-border-color: var(--theme-border-primary);
 
   // Transitions
-  --footer-transition: all 0.3s ease;
+  --footer-transition: all var(--transition-duration-normal) ease;
 
   // Navigation
-  --footer-nav-column-gap: var(--spacing-8);
+  --footer-nav-column-gap: var(--spacing-6);
   --footer-nav-row-gap: var(--spacing-4);
 
   // Social Icons
@@ -27,9 +34,33 @@
   --footer-social-spacing: var(--spacing-3);
 
   // Newsletter
-  --footer-newsletter-bg: linear-gradient(135deg, var(--theme-color-primary), var(--theme-color-accent));
+  --footer-newsletter-bg: linear-gradient(
+    135deg,
+    var(--theme-color-primary) 0%,
+    var(--theme-color-accent) 100%
+  );
   --footer-newsletter-radius: var(--border-radius-lg);
 
   // Mobile Touch Targets
   --footer-touch-target-min: 44px;
+}
+
+// ============================================================================
+// Responsive Dimensions (outside :root for mixin access)
+// ============================================================================
+
+@include respond-to("sm") {
+  :root {
+    --footer-padding-y: var(--spacing-8);
+    --footer-padding-x: var(--spacing-6);
+    --footer-gap: var(--spacing-8);
+  }
+}
+
+@include respond-to("lg") {
+  :root {
+    --footer-padding-y: var(--spacing-16);
+    --footer-padding-x: var(--spacing-8);
+    --footer-gap: var(--spacing-10);
+  }
 }
