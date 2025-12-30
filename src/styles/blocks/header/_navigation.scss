@@ -9,7 +9,8 @@
   display: flex;
   justify-content: center;
 
-  @include respond-to("lg") {
+  // Hide on mobile - only show on desktop
+  @include respond-below("lg") {
     display: none;
   }
 }
