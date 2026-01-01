@@ -67,10 +67,10 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-6);
-  max-width: 1400px;
   margin: 0 auto;
   padding: 0 var(--spacing-4);
   min-height: var(--header-height);
+  width: 100%;
   transition: var(--header-transition);
 
   @include respond-to("lg") {

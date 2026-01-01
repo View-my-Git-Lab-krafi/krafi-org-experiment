@@ -31,28 +31,11 @@
 }
 
 /**
- * Center inline content with text-align.
- */
-.text-center {
-  text-align: center;
-}
-
-/**
  * Center a block element with auto margins.
  */
 .center-auto {
   margin-left: auto;
   margin-right: auto;
-}
-
-/**
- * Center an absolutely positioned element.
- */
-.absolute-center {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
 }
 
 /**
@@ -62,16 +45,7 @@
   max-width: var(--centered-max-width, 65ch);
   margin-left: auto;
   margin-right: auto;
-  padding-left: var(--centered-padding, var(--spacing-4));
-  padding-right: var(--centered-padding, var(--spacing-4));
 }
-
-/* ============================================================================
-   Center Composition Utilities
-   ============================================================================
-   Centering utilities following CUBE CSS composition layer.
-   These should define ONLY layout patterns (display, grid/flex, gap, alignment).
-   ============================================================================ */
 
 /**
  * Switcher - transforms to grid at breakpoints.
@@ -111,32 +85,6 @@
     auto-fit,
     minmax(var(--matrix-min, 250px), 1fr)
   );
-}
-
-/**
- * Flag - image next to text content.
- */
-.flag {
-  display: flex;
-  align-items: var(--flag-align, center);
-  gap: var(--flag-gap, var(--spacing-4));
-}
-
-.flag__image {
-  flex-shrink: 0;
-  width: var(--flag-image-width, auto);
-  max-width: var(--flag-image-max-width, none);
-}
-
-.flag__body {
-  flex: 1;
-}
-
-/**
- * Flag with image on right.
- */
-.flag--reverse {
-  flex-direction: row-reverse;
 }
 
 /**

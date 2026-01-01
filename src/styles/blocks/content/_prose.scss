@@ -1,10 +1,11 @@
 /**
- * Article Content Typography
+ * Prose Component
  *
  * Typography styles for article content areas.
- * These utility classes handle raw HTML element styling within article content.
- * Use on wrapper elements like .article__content.
+ * Use on wrapper elements like .article__content or .prose.
+ * Part of the CUBE CSS Blocks layer.
  */
+@use "../../abstracts/mixins" as *;
 
 .prose {
   /* Typography Scale */
@@ -12,7 +13,7 @@
   line-height: var(--text-line-height-relaxed);
   color: var(--theme-text-primary);
 
-  @media (max-width: 768px) {
+  @include respond-to("md") {
     font-size: var(--text-font-size-base);
   }
 
@@ -33,7 +34,7 @@
       margin-top: 0;
     }
 
-    @media (max-width: 768px) {
+    @include respond-to("md") {
       margin-top: var(--spacing-6);
     }
   }
@@ -70,7 +71,7 @@
       margin-bottom: 0;
     }
 
-    @media (max-width: 768px) {
+    @include respond-to("md") {
       margin-bottom: var(--spacing-4);
     }
   }
@@ -95,7 +96,7 @@
     margin-bottom: var(--spacing-6);
     padding-left: var(--spacing-6);
 
-    @media (max-width: 768px) {
+    @include respond-to("md") {
       padding-left: var(--spacing-4);
     }
 

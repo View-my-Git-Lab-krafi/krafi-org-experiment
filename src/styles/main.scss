@@ -24,16 +24,16 @@
 @use "base/accessibility";
 /* Accessibility: reduced motion, high contrast */
 
-/* 5. Utilities - Must load before composition/blocks so they can use utility classes */
-@use "utilities" as *;
-
-/* 6. Composition */
+/* 5. Composition - Layout patterns before utilities that use them */
 @use "composition/containers";
 @use "composition/grids";
 @use "composition/layout";
 @use "composition/center";
 @use "composition/spacing";
 @use "composition/hero" as hero-composition;
+
+/* 6. Utilities - Single-purpose classes */
+@use "utilities" as *;
 
 /* 7. Blocks */
 @use "blocks/accessibility" as *;

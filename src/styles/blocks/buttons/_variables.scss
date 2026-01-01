@@ -14,7 +14,7 @@
 
   // Glow and shadow
   --button-glow-intensity: var(--glow-intensity, 0.15);
-  --button-shadow-color: var(--shadow-color, 0, 0, 0);
+  --button-shadow-color-rgb: var(--shadow-color-rgb, 0, 0, 0);
 
   // Animation durations
   --button-transition-fast: 0.2s;

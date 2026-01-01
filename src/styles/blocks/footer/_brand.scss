@@ -98,7 +98,7 @@
 // Footer Description
 // ============================================================================
 
-.site-footer__description {
+.footer-description {
   color: var(--theme-text-secondary);
   line-height: var(--line-height-relaxed);
   font-size: var(--text-font-size-sm);
@@ -118,7 +118,7 @@
 // Footer Social Container (also defined in _social.scss)
 // ============================================================================
 
-.site-footer__social {
+.footer-social {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-2);

@@ -5,17 +5,17 @@
 .button {
   // Positioning
   position: relative;
-  
+
   // Layout
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  
+
   // Sizing (default: medium)
   padding: var(--button-md-padding-y) var(--button-md-padding-x);
   min-height: var(--button-md-min-height);
-  
+
   // Typography
   font-family: var(--button-font-family);
   font-size: var(--button-md-font-size);
@@ -25,28 +25,32 @@
   text-align: center;
   white-space: nowrap;
   letter-spacing: 0.01em;
-  
+
   // Appearance
   border: none;
   border-radius: var(--button-border-radius);
   cursor: pointer;
   overflow: hidden;
   isolation: isolate;
-  
+
   // Default colors (primary with gradient)
   background: linear-gradient(
-    135deg, 
-    var(--theme-color-primary) 0%, 
+    135deg,
+    var(--theme-color-primary) 0%,
     rgba(var(--theme-color-primary-rgb, 37, 99, 235), 0.85) 100%
   );
   color: var(--theme-color-on-primary);
-  
+
   // Advanced shadow with glow
-  box-shadow: 
-    0 2px 4px rgba(var(--button-shadow-color), 0.1),
-    0 4px 12px rgba(var(--theme-color-primary-rgb, 37, 99, 235), var(--button-glow-intensity)),
+  box-shadow:
+    0 2px 4px rgba(var(--button-shadow-color-rgb), 0.1),
+    0 4px 12px
+      rgba(
+        var(--theme-color-primary-rgb, 37, 99, 235),
+        var(--button-glow-intensity)
+      ),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  
+
   // Interaction
   transition: var(--button-transition);
   user-select: none;
@@ -54,62 +58,74 @@
   -webkit-tap-highlight-color: transparent;
   transform-style: preserve-3d;
   perspective: 1000px;
-  
+
   // Gradient overlay on hover (hidden by default)
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 50%);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.25) 0%,
+      transparent 50%
+    );
     opacity: 0;
     transition: opacity var(--button-transition-normal) ease;
   }
-  
+
   // Mouse-tracking glow effect
   &::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     background: radial-gradient(
-      circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
-      rgba(255,255,255,0.4) 0%, 
+      circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(255, 255, 255, 0.4) 0%,
       transparent 60%
     );
     opacity: 0;
     transition: opacity var(--button-transition-normal) ease;
   }
-  
+
   // Hover
   &:hover {
     transform: var(--button-hover-transform);
-    box-shadow: 
-      0 4px 8px rgba(var(--button-shadow-color), 0.15),
-      0 8px 24px rgba(var(--theme-color-primary-rgb, 37, 99, 235), calc(var(--button-glow-intensity) + 0.15)),
+    box-shadow:
+      0 4px 8px rgba(var(--button-shadow-color-rgb), 0.15),
+      0 8px 24px
+        rgba(
+          var(--theme-color-primary-rgb, 37, 99, 235),
+          calc(var(--button-glow-intensity) + 0.15)
+        ),
       inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    
+
     &::before {
       opacity: 1;
     }
-    
+
     &::after {
       opacity: 0.6;
     }
   }
-  
+
   // Active
   &:active {
     transform: var(--button-active-transform);
-    box-shadow: 
-      0 1px 2px rgba(var(--button-shadow-color), 0.1),
-      0 2px 8px rgba(var(--theme-color-primary-rgb, 37, 99, 235), var(--button-glow-intensity));
+    box-shadow:
+      0 1px 2px rgba(var(--button-shadow-color-rgb), 0.1),
+      0 2px 8px
+        rgba(
+          var(--theme-color-primary-rgb, 37, 99, 235),
+          var(--button-glow-intensity)
+        );
   }
-  
+
   // Focus
   &:focus-visible {
     outline: 3px solid rgba(var(--theme-color-primary-rgb, 37, 99, 235), 0.5);
     outline-offset: 2px;
   }
-  
+
   // Icon inside button
   svg {
     width: 1em;
