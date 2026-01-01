@@ -25,12 +25,12 @@ const {
 } = Astro.props;
 ---
 
-<section class="hero-container">
-  <div class="hero-layout">
+<section class="hero-wrapper">
+  <div class="hero">
     <!-- Image Section -->
-    <div class="hero-image-section">
+    <div class="hero-media">
       <div class="surface surface--lg">
-        <div class="hero-image-wrapper">
+        <div class="hero-media-wrapper">
           <div class="hero-image-container">
             <img
               src={profileImage}
@@ -44,11 +44,11 @@ const {
           </div>
         </div>
         {showSocial && (
-          <div class="hero-social">
+          <div class="hero-socials">
             {SOCIAL_LINKS.map((social) => (
               <a
                 href={social.href}
-                class="hero-social-link"
+                class="action action--icon"
                 target="_blank"
                 rel="noopenerferrer"
                 aria-label={social.label}
@@ -62,17 +62,17 @@ const {
     </div>
 
     <!-- Content Section -->
-    <div class="hero-content-section">
+    <div class="hero-text">
       <div class="surface surface--lg">
         <h1 class="hero-heading">{name}</h1>
         <p class="hero-tagline">{tagline}</p>
         <p class="hero-description">{description}</p>
         {showButtons && (
-          <div class="hero-buttons">
-            <a href="/tools" class="hero-button">
+          <div class="hero-actions">
+            <a href="/tools" class="action">
               <span>Explore Tools</span>
             </a>
-            <a href="#features" class="hero-button hero-button--outline">
+            <a href="#features" class="action action--outline">
               <span>Learn More</span>
             </a>
           </div>

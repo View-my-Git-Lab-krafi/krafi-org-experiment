@@ -4,7 +4,8 @@
 @use "abstracts/theme" as *;
 
 /* 2. Themes - All color values must be available first */
-@use "themes/theme-default"; /* Default theme for :root */
+@use "themes/theme-default";
+/* Default theme for :root */
 @use "themes/theme-dark";
 @use "themes/theme-dracula";
 @use "themes/theme-peachoff";
@@ -20,7 +21,8 @@
 /* 4. Base */
 @use "base/reset";
 @use "base/global";
-@use "base/accessibility"; /* Accessibility: reduced motion, high contrast */
+@use "base/accessibility";
+/* Accessibility: reduced motion, high contrast */
 
 /* 5. Utilities - Must load before composition/blocks so they can use utility classes */
 @use "utilities" as *;
@@ -51,6 +53,7 @@
 @use "blocks/comments";
 @use "blocks/search";
 @use "blocks/sidebar";
+@use "blocks/navigation";
 
 /* 8. Domain-specific styles for tools page */
 @use "domains/tools/demo";
@@ -59,5 +62,7 @@
 /* 9. Exceptions - Override rules that apply conditionally */
 @use "exceptions/overrides";
 @use "exceptions/print";
-@use "exceptions/font-styles"; /* Font style attribute overrides */
-@use "exceptions/theme-overrides"; /* Theme-specific and JS-dependent rules */
+@use "exceptions/font-styles";
+/* Font style attribute overrides */
+@use "exceptions/theme-overrides";
+/* Theme-specific and JS-dependent rules */

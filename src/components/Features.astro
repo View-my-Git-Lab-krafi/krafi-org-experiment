@@ -42,19 +42,19 @@ const {
 } = Astro.props;
 ---
 
-<section id={id} class="features-container">
+<section id={id} class="features-wrapper">
   <div class="surface surface--lg">
     <div class="features-grid">
       {features.map((feature) => (
         <a href={feature.href} class="feature-card">
-          <div class="feature-card-header">
-            <span class="feature-card-icon" set:html={getIcon(feature.icon)} />
-            <div class="feature-card-text">
-              <h3 class="feature-card-title">{feature.title}</h3>
+          <div class="feature-card__header">
+            <span class="feature-card__icon" set:html={getIcon(feature.icon)} />
+            <div class="feature-card__text">
+              <h3 class="feature-card__title">{feature.title}</h3>
             </div>
-            <span class="feature-card-arrow" set:html={getIcon("arrow")} />
+            <span class="feature-card__arrow" set:html={getIcon("arrow")} />
           </div>
-          <p class="feature-card-description">{feature.description}</p>
+          <p class="feature-card__description">{feature.description}</p>
         </a>
       ))}
     </div>

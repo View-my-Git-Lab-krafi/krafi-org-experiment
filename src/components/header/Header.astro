@@ -117,17 +117,28 @@ const currentPath = Astro.url.pathname;
         </div>
       )}
 
-      <!-- Theme & Accessibility Toggle -->
+      <!-- Theme Toggle -->
       <button
-        class="button button--secondary button--icon accessibility-toggle"
-        id="accessibilityToggle"
-        aria-label="Toggle theme and accessibility menu"
-        data-tooltip="Customize theme & accessibility"
+        class="button button--secondary button--icon"
+        id="themeToggle"
+        aria-label="Toggle theme"
+        data-tooltip="Toggle theme"
       >
-        <span class="accessibility-toggle__icon">
+        <span class="theme-toggle__icon">
           <span set:html={getIcon("sun")} />
         </span>
-        <span class="accessibility-toggle__label">Theme</span>
+      </button>
+
+      <!-- Accessibility Menu Toggle -->
+      <button
+        class="button button--secondary button--icon accessibility-toggle"
+        id="accessibilityMenuToggle"
+        aria-label="Open accessibility menu"
+        data-tooltip="Accessibility settings"
+      >
+        <span class="accessibility-toggle__icon">
+          <span set:html={getIcon("settings")} />
+        </span>
       </button>
 
       <!-- Mobile Menu Toggle -->
@@ -205,13 +216,13 @@ const currentPath = Astro.url.pathname;
         ))}
       </ul>
 
-      <!-- Mobile Accessibility Quick Link -->
+      <!-- Mobile Theme Quick Link -->
       <div class="mobile-accessibility">
-        <button class="mobile-accessibility__link" id="mobileAccessibilityToggle" data-tooltip="Open accessibility settings">
+        <button class="mobile-accessibility__link" id="mobileThemeToggle">
           <span class="mobile-accessibility__icon">
             <span set:html={getIcon("sun")} />
           </span>
-          <span class="mobile-accessibility__label">Theme & Accessibility</span>
+          <span class="mobile-accessibility__label">Toggle Theme</span>
         </button>
       </div>
     </div>

@@ -11,11 +11,10 @@
 @use "color";
 @use "flex";
 @use "layout";
-@use "layout-helpers"; // Layout helper utilities
-@use "overlay"; // Overlay utilities
+@use "overlay";
 @use "visibility";
-@use "transitions"; // Transition utilities (renamed from animations)
-@use "prose"; // Article content typography
+@use "transition";
+@use "prose";
 
 // Accessibility utilities
 @use "accessibility";
@@ -31,7 +30,6 @@
 @use "transform";
 @use "border-radius";
 @use "shadow";
-@use "transition";
 @use "overflow";
 @use "aspect-ratio";
 @use "object-fit";

@@ -40,7 +40,7 @@ export class ThemeManager {
    */
   init(): void {
     // Cache toggle button for ARIA updates
-    this.toggleButton = document.getElementById("accessibilityToggle");
+    this.toggleButton = document.getElementById("themeToggle");
 
     this.applyTheme(this.currentTheme);
     this.setupThemeSwitcher();
@@ -98,9 +98,16 @@ export class ThemeManager {
    * @private
    */
   private setupThemeSwitcher(): void {
-    const switcher = document.getElementById("accessibilityToggle");
+    // Desktop theme toggle
+    const switcher = document.getElementById("themeToggle");
     if (switcher) {
       switcher.addEventListener("click", () => this.toggleTheme());
+    }
+
+    // Mobile theme toggle
+    const mobileSwitcher = document.getElementById("mobileThemeToggle");
+    if (mobileSwitcher) {
+      mobileSwitcher.addEventListener("click", () => this.toggleTheme());
     }
 
     // Setup all theme buttons in accessibility menu
