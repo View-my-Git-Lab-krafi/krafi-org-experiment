@@ -52,7 +52,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <!-- Typography Section -->
         <section id="typography" class="sample-section" aria-labelledby="typography-heading">
             <h2 id="typography-heading" class="sample-title">Typography System</h2>
-            <p class="sample-text">
+            <p class="sample-text mb-4">
                 Our typography system provides a consistent visual hierarchy
                 with responsive font sizes and multiple font families.
             </p>
@@ -150,7 +150,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <!-- Colors Section -->
         <section id="colors" class="sample-section" aria-labelledby="colors-heading">
             <h2 id="colors-heading" class="sample-title">Color System</h2>
-            <p class="sample-text">
+            <p class="sample-text mb-4">
                 Our color system provides a comprehensive palette with theme
                 variants and semantic color categories.
             </p>
@@ -246,7 +246,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <!-- Components Section -->
         <section id="components" class="sample-section" aria-labelledby="components-heading">
             <h2 id="components-heading" class="sample-title">Component System</h2>
-            <p class="sample-text">
+            <p class="sample-text mb-4">
                 Our component system provides reusable UI elements with
                 multiple variants and states.
             </p>
@@ -890,53 +890,121 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <!-- Layout Section -->
         <section id="layout" class="sample-section" aria-labelledby="layout-heading">
             <h2 id="layout-heading" class="sample-title">Layout System</h2>
-            <p class="sample-text">
-                Our layout system provides flexible grid and spacing
-                utilities for creating responsive designs.
+            <p class="sample-text mb-4">
+                Our layout system follows Cube CSS architecture with composition
+                patterns, block components, and utility classes working together.
             </p>
 
+            <!-- Surface Component Examples -->
             <div class="sample-card">
-                <h3 class="sample-title">Grid Layout</h3>
-                <div class="grid grid-cols-3 gap-4">
-                    <div class="theme-bg-surface-secondary p-4 rounded">
-                        Grid Item 1
+                <h3 class="sample-title">Surface Component (Block)</h3>
+                <p class="sample-text mb-4">Reusable content wrapper with built-in theming, gradients, and variants.</p>
+                <div class="flex flex-col md:flex-row gap-4 flex-wrap">
+                    <div class="surface surface--flat flex-1">
+                        <h4 class="font-semibold mb-2">Flat Surface</h4>
+                        <p class="text-sm theme-text-secondary">Simple bordered surface with solid background.</p>
                     </div>
-                    <div class="theme-bg-surface-secondary p-4 rounded">
-                        Grid Item 2
+                    <div class="surface surface--elevated flex-1">
+                        <h4 class="font-semibold mb-2">Elevated Surface</h4>
+                        <p class="text-sm theme-text-secondary">With gradient and subtle shadow.</p>
                     </div>
-                    <div class="theme-bg-surface-secondary p-4 rounded">
-                        Grid Item 3
+                    <div class="surface surface--outlined flex-1">
+                        <h4 class="font-semibold mb-2">Outlined Surface</h4>
+                        <p class="text-sm theme-text-secondary">Transparent background with border only.</p>
                     </div>
                 </div>
             </div>
 
+            <!-- Box Component Examples -->
             <div class="sample-card">
-                <h3 class="sample-title">Flexbox Layout</h3>
-                <div class="flex justify-between items-center gap-4">
-                    <div class="theme-bg-surface-secondary p-4 rounded flex-1">
-                        Flex Item 1
+                <h3 class="sample-title">Box Component (Block)</h3>
+                <p class="sample-text mb-4">Lightweight content wrapper with padding and border variants.</p>
+                <div class="flex flex-wrap gap-4">
+                    <div class="box box--bordered" style="flex: 1; min-width: 200px;">
+                        <h4 class="font-semibold mb-2">Bordered Box</h4>
+                        <p class="text-sm theme-text-secondary">For card-like content sections.</p>
                     </div>
-                    <div class="theme-bg-surface-secondary p-4 rounded flex-1">
-                        Flex Item 2
-                    </div>
-                    <div class="theme-bg-surface-secondary p-4 rounded flex-1">
-                        Flex Item 3
+                    <div class="box box--shadow" style="flex: 1; min-width: 200px;">
+                        <h4 class="font-semibold mb-2">Shadow Box</h4>
+                        <p class="text-sm theme-text-secondary">With elevation for emphasis.</p>
                     </div>
                 </div>
             </div>
 
+            <!-- Grid Layout Examples -->
+            <div class="sample-card">
+                <h3 class="sample-title">Grid Layout (Utility + Composition)</h3>
+                <p class="sample-text mb-4">Responsive grids using utility classes with surface items.</p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="surface surface--flat surface--radius-md p-4">
+                        <span class="tag tag--cat">Grid Item 1</span>
+                        <p class="mt-2 text-sm">Responsive grid with Surface blocks.</p>
+                    </div>
+                    <div class="surface surface--flat surface--radius-md p-4">
+                        <span class="tag tag--cat">Grid Item 2</span>
+                        <p class="mt-2 text-sm">Adapts from 1 to 3 columns.</p>
+                    </div>
+                    <div class="surface surface--flat surface--radius-md p-4">
+                        <span class="tag tag--cat">Grid Item 3</span>
+                        <p class="mt-2 text-sm">Uses Surface for consistent styling.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flexbox Layout Examples -->
+            <div class="sample-card">
+                <h3 class="sample-title">Flexbox Layout (Utility)</h3>
+                <p class="sample-text mb-4">Flexible layouts with alignment and gap utilities.</p>
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4 p-4 surface surface--flat">
+                    <div class="surface surface--filled p-4 text-center" style="flex: 1;">
+                        <span class="tag tag--author">Flex Item 1</span>
+                        <p class="mt-2 text-sm">With justify-between</p>
+                    </div>
+                    <div class="surface surface--filled p-4 text-center" style="flex: 1;">
+                        <span class="tag tag--author">Flex Item 2</span>
+                        <p class="mt-2 text-sm">Responsive flex row</p>
+                    </div>
+                    <div class="surface surface--filled p-4 text-center" style="flex: 1;">
+                        <span class="tag tag--author">Flex Item 3</span>
+                        <p class="mt-2 text-sm">Items centered vertically</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spacing Utilities Examples -->
             <div class="sample-card">
                 <h3 class="sample-title">Spacing Utilities</h3>
-                <div class="space-y-4">
-                    <div class="theme-bg-surface-secondary p-4 rounded">
-                        Item with vertical spacing
+                <p class="sample-text mb-4">Single-purpose spacing classes for precise control.</p>
+                <div class="flex flex-col gap-4">
+                    <div class="surface surface--flat p-4">
+                        <h4 class="font-semibold mb-2">Vertical Spacing (flex-col + gap)</h4>
+                        <p class="text-sm theme-text-secondary">Use .flex.flex-col with .gap-* for vertical lists.</p>
                     </div>
-                    <div class="theme-bg-surface-secondary p-4 rounded">
-                        Item with vertical spacing
+                    <div class="surface surface--flat p-4">
+                        <h4 class="font-semibold mb-2">Individual Margins</h4>
+                        <p class="text-sm theme-text-secondary">Use .mt-*, .mb-*, .ml-*, .mr-* for specific control.</p>
                     </div>
-                    <div class="theme-bg-surface-secondary p-4 rounded">
-                        Item with vertical spacing
+                    <div class="surface surface--flat p-4">
+                        <h4 class="font-semibold mb-2">Auto Margins</h4>
+                        <p class="text-sm theme-text-secondary">Use .mx-auto for centering, .mt-auto for push to bottom.</p>
                     </div>
+                </div>
+            </div>
+
+            <!-- Prose Composition Example -->
+            <div class="sample-card">
+                <h3 class="sample-title">Prose Composition</h3>
+                <p class="sample-text mb-4">Typography-optimized content wrapper for long-form text.</p>
+                <div class="prose surface surface--flat p-6 max-width-prose">
+                    <h4>Why Use Prose?</h4>
+                    <p>The prose composition handles typography rhythm, line length constraints, and automatic spacing between elements.</p>
+                    <ul>
+                        <li>Optimal reading line length (65-75 chars)</li>
+                        <li>Automatic heading margins</li>
+                        <li>List spacing normalization</li>
+                        <li>Quote and code block styling</li>
+                    </ul>
+                    <p>Combined with Surface for beautiful, readable content sections.</p>
                 </div>
             </div>
         </section>
@@ -944,18 +1012,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <!-- Themes Section -->
         <section id="themes" class="sample-section" aria-labelledby="themes-heading">
             <h2 id="themes-heading" class="sample-title">Theme System</h2>
-            <p class="sample-text">
+            <p class="sample-text mb-4">
                 Our theme system provides multiple color schemes with
                 consistent design language.
             </p>
 
             <div class="sample-card">
                 <h3 class="sample-title">Available Themes</h3>
-                <p class="sample-text">
+                <p class="sample-text mb-4">
                     Click the theme buttons at the bottom right to switch
                     between themes:
                 </p>
-                <ul class="space-y-2">
+                <ul class="flex flex-col gap-2">
                     <li>
                         <strong>Light:</strong> Clean, bright theme with
                         high contrast
@@ -1028,7 +1096,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <!-- Code Examples Section -->
         <section class="sample-section" aria-labelledby="code-examples-heading">
             <h2 id="code-examples-heading" class="sample-title">Code Examples</h2>
-            <p class="sample-text">
+            <p class="sample-text mb-4">
                 Our code highlighting system provides syntax highlighting
                 for multiple programming languages.
             </p>
@@ -1086,7 +1154,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <!-- Additional Components Section -->
 <section id="additional-components" class="sample-section" aria-labelledby="additional-components-heading">
     <h2 id="additional-components-heading" class="sample-title">Additional Components</h2>
-    <p class="sample-text">These components are available in the blocks directory.</p>
+    <p class="sample-text mb-4">These components are available in the blocks directory.</p>
 
     <!-- Search -->
     <div class="sample-card">
