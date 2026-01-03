@@ -40,7 +40,11 @@
   gap: var(--spacing-2);
 }
 
-.code-block__button {
+.code-block__button,
+.code-block__copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: var(--spacing-2);
   border-radius: var(--border-radius-md);
   color: var(--theme-text-secondary);
@@ -50,12 +54,14 @@
   transition: var(--transition-duration-normal);
 }
 
-.code-block__button:hover {
+.code-block__button:hover,
+.code-block__copy:hover {
   color: var(--theme-text-primary);
   background-color: var(--theme-bg-surface-tertiary);
 }
 
-.code-block__button[data-state="copied"] {
+.code-block__button[data-state="copied"],
+.code-block__copy[data-state="copied"] {
   color: var(--theme-color-success);
 
   .code-block__icon--default {

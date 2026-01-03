@@ -1,0 +1,32 @@
+---
+interface Props {
+  language: string;
+  title?: string;
+  code: string;
+  className?: string;
+}
+
+const { language, title, code, className } = Astro.props;
+const safeCode = code.trim();
+---
+
+<div class:list={["code-block", "code-block--multiline", className]} role="region" aria-label={`${title || language} code example`}>
+  <div class="code-block__header">
+    <div class="code-block__language">
+      <div class="code-block__language-indicator"></div>
+      {title || language}
+    </div>
+    <div class="code-block__actions">
+      <button class="code-block__copy" aria-label="Copy code" title="Copy code">
+        <svg class="code-block__icon code-block__icon--default" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <svg class="code-block__icon code-block__icon--success" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <pre class="code-block__content"><code class={`language-${language}`}>{safeCode}</code></pre>
+</div>
