@@ -49,9 +49,13 @@
   --border-radius-full: 9999px;
 
   /* Transitions - Animation duration variables */
-  --transition-duration-fast: 0.15s ease-out;
-  --transition-duration-normal: 0.2s ease-out;
-  --transition-duration-slow: 0.3s ease-out;
+  --ease-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+
+  --transition-duration-fast: 0.15s var(--ease-out);
+  --transition-duration-normal: 0.2s var(--ease-out);
+  --transition-duration-slow: 0.3s var(--ease-out);
 
   /* Z-index - Layering variables for different components */
   --z-index-dropdown: 1000;

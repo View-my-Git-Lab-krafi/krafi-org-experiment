@@ -31,6 +31,7 @@
 @use "composition/center";
 @use "composition/spacing";
 @use "composition/hero" as hero-composition;
+@use "composition/card-layout" as card-layout;
 
 /* 6. Utilities - Single-purpose classes */
 @use "utilities" as *;

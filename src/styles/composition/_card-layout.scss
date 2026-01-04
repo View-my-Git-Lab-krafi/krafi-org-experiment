@@ -1,0 +1,328 @@
+/* ============================================================================
+   Card Composition Classes
+   ============================================================================
+   Layout patterns for card grids and view controls.
+   Following CUBE CSS Composition layer principles.
+   Based on Cards.html design.
+   ============================================================================ */
+
+/* --- Local Variables for Controls --- */
+.cmp-controls,
+.cmp-controls * {
+  --local-color-primary: hsl(210, 85%, 50%);
+  --local-color-text-muted: #718096;
+  --local-color-border: #e2e8f0;
+  --local-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --local-radius-full: 9999px;
+  --local-spacing-sm: 0.5rem;
+  --local-spacing-md: 1rem;
+  --local-spacing-xl: 2.5rem;
+}
+
+/* --- Container --- */
+.cmp-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.cmp-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.cmp-header__title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Card Grid Container */
+.cmp-grid {
+  display: grid;
+  gap: var(--spacing-xl);
+  transition: opacity 0.3s ease;
+}
+
+/* View: Grid (Standard) */
+.cmp-grid--grid {
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+}
+
+/* View: GridCompact (Dense) */
+.cmp-grid--gridcompact {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--spacing-md);
+}
+
+/* View: List (Vertical) */
+.cmp-grid--list {
+  display: flex;
+  flex-direction: column;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* View: Magazine (Featured) */
+.cmp-grid--magazine {
+  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  gap: var(--spacing-xl);
+}
+
+/* --- View Controls --- */
+.cmp-controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--local-spacing-sm);
+  margin-bottom: var(--local-spacing-xl);
+  background: rgba(255, 255, 255, 0.5);
+  padding: var(--local-spacing-sm);
+  border-radius: var(--local-radius-full);
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: var(--local-shadow-sm);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--local-color-border);
+}
+
+/* --- View Toggle Button --- */
+.blk-view-btn {
+  padding: var(--local-spacing-sm) var(--local-spacing-md);
+  border-radius: var(--local-radius-full);
+  color: var(--local-color-text-muted);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.5);
+    color: var(--local-color-primary);
+  }
+
+  &.active {
+    background: white;
+    color: var(--local-color-primary);
+    box-shadow: var(--local-shadow-sm);
+  }
+
+  svg {
+    width: 1.25em;
+    height: 1.25em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+}
+
+/* ============================================================================
+   EXCEPTIONS LAYER
+   Contextual overrides that sit on top of Compositions.
+   ============================================================================ */
+
+/* --- Exception: List Mode --- */
+.cmp-grid--list .blk-card {
+  flex-direction: row;
+  height: 320px;
+}
+
+.cmp-grid--list .blk-card__media {
+  width: 300px;
+  flex-shrink: 0;
+  aspect-ratio: auto;
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+
+.cmp-grid--list .blk-card__img {
+  height: 100%;
+}
+
+/* --- Exception: GridCompact Mode (Dense) --- */
+.cmp-grid--gridcompact .blk-card {
+  border-width: 1px;
+  border-radius: var(--radius-md);
+}
+
+.cmp-grid--gridcompact .blk-card__media {
+  aspect-ratio: 16/9;
+}
+
+.cmp-grid--gridcompact .blk-card__body {
+  padding: var(--spacing-md);
+  gap: var(--spacing-xs);
+}
+
+.cmp-grid--gridcompact .blk-card__title {
+  font-size: 0.95rem;
+}
+
+.cmp-grid--gridcompact .blk-card__desc {
+  display: none;
+}
+
+.cmp-grid--gridcompact .blk-card__meta {
+  font-size: 0.75rem;
+}
+
+.cmp-grid--gridcompact .blk-card__avatar {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.cmp-grid--gridcompact .blk-badge {
+  display: none;
+}
+
+.cmp-grid--gridcompact .blk-btn {
+  padding: 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* --- Exception: Magazine Mode --- */
+.cmp-grid--magazine .blk-card {
+  border: none;
+  height: 500px;
+  background: #000;
+}
+
+.cmp-grid--magazine .blk-card__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  z-index: 1;
+}
+
+.cmp-grid--magazine .blk-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 2;
+  transition: background 0.3s;
+}
+
+.cmp-grid--magazine .blk-card:hover::after {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.cmp-grid--magazine .blk-card__body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  background: rgba(20, 20, 20, 0.45);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding: var(--spacing-xl);
+  color: white;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.cmp-grid--magazine .blk-card__title a {
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.cmp-grid--magazine .blk-card__desc {
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.cmp-grid--magazine .blk-card__author-name {
+  color: #f0f0f0;
+}
+
+.cmp-grid--magazine .blk-badge {
+  display: none;
+}
+
+.cmp-grid--magazine .blk-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.5);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.4);
+    color: white;
+  }
+}
+
+/* --- Utility Classes --- */
+.u-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.u-text-sm {
+  font-size: var(--text-sm);
+}
+
+.u-text-muted {
+  color: var(--theme-text-muted);
+}
+
+.u-text-light {
+  color: white;
+}
+
+.u-flex {
+  display: flex;
+}
+
+.u-items-center {
+  align-items: center;
+}
+
+.u-mt-auto {
+  margin-top: auto;
+}
+
+.u-line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cmp-grid--grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cmp-grid--gridcompact {
+    grid-template-columns: 1fr;
+  }
+
+  .cmp-grid--magazine {
+    grid-template-columns: 1fr;
+  }
+
+  .cmp-grid--list .blk-card {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .cmp-grid--list .blk-card__media {
+    width: 100%;
+    aspect-ratio: 16/9;
+  }
+
+  .cmp-controls {
+    flex-wrap: wrap;
+  }
+}

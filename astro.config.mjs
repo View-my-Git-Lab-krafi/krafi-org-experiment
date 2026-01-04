@@ -46,7 +46,7 @@ export default defineConfig({
   },
 
   // Compression and optimization
-  compressHTML: true,
+  compressHTML: false,
 
   // Integrations
   integrations: [
@@ -73,6 +73,9 @@ export default defineConfig({
           /surface/,
           /sidebar/,
           /accessibility/,
+          /blk-/,
+          /cmp-/,
+          /u-/,
         ],
         deep: [
           /accessibility/,
@@ -83,16 +86,18 @@ export default defineConfig({
           /modal/,
           /hero/,
           /feature-card/,
+          /blk-card/,
+          /cmp-grid/,
         ],
       },
     }),
-    compress({
-      CSS: true,
-      HTML: true,
-      JavaScript: true,
-      Image: false,
-      SVG: false,
-    }),
+    // compress({
+    //   CSS: true,
+    //   HTML: false,
+    //   JavaScript: true,
+    //   Image: false,
+    //   SVG: false,
+    // }),
   ],
 
   // Markdown configuration

@@ -9,7 +9,9 @@ const {
   description = "A comprehensive demo of our Cube CSS architecture showcasing the typography, color, and component systems."
 } = Astro.props;
 
+
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { postsData, generateHue, formatDate, getRating } from '../scripts/tools-data.js';
 
 
 ---
@@ -439,103 +441,108 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div id="cards" class="demo-component-showcase mt-8">
                 <div class="sample-card">
                     <h3 class="sample-title">Cards</h3>
-                    <div class="demo-grid">
-                        <div class="card">
-                            <div class="card__image" style="
-                                        background: linear-gradient(
-                                            135deg,
-                                            var(--theme-color-primary) 0%,
-                                            var(--theme-color-secondary) 100%
-                                        );
-                                        height: 200px;
-                                    "></div>
-                            <div class="card__content">
-                                <h4 class="card__title">Card Title</h4>
-                                <p class="card__description">
-                                    This is a sample card with an image and
-                                    description. Cards are flexible
-                                    containers for content.
-                                </p>
-                                <div class="card__footer">
-                                    <button class="card__action">
-                                        Learn More
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
 
-                        <div class="card card--elevated">
-                            <div class="card__content">
-                                <h4 class="card__title">Elevated Card</h4>
-                                <p class="card__description">
-                                    This card has an elevated style with a
-                                    shadow effect.
-                                </p>
-                                <div class="card__tags">
-                                    <span class="tag">Tag 1</span>
-                                    <span class="tag">Tag 2</span>
-                                </div>
-                                <div class="card__footer">
-                                    <div class="card__stats">
-                                        <div class="card__stat">
-                                            <svg class="card__stat-icon" width="16" height="16" viewBox="0 0 24 24"
-                                                fill="none" stroke="currentColor" stroke-width="2"
-                                                stroke-linecap="round" stroke-linejoin="round">
-                                                <path
-                                                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                                                </path>
-                                            </svg>
-                                            <span>42</span>
-                                        </div>
-                                        <div class="card__stat">
-                                            <svg class="card__stat-icon" width="16" height="16" viewBox="0 0 24 24"
-                                                fill="none" stroke="currentColor" stroke-width="2"
-                                                stroke-linecap="round" stroke-linejoin="round">
-                                                <path
-                                                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
-                                                </path>
-                                            </svg>
-                                            <span>18</span>
-                                        </div>
+                    <!-- View Switcher Controls -->
+                    <nav class="cmp-controls" aria-label="View Options" style="margin-bottom: 1.5rem;">
+                        <button class="blk-view-btn active" data-view="grid" aria-pressed="true">
+                            <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"/></svg>
+                            Grid
+                        </button>
+                        <button class="blk-view-btn" data-view="list" aria-pressed="false">
+                            <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/></svg>
+                            List
+                        </button>
+                        <button class="blk-view-btn" data-view="gridcompact" aria-pressed="false">
+                            <svg viewBox="0 0 24 24"><path d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"/></svg>
+                            Compact
+                        </button>
+                        <button class="blk-view-btn" data-view="magazine" aria-pressed="false">
+                            <svg viewBox="0 0 24 24"><path d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"/></svg>
+                            Magazine
+                        </button>
+                    </nav>
+
+                    <!-- Card Grid -->
+                    <!-- Card Grid -->
+                    <section class="cmp-grid cmp-grid--grid" id="postcardsGrid" aria-live="polite">
+                        {postsData.map((post, index) => {
+                            const ratingData = getRating(post.priority);
+                            const hue1 = generateHue(post.category);
+                            const hue2 = (hue1 + 40) % 360;
+
+                            return (
+                                <article class="blk-card" style={`animation-delay: ${index * 0.05}s`}>
+                                    <a href="#" class="blk-badge blk-badge--left" style={`--hue-1: ${hue1}; --hue-2: ${hue2}`}>
+                                        <span class="blk-badge__dot"></span><span>{post.category}</span>
+                                    </a>
+                                    <a href="#" class="blk-badge blk-badge--right" style={`--hue-1: ${hue1}; --hue-2: ${hue2}`}>
+                                        <span>{post.superCategoryIcon}</span><span>{post.superCategory}</span>
+                                    </a>
+                                    
+                                    <div class="blk-card__media">
+                                        <a href="#" aria-hidden="true" tabindex="-1">
+                                            <img src={post.image} alt="" class="blk-card__img" loading="lazy" />
+                                        </a>
                                     </div>
-                                    <button class="card__action card__action--secondary">
-                                        Share
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
 
-                        <div class="card card--featured">
-                            <div class="card__content">
-                                <div class="card__meta">
-                                    <span class="tag tag--cat">Featured</span>
-                                    <span class="card__meta-item">
-                                        <svg class="card__meta-icon" width="16" height="16" viewBox="0 0 24 24"
-                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                            <line x1="16" y1="2" x2="16" y2="6"></line>
-                                            <line x1="8" y1="2" x2="8" y2="6"></line>
-                                            <line x1="3" y1="10" x2="21" y2="10"></line>
-                                        </svg>
-                                        <span>June 15, 2023</span>
-                                    </span>
-                                </div>
-                                <h4 class="card__title">Featured Card</h4>
-                                <p class="card__description">
-                                    This is a featured card with special
-                                    styling and metadata.
-                                </p>
-                                <div class="card__footer">
-                                    <button class="card__action">
-                                        Read More
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                                    <div class="blk-card__body">
+                                        <h3 class="blk-card__title"><a href="#">{post.title}</a></h3>
+                                        
+                                        <div class="blk-card__meta">
+                                            <div class="blk-card__author">
+                                                <img src={post.authorAvatar} alt={post.author} class="blk-card__avatar" loading="lazy" />
+                                                <div>
+                                                    <a href="#" class="blk-card__author-name">{post.author}</a>
+                                                    <div class="u-text-sm u-text-muted">{formatDate(post.date)}</div>
+                                                </div>
+                                            </div>
+                                            <div class="blk-card__rating-wrapper">
+                                                <div class="blk-card__stars" title={`${ratingData.score} / 5`}>
+                                                    <span>★★★★★</span>
+                                                    <span class="blk-card__stars-fill" style={`--fill-pct: ${ratingData.fillPct}%`}>★★★★★</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <p class="blk-card__desc u-line-clamp-2">{post.description}</p>
+
+                                        <div class="blk-card__tags-container u-mt-auto">
+                                            {post.tags.map((tag) => (
+                                                <a href="#" class="blk-tag" style={`--tag-hue: ${generateHue(tag, 100)}`}>#{tag}</a>
+                                            ))}
+                                        </div>
+
+                                        <a href="#" class="blk-btn">Read More</a>
+                                    </div>
+                                </article>
+                            );
+                        })}
+                    </section>
                 </div>
             </div>
+
+            <!-- View Switcher Script -->
+            <script is:inline>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const grid = document.getElementById('postcardsGrid');
+                    if (!grid) return;
+                    const viewBtns = document.querySelectorAll('.blk-view-btn');
+
+                    viewBtns.forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const viewMode = btn.dataset.view;
+                            viewBtns.forEach((b) => {
+                                b.classList.remove('active');
+                                b.setAttribute('aria-pressed', 'false');
+                            });
+                            btn.classList.add('active');
+                            btn.setAttribute('aria-pressed', 'true');
+                            grid.classList.remove('cmp-grid--grid', 'cmp-grid--list', 'cmp-grid--gridcompact', 'cmp-grid--magazine');
+                            grid.classList.add(`cmp-grid--${viewMode}`);
+                        });
+                    });
+                });
+            </script>
 
             <!-- Forms -->
             <div id="forms" class="demo-component-showcase mt-8">
@@ -1174,29 +1181,94 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <!-- Sidebar -->
     <div class="sample-card">
         <h3 class="sample-title">Sidebar Component</h3>
-        <aside class="sidebar" style="max-width: 300px;">
-            <div class="sidebar__section">
-                <div class="sidebar__section-header">
-                    <h4 class="sidebar__section-title">Categories</h4>
+        <p class="sample-text mb-4">Flexible sidebar with sections for categories, tags, TOC, author info, and more.</p>
+        <div class="flex flex-col lg:flex-row gap-6">
+            <!-- Basic Sidebar -->
+            <aside class="sidebar" style="max-width: 300px;">
+                <!-- Categories Section -->
+                <div class="sidebar__section">
+                    <div class="sidebar__section-header">
+                        <h4 class="sidebar__section-title">Categories</h4>
+                    </div>
+                    <div class="sidebar__section-content">
+                        <ul class="sidebar__categories-list">
+                            <li class="sidebar__categories-item">
+                                <a href="#" class="sidebar__categories-link">
+                                    <span class="sidebar__categories-name">Technology</span>
+                                    <span class="sidebar__categories-count">42</span>
+                                </a>
+                            </li>
+                            <li class="sidebar__categories-item">
+                                <a href="#" class="sidebar__categories-link sidebar__categories-link--active">
+                                    <span class="sidebar__categories-name">Design</span>
+                                    <span class="sidebar__categories-count">28</span>
+                                </a>
+                            </li>
+                            <li class="sidebar__categories-item">
+                                <a href="#" class="sidebar__categories-link">
+                                    <span class="sidebar__categories-name">Business</span>
+                                    <span class="sidebar__categories-count">15</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="sidebar__section-content">
-                    <ul class="sidebar__categories-list">
-                        <li class="sidebar__categories-item">
-                            <a href="#" class="sidebar__categories-link">
-                                <span class="sidebar__categories-name">Technology</span>
-                                <span class="sidebar__categories-count">42</span>
-                            </a>
-                        </li>
-                        <li class="sidebar__categories-item">
-                            <a href="#" class="sidebar__categories-link sidebar__categories-link--active">
-                                <span class="sidebar__categories-name">Design</span>
-                                <span class="sidebar__categories-count">28</span>
-                            </a>
-                        </li>
-                    </ul>
+
+                <!-- Tags Section -->
+                <div class="sidebar__section">
+                    <div class="sidebar__section-header">
+                        <h4 class="sidebar__section-title">Tags</h4>
+                    </div>
+                    <div class="sidebar__section-content">
+                        <ul class="sidebar__tags-cloud-list">
+                            <li class="sidebar__tags-cloud-item">
+                                <a href="#" class="sidebar__tags-cloud-link">JavaScript</a>
+                            </li>
+                            <li class="sidebar__tags-cloud-item">
+                                <a href="#" class="sidebar__tags-cloud-link">CSS</a>
+                            </li>
+                            <li class="sidebar__tags-cloud-item">
+                                <a href="#" class="sidebar__tags-cloud-link">Astro</a>
+                            </li>
+                            <li class="sidebar__tags-cloud-item">
+                                <a href="#" class="sidebar__tags-cloud-link">React</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Sidebar Features -->
+            <div class="flex-1">
+                <h4 class="font-semibold mb-4">Available Components</h4>
+                <div class="flex flex-col gap-3">
+                    <div class="surface surface--flat p-4">
+                        <h5 class="font-semibold mb-1">.sidebar--sticky</h5>
+                        <p class="text-sm theme-text-secondary">Stays visible while scrolling with custom scrollbar</p>
+                    </div>
+                    <div class="surface surface--flat p-4">
+                        <h5 class="font-semibold mb-1">.sidebar--collapsible</h5>
+                        <p class="text-sm theme-text-secondary">Collapses sections on mobile devices</p>
+                    </div>
+                    <div class="surface surface--flat p-4">
+                        <h5 class="font-semibold mb-1">.sidebar__toc</h5>
+                        <p class="text-sm theme-text-secondary">Table of contents with nested levels</p>
+                    </div>
+                    <div class="surface surface--flat p-4">
+                        <h5 class="font-semibold mb-1">.sidebar__author</h5>
+                        <p class="text-sm theme-text-secondary">Author bio with stats and social links</p>
+                    </div>
+                    <div class="surface surface--flat p-4">
+                        <h5 class="font-semibold mb-1">.sidebar__newsletter</h5>
+                        <p class="text-sm theme-text-secondary">Newsletter signup with gradient background</p>
+                    </div>
+                    <div class="surface surface--flat p-4">
+                        <h5 class="font-semibold mb-1">.sidebar__recent-posts</h5>
+                        <p class="text-sm theme-text-secondary">Recent posts list with meta information</p>
+                    </div>
                 </div>
             </div>
-        </aside>
+        </div>
     </div>
 
     <!-- Comments -->
