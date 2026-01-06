@@ -1,0 +1,1558 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevStacks - Cube CSS Edition</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ================================================================
+           1. GLOBAL & SETTINGS (Variables)
+           ================================================================ */
+      :root {
+        /* Colors - Palette */
+        --color-primary: 59, 130, 246; /* Blue */
+        --color-secondary: 139, 92, 246; /* Purple */
+        --color-accent: 6, 182, 212; /* Cyan */
+        --color-success: 16, 185, 129; /* Green */
+
+        /* Theme: Light (Default) */
+        --bg-body: 248, 250, 252;
+        --bg-surface: 255, 255, 255;
+        --bg-glass: rgba(255, 255, 255, 0.85);
+        --bg-badge: rgba(255, 255, 255, 0.95);
+        --bg-hover: rgba(0, 0, 0, 0.05);
+
+        --text-main: 15, 23, 42;
+        --text-muted: 100, 116, 139;
+
+        --border-color: rgba(0, 0, 0, 0.06);
+        --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+        --shadow-hover: 0 20px 40px -5px rgba(0, 0, 0, 0.1);
+
+        /* Spacing Scale */
+        --space-xs: 0.25rem;
+        --space-sm: 0.5rem;
+        --space-md: 1rem;
+        --space-lg: 1.5rem;
+        --space-xl: 3rem;
+        --space-xxl: 6rem;
+
+        /* Typography */
+        --font-sans: "Plus Jakarta Sans", sans-serif;
+        --transition-base: 0.3s ease;
+        --transition-smooth: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+        /* Radius */
+        --radius-sm: 0.5rem;
+        --radius-md: 0.75rem;
+        --radius-lg: 1.5rem;
+        --radius-full: 9999px;
+
+        /* Layout */
+        --wrapper-width: 1400px;
+        --grid-gap: var(--space-lg);
+      }
+
+      /* Theme: Dark */
+      [data-theme="dark"] {
+        --bg-body: 3, 7, 18;
+        --bg-surface: 30, 41, 59;
+        --bg-glass: rgba(30, 41, 59, 0.7);
+        --bg-badge: rgba(15, 23, 42, 0.9);
+        --bg-hover: rgba(255, 255, 255, 0.05);
+
+        --text-main: 241, 245, 249;
+        --text-muted: 148, 163, 184;
+
+        --border-color: rgba(255, 255, 255, 0.08);
+        --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+        --shadow-hover: 0 20px 40px -5px rgba(0, 0, 0, 0.6);
+      }
+
+      /* ================================================================
+           2. RESET (Base)
+           ================================================================ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background-color: rgb(var(--bg-body));
+        color: rgb(var(--text-main));
+        line-height: 1.6;
+        transition:
+          background-color 0.4s ease,
+          color 0.4s ease;
+        background-image: radial-gradient(
+          circle at 50% -10%,
+          rgba(var(--color-primary), 0.15),
+          transparent 60%
+        );
+        background-attachment: fixed;
+        padding-bottom: var(--space-xl);
+        min-height: 100vh;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      button,
+      a {
+        border: none;
+        background: none;
+        color: inherit;
+        font-family: inherit;
+      }
+
+      /* Focus accessibility */
+      :focus-visible {
+        outline: 2px solid rgb(var(--color-primary));
+        outline-offset: 4px;
+      }
+
+      /* ================================================================
+           3. COMPOSITION (Layout)
+           ================================================================ */
+      .wrapper {
+        max-width: var(--wrapper-width);
+        margin-inline: auto;
+        padding-inline: var(--space-lg);
+      }
+
+      .grid {
+        display: grid;
+        gap: var(--grid-gap);
+        /* Default grid behavior */
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        align-items: stretch;
+      }
+
+      /* Modifier: List/Compact View */
+      .grid--compact {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: var(--space-sm);
+      }
+
+      .cluster {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .stack {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      /* ================================================================
+           4. UTILITIES (Single purpose)
+           ================================================================ */
+      .hidden {
+        display: none !important;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+      }
+      .text-center {
+        text-align: center;
+      }
+
+      /* Spacing Utility (Cube Pattern) */
+      .flow > * + * {
+        margin-top: var(--flow-space, 1em);
+      }
+
+      /* Animations */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-in {
+        animation: fadeUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        opacity: 0;
+      }
+
+      /* ================================================================
+           5. BLOCKS (Components)
+           ================================================================ */
+
+      /* --- BLOCK: Hero --- */
+      .hero {
+        padding: 6rem 0 4rem;
+        text-align: center;
+      }
+      .hero__title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: var(--space-md);
+        background: linear-gradient(
+          135deg,
+          rgb(var(--text-main)),
+          rgb(var(--color-primary))
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero__subtitle {
+        font-size: 1.25rem;
+        color: rgb(var(--text-muted));
+        margin-bottom: var(--space-xl);
+        max-width: 600px;
+        margin-inline: auto;
+      }
+
+      /* --- BLOCK: Header Section --- */
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: var(--space-lg);
+        margin-bottom: var(--space-xl);
+      }
+      .section-icon {
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: var(--radius-md);
+        background: linear-gradient(
+          135deg,
+          rgb(var(--color-primary)),
+          rgb(var(--color-secondary))
+        );
+        color: white;
+        font-size: 1.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 25px -5px rgba(var(--color-primary), 0.5);
+        flex-shrink: 0;
+      }
+      .section-header h2 {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+      .section-header p {
+        color: rgb(var(--text-muted));
+        font-weight: 500;
+        margin-top: var(--space-xs);
+      }
+
+      /* --- BLOCK: Card --- */
+      .card {
+        position: relative;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        display: flex;
+        flex-direction: column;
+        box-shadow: var(--shadow-soft);
+        transition:
+          transform var(--transition-smooth),
+          box-shadow var(--transition-base),
+          border-color var(--transition-base);
+        height: 100%;
+        overflow: hidden; /* Prevent tag spillage */
+      }
+
+      .card:hover {
+        transform: translateY(-8px) scale(1.01);
+        border-color: var(--theme-color);
+        box-shadow: var(--shadow-hover);
+        z-index: 10;
+      }
+
+      .card__media {
+        position: relative;
+        height: 180px;
+        width: 100%;
+        overflow: hidden;
+        background-color: rgb(var(--text-muted));
+        flex-shrink: 0;
+      }
+      .card__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.7s;
+      }
+      .card:hover .card__img {
+        transform: scale(1.08);
+      }
+      .card__media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
+        opacity: 0.6;
+        transition: opacity var(--transition-base);
+      }
+      .card:hover .card__media::after {
+        opacity: 0.3;
+      }
+
+      .card__content {
+        padding: var(--space-lg);
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          rgba(var(--theme-rgb), 0.04)
+        );
+      }
+
+      .card__title-row {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-sm);
+      }
+      .card__icon {
+        font-size: 1.5rem;
+      }
+      .card__title {
+        font-size: 1.2rem;
+        font-weight: 800;
+        line-height: 1.2;
+        transition: color var(--transition-base);
+      }
+      .card:hover .card__title {
+        color: var(--theme-color);
+      }
+      .card__desc {
+        font-size: 0.9rem;
+        color: rgb(var(--text-muted));
+        margin-bottom: var(--space-md);
+        line-height: 1.7;
+        flex-grow: 1;
+      }
+
+      /* --- BLOCK: Badge (Inside Card) --- */
+      .badge {
+        position: absolute;
+        top: var(--space-md);
+        right: var(--space-md);
+        background-color: var(--bg-badge);
+        color: rgb(var(--text-main));
+        padding: 0.4rem 0.8rem;
+        border-radius: var(--radius-full);
+        font-weight: 700;
+        font-size: 0.75rem;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        z-index: 2;
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .badge__dot {
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--theme-color);
+      }
+
+      /* --- BLOCK: Tags --- */
+      .tag-area {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .tag-wrapper {
+        max-height: 3.4em;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+        position: relative;
+        mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          black 60%,
+          transparent 100%
+        );
+      }
+      .tag-wrapper.is-expanded {
+        overflow: visible !important;
+        mask-image: none;
+        -webkit-mask-image: none;
+        max-height: none;
+        height: auto !important;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+      }
+
+      .tag {
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.3rem 0.75rem;
+        border-radius: var(--radius-full);
+        background-color: rgba(var(--theme-rgb), 0.08);
+        color: var(--theme-color);
+        border: 1px solid rgba(var(--theme-rgb), 0.15);
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .tag:hover {
+        background-color: var(--theme-color);
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      .tags-expand-btn {
+        font-size: 0.75rem;
+        color: rgb(var(--text-muted));
+        margin-top: var(--space-xs);
+        text-align: right;
+        cursor: pointer;
+        font-weight: 600;
+        display: block;
+        transition: color 0.2s;
+        user-select: none;
+        width: fit-content;
+        align-self: flex-end;
+      }
+      .tags-expand-btn:hover {
+        color: rgb(var(--color-primary));
+      }
+
+      /* --- BLOCK: Button --- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        padding: 1rem 2.5rem;
+        border-radius: var(--radius-full);
+        background: rgb(var(--text-main));
+        color: rgb(var(--bg-body));
+        font-weight: 700;
+        box-shadow: var(--shadow-soft);
+        transition: all 0.3s;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-hover);
+        filter: brightness(1.2);
+      }
+
+      .btn--icon {
+        background: transparent;
+        color: inherit;
+        padding: 0;
+        border-radius: 50%;
+      }
+      .btn--icon:hover {
+        background-color: var(--bg-hover);
+      }
+
+      /* --- BLOCK: Search --- */
+      .search {
+        max-width: 600px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .search__input {
+        width: 100%;
+        padding: 1.25rem 5rem 1.25rem 4rem;
+        border-radius: 3rem;
+        border: 1px solid var(--border-color);
+        background: var(--bg-glass);
+        color: rgb(var(--text-main));
+        font-size: 1.1rem;
+        font-weight: 500;
+        transition: all 0.3s;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
+      }
+      .search__input:focus {
+        border-color: rgb(var(--color-primary));
+        background: var(--bg-surface);
+        transform: translateY(-2px);
+      }
+
+      .search__icon {
+        position: absolute;
+        left: 1.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgb(var(--text-muted));
+        pointer-events: none;
+      }
+
+      .search__toggle {
+        position: absolute;
+        right: 3.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        color: rgb(var(--text-muted));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        z-index: 10;
+      }
+      .search__clear {
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgb(var(--text-muted));
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .search__clear.visible {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      /* --- BLOCK: Theme Toggle --- */
+      .theme-toggle {
+        position: fixed;
+        top: var(--space-lg);
+        right: var(--space-lg);
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: var(--bg-glass);
+        border: 1px solid var(--border-color);
+        color: rgb(var(--text-main));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-soft);
+        z-index: 100;
+        backdrop-filter: blur(16px);
+        transition: transform var(--transition-base);
+      }
+      .theme-toggle:hover {
+        transform: rotate(15deg) scale(1.05);
+      }
+
+      /* ================================================================
+           6. MODIFIERS (Cascading Changes)
+           ================================================================ */
+
+      /* Context: Grid is Compact -> Card becomes Horizontal */
+      .grid--compact .card {
+        flex-direction: row;
+        height: auto;
+        min-height: auto;
+        align-items: center;
+        padding: 0;
+        border-radius: var(--radius-md);
+      }
+      .grid--compact .card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .grid--compact .card__media {
+        width: 100px;
+        height: 80px;
+        border-radius: var(--radius-md) 0 0 var(--radius-md);
+      }
+      .grid--compact .badge {
+        top: var(--space-xs);
+        right: var(--space-xs);
+        padding: 0.1rem 0.4rem;
+        font-size: 0.6rem;
+        border-radius: 4px;
+      }
+
+      .grid--compact .card__content {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 var(--space-sm);
+        width: 100%;
+        background: transparent;
+      }
+      .grid--compact .card__title-row {
+        margin-bottom: 0;
+        flex: 1;
+        align-items: center;
+        min-width: 0;
+      }
+      .grid--compact .card__icon {
+        font-size: 1.1rem;
+      }
+      .grid--compact .card__title {
+        font-size: 0.95rem;
+        margin: 0 var(--space-sm);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .grid--compact .card__desc {
+        display: none;
+      }
+      .grid--compact .tag-area {
+        display: none;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hero__title {
+          font-size: 2.5rem;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .wrapper {
+          padding-inline: var(--space-md);
+        }
+        .search__input {
+          padding-right: 4.5rem;
+        }
+        .search__toggle {
+          right: 3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Theme Toggle -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+      <svg
+        class="icon-sun hidden"
+        width="24"
+        height="24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+        ></path>
+      </svg>
+      <svg
+        class="icon-moon"
+        width="24"
+        height="24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+        ></path>
+      </svg>
+    </button>
+
+    <main class="wrapper">
+      <!-- HERO -->
+      <header class="hero">
+        <h1 class="hero__title">DevStacks</h1>
+        <p class="hero__subtitle">
+          A curated directory of development frameworks, tools, and libraries.
+        </p>
+
+        <!-- SEARCH BLOCK -->
+        <div class="search">
+          <input
+            type="text"
+            id="searchInput"
+            class="search__input"
+            placeholder="Search for stacks, categories, or tags..."
+            autocomplete="off"
+          />
+          <svg
+            class="search__icon"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            ></path>
+          </svg>
+
+          <button
+            id="viewToggle"
+            class="search__toggle"
+            aria-label="Toggle View Mode"
+          >
+            <svg
+              class="view-icon-grid"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
+              ></path>
+            </svg>
+          </button>
+
+          <button
+            id="clearSearch"
+            class="search__clear"
+            aria-label="Clear Search"
+          >
+            <svg
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- SUPER CATEGORIES (Composition: Grid) -->
+      <section style="margin-bottom: var(--space-xxl)">
+        <div class="section-header">
+          <div class="section-icon">🚀</div>
+          <div class="stack">
+            <h2>Super Categories</h2>
+            <p>Core frameworks and development tools.</p>
+          </div>
+        </div>
+
+        <div id="superCatGrid" class="grid"></div>
+
+        <div class="cluster">
+          <button id="loadMoreSuper" class="btn">
+            Show More Super Categories
+          </button>
+        </div>
+      </section>
+
+      <!-- CATEGORIES (Composition: Grid) -->
+      <section style="margin-bottom: var(--space-xxl)">
+        <div class="section-header">
+          <div
+            class="section-icon"
+            style="
+              background: linear-gradient(
+                135deg,
+                rgb(var(--color-secondary)),
+                rgb(var(--color-accent))
+              );
+            "
+          >
+            📂
+          </div>
+          <div class="stack">
+            <h2>Categories</h2>
+            <p>Deep dives by specific topics.</p>
+          </div>
+        </div>
+
+        <div id="categoryGrid" class="grid"></div>
+
+        <div class="cluster">
+          <button id="loadMoreCat" class="btn">Show More Categories</button>
+        </div>
+      </section>
+
+      <!-- TAGS CLOUD (Composition: Cluster) -->
+      <section style="margin-bottom: var(--space-xxl); text-align: center">
+        <div class="section-header cluster">
+          <h2 style="font-size: 2rem; font-weight: 800">Tags</h2>
+        </div>
+        <div id="tagsCloud" class="cluster" style="gap: 1rem"></div>
+      </section>
+    </main>
+
+    <script>
+      /**
+       * ==========================================
+       * 1. DATA MODEL
+       * ==========================================
+       */
+      const DataModel = {
+        superCategories: [
+          {
+            id: 1,
+            title: "AI & ML",
+            icon: "🤖",
+            desc: "Neural networks, LLM training, and computer vision strategies.",
+            color: "#3B82F6",
+            colorRgb: "59, 130, 246",
+            articles: 12,
+            tags: [
+              "#PyTorch",
+              "#LLMs",
+              "#TensorFlow",
+              "#Scikit",
+              "#OpenCV",
+              "#Keras",
+              "#NLP",
+              "#GANs",
+              "#Data",
+              "#Math",
+            ],
+            visible: true,
+          },
+          {
+            id: 2,
+            title: "Web Dev",
+            icon: "💻",
+            desc: "Full-stack development, frontend frameworks, and UI/UX.",
+            color: "#F97316",
+            colorRgb: "249, 115, 22",
+            articles: 18,
+            tags: [
+              "#React",
+              "#Node.js",
+              "#Vue",
+              "#Angular",
+              "#Next.js",
+              "#Nuxt",
+              "#HTML",
+              "#CSS",
+              "#Sass",
+              "#Webpack",
+            ],
+            visible: true,
+          },
+          {
+            id: 3,
+            title: "DevOps",
+            icon: "☁️",
+            desc: "Cloud infrastructure, CI/CD pipelines, and containerization.",
+            color: "#EF4444",
+            colorRgb: "239, 68, 68",
+            articles: 15,
+            tags: [
+              "#Docker",
+              "#Kubernetes",
+              "#AWS",
+              "#Azure",
+              "#GCP",
+              "#Jenkins",
+              "#Terraform",
+              "#Ansible",
+              "#CI/CD",
+              "#Linux",
+            ],
+            visible: true,
+          },
+          {
+            id: 4,
+            title: "Data Science",
+            icon: "📊",
+            desc: "Big data processing, analytics, and visualization.",
+            color: "#10B981",
+            colorRgb: "16, 185, 129",
+            articles: 10,
+            tags: [
+              "#Pandas",
+              "#SQL",
+              "#Spark",
+              "#Hadoop",
+              "#Tableau",
+              "#PowerBI",
+              "#R",
+              "#Excel",
+              "#Math",
+              "#Stats",
+            ],
+            visible: true,
+          },
+          {
+            id: 5,
+            title: "Mobile Dev",
+            icon: "📱",
+            desc: "iOS and Android application development.",
+            color: "#EC4899",
+            colorRgb: "236, 72, 153",
+            articles: 7,
+            tags: [
+              "#Swift",
+              "#Kotlin",
+              "#Flutter",
+              "#React Native",
+              "#Dart",
+              "#Xcode",
+              "#Android",
+              "#iOS",
+              "#UI",
+              "#UX",
+            ],
+            visible: true,
+          },
+          {
+            id: 6,
+            title: "IoT",
+            icon: "🔌",
+            desc: "Connected devices, sensors, and smart home automation.",
+            color: "#F472B6",
+            colorRgb: "244, 114, 182",
+            articles: 9,
+            tags: [
+              "#Arduino",
+              "#Raspberry Pi",
+              "#Sensors",
+              "#MQTT",
+              "#HomeKit",
+              "#Smart Home",
+              "#ESP32",
+              "#C++",
+              "#Hardware",
+              "#5G",
+            ],
+            visible: true,
+          },
+          {
+            id: 7,
+            title: "Security",
+            icon: "🛡️",
+            desc: "Penetration testing, network security, and cryptography.",
+            color: "#6366F1",
+            colorRgb: "99, 102, 241",
+            articles: 8,
+            tags: [
+              "#OWASP",
+              "#Encryption",
+              "#Kali",
+              "#PenTest",
+              "#Network",
+              "#VPN",
+              "#SSL",
+              "#Hacking",
+              "#Ethics",
+              "#Defense",
+            ],
+            visible: false,
+          },
+          {
+            id: 8,
+            title: "Blockchain",
+            icon: "⛓️",
+            desc: "Smart contracts, DeFi protocols, and Web3 applications.",
+            color: "#06B6D4",
+            colorRgb: "6, 182, 212",
+            articles: 6,
+            tags: [
+              "#Solidity",
+              "#Web3",
+              "#NFT",
+              "#DeFi",
+              "#Ethereum",
+              "#Bitcoin",
+              "#Smart Contracts",
+              "#Crypto",
+              "#Mining",
+              "#Wallet",
+            ],
+            visible: false,
+          },
+          {
+            id: 9,
+            title: "AR/VR",
+            icon: "🥽",
+            desc: "Augmented reality and virtual reality experiences.",
+            color: "#8B5CF6",
+            colorRgb: "139, 92, 246",
+            articles: 5,
+            tags: [
+              "#Unity",
+              "#A-Frame",
+              "#WebXR",
+              "#Three.js",
+              "#Oculus",
+              "#HoloLens",
+              "#3D",
+              "#Metaverse",
+              "#Spatial",
+              "#Audio",
+            ],
+            visible: false,
+          },
+        ],
+        categories: [
+          {
+            id: 101,
+            title: "Programming",
+            icon: null,
+            desc: null,
+            color: "#3B82F6",
+            colorRgb: "59, 130, 246",
+            articles: 15,
+            tags: [
+              "#Algorithms",
+              "#Clean Code",
+              "#Patterns",
+              "#Java",
+              "#Python",
+              "#C++",
+              "#Go",
+              "#Rust",
+              "#Refactoring",
+              "#Logic",
+            ],
+            visible: true,
+          },
+          {
+            id: 102,
+            title: "Databases",
+            icon: null,
+            desc: null,
+            color: "#F59E0B",
+            colorRgb: "245, 158, 11",
+            articles: 12,
+            tags: [
+              "#PostgreSQL",
+              "#MongoDB",
+              "#Redis",
+              "#MySQL",
+              "#Cassandra",
+              "#Oracle",
+              "#Elastic",
+              "#NoSQL",
+              "#Schema",
+              "#Backup",
+            ],
+            visible: true,
+          },
+          {
+            id: 103,
+            title: "Linux",
+            icon: null,
+            desc: null,
+            color: "#10B981",
+            colorRgb: "16, 185, 129",
+            articles: 11,
+            tags: [
+              "#Bash",
+              "#Systemd",
+              "#Ubuntu",
+              "#CentOS",
+              "#Kernel",
+              "#Cron",
+              "#SSH",
+              "#Vim",
+              "#Scripting",
+              "#Admin",
+            ],
+            visible: true,
+          },
+          {
+            id: 104,
+            title: "APIs",
+            icon: null,
+            desc: null,
+            color: "#8B5CF6",
+            colorRgb: "139, 92, 246",
+            articles: 9,
+            tags: [
+              "#REST",
+              "#GraphQL",
+              "#WebSocket",
+              "#HTTP",
+              "#JSON",
+              "#gRPC",
+              "#Postman",
+              "#Swagger",
+              "#Microservices",
+              "#Integration",
+            ],
+            visible: true,
+          },
+          {
+            id: 105,
+            title: "Tools",
+            icon: null,
+            desc: null,
+            color: "#64748B",
+            colorRgb: "100, 116, 139",
+            articles: 7,
+            tags: [
+              "#Git",
+              "#VS Code",
+              "#Figma",
+              "#Jira",
+              "#Slack",
+              "#Notion",
+              "#IDE",
+              "#CLI",
+              "#Extensions",
+              "#Workflow",
+            ],
+            visible: true,
+          },
+          {
+            id: 106,
+            title: "Testing",
+            icon: null,
+            desc: null,
+            color: "#EF4444",
+            colorRgb: "239, 68, 68",
+            articles: 8,
+            tags: [
+              "#Jest",
+              "#Cypress",
+              "#QA",
+              "#Selenium",
+              "#Mocha",
+              "#Chai",
+              "#Unit",
+              "#E2E",
+              "#Integration",
+              "#Bug",
+            ],
+            visible: true,
+          },
+          {
+            id: 107,
+            title: "Gaming",
+            icon: null,
+            desc: null,
+            color: "#F59E0B",
+            colorRgb: "245, 158, 11",
+            articles: 5,
+            tags: [
+              "#Unity",
+              "#Unreal",
+              "#Physics",
+              "#Shaders",
+              "#C#",
+              "#Blueprints",
+              "#Steam",
+              "#Indie",
+              "#2D",
+              "#3D",
+            ],
+            visible: true,
+          },
+          {
+            id: 108,
+            title: "Productivity",
+            icon: null,
+            desc: null,
+            color: "#3B82F6",
+            colorRgb: "59, 130, 246",
+            articles: 4,
+            tags: [
+              "#Notion",
+              "#Obsidian",
+              "#Todoist",
+              "#Pomodoro",
+              "#Focus",
+              "#Time",
+              "#Management",
+              "#Goals",
+              "#Habits",
+              "#Zen",
+            ],
+            visible: true,
+          },
+          {
+            id: 109,
+            title: "Cloud",
+            icon: null,
+            desc: null,
+            color: "#EC4899",
+            colorRgb: "236, 72, 153",
+            articles: 14,
+            tags: [
+              "#AWS",
+              "#Azure",
+              "#GCP",
+              "#Serverless",
+              "#Lambda",
+              "#S3",
+              "#EC2",
+              "#Compute",
+              "#Storage",
+              "#CDN",
+            ],
+            visible: false,
+          },
+          {
+            id: 110,
+            title: "Design",
+            icon: null,
+            desc: null,
+            color: "#8B5CF6",
+            colorRgb: "139, 92, 246",
+            articles: 6,
+            tags: [
+              "#Figma",
+              "#Sketch",
+              "#UI",
+              "#UX",
+              "#Wireframing",
+              "#Prototyping",
+              "#Color",
+              "#Typography",
+              "#Grid",
+              "#Layout",
+            ],
+            visible: false,
+          },
+        ],
+        tags: [
+          "#Python",
+          "#JavaScript",
+          "#React",
+          "#Node.js",
+          "#Docker",
+          "#AWS",
+          "#Security",
+          "#DevOps",
+        ],
+      };
+
+      /**
+       * ==========================================
+       * 2. RENDER ENGINE
+       * ==========================================
+       */
+      const RenderEngine = {
+        createCardHTML(item, isSuperCat) {
+          const tagsHTML = item.tags
+            .map((tag) => `<span class="tag">${tag}</span>`)
+            .join("");
+          const mediaHTML = `
+                    <div class="card__media">
+                        <img class="card__img" src="https://picsum.photos/seed/${item.title.replace(/\s/g, "_")}/800/600" alt="${item.title}" loading="lazy">
+                        <div class="badge"><span class="badge__dot"></span><span>${item.articles} Articles</span></div>
+                    </div>`;
+
+          const contentHTML = `
+                    <div class="card__content">
+                        ${
+                          isSuperCat
+                            ? `<div class="card__title-row"><span class="card__icon">${item.icon}</span><h3 class="card__title">${item.title}</h3></div>
+                             <p class="card__desc">${item.desc}</p>`
+                            : `<h3 class="card__title text-center" style="margin-bottom: 1rem;">${item.title}</h3>`
+                        }
+                        <div class="tag-area">
+                            <div class="tag-wrapper">
+                                <div class="tags" ${isSuperCat ? "" : 'style="justify-content: center;"'}>
+                                    ${tagsHTML}
+                                </div>
+                            </div>
+                            <button class="tags-expand-btn" data-count="${item.tags.length}" aria-expanded="false">
+                                +${item.tags.length} more
+                            </button>
+                        </div>
+                    </div>`;
+
+          return `<article class="card animate-in" data-search="${item.tags.join(" ").toLowerCase()} ${item.title.toLowerCase()}" style="--theme-color: ${item.color}; --theme-rgb: ${item.colorRgb};" id="card-${item.id}">
+                    ${mediaHTML}${contentHTML}
+                </article>`;
+        },
+
+        renderTags() {
+          const container = document.getElementById("tagsCloud");
+          const colors = [
+            "#3B82F6",
+            "#F97316",
+            "#10B981",
+            "#8B5CF6",
+            "#6366F1",
+            "#F59E0B",
+            "#EF4444",
+            "#EC4899",
+          ];
+          const html = DataModel.tags
+            .map((tag, i) => {
+              const color = colors[i % colors.length];
+              const rgb = this.hexToRgb(color);
+              return `<a href="#" class="tag" style="--theme-color: ${color}; --theme-rgb: ${rgb};">${tag}</a>`;
+            })
+            .join("");
+          container.innerHTML = html;
+        },
+
+        hexToRgb(hex) {
+          const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+          return result
+            ? `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`
+            : null;
+        },
+      };
+
+      /**
+       * ==========================================
+       * 3. APP CONTROLLER
+       * ==========================================
+       */
+      const App = {
+        init() {
+          this.cacheDOM();
+          this.renderInitial();
+          this.restoreState();
+          this.bindEvents();
+        },
+
+        cacheDOM() {
+          this.dom = {
+            html: document.documentElement,
+            themeToggle: document.getElementById("themeToggle"),
+            sunIcon: document.querySelector(".icon-sun"),
+            moonIcon: document.querySelector(".icon-moon"),
+            searchInput: document.getElementById("searchInput"),
+            clearSearch: document.getElementById("clearSearch"),
+            viewToggle: document.getElementById("viewToggle"),
+            superGrid: document.getElementById("superCatGrid"),
+            catGrid: document.getElementById("categoryGrid"),
+            loadMoreSuper: document.getElementById("loadMoreSuper"),
+            loadMoreCat: document.getElementById("loadMoreCat"),
+          };
+        },
+
+        renderInitial() {
+          // Render Super Categories
+          const superFrag = document.createDocumentFragment();
+          DataModel.superCategories.forEach((item) => {
+            if (item.visible)
+              superFrag.appendChild(
+                this.htmlToElement(RenderEngine.createCardHTML(item, true)),
+              );
+          });
+          this.dom.superGrid.appendChild(superFrag);
+
+          // Render Categories
+          const catFrag = document.createDocumentFragment();
+          DataModel.categories.forEach((item) => {
+            if (item.visible)
+              catFrag.appendChild(
+                this.htmlToElement(RenderEngine.createCardHTML(item, false)),
+              );
+          });
+          this.dom.catGrid.appendChild(catFrag);
+
+          // Render Tags
+          RenderEngine.renderTags();
+        },
+
+        restoreState() {
+          const theme = localStorage.getItem("theme") || "light";
+          this.setTheme(theme);
+          const view = localStorage.getItem("viewMode") || "grid";
+          this.setViewMode(view);
+        },
+
+        bindEvents() {
+          this.dom.themeToggle.addEventListener("click", () => {
+            const current = this.dom.html.getAttribute("data-theme");
+            this.setTheme(current === "dark" ? "light" : "dark");
+          });
+
+          this.dom.searchInput.addEventListener("input", (e) =>
+            this.handleSearch(e.target.value),
+          );
+          this.dom.clearSearch.addEventListener("click", () => {
+            this.dom.searchInput.value = "";
+            this.handleSearch("");
+            this.dom.searchInput.focus();
+          });
+
+          this.dom.viewToggle.addEventListener("click", () => {
+            const current = localStorage.getItem("viewMode") || "grid";
+            this.setViewMode(current === "grid" ? "list" : "grid");
+          });
+
+          this.dom.loadMoreSuper.addEventListener("click", () =>
+            this.loadMore("super"),
+          );
+          this.dom.loadMoreCat.addEventListener("click", () =>
+            this.loadMore("cat"),
+          );
+
+          // Cube CSS: Event Delegation for performance
+          document.body.addEventListener("click", (e) => {
+            if (e.target.classList.contains("tags-expand-btn")) {
+              this.handleExpand(e.target);
+            }
+          });
+        },
+
+        handleExpand(btn) {
+          const card = btn.closest(".card");
+          if (!card) return;
+
+          const grid = card.closest(".grid");
+          const wrapper = card.querySelector(".tag-wrapper");
+          const isExpanded = wrapper.classList.contains("is-expanded");
+
+          // Row Expansion Logic
+          const cardTop = card.offsetTop;
+          const cardsInRow = Array.from(
+            grid.querySelectorAll(".card:not(.hidden)"),
+          ).filter((c) => Math.abs(c.offsetTop - cardTop) < 10);
+
+          const nextState = !isExpanded;
+
+          cardsInRow.forEach((c) => {
+            const w = c.querySelector(".tag-wrapper");
+            const b = c.querySelector(".tags-expand-btn");
+            if (w && b) {
+              if (nextState) {
+                w.classList.add("is-expanded");
+                b.textContent = "Show less";
+                b.setAttribute("aria-expanded", "true");
+              } else {
+                w.classList.remove("is-expanded");
+                b.textContent = `+${b.dataset.count} more`;
+                b.setAttribute("aria-expanded", "false");
+              }
+            }
+          });
+        },
+
+        handleSearch(query) {
+          const q = query.toLowerCase();
+          const hasQuery = q.length > 0;
+          this.dom.clearSearch.classList.toggle("visible", hasQuery);
+
+          [this.dom.superGrid, this.dom.catGrid].forEach((grid) => {
+            Array.from(grid.children).forEach((card) => {
+              const text = card.getAttribute("data-search") || "";
+              if (hasQuery && !text.includes(q)) card.classList.add("hidden");
+              else card.classList.remove("hidden");
+            });
+          });
+
+          Array.from(document.getElementById("tagsCloud").children).forEach(
+            (tag) => {
+              const text = tag.textContent.toLowerCase();
+              tag.style.display =
+                hasQuery && !text.includes(q) ? "none" : "inline-block";
+            },
+          );
+
+          this.dom.loadMoreSuper.style.display = hasQuery
+            ? "none"
+            : "inline-flex";
+          this.dom.loadMoreCat.style.display = hasQuery
+            ? "none"
+            : "inline-flex";
+        },
+
+        loadMore(type) {
+          const data =
+            type === "super" ? DataModel.superCategories : DataModel.categories;
+          const container =
+            type === "super" ? this.dom.superGrid : this.dom.catGrid;
+          const btn =
+            type === "super" ? this.dom.loadMoreSuper : this.dom.loadMoreCat;
+
+          const hiddenItems = data.filter((i) => !i.visible);
+
+          if (hiddenItems.length === 0) {
+            btn.style.display = "none";
+            return;
+          }
+
+          const batch = hiddenItems.slice(0, 3);
+          batch.forEach((item) => {
+            item.visible = true;
+            container.appendChild(
+              this.htmlToElement(
+                RenderEngine.createCardHTML(item, type === "super"),
+              ),
+            );
+          });
+
+          if (data.every((i) => i.visible)) btn.style.display = "none";
+        },
+
+        setTheme(theme) {
+          this.dom.html.setAttribute("data-theme", theme);
+          localStorage.setItem("theme", theme);
+          if (theme === "dark") {
+            this.dom.sunIcon.classList.remove("hidden");
+            this.dom.moonIcon.classList.add("hidden");
+          } else {
+            this.dom.sunIcon.classList.add("hidden");
+            this.dom.moonIcon.classList.remove("hidden");
+          }
+        },
+
+        setViewMode(mode) {
+          this.dom.viewToggle.innerHTML =
+            mode === "grid"
+              ? `<svg class="view-icon-grid" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>`
+              : `<svg class="view-icon-list" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>`;
+
+          // Cube: Modify the composition class
+          [this.dom.superGrid, this.dom.catGrid].forEach((grid) => {
+            if (mode === "list") grid.classList.add("grid--compact");
+            else grid.classList.remove("grid--compact");
+          });
+
+          localStorage.setItem("viewMode", mode);
+        },
+
+        htmlToElement(html) {
+          const template = document.createElement("template");
+          template.innerHTML = html.trim();
+          return template.content.firstChild;
+        },
+      };
+
+      // Initialize App
+      document.addEventListener("DOMContentLoaded", () => App.init());
+    </script>
+  </body>
+</html>

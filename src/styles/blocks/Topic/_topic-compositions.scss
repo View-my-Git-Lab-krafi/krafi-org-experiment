@@ -1,0 +1,386 @@
+/* ============================================================================
+   Topic Compositions - CUBE CSS Composition Layer
+   Layout classes for topic grids, search, and sections
+   Uses theme system variables for all styling
+   ============================================================================ */
+
+/* --- Composition: Section Header --- */
+.topic-section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg, 1.5rem);
+  margin-bottom: var(--spacing-xl, 2.5rem);
+}
+
+.topic-section-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-md, 0.75rem);
+  background: linear-gradient(
+    135deg,
+    var(--theme-color-primary),
+    var(--theme-color-secondary)
+  );
+  color: white;
+  font-size: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px -5px rgba(var(--theme-color-primary-rgb), 0.5);
+  flex-shrink: 0;
+}
+
+.topic-section-header h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--theme-text-primary);
+  margin: 0;
+}
+
+.topic-section-header p {
+  color: var(--theme-text-muted);
+  font-weight: 500;
+  margin: var(--spacing-xs, 0.25rem) 0 0 0;
+}
+
+/* --- Composition: Topic Grid --- */
+.topic-grid {
+  display: grid;
+  gap: var(--spacing-lg, 1.5rem);
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  align-items: stretch;
+}
+
+/* --- Composition: Topic Grid (Compact/List View) --- */
+.topic-grid--compact {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-sm, 0.5rem);
+
+  .topic-card {
+    flex-direction: row;
+    height: auto;
+    min-height: auto;
+    align-items: center;
+    padding: 0;
+    border-radius: var(--radius-md, 0.75rem);
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+
+  .topic-card__media {
+    width: 100px;
+    height: 80px;
+    border-radius: var(--radius-md, 0.75rem) 0 0 var(--radius-md, 0.75rem);
+  }
+
+  .topic-badge {
+    top: var(--spacing-xs, 0.25rem);
+    right: var(--spacing-xs, 0.25rem);
+    padding: 0.1rem 0.4rem;
+    font-size: 0.6rem;
+    border-radius: 4px;
+  }
+
+  .topic-card__content {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 var(--spacing-sm, 0.5rem);
+    width: 100%;
+    background: transparent;
+  }
+
+  .topic-card__title-row {
+    margin-bottom: 0;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .topic-card__icon {
+    font-size: 1.1rem;
+  }
+
+  .topic-card__title {
+    font-size: 0.95rem;
+    margin: 0 var(--spacing-sm, 0.5rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topic-card__desc {
+    display: none;
+  }
+
+  .topic-tags {
+    display: none;
+  }
+}
+
+/* --- Composition: Cluster (for buttons and tags) --- */
+.topic-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-md, 1rem);
+}
+
+/* --- Composition: Tags Cloud --- */
+.topic-tags-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-md, 1rem);
+}
+
+/* ============================================================================
+   SEARCH BLOCK
+   ============================================================================ */
+.topic-search {
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.topic-search__input {
+  width: 100%;
+  padding: 1.25rem 5rem 1.25rem 4rem;
+  border-radius: 3rem;
+  border: 1px solid var(--theme-border-primary);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--theme-text-primary);
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: all 0.3s;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
+  font-family: inherit;
+
+  &:focus {
+    border-color: var(--theme-color-primary);
+    background: var(--theme-bg-primary);
+    transform: translateY(-2px);
+    outline: none;
+    box-shadow:
+      inset 0 2px 4px rgba(0, 0, 0, 0.03),
+      0 0 0 3px rgba(var(--theme-color-primary-rgb), 0.1);
+  }
+}
+
+.topic-search__icon {
+  position: absolute;
+  left: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--theme-text-muted);
+  pointer-events: none;
+  width: 24px;
+  height: 24px;
+}
+
+.topic-search__toggle {
+  position: absolute;
+  right: 3.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--theme-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  z-index: 10;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--theme-bg-surface-tertiary);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+}
+
+.topic-search__clear {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--theme-text-muted);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  &.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* ============================================================================
+   THEME TOGGLE
+   ============================================================================ */
+.topic-theme-toggle {
+  position: fixed;
+  top: var(--spacing-lg, 1.5rem);
+  right: var(--spacing-lg, 1.5rem);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--theme-border-primary);
+  color: var(--theme-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  z-index: 100;
+  backdrop-filter: blur(16px);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: rotate(15deg) scale(1.05);
+  }
+
+  svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  .icon-sun {
+    display: none;
+  }
+
+  [data-theme="dark"] & .icon-sun {
+    display: block;
+  }
+
+  [data-theme="dark"] & .icon-moon {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   LOAD MORE BUTTON
+   ============================================================================ */
+.topic-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm, 0.5rem);
+  padding: 1rem 2.5rem;
+  border-radius: var(--radius-full, 9999px);
+  background: var(--theme-text-primary);
+  color: var(--theme-bg-primary);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    filter: brightness(1.2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-focus-ring, var(--theme-color-primary));
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================================
+   UTILITY & ANIMATION
+   ============================================================================ */
+@keyframes topicFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.topic-animate-in {
+  animation: topicFadeUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  opacity: 0;
+}
+
+.topic-hidden {
+  display: none !important;
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+@media (max-width: 768px) {
+  .topic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topic-grid--compact {
+    grid-template-columns: 1fr;
+  }
+
+  .topic-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md, 1rem);
+  }
+
+  .topic-section-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .topic-search__input {
+    padding-right: 4.5rem;
+  }
+
+  .topic-search__toggle {
+    right: 3rem;
+  }
+
+  .topic-theme-toggle {
+    top: var(--spacing-md, 1rem);
+    right: var(--spacing-md, 1rem);
+    width: 44px;
+    height: 44px;
+  }
+}

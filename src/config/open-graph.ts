@@ -5,33 +5,33 @@
 import { SITE } from "./site";
 
 export interface OpenGraphProps {
-    title?: string;
-    description?: string;
-    url?: string;
-    image?: string;
-    type?: "website" | "article";
-    locale?: string;
-    siteName?: string;
+  title?: string;
+  description?: string;
+  url?: string;
+  image?: string;
+  type?: "website" | "article";
+  locale?: string;
+  siteName?: string;
 }
 
 export const OG_IMAGE_SIZE = {
-    width: 1200,
-    height: 630,
+  width: 1200,
+  height: 630,
 } as const;
 
 export function buildOpenGraphMeta(props: OpenGraphProps) {
-    const {
-        title = SITE.name,
-        description = "Exploring the frontiers of technology, development, and digital innovation.",
-        url = "",
-        image = SITE.defaultImage,
-        type = "website",
-        locale = SITE.locale,
-        siteName = SITE.name,
-    } = props;
+  const {
+    title = SITE.name,
+    description = "Exploring the frontiers of technology, development, and digital innovation.",
+    url = "",
+    image = SITE.defaultImage,
+    type = "website",
+    locale = SITE.locale,
+    siteName = SITE.name,
+  } = props;
 
-    const absUrl = url || ""; // Will be set by caller
-    const absImg = image.startsWith("http") ? image : `${SITE.url}${image}`;
+  const absUrl = url || ""; // Will be set by caller
+  const absImg = image.startsWith("http") ? image : `${SITE.url}${image}`;
 
     return {
         "og:type": type,
@@ -47,9 +47,9 @@ export function buildOpenGraphMeta(props: OpenGraphProps) {
 }
 
 export const OPEN_GRAPH_DEFAULTS = {
-    type: "website",
-    locale: SITE.locale,
-    siteName: SITE.name,
-    imageWidth: OG_IMAGE_SIZE.width,
-    imageHeight: OG_IMAGE_SIZE.height,
+  type: "website",
+  locale: SITE.locale,
+  siteName: SITE.name,
+  imageWidth: OG_IMAGE_SIZE.width,
+  imageHeight: OG_IMAGE_SIZE.height,
 } as const;

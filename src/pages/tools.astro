@@ -11,7 +11,7 @@ const {
 
 
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { postsData, generateHue, formatDate, getRating } from '../scripts/tools-data.js';
+import { postsData, generateHue, formatDate, getRating, superCategories, categories, tagsCloud } from '../scripts/tools-data.js';
 
 
 ---
@@ -478,7 +478,7 @@ import { postsData, generateHue, formatDate, getRating } from '../scripts/tools-
                                     <a href="#" class="blk-badge blk-badge--right" style={`--hue-1: ${hue1}; --hue-2: ${hue2}`}>
                                         <span>{post.superCategoryIcon}</span><span>{post.superCategory}</span>
                                     </a>
-                                    
+
                                     <div class="blk-card__media">
                                         <a href="#" aria-hidden="true" tabindex="-1">
                                             <img src={post.image} alt="" class="blk-card__img" loading="lazy" />
@@ -487,7 +487,7 @@ import { postsData, generateHue, formatDate, getRating } from '../scripts/tools-
 
                                     <div class="blk-card__body">
                                         <h3 class="blk-card__title"><a href="#">{post.title}</a></h3>
-                                        
+
                                         <div class="blk-card__meta">
                                             <div class="blk-card__author">
                                                 <img src={post.authorAvatar} alt={post.author} class="blk-card__avatar" loading="lazy" />
@@ -603,6 +603,357 @@ import { postsData, generateHue, formatDate, getRating } from '../scripts/tools-
                     </form>
                 </div>
             </div>
+
+            <!-- Topics / DevStacks -->
+            <div id="topics" class="demo-component-showcase mt-8">
+                <div class="sample-card" style="position: relative;">
+                    <h3 class="sample-title">Topic Cards</h3>
+                    <p class="sample-text mb-4">
+                        A flexible topic card system with expandable tags,
+                        themed colors, and responsive layouts.
+                    </p>
+
+                    <!-- Theme Toggle -->
+                    <button id="topicThemeToggle" class="topic-theme-toggle" aria-label="Toggle Theme">
+                        <svg class="icon-sun" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <svg class="icon-moon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Search -->
+                    <div class="topic-search">
+                        <input type="text" id="topicSearchInput" class="topic-search__input" placeholder="Search for stacks, categories, or tags..." autocomplete="off" />
+                        <svg class="topic-search__icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <button id="topicViewToggle" class="topic-search__toggle" aria-label="Toggle View Mode">
+                            <svg class="view-icon-grid" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                            </svg>
+                        </button>
+                        <button id="topicClearSearch" class="topic-search__clear" aria-label="Clear Search">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Super Categories Section -->
+                    <section style="margin-top: var(--spacing-xl);">
+                        <div class="topic-section-header">
+                            <div class="topic-section-icon">🚀</div>
+                            <div style="display: flex; flex-direction: column; align-items: flex-start;">
+                                <h2 style="font-size: 2rem; font-weight: 800; letter-spacing: -0.01em; color: var(--theme-text-primary); margin: 0;">Super Categories</h2>
+                                <p style="color: var(--theme-text-muted); font-weight: 500; margin: var(--spacing-xs) 0 0 0;">Core frameworks and development tools.</p>
+                            </div>
+                        </div>
+
+                        <div id="superCatGrid" class="topic-grid">
+                            {superCategories.map((item, index) => (
+                                <article
+                                    class={`topic-card topic-animate-in ${index >= 6 ? 'topic-hidden' : ''}`}
+                                    style={`--theme-color: ${item.color}; --theme-color-rgb: ${item.colorRgb};`}
+                                    data-search={item.tags.join(' ').toLowerCase()}
+                                    data-topics={item.title.toLowerCase()}
+                                >
+                                    <div class="topic-card__media">
+                                        <img
+                                            class="topic-card__img"
+                                            src={`https://picsum.photos/seed/${item.title.replace(/\s/g, '_')}/800/600`}
+                                            alt={item.title}
+                                            loading="lazy"
+                                        />
+                                        <div class="topic-badge">
+                                            <span class="topic-badge__dot"></span>
+                                            <span>{item.articles} Articles</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="topic-card__content">
+                                        <div class="topic-card__title-row">
+                                            <span class="topic-card__icon">{item.icon}</span>
+                                            <h5 class="topic-card__title">{item.title}</h5>
+                                        </div>
+                                        <p class="topic-card__desc">{item.description}</p>
+
+                                        <div class="topic-tags">
+                                            <div class="topic-tags__wrapper">
+                                                <div class="topic-tags__list">
+                                                    {item.tags.slice(0, 5).map((tag) => (
+                                                        <a href="#" class="topic-tag">{tag}</a>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                            <button class="topic-tags__expand" data-count={item.tags.length - 5}>
+                                                +{item.tags.length - 5} more
+                                            </button>
+                                        </div>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+
+                        <div class="topic-cluster" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; margin-top: var(--spacing-lg);">
+                            <button class="topic-btn" id="loadMoreSuper">Show More Super Categories</button>
+                        </div>
+                    </section>
+
+                    <!-- Categories Section -->
+                    <section style="margin-top: var(--spacing-xl);">
+                        <div class="topic-section-header">
+                            <div class="topic-section-icon" style="background: linear-gradient(135deg, #8B5CF6, #06B6D4);">📂</div>
+                            <div style="display: flex; flex-direction: column; align-items: flex-start;">
+                                <h2 style="font-size: 2rem; font-weight: 800; letter-spacing: -0.01em; color: var(--theme-text-primary); margin: 0;">Categories</h2>
+                                <p style="color: var(--theme-text-muted); font-weight: 500; margin: var(--spacing-xs) 0 0 0;">Deep dives by specific topics.</p>
+                            </div>
+                        </div>
+
+                        <div id="categoryGrid" class="topic-grid">
+                            {categories.map((item, index) => (
+                                <article
+                                    class={`topic-card ${index >= 6 ? 'topic-hidden' : ''}`}
+                                    style={`--theme-color: ${item.color}; --theme-color-rgb: ${item.colorRgb};`}
+                                    data-search={item.tags.join(' ').toLowerCase()}
+                                    data-topics={item.title.toLowerCase()}
+                                >
+                                    <div class="topic-card__media">
+                                        <img
+                                            class="topic-card__img"
+                                            src={`https://picsum.photos/seed/${item.title}/800/600`}
+                                            alt={item.title}
+                                            loading="lazy"
+                                        />
+                                        <div class="topic-badge">
+                                            <span class="topic-badge__dot"></span>
+                                            <span>{item.articles} Articles</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="topic-card__content">
+                                        <h5 class="topic-card__title" style="text-align: center; margin-bottom: var(--spacing-md);">{item.title}</h5>
+
+                                        <div class="topic-tags">
+                                            <div class="topic-tags__wrapper">
+                                                <div class="topic-tags__list" style="justify-content: center;">
+                                                    {item.tags.slice(0, 5).map((tag) => (
+                                                        <a href="#" class="topic-tag">{tag}</a>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                            <button class="topic-tags__expand" data-count={item.tags.length - 5}>
+                                                +{item.tags.length - 5} more
+                                            </button>
+                                        </div>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+
+                        <div class="topic-cluster" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; margin-top: var(--spacing-lg);">
+                            <button class="topic-btn" id="loadMoreCat">Show More Categories</button>
+                        </div>
+                    </section>
+
+                    <!-- Tags Cloud -->
+                    <section style="text-align: center;">
+                        <div class="topic-section-header" style="justify-content: center; margin-bottom: var(--spacing-xl);">
+                            <h2 style="font-size: 2rem; font-weight: 800; color: var(--theme-text-primary); margin: 0;">Tags</h2>
+                        </div>
+                        <div id="tagsCloud" class="topic-tags-cloud" style="gap: 1rem;">
+                            {tagsCloud.map((tag, index) => {
+                                const colors = ["#3B82F6", "#F97316", "#10B981", "#8B5CF6", "#6366F1", "#F59E0B", "#EF4444", "#EC4899"];
+                                const color = colors[index % colors.length];
+                                const rgb = color.replace('#', '').match(/.{2}/g).map(x => parseInt(x, 16)).join(', ');
+                                return (
+                                    <a href="#" class="topic-tag" style={`--theme-color: ${color}; --theme-color-rgb: ${rgb}; display: inline-block;`}>{tag}</a>
+                                );
+                            })}
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- View Toggle Script for Topics -->
+            <script is:inline>
+                document.addEventListener('DOMContentLoaded', () => {
+                    // Topic expand functionality - Row-based expansion (matches Topics.html)
+                    document.body.addEventListener('click', (e) => {
+                        if (e.target.classList.contains('topic-tags__expand')) {
+                            const card = e.target.closest('.topic-card');
+                            if (!card) return;
+
+                            const grid = card.closest('.topic-grid');
+                            const wrapper = card.querySelector('.topic-tags__wrapper');
+                            const isExpanded = wrapper.classList.contains('is-expanded');
+
+                            // Row Expansion Logic - find all cards in the same row
+                            const cardTop = card.offsetTop;
+                            const cardsInRow = Array.from(
+                                grid.querySelectorAll('.topic-card:not(.topic-hidden)')
+                            ).filter((c) => Math.abs(c.offsetTop - cardTop) < 10);
+
+                            const nextState = !isExpanded;
+
+                            cardsInRow.forEach((c) => {
+                                const w = c.querySelector('.topic-tags__wrapper');
+                                const b = c.querySelector('.topic-tags__expand');
+                                if (w && b) {
+                                    if (nextState) {
+                                        w.classList.add('is-expanded');
+                                        b.textContent = 'Show less';
+                                        b.setAttribute('aria-expanded', 'true');
+                                    } else {
+                                        w.classList.remove('is-expanded');
+                                        b.textContent = `+${b.dataset.count} more`;
+                                        b.setAttribute('aria-expanded', 'false');
+                                    }
+                                }
+                            });
+                        }
+                    });
+
+                    const html = document.documentElement;
+                    const superGrid = document.getElementById('superCatGrid');
+                    const catGrid = document.getElementById('categoryGrid');
+                    const tagsCloud = document.getElementById('tagsCloud');
+                    const searchInput = document.getElementById('topicSearchInput');
+                    const clearBtn = document.getElementById('topicClearSearch');
+                    const viewToggle = document.getElementById('topicViewToggle');
+                    const themeToggle = document.getElementById('topicThemeToggle');
+                    const loadMoreSuper = document.getElementById('loadMoreSuper');
+                    const loadMoreCat = document.getElementById('loadMoreCat');
+
+                    // Theme Toggle
+                    if (themeToggle) {
+                        themeToggle.addEventListener('click', () => {
+                            const current = html.getAttribute('data-theme');
+                            const newTheme = current === 'dark' ? 'light' : 'dark';
+                            html.setAttribute('data-theme', newTheme);
+                            localStorage.setItem('topic-theme', newTheme);
+                        });
+
+                        // Restore theme
+                        const savedTheme = localStorage.getItem('topic-theme') || 'light';
+                        html.setAttribute('data-theme', savedTheme);
+                    }
+
+                    // Search Functionality
+                    if (searchInput && clearBtn) {
+                        searchInput.addEventListener('input', (e) => {
+                            const query = e.target.value.toLowerCase();
+                            const hasQuery = query.length > 0;
+                            clearBtn.classList.toggle('visible', hasQuery);
+
+                            // Filter super categories
+                            if (superGrid) {
+                                superGrid.querySelectorAll('.topic-card').forEach(card => {
+                                    const searchText = card.getAttribute('data-search') || '';
+                                    card.classList.toggle('topic-hidden', hasQuery && !searchText.includes(query));
+                                });
+                            }
+
+                            // Filter categories
+                            if (catGrid) {
+                                catGrid.querySelectorAll('.topic-card').forEach(card => {
+                                    const searchText = card.getAttribute('data-search') || '';
+                                    card.classList.toggle('topic-hidden', hasQuery && !searchText.includes(query));
+                                });
+                            }
+
+                            // Filter tags cloud
+                            if (tagsCloud) {
+                                tagsCloud.querySelectorAll('.topic-tag').forEach(tag => {
+                                    const text = tag.textContent.toLowerCase();
+                                    tag.style.display = (hasQuery && !text.includes(query)) ? 'none' : 'inline-block';
+                                });
+                            }
+                        });
+
+                        clearBtn.addEventListener('click', () => {
+                            searchInput.value = '';
+                            searchInput.focus();
+
+                            // Show all cards
+                            if (superGrid) superGrid.querySelectorAll('.topic-card').forEach(card => card.classList.remove('topic-hidden'));
+                            if (catGrid) catGrid.querySelectorAll('.topic-card').forEach(card => card.classList.remove('topic-hidden'));
+                            if (tagsCloud) tagsCloud.querySelectorAll('.topic-tag').forEach(tag => tag.style.display = 'inline-block');
+
+                            clearBtn.classList.remove('visible');
+                        });
+                    }
+
+                    // View Toggle (Grid/Compact)
+                    if (viewToggle && superGrid && catGrid) {
+                        viewToggle.addEventListener('click', () => {
+                            const isCompact = superGrid.classList.contains('topic-grid--compact');
+
+                            if (isCompact) {
+                                superGrid.classList.remove('topic-grid--compact');
+                                catGrid.classList.remove('topic-grid--compact');
+                                viewToggle.innerHTML = `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                                </svg>`;
+                                localStorage.setItem('topic-view', 'grid');
+                            } else {
+                                superGrid.classList.add('topic-grid--compact');
+                                catGrid.classList.add('topic-grid--compact');
+                                viewToggle.innerHTML = `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                                </svg>`;
+                                localStorage.setItem('topic-view', 'compact');
+                            }
+                        });
+
+                        // Restore view mode
+                        const savedView = localStorage.getItem('topic-view') || 'grid';
+                        if (savedView === 'compact') {
+                            superGrid.classList.add('topic-grid--compact');
+                            catGrid.classList.add('topic-grid--compact');
+                            viewToggle.innerHTML = `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>`;
+                        }
+                    }
+
+                    // Load More Functionality
+                    if (loadMoreSuper) {
+                        loadMoreSuper.addEventListener('click', () => {
+                            // Show next 6 hidden super categories
+                            const hiddenCards = superGrid.querySelectorAll('.topic-card.topic-hidden');
+                            hiddenCards.forEach((card, index) => {
+                                if (index < 6) {
+                                    card.classList.remove('topic-hidden');
+                                }
+                            });
+                            // Hide button if no more hidden cards
+                            const remainingHidden = superGrid.querySelectorAll('.topic-card.topic-hidden');
+                            if (remainingHidden.length === 0) {
+                                loadMoreSuper.style.display = 'none';
+                            }
+                        });
+                    }
+
+                    if (loadMoreCat) {
+                        loadMoreCat.addEventListener('click', () => {
+                            // Show next 6 hidden categories
+                            const hiddenCards = catGrid.querySelectorAll('.topic-card.topic-hidden');
+                            hiddenCards.forEach((card, index) => {
+                                if (index < 6) {
+                                    card.classList.remove('topic-hidden');
+                                }
+                            });
+                            // Hide button if no more hidden cards
+                            const remainingHidden = catGrid.querySelectorAll('.topic-card.topic-hidden');
+                            if (remainingHidden.length === 0) {
+                                loadMoreCat.style.display = 'none';
+                            }
+                        });
+                    }
+                });
+            </section>
 
             <!-- Navigation -->
             <div id="navigation" class="demo-component-showcase mt-8">
