@@ -1,0 +1,2034 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Logo Lab - Auto Cycle</title>
+    <style>
+      /* ==========================================================================
+           1. CORE VARIABLES
+           ========================================================================== */
+      :root {
+        /* --- Theme Palette --- */
+        --bg-body: #0f1115;
+        --bg-panel: #16191f;
+        --bg-hover: #22262e;
+        --text-main: #e2e8f0;
+        --text-muted: #64748b;
+        --border: #2d333b;
+        --accent: #3366ff;
+
+        /* --- Logo Colors --- */
+        --logo-primary: #3366ff;
+        --logo-secondary: #ff3366;
+        --logo-tertiary: #06b6d4;
+        --logo-v2-boot: #22c55e;
+
+        /* --- Performance Config --- */
+        --perf-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        --perf-shadow: drop-shadow(0 0 15px var(--logo-primary));
+        --perf-shadow-stack: drop-shadow(0 0 20px var(--logo-primary));
+        --perf-transform: skew(-5deg);
+        --perf-clip: circle(150% at 50% 50%);
+        --perf-opacity: 0.4;
+      }
+
+      /* Light Mode */
+      body.light-theme {
+        --bg-body: #ffffff;
+        --bg-panel: #f8fafc;
+        --bg-hover: #e2e8f0;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --border: #e2e8f0;
+        --logo-primary: #006994;
+        --logo-secondary: #ff6600;
+        --logo-tertiary: #0891b2;
+        --logo-v2-boot: #16a34a;
+      }
+
+      /* Performance Tiers */
+      body.tier-low {
+        --perf-easing: linear !important;
+        --perf-shadow: none !important;
+        --perf-shadow-stack: none !important;
+        --perf-transform: none !important;
+        --perf-clip: none !important;
+        --perf-opacity: 0.1 !important;
+      }
+      body.tier-mid {
+        --perf-easing: ease-in-out;
+        --perf-shadow: drop-shadow(0 0 5px var(--logo-primary));
+        --perf-shadow-stack: none;
+        --perf-transform: none;
+        --perf-clip: none;
+        --perf-opacity: 0.2;
+      }
+
+      /* ==========================================================================
+           2. BASE STYLES (Minimal)
+           ========================================================================== */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        user-select: none;
+      }
+
+      /* ==========================================================================
+           3. LAYOUT
+           ========================================================================== */
+      header {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 4px 8px;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg-panel);
+        height: 36px;
+        flex-shrink: 0;
+      }
+
+      main {
+        display: flex;
+        flex: 1;
+        overflow: hidden;
+      }
+
+      .preview-stage {
+        flex: 1;
+        background: var(--bg-body);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        contain: layout paint style;
+      }
+
+      .controls-panel {
+        width: 260px;
+        border-left: 1px solid var(--border);
+        background: var(--bg-panel);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        overflow-y: auto;
+      }
+
+      /* ==========================================================================
+           4. COMPONENTS
+           ========================================================================== */
+      /* FPS Monitor */
+      .perf-monitor {
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 4px;
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        margin-right: 8px;
+      }
+      .perf-monitor.status-high {
+        color: #22c55e;
+      }
+      .perf-monitor.status-mid {
+        color: #eab308;
+      }
+      .perf-monitor.status-low {
+        color: #ef4444;
+      }
+
+      /* Toggle Buttons */
+      .theme-toggle,
+      .play-toggle {
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        padding: 4px 6px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 4px;
+      }
+      .theme-toggle:hover,
+      .play-toggle:hover {
+        color: var(--text-main);
+        background: var(--bg-hover);
+      }
+      .play-toggle.active {
+        color: var(--logo-primary);
+      }
+
+      /* Color Lab (Minimal Row) */
+      .color-lab {
+        padding: 8px;
+        border-bottom: 1px solid var(--border);
+      }
+      .color-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+      .color-input-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+      }
+      input[type="color"] {
+        -webkit-appearance: none;
+        border: 1px solid var(--border);
+        width: 100%;
+        aspect-ratio: 1;
+        background: none;
+        padding: 0;
+        cursor: pointer;
+        border-radius: 2px;
+      }
+      input[type="color"]::-webkit-color-swatch-wrapper {
+        padding: 0;
+      }
+      input[type="color"]::-webkit-color-swatch {
+        border: none;
+        border-radius: 1px;
+      }
+      .color-label {
+        font-size: 0.6rem;
+        color: var(--text-muted);
+      }
+
+      /* Variant List */
+      .variant-list {
+        padding: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .variant-btn {
+        background: transparent;
+        border: 1px solid transparent;
+        color: var(--text-muted);
+        padding: 6px 8px;
+        border-radius: 2px;
+        cursor: pointer;
+        text-align: left;
+        font-size: 0.75rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .variant-btn:hover {
+        background: var(--bg-hover);
+        color: var(--text-main);
+      }
+      .variant-btn.active {
+        background: var(--bg-hover);
+        color: var(--text-main);
+        border-color: var(--border);
+      }
+
+      .btn-info {
+        display: flex;
+        flex-direction: column;
+      }
+      .btn-title {
+        font-weight: 600;
+        font-size: 0.75rem;
+      }
+      .btn-desc {
+        font-size: 0.65rem;
+        opacity: 0.6;
+        margin-top: 1px;
+      }
+
+      .btn-badge {
+        font-size: 0.55rem;
+        padding: 1px 4px;
+        border-radius: 2px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .badge-hybrid {
+        background: var(--logo-secondary);
+        color: white;
+      }
+      .badge-rhythm {
+        background: var(--logo-primary);
+        color: white;
+      }
+      .badge-effect {
+        background: var(--logo-tertiary);
+        color: white;
+      }
+      .badge-v2 {
+        background: #000;
+        color: #fff;
+        border: 1px solid #333;
+      }
+
+      /* ==========================================================================
+           5. SVG & ANIMATIONS
+           ========================================================================== */
+      .brand-logo {
+        width: 50%;
+        height: 50%;
+        max-width: 300px;
+        display: block;
+        shape-rendering: geometricPrecision;
+        transform-origin: center center;
+      }
+
+      .brand-logo__border,
+      .brand-logo__path {
+        fill: none;
+        stroke: var(--logo-primary);
+        stroke-width: 120;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 100000;
+        stroke-dashoffset: 100000;
+      }
+      .brand-logo__border {
+        stroke: var(--logo-secondary);
+      }
+
+      /* Hybrid (10s) */
+      .cf-classic .brand-logo__border {
+        animation: cf-border 10s var(--perf-easing) infinite;
+      }
+      .cf-classic .brand-logo__path {
+        animation: cf-inner 10s var(--perf-easing) infinite;
+      }
+      @keyframes cf-border {
+        0%,
+        100% {
+          stroke-dashoffset: 100000;
+          fill: none;
+        }
+        20% {
+          stroke-dashoffset: 0;
+          fill: none;
+        }
+        35% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-primary);
+          fill: var(--logo-primary);
+          fill-opacity: var(--perf-opacity);
+        }
+        45% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-secondary);
+          fill: none;
+        }
+        80% {
+          stroke-dashoffset: 100000;
+          fill: none;
+        }
+      }
+      @keyframes cf-inner {
+        0%,
+        45% {
+          stroke-dashoffset: 100000;
+          fill: none;
+        }
+        55% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-primary);
+          fill: none;
+        }
+        65% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-secondary);
+          fill: var(--logo-secondary);
+          fill-opacity: var(--perf-opacity);
+        }
+        80% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-primary);
+          fill: none;
+        }
+        100% {
+          stroke-dashoffset: 100000;
+          fill: none;
+        }
+      }
+
+      /* Hybrid V2 (8s) */
+      .cf-classic-v2 .brand-logo__border {
+        animation: v2-radial-border 8s var(--perf-easing) infinite;
+      }
+      .cf-classic-v2 .brand-logo__path {
+        animation: v2-radial-inner 8s var(--perf-easing) infinite;
+      }
+      @keyframes v2-radial-border {
+        0%,
+        100% {
+          stroke-dashoffset: 100000;
+          stroke-width: 200;
+          opacity: 0;
+        }
+        10% {
+          stroke-width: 200;
+          opacity: 1;
+        }
+        25% {
+          stroke-dashoffset: 0;
+          stroke-width: 200;
+        }
+        40% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-secondary);
+          stroke-width: 0;
+          fill: var(--logo-secondary);
+          fill-opacity: var(--perf-opacity);
+        }
+        55% {
+          stroke-width: 120;
+          fill: none;
+          stroke: var(--logo-secondary);
+        }
+        80% {
+          stroke-dashoffset: 100000;
+        }
+      }
+      @keyframes v2-radial-inner {
+        0%,
+        50% {
+          stroke-dashoffset: 100000;
+          opacity: 0;
+        }
+        60% {
+          opacity: 1;
+          stroke-width: 200;
+        }
+        75% {
+          stroke-dashoffset: 0;
+          stroke-width: 200;
+        }
+        85% {
+          stroke-width: 0;
+          fill: var(--logo-primary);
+          fill-opacity: var(--perf-opacity);
+        }
+        95% {
+          stroke-width: 120;
+          fill: none;
+          stroke: var(--logo-primary);
+        }
+        100% {
+          stroke-dashoffset: 100000;
+        }
+      }
+
+      /* Sequential (6s) */
+      .ld-sequential .brand-logo__border {
+        animation: seq-border 6s var(--perf-easing) infinite;
+      }
+      .ld-sequential .brand-logo__path {
+        animation: seq-path 6s var(--perf-easing) infinite;
+      }
+      .ld-sequential g path:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .ld-sequential g path:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      .ld-sequential g path:nth-child(4) {
+        animation-delay: 0.6s;
+      }
+      .ld-sequential g path:nth-child(5) {
+        animation-delay: 0.8s;
+      }
+      @keyframes seq-border {
+        0%,
+        20% {
+          stroke-dashoffset: 100000;
+          fill: none;
+        }
+        40% {
+          stroke-dashoffset: 0;
+          fill: none;
+        }
+        45% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-secondary);
+          fill: var(--logo-secondary);
+          fill-opacity: var(--perf-opacity);
+        }
+        55% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-secondary);
+          fill: none;
+        }
+        90% {
+          stroke-dashoffset: 100000;
+        }
+        100% {
+          stroke-dashoffset: 100000;
+        }
+      }
+      @keyframes seq-path {
+        0%,
+        20% {
+          stroke-dashoffset: 100000;
+          fill: none;
+        }
+        40% {
+          stroke-dashoffset: 0;
+          fill: none;
+        }
+        60% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-primary);
+          fill: var(--logo-primary);
+          fill-opacity: var(--perf-opacity);
+        }
+        70% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-primary);
+          fill: none;
+        }
+        90% {
+          stroke-dashoffset: 100000;
+        }
+        100% {
+          stroke-dashoffset: 100000;
+        }
+      }
+
+      /* Sequential V2 (5s) */
+      .ld-sequential-v2 .brand-logo {
+        animation: v2-type-shake 5s var(--perf-easing) infinite;
+      }
+      .ld-sequential-v2 .brand-logo__border {
+        animation: v2-type-border 5s var(--perf-easing) infinite;
+      }
+      .ld-sequential-v2 .brand-logo__path {
+        animation: v2-type-path 5s var(--perf-easing) infinite;
+      }
+      .ld-sequential-v2 g path:nth-child(2) {
+        animation-delay: 0.3s;
+      }
+      .ld-sequential-v2 g path:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+      .ld-sequential-v2 g path:nth-child(4) {
+        animation-delay: 0.9s;
+      }
+      .ld-sequential-v2 g path:nth-child(5) {
+        animation-delay: 1.2s;
+      }
+      @keyframes v2-type-border {
+        0%,
+        20% {
+          stroke-dashoffset: 100000;
+          opacity: 0;
+        }
+        25% {
+          opacity: 1;
+        }
+        45% {
+          stroke-dashoffset: 0;
+          opacity: 1;
+        }
+        50% {
+          stroke: none;
+          fill: var(--logo-secondary);
+          fill-opacity: 0.5;
+          opacity: 1;
+        }
+        70% {
+          stroke: var(--logo-secondary);
+          fill: none;
+          opacity: 1;
+        }
+        90% {
+          stroke-dashoffset: 100000;
+          fill: none;
+          opacity: 0;
+        }
+        100% {
+          stroke-dashoffset: 100000;
+          opacity: 0;
+        }
+      }
+      @keyframes v2-type-path {
+        0%,
+        50% {
+          stroke-dashoffset: 100000;
+          opacity: 0;
+        }
+        55% {
+          opacity: 1;
+        }
+        75% {
+          stroke-dashoffset: 0;
+          opacity: 1;
+        }
+        80% {
+          stroke: none;
+          fill: var(--logo-primary);
+          fill-opacity: 0.5;
+          opacity: 1;
+        }
+        90% {
+          stroke: var(--logo-primary);
+          fill: none;
+          opacity: 1;
+        }
+        100% {
+          stroke-dashoffset: 100000;
+          fill: none;
+          opacity: 0;
+        }
+      }
+      @keyframes v2-type-shake {
+        0%,
+        45% {
+          transform: translate(0, 0);
+        }
+        46% {
+          transform: translate(-2px, 2px);
+        }
+        48% {
+          transform: translate(2px, -2px);
+        }
+        50% {
+          transform: translate(0, 0);
+        }
+        74% {
+          transform: translate(0, 0);
+        }
+        76% {
+          transform: translate(1px, 1px);
+        }
+        78% {
+          transform: translate(-1px, -1px);
+        }
+        80% {
+          transform: translate(0, 0);
+        }
+        100% {
+          transform: translate(0, 0);
+        }
+      }
+
+      /* Wave (12s) */
+      .fx-wave .brand-logo__border {
+        animation: wave-border-staggered 12s var(--perf-easing) infinite;
+      }
+      .fx-wave .brand-logo__path {
+        animation: wave-path-staggered 12s var(--perf-easing) infinite;
+      }
+      .fx-wave g path:nth-child(2) {
+        animation-delay: 0.5s;
+      }
+      .fx-wave g path:nth-child(3) {
+        animation-delay: 1s;
+      }
+      .fx-wave g path:nth-child(4) {
+        animation-delay: 1.5s;
+      }
+      .fx-wave g path:nth-child(5) {
+        animation-delay: 2s;
+      }
+      @keyframes wave-border-staggered {
+        0%,
+        100% {
+          stroke-dashoffset: 100000;
+          stroke: var(--logo-secondary);
+          stroke-width: 120;
+        }
+        10% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-secondary);
+          stroke-width: 120;
+        }
+        35% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-primary);
+          stroke-width: 160;
+          fill: var(--logo-primary);
+          fill-opacity: var(--perf-opacity);
+        }
+        45% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-secondary);
+          stroke-width: 120;
+          fill: none;
+        }
+        90% {
+          stroke-dashoffset: 100000;
+        }
+      }
+      @keyframes wave-path-staggered {
+        0%,
+        10% {
+          stroke-dashoffset: 100000;
+          stroke: var(--logo-primary);
+          stroke-width: 120;
+        }
+        20% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-primary);
+          stroke-width: 120;
+        }
+        50% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-primary);
+          stroke-width: 120;
+        }
+        60% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-secondary);
+          stroke-width: 150;
+          fill: var(--logo-secondary);
+          fill-opacity: var(--perf-opacity);
+        }
+        70% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-primary);
+          stroke-width: 120;
+          fill: none;
+        }
+        90% {
+          stroke-dashoffset: 100000;
+        }
+        100% {
+          stroke-dashoffset: 100000;
+        }
+      }
+
+      /* Wave V2 (10s) */
+      .fx-wave-v2 .brand-logo {
+        animation: v2-sonic-zoom 10s var(--perf-easing) infinite;
+      }
+      .fx-wave-v2 .brand-logo__border {
+        animation: v2-sonic-border 10s linear infinite;
+      }
+      .fx-wave-v2 .brand-logo__path {
+        animation: v2-sonic-path 10s linear infinite;
+      }
+      @keyframes v2-sonic-border {
+        0%,
+        100% {
+          stroke-dashoffset: 100000;
+          filter: var(--perf-shadow);
+        }
+        10% {
+          stroke-dashoffset: 0;
+          filter: drop-shadow(0 0 20px var(--logo-secondary));
+        }
+        30% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-secondary);
+          filter: var(--perf-shadow-stack);
+          fill: var(--logo-secondary);
+          fill-opacity: var(--perf-opacity);
+        }
+        40% {
+          stroke-dashoffset: 0;
+          filter: none;
+          fill: none;
+        }
+        90% {
+          stroke-dashoffset: 100000;
+        }
+      }
+      @keyframes v2-sonic-path {
+        0%,
+        40% {
+          stroke-dashoffset: 100000;
+          filter: var(--perf-shadow);
+        }
+        50% {
+          stroke-dashoffset: 0;
+          filter: drop-shadow(0 0 20px var(--logo-primary));
+        }
+        70% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-primary);
+          filter: var(--perf-shadow-stack);
+          fill: var(--logo-primary);
+          fill-opacity: var(--perf-opacity);
+        }
+        80% {
+          stroke-dashoffset: 0;
+          filter: none;
+          fill: none;
+        }
+        90% {
+          stroke-dashoffset: 100000;
+        }
+      }
+      @keyframes v2-sonic-zoom {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        30% {
+          transform: scale(1.02);
+        }
+        70% {
+          transform: scale(1.02);
+        }
+      }
+
+      /* Sandwich (8s) */
+      .fx-sandwich .brand-logo__border {
+        animation: sandwich-border-staggered 8s var(--perf-easing) infinite;
+      }
+      .fx-sandwich .brand-logo__path {
+        animation: sandwich-inner-staggered 8s var(--perf-easing) infinite;
+      }
+      @keyframes sandwich-border-staggered {
+        0%,
+        100% {
+          stroke-dashoffset: 100000;
+          stroke: var(--logo-secondary);
+          stroke-width: 120;
+        }
+        20% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-secondary);
+          stroke-width: 120;
+        }
+        30% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-primary);
+          stroke-width: 160;
+          fill: var(--logo-primary);
+          fill-opacity: var(--perf-opacity);
+        }
+        40% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-secondary);
+          stroke-width: 120;
+          fill: none;
+        }
+        80% {
+          stroke-dashoffset: 100000;
+        }
+      }
+      @keyframes sandwich-inner-staggered {
+        0%,
+        40% {
+          stroke-dashoffset: 100000;
+          stroke: var(--logo-primary);
+          stroke-width: 120;
+        }
+        55% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-primary);
+          stroke-width: 120;
+        }
+        65% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-secondary);
+          stroke-width: 160;
+          fill: var(--logo-secondary);
+          fill-opacity: var(--perf-opacity);
+        }
+        75% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-primary);
+          stroke-width: 120;
+          fill: none;
+        }
+        100% {
+          stroke-dashoffset: 100000;
+        }
+      }
+
+      /* Sandwich V2 (8s) */
+      .fx-sandwich-v2 .brand-logo {
+        animation: v2-zoom-group 8s var(--perf-easing) infinite;
+      }
+      .fx-sandwich-v2 .brand-logo__border {
+        animation: v2-zoom-border 8s var(--perf-easing) infinite;
+      }
+      .fx-sandwich-v2 .brand-logo__path {
+        animation: v2-zoom-inner 8s var(--perf-easing) infinite;
+      }
+      @keyframes v2-zoom-group {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        20% {
+          transform: scale(0.9);
+        }
+        35% {
+          transform: scale(1.05);
+        }
+        45% {
+          transform: scale(1);
+        }
+        55% {
+          transform: scale(1.05);
+        }
+        65% {
+          transform: scale(1);
+        }
+      }
+      @keyframes v2-zoom-border {
+        0%,
+        20% {
+          stroke-dashoffset: 100000;
+        }
+        35% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-secondary);
+          stroke-width: 140;
+          fill: var(--logo-secondary);
+          fill-opacity: var(--perf-opacity);
+        }
+        45% {
+          stroke-width: 120;
+          fill: none;
+        }
+        90% {
+          stroke-dashoffset: 100000;
+        }
+      }
+      @keyframes v2-zoom-inner {
+        0%,
+        45% {
+          stroke-dashoffset: 100000;
+        }
+        55% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-primary);
+          stroke-width: 140;
+          fill: var(--logo-primary);
+          fill-opacity: var(--perf-opacity);
+        }
+        65% {
+          stroke-width: 120;
+          fill: none;
+        }
+        90% {
+          stroke-dashoffset: 100000;
+        }
+      }
+
+      /* Liquid (7s) */
+      .fx-fill .brand-logo__border {
+        stroke: var(--logo-secondary);
+        animation: fx-border-liquid 7s var(--perf-easing) infinite;
+      }
+      .fx-fill .brand-logo__path {
+        stroke: var(--logo-primary);
+        animation: fx-path-liquid 7s var(--perf-easing) infinite;
+      }
+      @keyframes fx-border-liquid {
+        0% {
+          stroke-dashoffset: 100000;
+          fill: none;
+          opacity: 1;
+        }
+        25% {
+          stroke-dashoffset: 0;
+          fill: none;
+        }
+        35% {
+          stroke-dashoffset: 0;
+          fill: var(--logo-secondary);
+          fill-opacity: var(--perf-opacity);
+        }
+        50% {
+          stroke-dashoffset: 0;
+          fill: none;
+          opacity: 0.2;
+        }
+        100% {
+          stroke-dashoffset: 100000;
+          fill: none;
+          opacity: 1;
+        }
+      }
+      @keyframes fx-path-liquid {
+        0%,
+        50% {
+          stroke-dashoffset: 100000;
+          fill: none;
+        }
+        65% {
+          stroke-dashoffset: 0;
+          fill: none;
+        }
+        75% {
+          stroke-dashoffset: 0;
+          fill: var(--logo-primary);
+          fill-opacity: var(--perf-opacity);
+          stroke-width: 130;
+        }
+        90% {
+          stroke-dashoffset: 0;
+          fill: none;
+        }
+        100% {
+          stroke-dashoffset: 100000;
+          fill: none;
+        }
+      }
+
+      /* Liquid V2 (7s) */
+      .fx-fill-v2 .brand-logo {
+        animation: v2-splash-mask 7s var(--perf-easing) infinite;
+      }
+      .fx-fill-v2 .brand-logo__border {
+        animation: v2-splash-border 7s var(--perf-easing) infinite;
+      }
+      .fx-fill-v2 .brand-logo__path {
+        animation: v2-splash-path 7s var(--perf-easing) infinite;
+      }
+      @keyframes v2-splash-mask {
+        0%,
+        100% {
+          clip-path: circle(0% at 50% 50%);
+        }
+        40%,
+        60% {
+          clip-path: var(--perf-clip);
+        }
+        90% {
+          clip-path: circle(0% at 50% 50%);
+        }
+      }
+      @keyframes v2-splash-border {
+        0%,
+        20% {
+          stroke-dashoffset: 100000;
+        }
+        30% {
+          stroke-dashoffset: 0;
+        }
+        50% {
+          stroke: var(--logo-secondary);
+          fill: var(--logo-secondary);
+          fill-opacity: 0.4;
+        }
+        70% {
+          fill: none;
+        }
+        90% {
+          stroke-dashoffset: 100000;
+        }
+      }
+      @keyframes v2-splash-path {
+        0%,
+        45% {
+          stroke-dashoffset: 100000;
+        }
+        55% {
+          stroke-dashoffset: 0;
+        }
+        65% {
+          stroke: var(--logo-primary);
+          fill: var(--logo-primary);
+          fill-opacity: 0.4;
+        }
+        85% {
+          fill: none;
+        }
+        90% {
+          stroke-dashoffset: 100000;
+        }
+      }
+
+      /* Neon (8s) */
+      .neon-pulse .brand-logo__border {
+        animation: neon-border 8s var(--perf-easing) infinite;
+      }
+      .neon-pulse .brand-logo__path {
+        animation: neon-path 8s var(--perf-easing) infinite;
+      }
+      @keyframes neon-border {
+        0% {
+          stroke-dashoffset: 100000;
+          filter: var(--perf-shadow);
+          fill: none;
+        }
+        30% {
+          stroke-dashoffset: 0;
+          filter: drop-shadow(0 0 10px var(--logo-primary));
+          fill: none;
+        }
+        40% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-tertiary);
+          fill: var(--logo-tertiary);
+          fill-opacity: var(--perf-opacity);
+          filter: drop-shadow(0 0 30px var(--logo-tertiary));
+        }
+        50% {
+          stroke-dashoffset: 0;
+          fill: none;
+          filter: drop-shadow(0 0 5px var(--logo-tertiary));
+        }
+        100% {
+          stroke-dashoffset: 100000;
+          fill: none;
+        }
+      }
+      @keyframes neon-path {
+        0%,
+        50% {
+          stroke-dashoffset: 100000;
+          filter: var(--perf-shadow);
+          fill: none;
+        }
+        60% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-primary);
+          filter: drop-shadow(0 0 15px var(--logo-primary));
+          fill: none;
+        }
+        70% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-secondary);
+          fill: var(--logo-secondary);
+          fill-opacity: var(--perf-opacity);
+          filter: drop-shadow(0 0 30px var(--logo-secondary));
+        }
+        80% {
+          stroke-dashoffset: 0;
+          fill: none;
+          filter: drop-shadow(0 0 5px var(--logo-primary));
+        }
+        100% {
+          stroke-dashoffset: 100000;
+          fill: none;
+        }
+      }
+
+      /* Neon V2 (8s) */
+      .neon-pulse-v2 .brand-logo__border {
+        animation: v2-circuit-border 8s steps(10) infinite;
+      }
+      .neon-pulse-v2 .brand-logo__path {
+        animation: v2-circuit-path 8s steps(10) infinite;
+      }
+      @keyframes v2-circuit-border {
+        0%,
+        25% {
+          stroke-dashoffset: 100000;
+          filter: drop-shadow(0 0 5px var(--logo-primary));
+          stroke: var(--logo-primary);
+        }
+        35% {
+          stroke-dashoffset: 0;
+          filter: drop-shadow(0 0 20px var(--logo-primary));
+        }
+        40% {
+          stroke-dashoffset: -2000;
+          stroke: #fff;
+          stroke-width: 180;
+          filter: drop-shadow(0 0 30px #fff);
+        }
+        45% {
+          stroke-dashoffset: -4000;
+          stroke: var(--logo-tertiary);
+          stroke-width: 120;
+          fill: var(--logo-tertiary);
+          fill-opacity: var(--perf-opacity);
+        }
+        55% {
+          stroke: var(--logo-primary);
+          fill: none;
+        }
+        100% {
+          stroke-dashoffset: 100000;
+        }
+      }
+      @keyframes v2-circuit-path {
+        0%,
+        50% {
+          stroke-dashoffset: 100000;
+          filter: drop-shadow(0 0 5px var(--logo-secondary));
+          stroke: var(--logo-secondary);
+        }
+        60% {
+          stroke-dashoffset: 0;
+          filter: drop-shadow(0 0 20px var(--logo-secondary));
+        }
+        65% {
+          stroke-dashoffset: -2000;
+          stroke: #fff;
+          stroke-width: 180;
+          filter: drop-shadow(0 0 30px #fff);
+        }
+        70% {
+          stroke-dashoffset: -4000;
+          stroke: var(--logo-tertiary);
+          stroke-width: 120;
+          fill: var(--logo-tertiary);
+          fill-opacity: var(--perf-opacity);
+        }
+        80% {
+          stroke: var(--logo-secondary);
+          fill: none;
+        }
+        100% {
+          stroke-dashoffset: 100000;
+        }
+      }
+
+      /* Elastic (7s) */
+      .elastic-flow .brand-logo__border {
+        animation: elastic-border 7s var(--perf-easing) infinite;
+      }
+      .elastic-flow .brand-logo__path {
+        animation: elastic-path 7s var(--perf-easing) infinite;
+      }
+      .elastic-flow g path:nth-child(2) {
+        animation-delay: 0.1s;
+      }
+      .elastic-flow g path:nth-child(3) {
+        animation-delay: 0.2s;
+      }
+      .elastic-flow g path:nth-child(4) {
+        animation-delay: 0.3s;
+      }
+      .elastic-flow g path:nth-child(5) {
+        animation-delay: 0.4s;
+      }
+      @keyframes elastic-border {
+        0%,
+        10% {
+          stroke-dashoffset: 100000;
+          fill: none;
+        }
+        40% {
+          stroke-dashoffset: 0;
+          fill: none;
+        }
+        50% {
+          stroke-width: 160;
+        }
+        55% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-secondary);
+          fill: var(--logo-secondary);
+          fill-opacity: var(--perf-opacity);
+        }
+        65% {
+          stroke-width: 100;
+          fill: none;
+        }
+        90% {
+          stroke-dashoffset: 100000;
+        }
+        100% {
+          stroke-dashoffset: 100000;
+        }
+      }
+      @keyframes elastic-path {
+        0%,
+        10% {
+          stroke-dashoffset: 100000;
+          fill: none;
+        }
+        40% {
+          stroke-dashoffset: 0;
+          fill: none;
+        }
+        50% {
+          stroke-width: 160;
+        }
+        65% {
+          stroke-width: 100;
+          fill: none;
+        }
+        70% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-primary);
+          fill: var(--logo-primary);
+          fill-opacity: var(--perf-opacity);
+        }
+        80% {
+          fill: none;
+        }
+        90% {
+          stroke-dashoffset: 100000;
+        }
+        100% {
+          stroke-dashoffset: 100000;
+        }
+      }
+
+      /* Elastic V2 (8s) */
+      .elastic-flow-v2 .brand-logo {
+        animation: v2-jelly-group 8s var(--perf-easing) infinite;
+      }
+      .elastic-flow-v2 .brand-logo__border {
+        animation: v2-jelly-border 8s var(--perf-easing) infinite;
+      }
+      .elastic-flow-v2 .brand-logo__path {
+        animation: v2-jelly-path 8s var(--perf-easing) infinite;
+      }
+      .elastic-flow-v2 g path:nth-child(2) {
+        animation-delay: 0.1s;
+      }
+      .elastic-flow-v2 g path:nth-child(3) {
+        animation-delay: 0.2s;
+      }
+      .elastic-flow-v2 g path:nth-child(4) {
+        animation-delay: 0.3s;
+      }
+      .elastic-flow-v2 g path:nth-child(5) {
+        animation-delay: 0.4s;
+      }
+      @keyframes v2-jelly-group {
+        0%,
+        100% {
+          transform: scale(1) skew(0deg);
+        }
+        40% {
+          transform: scale(1.02) skew(0deg);
+        }
+        45% {
+          transform: scale(0.98, 1.02) var(--perf-transform);
+        }
+        50% {
+          transform: scale(1.02, 0.98) skew(5deg);
+        }
+        55% {
+          transform: scale(1) skew(0deg);
+        }
+        70% {
+          transform: scale(1.02) skew(0deg);
+        }
+        75% {
+          transform: scale(0.98, 1.02) var(--perf-transform);
+        }
+        80% {
+          transform: scale(1.02, 0.98) skew(5deg);
+        }
+        85% {
+          transform: scale(1) skew(0deg);
+        }
+      }
+      @keyframes v2-jelly-border {
+        0%,
+        20% {
+          stroke-dashoffset: 100000;
+        }
+        45% {
+          stroke-dashoffset: 0;
+          stroke-width: 160;
+        }
+        50% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-secondary);
+          fill: var(--logo-secondary);
+          fill-opacity: var(--perf-opacity);
+        }
+        60% {
+          stroke-width: 120;
+          fill: none;
+        }
+        90% {
+          stroke-dashoffset: 100000;
+        }
+      }
+      @keyframes v2-jelly-path {
+        0%,
+        20% {
+          stroke-dashoffset: 100000;
+        }
+        45% {
+          stroke-dashoffset: 0;
+          stroke-width: 160;
+        }
+        70% {
+          stroke-width: 120;
+        }
+        75% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-primary);
+          fill: var(--logo-primary);
+          fill-opacity: var(--perf-opacity);
+        }
+        85% {
+          fill: none;
+        }
+        90% {
+          stroke-dashoffset: 100000;
+        }
+      }
+
+      /* Data (9s) */
+      .data-shift .brand-logo__border {
+        animation: data-border 9s linear infinite;
+      }
+      .data-shift .brand-logo__path {
+        animation: data-path 9s linear infinite;
+      }
+      @keyframes data-border {
+        0% {
+          stroke-dashoffset: 100000;
+          stroke-dasharray: 100000;
+          fill: none;
+        }
+        30% {
+          stroke-dashoffset: 0;
+          stroke-dasharray: 100000;
+          fill: none;
+        }
+        40% {
+          stroke-dasharray: 400 400;
+          stroke: var(--logo-secondary);
+          fill: var(--logo-secondary);
+          fill-opacity: 0.1;
+        }
+        50% {
+          fill: none;
+        }
+        55% {
+          stroke-dasharray: 400 400;
+          stroke-dashoffset: -800;
+        }
+        70% {
+          stroke-dasharray: 100000;
+          stroke: var(--logo-primary);
+          fill: none;
+        }
+        100% {
+          stroke-dashoffset: -100000;
+          fill: none;
+        }
+      }
+      @keyframes data-path {
+        0%,
+        50% {
+          stroke-dashoffset: 100000;
+          stroke-dasharray: 100000;
+          fill: none;
+        }
+        65% {
+          stroke-dashoffset: 0;
+          stroke-dasharray: 100000;
+          fill: none;
+        }
+        75% {
+          stroke-dasharray: 200 200;
+          stroke: var(--logo-tertiary);
+          fill: var(--logo-tertiary);
+          fill-opacity: 0.1;
+        }
+        85% {
+          fill: none;
+        }
+        90% {
+          stroke-dasharray: 200 200;
+          stroke-dashoffset: -800;
+        }
+        100% {
+          stroke-dashoffset: -100000;
+          fill: none;
+        }
+      }
+
+      /* Data V2 (9s) */
+      .data-shift-v2 .brand-logo {
+        animation: v2-boot-glitch 9s steps(5) infinite;
+      }
+      .data-shift-v2 .brand-logo__border {
+        animation: v2-boot-border 9s linear infinite;
+      }
+      .data-shift-v2 .brand-logo__path {
+        animation: v2-boot-path 9s linear infinite;
+      }
+      @keyframes v2-boot-glitch {
+        0%,
+        30% {
+          transform: translate(0, 0);
+          opacity: 1;
+        }
+        31% {
+          transform: translate(-5px, 0);
+          opacity: 0.8;
+        }
+        32% {
+          transform: translate(5px, 0);
+          opacity: 0.8;
+        }
+        33% {
+          transform: translate(0, 0);
+          opacity: 1;
+        }
+        65%,
+        95% {
+          transform: translate(0, 0);
+          opacity: 1;
+        }
+        96% {
+          transform: translate(-5px, 0);
+          opacity: 0.8;
+        }
+        97% {
+          transform: translate(5px, 0);
+          opacity: 0.8;
+        }
+        98% {
+          transform: translate(0, 0);
+          opacity: 1;
+        }
+      }
+      @keyframes v2-boot-border {
+        0% {
+          stroke-dashoffset: 100000;
+          stroke: var(--logo-v2-boot);
+        }
+        30% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-v2-boot);
+          stroke-dasharray: 100 50;
+        }
+        40% {
+          stroke-dasharray: 100000;
+          stroke: var(--logo-secondary);
+          fill: var(--logo-secondary);
+          fill-opacity: 0.1;
+        }
+        60% {
+          stroke: var(--logo-secondary);
+          fill: none;
+        }
+        100% {
+          stroke-dashoffset: 100000;
+        }
+      }
+      @keyframes v2-boot-path {
+        0%,
+        40% {
+          stroke-dashoffset: 100000;
+          stroke: var(--logo-v2-boot);
+        }
+        55% {
+          stroke-dashoffset: 0;
+          stroke: var(--logo-v2-boot);
+          stroke-dasharray: 50 50;
+        }
+        65% {
+          stroke-dasharray: 100000;
+          stroke: var(--logo-primary);
+          fill: var(--logo-primary);
+          fill-opacity: 0.1;
+        }
+        80% {
+          stroke: var(--logo-primary);
+          fill: none;
+        }
+        100% {
+          stroke-dashoffset: 100000;
+        }
+      }
+
+      /* Responsive Minimal */
+      @media (max-width: 768px) {
+        main {
+          flex-direction: column;
+        }
+        .controls-panel {
+          width: 100%;
+          height: 40%;
+          border-left: none;
+          border-top: 1px solid var(--border);
+        }
+        .preview-stage {
+          height: 60%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div style="display: flex; align-items: center; gap: 8px">
+        <button
+          id="playBtn"
+          class="play-toggle active"
+          title="Toggle Auto-Play"
+        >
+          ❚❚
+        </button>
+        <div class="perf-monitor status-high" id="perfStatus">
+          FPS: <span id="fpsValue">--</span>
+        </div>
+        <button class="theme-toggle" id="themeToggle">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="preview-stage" id="previewStage">
+        <svg
+          class="brand-logo"
+          id="mainLogo"
+          viewBox="0 0 1024 1024"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g
+            transform="translate(0.000000,1024.000000) scale(0.100000,-0.100000)"
+          >
+            <rect
+              class="brand-logo__border"
+              x="400"
+              y="400"
+              width="9200"
+              height="9200"
+              rx="1400"
+            />
+            <path
+              class="brand-logo__path"
+              d="M3732 7702 c-27 -11 -177 -131 -419 -337 -599 -508 -717 -610 -756 -650 -91 -93 -101 -258 -22 -361 27 -35 177 -166 516 -450 91 -76 260 -218 375 -315 116 -97 230 -187 255 -200 35 -19 60 -24 119 -24 90 0 138 22 197 89 66 75 80 171 38 259 -20 42 -47 66 -521 458 -170 142 -319 268 -332 282 -30 32 -39 94 -19 133 20 38 33 50 475 423 204 172 381 328 392 345 59 96 44 211 -38 295 -68 71 -165 91 -260 53z"
+            />
+            <path
+              class="brand-logo__path"
+              d="M6325 7701 c-129 -59 -180 -191 -124 -322 22 -50 117 -135 705 -627 67 -56 133 -115 147 -132 32 -38 42 -81 27 -123 -11 -36 -17 -41 -465 -412 -132 -109 -272 -225 -311 -258 -84 -69 -113 -117 -121 -192 -19 -178 163 -316 342 -260 60 19 161 100 835 671 349 296 352 298 380 354 35 66 34 176 -2 245 -38 72 -10 47 -846 750 -350 294 -358 301 -402 314 -54 16 -119 13 -165 -8z"
+            />
+            <path
+              class="brand-logo__path"
+              d="M4612 5890 c-52 -12 -109 -56 -139 -107 -25 -43 -28 -58 -28 -134 0 -78 3 -90 30 -134 19 -31 49 -61 79 -80 l49 -30 509 -3 c325 -2 523 1 547 8 57 15 102 50 136 104 27 44 30 58 30 130 0 112 -39 180 -130 229 -39 22 -48 22 -545 24 -278 1 -520 -2 -538 -7z"
+            />
+            <path
+              class="brand-logo__path"
+              d="M1781 5130 c-92 -34 -159 -94 -199 -180 -35 -75 -35 -166 2 -275 67 -199 250 -511 442 -750 117 -146 379 -406 534 -530 572 -459 1269 -762 1975 -859 369 -51 800 -51 1155 0 592 86 1140 297 1664 641 600 394 1073 928 1281 1448 81 203 72 300 -38 410 -87 86 -147 109 -287 110 -99 0 -109 -2 -172 -33 -83 -41 -116 -80 -168 -198 -119 -270 -287 -512 -520 -744 -253 -254 -497 -427 -835 -595 -236 -117 -417 -187 -615 -239 -264 -70 -502 -104 -780 -113 -850 -27 -1685 260 -2285 783 -301 263 -522 553 -656 860 -72 166 -104 204 -209 253 -75 34 -210 40 -289 11z"
+            />
+          </g>
+        </svg>
+      </section>
+
+      <section class="controls-panel">
+        <!-- Minimal Color Lab -->
+        <div class="color-lab">
+          <div class="color-grid">
+            <div class="color-input-wrapper">
+              <input type="color" id="inputPrimary" value="#3366ff" />
+              <span class="color-label">Pri</span>
+            </div>
+            <div class="color-input-wrapper">
+              <input type="color" id="inputSecondary" value="#ff3366" />
+              <span class="color-label">Sec</span>
+            </div>
+            <div class="color-input-wrapper">
+              <input type="color" id="inputTertiary" value="#06b6d4" />
+              <span class="color-label">Ter</span>
+            </div>
+            <div class="color-input-wrapper">
+              <input type="color" id="inputBoot" value="#22c55e" />
+              <span class="color-label">Boot</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="variant-list" id="variantList"></div>
+      </section>
+    </main>
+
+    <script>
+      const App = (() => {
+        const CONFIG = {
+          animations: [
+            {
+              id: "cf-classic",
+              duration: 10000,
+              name: "Classic Hybrid",
+              desc: "Border draws & fills",
+              badge: "Hybrid",
+              badgeClass: "badge-hybrid",
+            },
+            {
+              id: "cf-classic-v2",
+              duration: 8000,
+              name: "Radial Hybrid V2",
+              desc: "Stroke thickening depth",
+              badge: "V2",
+              badgeClass: "badge-v2",
+            },
+            {
+              id: "ld-sequential",
+              duration: 6000,
+              name: "Sequential Breath",
+              desc: "Sequential wave draw",
+              badge: "Hybrid",
+              badgeClass: "badge-hybrid",
+            },
+            {
+              id: "ld-sequential-v2",
+              duration: 5000,
+              name: "Typewriter V2",
+              desc: "Fade-in micro shake",
+              badge: "V2",
+              badgeClass: "badge-v2",
+            },
+            {
+              id: "fx-wave",
+              duration: 12000,
+              name: "Wave Rhythm",
+              desc: "Wave -> Border fill",
+              badge: "Rhythm",
+              badgeClass: "badge-rhythm",
+            },
+            {
+              id: "fx-wave-v2",
+              duration: 10000,
+              name: "Sonic Ripple V2",
+              desc: "Shadows + zoom",
+              badge: "V2",
+              badgeClass: "badge-v2",
+            },
+            {
+              id: "fx-sandwich",
+              duration: 8000,
+              name: "Layered Sandwich",
+              desc: "Outer then inner draw",
+              badge: "Rhythm",
+              badgeClass: "badge-rhythm",
+            },
+            {
+              id: "fx-sandwich-v2",
+              duration: 8000,
+              name: "Zoom Burst V2",
+              desc: "Scale transforms",
+              badge: "V2",
+              badgeClass: "badge-v2",
+            },
+            {
+              id: "fx-fill",
+              duration: 7000,
+              name: "Liquid Fill",
+              desc: "Fill and fade out",
+              badge: "Effect",
+              badgeClass: "badge-effect",
+            },
+            {
+              id: "fx-fill-v2",
+              duration: 7000,
+              name: "Splash Fill V2",
+              desc: "Radial clip-path",
+              badge: "V2",
+              badgeClass: "badge-v2",
+            },
+            {
+              id: "neon-pulse",
+              duration: 8000,
+              name: "Neon Pulse",
+              desc: "Glowing borders",
+              badge: "Effect",
+              badgeClass: "badge-effect",
+            },
+            {
+              id: "neon-pulse-v2",
+              duration: 8000,
+              name: "Cyber Circuit V2",
+              desc: "Steps electricity",
+              badge: "V2",
+              badgeClass: "badge-v2",
+            },
+            {
+              id: "elastic-flow",
+              duration: 7000,
+              name: "Elastic Flow",
+              desc: "Springs dynamically",
+              badge: "Effect",
+              badgeClass: "badge-effect",
+            },
+            {
+              id: "elastic-flow-v2",
+              duration: 8000,
+              name: "Jelly Wobble V2",
+              desc: "Skew transforms",
+              badge: "V2",
+              badgeClass: "badge-v2",
+            },
+            {
+              id: "data-shift",
+              duration: 9000,
+              name: "Data Stream",
+              desc: "Lines to dashes",
+              badge: "Effect",
+              badgeClass: "badge-effect",
+            },
+            {
+              id: "data-shift-v2",
+              duration: 9000,
+              name: "System Boot V2",
+              desc: "Glitch terminal",
+              badge: "V2",
+              badgeClass: "badge-v2",
+            },
+          ],
+        };
+
+        const AutoPlayer = {
+          timer: null,
+          active: true,
+          currentIndex: 0,
+
+          init: () => {
+            AutoPlayer.scheduleNext();
+            document
+              .getElementById("playBtn")
+              .addEventListener("click", AutoPlayer.toggle);
+          },
+
+          toggle: () => {
+            AutoPlayer.active = !AutoPlayer.active;
+            UI.updatePlayBtn(AutoPlayer.active);
+            if (AutoPlayer.active) AutoPlayer.scheduleNext();
+            else clearTimeout(AutoPlayer.timer);
+          },
+
+          scheduleNext: () => {
+            if (!AutoPlayer.active) return;
+
+            clearTimeout(AutoPlayer.timer);
+            const anim = CONFIG.animations[AutoPlayer.currentIndex];
+
+            AutoPlayer.timer = setTimeout(() => {
+              AutoPlayer.next();
+            }, anim.duration);
+          },
+
+          next: () => {
+            AutoPlayer.currentIndex =
+              (AutoPlayer.currentIndex + 1) % CONFIG.animations.length;
+            UI.selectAnimationByIdx(AutoPlayer.currentIndex);
+            AutoPlayer.scheduleNext();
+          },
+
+          reset: (index) => {
+            AutoPlayer.currentIndex = index;
+            if (AutoPlayer.active) AutoPlayer.scheduleNext();
+            else clearTimeout(AutoPlayer.timer);
+          },
+        };
+
+        const ColorManager = {
+          inputs: {
+            primary: document.getElementById("inputPrimary"),
+            secondary: document.getElementById("inputSecondary"),
+            tertiary: document.getElementById("inputTertiary"),
+            boot: document.getElementById("inputBoot"),
+          },
+          vars: {
+            primary: "--logo-primary",
+            secondary: "--logo-secondary",
+            tertiary: "--logo-tertiary",
+            boot: "--logo-v2-boot",
+          },
+          init: () => {
+            ColorManager.syncUI();
+            Object.keys(ColorManager.inputs).forEach((key) => {
+              const input = ColorManager.inputs[key];
+              input.addEventListener("input", (e) => {
+                document.documentElement.style.setProperty(
+                  ColorManager.vars[key],
+                  e.target.value,
+                );
+              });
+            });
+          },
+          syncUI: () => {
+            const getComputedHex = (varName) => {
+              const styles = getComputedStyle(document.documentElement);
+              const rgb = styles.getPropertyValue(varName).trim();
+              let r = parseInt(
+                rgb.substring(rgb.indexOf("(") + 1, rgb.indexOf(",")),
+              ).toString(16);
+              let g = parseInt(
+                rgb.substring(rgb.indexOf(",") + 1, rgb.lastIndexOf(",")),
+              ).toString(16);
+              let b = parseInt(
+                rgb.substring(rgb.lastIndexOf(",") + 1, rgb.indexOf(")")),
+              ).toString(16);
+              if (r.length == 1) r = "0" + r;
+              if (g.length == 1) g = "0" + g;
+              if (b.length == 1) b = "0" + b;
+              return "#" + r + g + b;
+            };
+            ColorManager.inputs.primary.value = getComputedHex(
+              ColorManager.vars.primary,
+            );
+            ColorManager.inputs.secondary.value = getComputedHex(
+              ColorManager.vars.secondary,
+            );
+            ColorManager.inputs.tertiary.value = getComputedHex(
+              ColorManager.vars.tertiary,
+            );
+            ColorManager.inputs.boot.value = getComputedHex(
+              ColorManager.vars.boot,
+            );
+          },
+        };
+
+        const PerformanceEngine = {
+          currentTier: "high",
+          lastFrameTime: 0,
+          fps: 0,
+          sampleIndex: 0,
+          samples: new Array(20).fill(0),
+          checkInterval: null,
+          init: () => {
+            PerformanceEngine.setTier("high");
+            requestAnimationFrame(PerformanceEngine.loop);
+            PerformanceEngine.checkInterval = setInterval(
+              PerformanceEngine.evaluate,
+              1500,
+            );
+          },
+          loop: (time) => {
+            if (!PerformanceEngine.lastFrameTime) {
+              PerformanceEngine.lastFrameTime = time;
+              requestAnimationFrame(PerformanceEngine.loop);
+              return;
+            }
+            const delta = time - PerformanceEngine.lastFrameTime;
+            PerformanceEngine.fps = 1000 / delta;
+            PerformanceEngine.lastFrameTime = time;
+            PerformanceEngine.samples[PerformanceEngine.sampleIndex] =
+              PerformanceEngine.fps;
+            PerformanceEngine.sampleIndex =
+              (PerformanceEngine.sampleIndex + 1) % 20;
+            requestAnimationFrame(PerformanceEngine.loop);
+          },
+          evaluate: () => {
+            let sum = 0;
+            for (let i = 0; i < 20; i++) sum += PerformanceEngine.samples[i];
+            const avg = sum / 20;
+            UI.updateFPS(Math.round(avg));
+            if (PerformanceEngine.currentTier === "high" && avg < 30) {
+              PerformanceEngine.setTier("mid");
+            } else if (PerformanceEngine.currentTier === "mid" && avg < 20) {
+              PerformanceEngine.setTier("low");
+            }
+          },
+          setTier: (tier) => {
+            if (PerformanceEngine.currentTier === tier) return;
+            PerformanceEngine.currentTier = tier;
+            document.body.classList.remove("tier-high", "tier-mid", "tier-low");
+            document.body.classList.add(`tier-${tier}`);
+            UI.updateStatus(tier);
+          },
+        };
+
+        const UI = {
+          stage: document.getElementById("previewStage"),
+          list: document.getElementById("variantList"),
+          themeBtn: document.getElementById("themeToggle"),
+          playBtn: document.getElementById("playBtn"),
+          perfValue: document.getElementById("fpsValue"),
+          perfStatus: document.getElementById("perfStatus"),
+
+          init: () => {
+            UI.renderList();
+            if (CONFIG.animations.length > 0) {
+              UI.selectAnimation(
+                CONFIG.animations[0].id,
+                UI.list.children[0],
+                false,
+              );
+            }
+            UI.themeBtn.addEventListener("click", UI.toggleTheme);
+          },
+
+          renderList: () => {
+            UI.list.innerHTML = "";
+            CONFIG.animations.forEach((item, index) => {
+              const btn = document.createElement("div");
+              btn.className = "variant-btn";
+              const badgeHTML = item.badge
+                ? `<span class="btn-badge ${item.badgeClass}">${item.badge}</span>`
+                : "";
+              btn.innerHTML = `
+                            <div class="btn-info">
+                                <span class="btn-title">${item.name}</span>
+                                <span class="btn-desc">${item.desc}</span>
+                            </div>
+                            ${badgeHTML}
+                        `;
+              btn.onclick = () => UI.selectAnimation(item.id, btn, true);
+              UI.list.appendChild(btn);
+            });
+          },
+
+          selectAnimationByIdx: (index) => {
+            const btns = UI.list.children;
+            if (btns[index]) {
+              const anim = CONFIG.animations[index];
+              UI.selectAnimation(anim.id, btns[index], false);
+            }
+          },
+
+          selectAnimation: (id, btnElement, manual) => {
+            CONFIG.animations.forEach((v) => UI.stage.classList.remove(v.id));
+            void UI.stage.offsetWidth;
+            UI.stage.classList.add(id);
+            document
+              .querySelectorAll(".variant-btn")
+              .forEach((b) => b.classList.remove("active"));
+            if (btnElement) btnElement.classList.add("active");
+
+            // Handle Auto-Player Logic
+            if (manual) {
+              const index = CONFIG.animations.findIndex((a) => a.id === id);
+              if (index !== -1) AutoPlayer.reset(index);
+            }
+          },
+
+          toggleTheme: () => {
+            const body = document.body;
+            body.classList.toggle("light-theme");
+            ColorManager.syncUI();
+          },
+
+          updateFPS: (val) => {
+            UI.perfValue.innerText = val;
+          },
+
+          updateStatus: (tier) => {
+            UI.perfStatus.className = `perf-monitor status-${tier}`;
+          },
+
+          updatePlayBtn: (isPlaying) => {
+            UI.playBtn.innerHTML = isPlaying ? "❚❚" : "▶";
+            UI.playBtn.classList.toggle("active", isPlaying);
+          },
+        };
+
+        return {
+          init: () => {
+            ColorManager.init();
+            UI.init();
+            PerformanceEngine.init();
+            AutoPlayer.init();
+          },
+        };
+      })();
+
+      document.addEventListener("DOMContentLoaded", App.init);
+    </script>
+  </body>
+</html>

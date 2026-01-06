@@ -33,17 +33,17 @@ export function buildOpenGraphMeta(props: OpenGraphProps) {
   const absUrl = url || ""; // Will be set by caller
   const absImg = image.startsWith("http") ? image : `${SITE.url}${image}`;
 
-    return {
-        "og:type": type,
-        "og:url": absUrl,
-        "og:title": title,
-        "og:description": description,
-        "og:image": absImg,
-        "og:image:width": OG_IMAGE_SIZE.width,
-        "og:image:height": OG_IMAGE_SIZE.height,
-        "og:locale": locale,
-        "og:site_name": siteName,
-    };
+  return {
+    "og:type": type,
+    "og:url": absUrl,
+    "og:title": title,
+    "og:description": description,
+    "og:image": absImg,
+    "og:image:width": String(OG_IMAGE_SIZE.width),
+    "og:image:height": String(OG_IMAGE_SIZE.height),
+    "og:locale": locale,
+    "og:site_name": siteName,
+  };
 }
 
 export const OPEN_GRAPH_DEFAULTS = {
