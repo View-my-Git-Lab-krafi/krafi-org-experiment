@@ -38,6 +38,13 @@
   --spacing-20: 5rem;
   --spacing-24: 6rem;
 
+  /* Spacing aliases */
+  --spacing-xs: var(--spacing-1);
+  --spacing-sm: var(--spacing-2);
+  --spacing-md: var(--spacing-4);
+  --spacing-lg: var(--spacing-8);
+  --spacing-xl: var(--spacing-10);
+
   /* Radii - Border radius variables for different components */
   --border-radius-none: 0;
   --border-radius-sm: 0.125rem;
@@ -47,6 +54,12 @@
   --border-radius-xl: 0.75rem;
   --border-radius-2xl: 1rem;
   --border-radius-full: 9999px;
+
+  /* Radius aliases (legacy) */
+  --radius-md: var(--border-radius-md);
+  --radius-lg: var(--border-radius-lg);
+  --radius-xl: var(--border-radius-xl);
+  --radius-2xl: var(--border-radius-2xl);
 
   /* Transitions - Animation duration variables */
   --ease-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);
@@ -68,6 +81,10 @@
 
   /* Fonts - Font family variables */
   --font-inter: "Inter", sans-serif;
+  --font-sans: var(--font-inter); /* Alias for Inter as default sans-serif */
+  --font-mono: var(--font-jetbrains-mono); /* Alias for mono */
+  --font-secondary: var(--font-poppins); /* Alias for secondary font */
+  --font-display: var(--font-sora); /* Alias for display font */
   --font-poppins: "Poppins", sans-serif;
   --font-sora: "Sora", sans-serif;
   --font-jetbrains-mono: "JetBrains Mono", monospace;
@@ -114,4 +131,22 @@
   --text-3xl: var(--text-font-size-3xl);
   --text-4xl: var(--text-font-size-4xl);
   --text-5xl: var(--text-font-size-5xl);
+
+  /* Card Layout - Card width tokens for grid layouts */
+  --card-width-compact: 240px;
+  --card-width-standard: 320px;
+  --card-width-featured: 480px;
+  --card-width-list: 200px;
+
+  /* Card Aspect Ratios */
+  --card-aspect-ratio-standard: 16 / 9;
+  --card-aspect-ratio-portrait: 4 / 5;
+  --card-aspect-ratio-original: auto;
+
+  /* Card Grid Breakpoints - Aligned with responsive tiers */
+  --card-grid-columns-mobile: 1;
+  --card-grid-columns-sm: 2;
+  --card-grid-columns-md: 3;
+  --card-grid-columns-lg: 4;
+  --card-grid-columns-xl: 4;
 }

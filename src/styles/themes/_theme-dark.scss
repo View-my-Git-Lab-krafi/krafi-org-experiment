@@ -90,4 +90,32 @@
   --shadow-xl:
     0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
   --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+  /* Card-specific - shadows using theme-shadow-color */
+  --theme-shadow-color: rgba(0, 0, 0, 0.3);
+
+  /* Magazine Mode - Dark theme optimized */
+  --theme-magazine-overlay: rgba(0, 0, 0, 0.5);
+  --theme-magazine-overlay-hover: rgba(0, 0, 0, 0.3);
+  --theme-magazine-footer-bg: rgba(15, 23, 42, 0.75);
+  --theme-magazine-border: rgba(255, 255, 255, 0.15);
+  --theme-magazine-text: #f8fafc;
+  --theme-magazine-text-muted: rgba(248, 250, 252, 0.75);
+  --theme-magazine-text-secondary: #cbd5e1;
+  --theme-magazine-btn-bg: rgba(255, 255, 255, 0.15);
+  --theme-magazine-btn-border: rgba(255, 255, 255, 0.3);
+  --theme-magazine-btn-bg-hover: rgba(255, 255, 255, 0.3);
+
+  /* CTA Button - Dark theme */
+  --theme-btn-bg: linear-gradient(135deg, #1e293b, #334155);
+  --theme-btn-shimmer: rgba(255, 255, 255, 0.15);
+
+  /* Badge - Dark theme */
+  --theme-badge-text: #f8fafc;
+  --theme-badge-border: rgba(255, 255, 255, 0.25);
+  --theme-badge-dot: #f8fafc;
+
+  /* Stars - Dark theme (lighter for visibility) */
+  --theme-stars-empty: #64748b;
+  --theme-stars-fill: #fbbf24;
 }

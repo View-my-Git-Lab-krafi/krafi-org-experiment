@@ -97,4 +97,32 @@
   --year-hue: 35;
   --super-cat-hue: 130;
   --pop-hue: 190;
+
+  /* Card-specific - shadows using theme-shadow-color */
+  --theme-shadow-color: rgba(0, 0, 0, 0.4);
+
+  /* Magazine Mode - Dracula theme optimized */
+  --theme-magazine-overlay: rgba(40, 42, 54, 0.6);
+  --theme-magazine-overlay-hover: rgba(40, 42, 54, 0.4);
+  --theme-magazine-footer-bg: rgba(40, 42, 54, 0.85);
+  --theme-magazine-border: rgba(189, 147, 249, 0.25);
+  --theme-magazine-text: #f8f8f2;
+  --theme-magazine-text-muted: rgba(248, 248, 242, 0.7);
+  --theme-magazine-text-secondary: #e2e8f0;
+  --theme-magazine-btn-bg: rgba(189, 147, 249, 0.2);
+  --theme-magazine-btn-border: rgba(189, 147, 249, 0.4);
+  --theme-magazine-btn-bg-hover: rgba(189, 147, 249, 0.35);
+
+  /* CTA Button - Dracula theme */
+  --theme-btn-bg: linear-gradient(135deg, #343746, #44475a);
+  --theme-btn-shimmer: rgba(255, 255, 255, 0.15);
+
+  /* Badge - Dracula theme (purple theme) */
+  --theme-badge-text: #f8f8f2;
+  --theme-badge-border: rgba(189, 147, 249, 0.3);
+  --theme-badge-dot: #50fa7b;
+
+  /* Stars - Dracula theme */
+  --theme-stars-empty: #6272a4;
+  --theme-stars-fill: #ffb86c;
 }

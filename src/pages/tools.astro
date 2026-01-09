@@ -17,19 +17,19 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
 ---
 
 <BaseLayout title={title} description={description}>
-    {/* Scroll Progress Indicator */}
+    <!-- Scroll Progress Indicator -->
     <div class="scroll-indicator" id="scrollIndicator" role="progressbar" aria-label="Scroll progress"></div>
 
-    {/* Main Content */}
+    <!-- Main Content -->
     <main class="sample-content">
-        {/* Announcement Banner */}
+        <!-- Announcement Banner -->
         <div class="demo-announcement">
             🎉 This is a comprehensive demo of our Cube CSS architecture.
             <a href="#components">Explore components</a> or
             <a href="#themes">switch themes</a> to see the full power!
         </div>
 
-        {/* Hero Section */}
+        <!-- Hero Section -->
         <section class="sample-header">
             <h1 class="sample-title">Cube CSS Architecture Demo</h1>
             <p class="sample-subtitle">
@@ -38,7 +38,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
             </p>
         </section>
 
-        {/* Table of Contents */}
+        <!-- Table of Contents -->
         <nav class="sample-toc" aria-label="Table of contents">
             <h2 class="sample-toc__title">Contents</h2>
             <ul class="sample-toc__list">
@@ -51,7 +51,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
             </ul>
         </nav>
 
-        {/* Typography Section */}
+        <!-- Typography Section -->
         <section id="typography" class="sample-section" aria-labelledby="typography-heading">
             <h2 id="typography-heading" class="sample-title">Typography System</h2>
             <p class="sample-text mb-4">
@@ -149,7 +149,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
             </div>
         </section>
 
-        {/* Colors Section */}
+        <!-- Colors Section -->
         <section id="colors" class="sample-section" aria-labelledby="colors-heading">
             <h2 id="colors-heading" class="sample-title">Color System</h2>
             <p class="sample-text mb-4">
@@ -245,7 +245,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
             </div>
         </section>
 
-        {/* Components Section */}
+        <!-- Components Section -->
         <section id="components" class="sample-section" aria-labelledby="components-heading">
             <h2 id="components-heading" class="sample-title">Component System</h2>
             <p class="sample-text mb-4">
@@ -253,7 +253,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                 multiple variants and states.
             </p>
 
-            {/* Buttons */}
+            <!-- Buttons -->
             <div id="buttons" class="demo-component-showcase">
                 <div class="sample-card">
                     <h3 class="sample-title">Buttons</h3>
@@ -289,7 +289,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                     </div>
                 </div>
 
-                {/* Advanced Button Variants */}
+                <!-- Advanced Button Variants -->
                 <div class="sample-card">
                     <h3 class="sample-title">Outline Buttons</h3>
                     <div class="flex flex-wrap gap-4 justify-center">
@@ -370,7 +370,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                     </div>
                 </div>
 
-                {/* Blog Actions */}
+                <!-- Blog Actions -->
                 <div class="sample-card">
                     <h3 class="sample-title">Blog Actions</h3>
                     <div class="flex flex-wrap gap-4 justify-center">
@@ -393,7 +393,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                     </div>
                 </div>
 
-                {/* Advanced Pagination System */}
+                <!-- Advanced Pagination System -->
                 <div class="sample-card">
                     <h3 class="sample-title">Advanced Pagination</h3>
                     <div class="pagination-container" style="background: var(--theme-bg-surface); border-radius: var(--radius-xl); padding: 1.5rem;">
@@ -437,12 +437,12 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                 </div>
             </div>
 
-            {/* Cards */}
+            <!-- Cards -->
             <div id="cards" class="demo-component-showcase mt-8">
                 <div class="sample-card">
                     <h3 class="sample-title">Cards</h3>
 
-                    {/* View Switcher Controls */}
+                    <!-- View Switcher Controls -->
                     <nav class="cmp-controls" aria-label="View Options" style="margin-bottom: 1.5rem;">
                         <button class="blk-view-btn active" data-view="grid" aria-pressed="true">
                             <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"/></svg>
@@ -462,8 +462,8 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                         </button>
                     </nav>
 
-                    {/* Card Grid */}
-                    {/* Card Grid */}
+                    <!-- Card Grid -->
+                    <!-- Card Grid -->
                     <section class="cmp-grid cmp-grid--grid" id="postcardsGrid" aria-live="polite">
                         {postsData.map((post, index) => {
                             const ratingData = getRating(post.priority);
@@ -481,7 +481,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
 
                                     <div class="blk-card__media">
                                         <a href="#" aria-hidden="true" tabindex="-1">
-                                            <img src={post.image} alt="" class="blk-card__img" loading="lazy" />
+                                            <img src={post.image} alt="" class="blk-card__img" loading="lazy" onerror="this.onerror=null;this.src='/images/404/404.webp'" />
                                         </a>
                                     </div>
 
@@ -521,7 +521,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                 </div>
             </div>
 
-            {/* View Switcher Script */}
+            <!-- View Switcher Script -->
             <script is:inline>
                 document.addEventListener('DOMContentLoaded', () => {
                     const grid = document.getElementById('postcardsGrid');
@@ -544,7 +544,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                 });
             </script>
 
-            {/* Forms */}
+            <!-- Forms -->
             <div id="forms" class="demo-component-showcase mt-8">
                 <div class="sample-card">
                     <h3 class="sample-title">Form Elements</h3>
@@ -604,7 +604,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                 </div>
             </div>
 
-            {/* Topics / DevStacks */}
+            <!-- Topics / DevStacks -->
             <div id="topics" class="demo-component-showcase mt-8">
                 <div class="sample-card" style="position: relative;">
                     <h3 class="sample-title">Topic Cards</h3>
@@ -613,7 +613,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                         themed colors, and responsive layouts.
                     </p>
 
-                    {/* Theme Toggle */}
+                    <!-- Theme Toggle -->
                     <button id="topicThemeToggle" class="topic-theme-toggle" aria-label="Toggle Theme">
                         <svg class="icon-sun" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
@@ -623,7 +623,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                         </svg>
                     </button>
 
-                    {/* Search */}
+                    <!-- Search -->
                     <div class="topic-search">
                         <input type="text" id="topicSearchInput" class="topic-search__input" placeholder="Search for stacks, categories, or tags..." autocomplete="off" />
                         <svg class="topic-search__icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -641,7 +641,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                         </button>
                     </div>
 
-                    {/* Super Categories Section */}
+                    <!-- Super Categories Section -->
                     <section style="margin-top: var(--spacing-xl);">
                         <div class="topic-section-header">
                             <div class="topic-section-icon">🚀</div>
@@ -701,7 +701,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                         </div>
                     </section>
 
-                    {/* Categories Section */}
+                    <!-- Categories Section -->
                     <section style="margin-top: var(--spacing-xl);">
                         <div class="topic-section-header">
                             <div class="topic-section-icon" style="background: linear-gradient(135deg, #8B5CF6, #06B6D4);">📂</div>
@@ -757,7 +757,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                         </div>
                     </section>
 
-                    {/* Tags Cloud */}
+                    <!-- Tags Cloud -->
                     <section style="text-align: center;">
                         <div class="topic-section-header" style="justify-content: center; margin-bottom: var(--spacing-xl);">
                             <h2 style="font-size: 2rem; font-weight: 800; color: var(--theme-text-primary); margin: 0;">Tags</h2>
@@ -776,7 +776,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                 </div>
             </div>
 
-            {/* View Toggle Script for Topics */}
+            <!-- View Toggle Script for Topics -->
             <script is:inline>
                 document.addEventListener('DOMContentLoaded', () => {
                     // Topic expand functionality - Row-based expansion (matches Topics.html)
@@ -955,7 +955,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                 });
             </section>
 
-            {/* Navigation */}
+            <!-- Navigation -->
             <div id="navigation" class="demo-component-showcase mt-8">
                 <div class="sample-card">
                     <h3 class="sample-title">Navigation Components</h3>
@@ -1029,7 +1029,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                 </div>
             </div>
 
-            {/* Tags */}
+            <!-- Tags -->
             <div class="demo-component-showcase mt-8">
                 <div class="sample-card">
                     <h3 class="sample-title">Tags</h3>
@@ -1118,7 +1118,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                 </div>
             </div>
 
-            {/* Alerts */}
+            <!-- Alerts -->
             <div class="demo-component-showcase mt-8">
                 <div class="sample-card">
                     <h3 class="sample-title">Alerts</h3>
@@ -1185,7 +1185,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                 </div>
             </div>
 
-            {/* Progress Bars */}
+            <!-- Progress Bars -->
             <div class="demo-component-showcase mt-8">
                 <div class="sample-card">
                     <h3 class="sample-title">Progress Bars</h3>
@@ -1245,7 +1245,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
             </div>
         </section>
 
-        {/* Layout Section */}
+        <!-- Layout Section -->
         <section id="layout" class="sample-section" aria-labelledby="layout-heading">
             <h2 id="layout-heading" class="sample-title">Layout System</h2>
             <p class="sample-text mb-4">
@@ -1253,7 +1253,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                 patterns, block components, and utility classes working together.
             </p>
 
-            {/* Surface Component Examples */}
+            <!-- Surface Component Examples -->
             <div class="sample-card">
                 <h3 class="sample-title">Surface Component (Block)</h3>
                 <p class="sample-text mb-4">Reusable content wrapper with built-in theming, gradients, and variants.</p>
@@ -1273,7 +1273,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                 </div>
             </div>
 
-            {/* Box Component Examples */}
+            <!-- Box Component Examples -->
             <div class="sample-card">
                 <h3 class="sample-title">Box Component (Block)</h3>
                 <p class="sample-text mb-4">Lightweight content wrapper with padding and border variants.</p>
@@ -1289,7 +1289,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                 </div>
             </div>
 
-            {/* Grid Layout Examples */}
+            <!-- Grid Layout Examples -->
             <div class="sample-card">
                 <h3 class="sample-title">Grid Layout (Utility + Composition)</h3>
                 <p class="sample-text mb-4">Responsive grids using utility classes with surface items.</p>
@@ -1309,7 +1309,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                 </div>
             </div>
 
-            {/* Flexbox Layout Examples */}
+            <!-- Flexbox Layout Examples -->
             <div class="sample-card">
                 <h3 class="sample-title">Flexbox Layout (Utility)</h3>
                 <p class="sample-text mb-4">Flexible layouts with alignment and gap utilities.</p>
@@ -1329,7 +1329,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                 </div>
             </div>
 
-            {/* Spacing Utilities Examples */}
+            <!-- Spacing Utilities Examples -->
             <div class="sample-card">
                 <h3 class="sample-title">Spacing Utilities</h3>
                 <p class="sample-text mb-4">Single-purpose spacing classes for precise control.</p>
@@ -1349,7 +1349,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                 </div>
             </div>
 
-            {/* Prose Composition Example */}
+            <!-- Prose Composition Example -->
             <div class="sample-card">
                 <h3 class="sample-title">Prose Composition</h3>
                 <p class="sample-text mb-4">Typography-optimized content wrapper for long-form text.</p>
@@ -1367,7 +1367,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
             </div>
         </section>
 
-        {/* Themes Section */}
+        <!-- Themes Section -->
         <section id="themes" class="sample-section" aria-labelledby="themes-heading">
             <h2 id="themes-heading" class="sample-title">Theme System</h2>
             <p class="sample-text mb-4">
@@ -1451,7 +1451,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
             </div>
         </section>
 
-        {/* Code Examples Section */}
+        <!-- Code Examples Section -->
         <section class="sample-section" aria-labelledby="code-examples-heading">
             <h2 id="code-examples-heading" class="sample-title">Code Examples</h2>
             <p class="sample-text mb-4">
@@ -1476,7 +1476,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                             </button>
                         </div>
                     </div>
-                    {/* eslint-disable */}
+                    <!-- eslint-disable -->
                     <pre class="code-block__content"><code class="language-css">/* Example code - SVG in CSS */
                                     &lt;path
                                         d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"&gt;
@@ -1484,14 +1484,14 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                                     &lt;rect x="2" y="9" width="4" height="12"&gt;&lt;/rect&gt;
                                     &lt;circle cx="4" cy="4" r="2"&gt;&lt;/circle&gt;
                                 &lt;/svg&gt;</code></pre>
-                    {/* eslint-enable */}
+                    <!-- eslint-enable -->
                         </div>
                     </div>
             </section>
 
-            {/* Theme Switcher buttons removed - maintained for accessibility-menu functionality */}
+            <!-- Theme Switcher buttons removed - maintained for accessibility-menu functionality -->
 
-            {/* Back to Top Button */}
+            <!-- Back to Top Button -->
             <button class="demo-to-top button button--primary" id="toTop" aria-label="Back to top">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1509,12 +1509,12 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
               });
             </script>
 
-            {/* Additional Components Section */}
+            <!-- Additional Components Section -->
             <section id="additional-components" class="sample-section" aria-labelledby="additional-components-heading">
                 <h2 id="additional-components-heading" class="sample-title">Additional Components</h2>
                 <p class="sample-text mb-4">These components are available in the blocks directory.</p>
 
-                {/* Search */}
+                <!-- Search -->
                 <div class="sample-card">
                     <h3 class="sample-title">Search Component</h3>
         <div class="search">
@@ -1529,14 +1529,14 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
         </div>
     </div>
 
-    {/* Sidebar */}
+    <!-- Sidebar -->
     <div class="sample-card">
         <h3 class="sample-title">Sidebar Component</h3>
         <p class="sample-text mb-4">Flexible sidebar with sections for categories, tags, TOC, author info, and more.</p>
         <div class="flex flex-col lg:flex-row gap-6">
-            {/* Basic Sidebar */}
+            <!-- Basic Sidebar -->
             <aside class="sidebar" style="max-width: 300px;">
-                {/* Categories Section */}
+                <!-- Categories Section -->
                 <div class="sidebar__section">
                     <div class="sidebar__section-header">
                         <h4 class="sidebar__section-title">Categories</h4>
@@ -1565,7 +1565,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                     </div>
                 </div>
 
-                {/* Tags Section */}
+                <!-- Tags Section -->
                 <div class="sidebar__section">
                     <div class="sidebar__section-header">
                         <h4 class="sidebar__section-title">Tags</h4>
@@ -1589,7 +1589,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                 </div>
             </aside>
 
-            {/* Sidebar Features */}
+            <!-- Sidebar Features -->
             <div class="flex-1">
                 <h4 class="font-semibold mb-4">Available Components</h4>
                 <div class="flex flex-col gap-3">
@@ -1622,7 +1622,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
         </div>
     </div>
 
-    {/* Comments */}
+    <!-- Comments -->
     <div class="sample-card">
         <h3 class="sample-title">Comments Component</h3>
         <div class="comments">
@@ -1647,7 +1647,7 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
         </div>
     </div>
 
-    {/* Article */}
+    <!-- Article -->
     <div class="sample-card">
         <h3 class="sample-title">Article Component</h3>
         <article class="article">

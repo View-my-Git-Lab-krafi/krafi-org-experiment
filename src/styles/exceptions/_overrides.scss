@@ -176,3 +176,11 @@
 [data-state="off"] {
   display: none;
 }
+
+/* ============================================================================
+   List View Card Media Override
+   ============================================================================ */
+/* Remove width/height from link to prevent it from pushing badges */
+.cmp-grid--list .blk-card__media a {
+  display: block;
+}

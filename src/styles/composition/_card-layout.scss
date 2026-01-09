@@ -3,20 +3,35 @@
    ============================================================================
    Layout patterns for card grids and view controls.
    Following CUBE CSS Composition layer principles.
-   Based on Cards.html design.
+
+   Features:
+   - Mobile-first responsive breakpoints
+   - Design token-based card widths
+   - CSS Container Query support
    ============================================================================ */
 
 /* --- Local Variables for Controls --- */
 .cmp-controls,
 .cmp-controls * {
-  --local-color-primary: hsl(210, 85%, 50%);
-  --local-color-text-muted: #718096;
-  --local-color-border: #e2e8f0;
-  --local-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --local-color-primary: var(--theme-color-primary);
+  --local-color-text-muted: var(--theme-text-secondary);
+  --local-color-border: var(--theme-border-primary);
   --local-radius-full: 9999px;
   --local-spacing-sm: 0.5rem;
   --local-spacing-md: 1rem;
   --local-spacing-xl: 2.5rem;
+
+  /* Theme-aware control backgrounds */
+  --local-controls-bg: rgba(var(--theme-bg-surface-rgb, 255, 255, 255), 0.5);
+  --local-controls-hover-bg: rgba(
+    var(--theme-bg-surface-rgb, 255, 255, 255),
+    0.7
+  );
+  --local-controls-active-bg: var(--theme-bg-surface, #fff);
+  --local-controls-shadow: var(
+    --theme-shadow-sm,
+    0 1px 2px 0 rgba(0, 0, 0, 0.05)
+  );
 }
 
 /* --- Container --- */
@@ -36,51 +51,124 @@
   margin-bottom: var(--spacing-lg);
 }
 
-/* Card Grid Container */
+/* ============================================================================
+   Card Grid Base & View Modes
+   ============================================================================ */
+
+/* Base grid */
 .cmp-grid {
   display: grid;
-  gap: var(--spacing-xl);
+  gap: var(--spacing-xs);
   transition: opacity 0.3s ease;
 }
 
-/* View: Grid (Standard) */
+/* View: Grid (Standard) - Uses auto-fill for fluid responsive columns */
 .cmp-grid--grid {
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(var(--card-width-standard, 320px), 1fr)
+  );
 }
 
-/* View: GridCompact (Dense) */
+/* View: GridCompact (Dense) - Smaller cards for more content density */
 .cmp-grid--gridcompact {
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: var(--spacing-md);
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(var(--card-width-compact, 240px), 1fr)
+  );
 }
 
-/* View: List (Vertical) */
+/* View: List (Vertical) - Single column with horizontal cards */
 .cmp-grid--list {
   display: flex;
   flex-direction: column;
   max-width: 900px;
   margin: 0 auto;
+  gap: var(--spacing-xs);
 }
 
-/* View: Magazine (Featured) */
+/* List mode card layout */
+.cmp-grid--list .blk-card {
+  flex-direction: row;
+  height: 280px;
+  overflow: visible;
+  position: relative;
+}
+
+.cmp-grid--list .blk-card__media {
+  width: 280px;
+  flex-shrink: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--border-radius-lg) 0 0 var(--border-radius-lg);
+  overflow: hidden;
+}
+
+.cmp-grid--list .blk-card__img {
+  height: 100%;
+  position: relative;
+  z-index: 0;
+}
+
+.cmp-grid--list .blk-card__body {
+  flex: 1;
+  justify-content: center;
+}
+
+.cmp-grid--list .blk-badge {
+  position: absolute;
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  z-index: 20;
+}
+
+.cmp-grid--list .blk-badge--left {
+  top: var(--spacing-xs);
+  left: var(--spacing-xs);
+}
+
+.cmp-grid--list .blk-badge--right {
+  top: var(--spacing-xs);
+  right: var(--spacing-xs);
+}
+
+/* View: Magazine (Featured) - Large featured cards */
 .cmp-grid--magazine {
-  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
-  gap: var(--spacing-xl);
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(var(--card-width-featured, 480px), 1fr)
+  );
 }
 
-/* --- View Controls --- */
+/* ============================================================================
+   Container Query Support
+   ============================================================================ */
+
+@supports (container-type: inline-size) {
+  .cmp-grid-container {
+    container-type: inline-size;
+    container-name: card-grid;
+  }
+}
+
+/* ============================================================================
+   View Controls
+   ============================================================================ */
+
 .cmp-controls {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: var(--local-spacing-sm);
   margin-bottom: var(--local-spacing-xl);
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--local-controls-bg);
   padding: var(--local-spacing-sm);
   border-radius: var(--local-radius-full);
   width: fit-content;
   margin-left: auto;
   margin-right: auto;
-  box-shadow: var(--local-shadow-sm);
+  box-shadow: var(--local-controls-shadow);
   backdrop-filter: blur(8px);
   border: 1px solid var(--local-color-border);
 }
@@ -101,14 +189,14 @@
   cursor: pointer;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.5);
+    background: var(--local-controls-hover-bg);
     color: var(--local-color-primary);
   }
 
   &.active {
-    background: white;
+    background: var(--local-controls-active-bg);
     color: var(--local-color-primary);
-    box-shadow: var(--local-shadow-sm);
+    box-shadow: var(--local-controls-shadow);
   }
 
   svg {
@@ -121,35 +209,34 @@
 }
 
 /* ============================================================================
-   EXCEPTIONS LAYER
-   Contextual overrides that sit on top of Compositions.
+   View-Specific Card Overrides (Exceptions Layer)
    ============================================================================ */
 
-/* --- Exception: List Mode --- */
-.cmp-grid--list .blk-card {
-  flex-direction: row;
-  height: 320px;
+/* --- GridCompact Mode Exception (Dense) --- */
+.cmp-grid--gridcompact {
+  gap: var(--spacing-xs);
 }
 
-.cmp-grid--list .blk-card__media {
-  width: 300px;
-  flex-shrink: 0;
-  aspect-ratio: auto;
-  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
-}
-
-.cmp-grid--list .blk-card__img {
-  height: 100%;
-}
-
-/* --- Exception: GridCompact Mode (Dense) --- */
 .cmp-grid--gridcompact .blk-card {
   border-width: 1px;
-  border-radius: var(--radius-md);
+  border-radius: var(--border-radius-lg);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cmp-grid--gridcompact .blk-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .cmp-grid--gridcompact .blk-card__media {
-  aspect-ratio: 16/9;
+  aspect-ratio: var(--card-aspect-ratio-standard, 16 / 9);
+  border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+}
+
+.cmp-grid--gridcompact .blk-card__media .blk-card__img {
+  border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
 }
 
 .cmp-grid--gridcompact .blk-card__body {
@@ -169,25 +256,27 @@
   font-size: 0.75rem;
 }
 
-.cmp-grid--gridcompact .blk-card__avatar {
-  width: 1.4rem;
-  height: 1.4rem;
+.cmp-grid--gridcompact .blk-card__author-name {
+  max-width: 100px;
 }
 
-.cmp-grid--gridcompact .blk-badge {
-  display: none;
+.cmp-grid--gridcompact .blk-card__avatar {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .cmp-grid--gridcompact .blk-btn {
   padding: 0.5rem;
   font-size: 0.75rem;
+  border-radius: var(--border-radius-md);
 }
 
-/* --- Exception: Magazine Mode --- */
+/* --- Magazine Mode Exception --- */
 .cmp-grid--magazine .blk-card {
   border: none;
-  height: 500px;
-  background: #000;
+  height: 450px;
+  background: var(--theme-bg-primary, #000);
+  position: relative;
 }
 
 .cmp-grid--magazine .blk-card__media {
@@ -195,21 +284,27 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  border-radius: var(--radius-lg);
+  border-radius: var(--border-radius-lg);
   z-index: 1;
 }
 
+.cmp-grid--magazine .blk-badge {
+  z-index: 1060;
+}
+
+/* Theme-aware overlay - adapts to light/dark backgrounds */
 .cmp-grid--magazine .blk-card::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--theme-magazine-overlay, rgba(0, 0, 0, 0.4));
   z-index: 2;
+  border-radius: var(--border-radius-lg);
   transition: background 0.3s;
 }
 
 .cmp-grid--magazine .blk-card:hover::after {
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--theme-magazine-overlay-hover, rgba(0, 0, 0, 0.2));
 }
 
 .cmp-grid--magazine .blk-card__body {
@@ -218,44 +313,43 @@
   left: 0;
   right: 0;
   z-index: 3;
-  background: rgba(20, 20, 20, 0.45);
+  background: var(--theme-magazine-footer-bg, rgba(20, 20, 20, 0.45));
   backdrop-filter: blur(12px);
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 1px solid var(--theme-magazine-border, rgba(255, 255, 255, 0.2));
   padding: var(--spacing-xl);
-  color: white;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  color: var(--theme-magazine-text, white);
+  border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
 }
 
 .cmp-grid--magazine .blk-card__title a {
-  color: white;
+  color: var(--theme-magazine-text, white);
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 }
 
 .cmp-grid--magazine .blk-card__desc {
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--theme-magazine-text-muted, rgba(255, 255, 255, 0.85));
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
 
 .cmp-grid--magazine .blk-card__author-name {
-  color: #f0f0f0;
-}
-
-.cmp-grid--magazine .blk-badge {
-  display: none;
+  color: var(--theme-magazine-text-secondary, #f0f0f0);
 }
 
 .cmp-grid--magazine .blk-btn {
-  background: rgba(255, 255, 255, 0.2);
-  color: white;
-  border-color: rgba(255, 255, 255, 0.5);
+  background: var(--theme-magazine-btn-bg, rgba(255, 255, 255, 0.2));
+  color: var(--theme-magazine-text, white);
+  border-color: var(--theme-magazine-btn-border, rgba(255, 255, 255, 0.5));
 
   &:hover {
-    background: rgba(255, 255, 255, 0.4);
-    color: white;
+    background: var(--theme-magazine-btn-bg-hover, rgba(255, 255, 255, 0.4));
+    color: var(--theme-magazine-text, white);
   }
 }
 
-/* --- Utility Classes --- */
+/* ============================================================================
+   Utility Classes
+   ============================================================================ */
+
 .u-visually-hidden {
   position: absolute;
   width: 1px;
@@ -298,20 +392,42 @@
   overflow: hidden;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .cmp-grid--grid {
-    grid-template-columns: 1fr;
-  }
+/* ============================================================================
+   Responsive Overrides - Fallback for older browsers
+   ============================================================================ */
 
-  .cmp-grid--gridcompact {
-    grid-template-columns: 1fr;
-  }
-
+/* Small mobile - Force single column */
+@media (max-width: 480px) {
+  .cmp-grid--grid,
+  .cmp-grid--gridcompact,
   .cmp-grid--magazine {
     grid-template-columns: 1fr;
   }
 
+  .cmp-grid--gridcompact .blk-card__body {
+    padding: var(--spacing-sm);
+  }
+
+  .cmp-grid--gridcompact .blk-card__title {
+    font-size: 0.85rem;
+  }
+
+  .cmp-grid--magazine .blk-card {
+    height: 400px;
+  }
+
+  .cmp-controls {
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs);
+  }
+
+  .blk-view-btn {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--text-xs);
+  }
+
+  /* List mode on small mobile - stack vertically */
   .cmp-grid--list .blk-card {
     flex-direction: column;
     height: auto;
@@ -319,10 +435,55 @@
 
   .cmp-grid--list .blk-card__media {
     width: 100%;
-    aspect-ratio: 16/9;
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+  }
+}
+
+/* Large mobile - 2 columns */
+@media (min-width: 481px) and (max-width: 768px) {
+  .cmp-grid--grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cmp-grid--gridcompact {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cmp-grid--magazine {
+    grid-template-columns: 1fr;
   }
 
   .cmp-controls {
     flex-wrap: wrap;
+  }
+}
+
+/* Tablet - 3 columns */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .cmp-grid--grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cmp-grid--gridcompact {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cmp-grid--magazine {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop - 4 columns */
+@media (min-width: 1025px) {
+  .cmp-grid--grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cmp-grid--gridcompact {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cmp-grid--magazine {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

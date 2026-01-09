@@ -153,39 +153,34 @@ const estimatedHeight = 300;
   data-density={contentDensity}
   data-height={estimatedHeight}
   data-content-type={finalCompactMode ? 'compact' : 'standard'}
-  style={`--cat-hue1: ${hue1}; --cat-hue2: ${hue2};`}
+  style={`--hue-1: ${hue1}; --hue-2: ${hue2};`}
 >
-
-  <!-- Enhanced Category Badge with Animated Gradient (Top Left) -->
-  <div class="blk-card__badge-container">
-    <a
-      href={categoryUrl}
-      class="blk-badge blk-badge--left"
-      aria-label={`View articles in ${safeCategory} category`}
-    >
-      <span class="blk-badge__dot"></span>
-      <span>{safeCategory}</span>
-    </a>
-  </div>
-
-  <!-- Super Category Badge with Same Animation (Top Right) -->
-  {postSuperCategory && superCategoryUrl && (
-    <div class="blk-card__super-badge-container">
-      <a
-        href={superCategoryUrl}
-        class="blk-badge blk-badge--right"
-        style={`--cat-hue1: ${hue1}; --cat-hue2: ${hue2};`}
-        aria-label={`View articles in ${superCategoryName} technology stack`}
-      >
-        <span>{postSuperCategory.icon}</span>
-        <span class="blk-card__super-name">{superCategoryName}</span>
-      </a>
-    </div>
-  )}
 
   <!-- Optimized Blog Post Image with 16:9 Aspect Ratio -->
   {hasValidImage && (
     <div class="blk-card__media">
+      <!-- Enhanced Category Badge with Animated Gradient (Top Left) -->
+      <a
+        href={categoryUrl}
+        class="blk-badge blk-badge--left"
+        aria-label={`View articles in ${safeCategory} category`}
+      >
+        <span class="blk-badge__dot"></span>
+        <span>{safeCategory}</span>
+      </a>
+
+      <!-- Super Category Badge with Same Animation (Top Right) -->
+      {postSuperCategory && superCategoryUrl && (
+        <a
+          href={superCategoryUrl}
+          class="blk-badge blk-badge--right"
+          aria-label={`View articles in ${superCategoryName} technology stack`}
+        >
+          <span>{postSuperCategory.icon}</span>
+          <span class="blk-card__super-name">{superCategoryName}</span>
+        </a>
+      )}
+
       <a href={url} class="blk-card__image-link">
         {isLocalImage ? (
           <img
@@ -195,6 +190,7 @@ const estimatedHeight = 300;
             height={338}
             loading="lazy"
             class="blk-card__img"
+            onerror="this.onerror=null;this.src='/images/404/404.webp'"
           />
         ) : (
           <Image
@@ -208,6 +204,7 @@ const estimatedHeight = 300;
             width={600}
             height={338}
             class="blk-card__img"
+            onerror="this.onerror=null;this.src='/images/404/404.webp'"
           />
         )}
       </a>
@@ -231,52 +228,33 @@ const estimatedHeight = 300;
         </a>
       </Tag>
 
-      <!-- Progressive Meta Information -->
+      <!-- Meta Information -->
       <div class="blk-card__meta">
-        <!-- Mobile: Compact Meta -->
-        <div class="blk-card__meta-mobile">
-          <a href={authorUrl} class="blk-card__avatar-small">
-            <img
-              src={(authorsData.authors as any)[safeAuthor?.toLowerCase()]?.avatar || "/images/author/default_author.webp"}
-              alt={`${safeAuthor}'s profile picture`}
-            />
-          </a>
-          <a href={authorUrl} class="blk-card__author-name">{safeAuthor}</a>
-          <span class="blk-card__separator"></span>
-          <time>{formatDate(postDate || new Date().toISOString())}</time>
-        </div>
-
-        <!-- Desktop: Full Meta Information -->
-        <div class="blk-card__meta-desktop">
-          <div class="blk-card__author">
-            <a href={authorUrl} class="blk-card__avatar">
-              <img
-                src={(authorsData.authors as any)[safeAuthor?.toLowerCase()]?.avatar || "/images/author/default_author.webp"}
-                alt={`${safeAuthor}'s profile picture`}
-                width="32"
-                height="32"
-                loading="lazy"
-              />
-            </a>
+        <div class="blk-card__author">
+          <img
+            src={(authorsData.authors as any)[safeAuthor?.toLowerCase()]?.avatar || "/images/authors/rafi/Rafi_profile1.webp"}
+            alt={`${safeAuthor}'s profile picture`}
+            class="blk-card__avatar"
+            width="32"
+            height="32"
+            loading="lazy"
+          />
+          <div>
             <a href={authorUrl} class="blk-card__author-name">{safeAuthor}</a>
+            <div class="u-text-sm u-text-muted">{formatDate(postDate || new Date().toISOString())}</div>
           </div>
-
-          <div class="blk-card__date">
-            <span class="blk-card__dot"></span>
-            <time>{formatDate(postDate || new Date().toISOString())}</time>
-          </div>
-
-          <!-- Star Rating (Desktop Only) -->
-          {starRating > 0 && (
-            <div class="blk-card__rating-wrapper" aria-label={`${starRating} out of 5 stars`}>
-              <span class="visually-hidden">Rating: </span>
-              <div class="blk-card__stars">
-                <span>★★★★★</span>
-                <span class="blk-card__stars-fill" style={`--fill-pct: ${(starRating / 5) * 100}%`}>★★★★★</span>
-              </div>
-            </div>
-          )}
         </div>
+
+        <!-- Star Rating -->
+        {starRating > 0 && (
+          <div class="blk-card__rating-wrapper" aria-label={`${starRating} out of 5 stars`}>
+            <span class="visually-hidden">Rating: </span>
+            <div class="blk-card__stars">
+              <span>★★★★★</span>
+              <span class="blk-card__stars-fill" style={`--fill-pct: ${(starRating / 5) * 100}%`}>★★★★★</span>
+            </div>
+          </div>
+        )}
       </div>
     </div>
 

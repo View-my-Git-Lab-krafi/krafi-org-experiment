@@ -543,31 +543,9 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
     /* ========================================
        Responsive Breakpoints (Search-specific)
        ======================================== */
-    /* PROFESSIONAL BLOG GRID SYSTEM - 1-2-3-4 COLUMNS */
-    /* Force high specificity to override conflicts */
-    .cmp-grid {
-      grid-template-columns: 1fr !important;
-      gap: 0.75rem !important;
-      --card-min-width: 260px !important;
-    }
-
-    /* Mobile: 1 column */
-    @media (max-width: 480px) {
-      .cmp-grid {
-        grid-template-columns: 1fr !important;
-        gap: 0.75rem !important;
-        --card-min-width: 260px !important;
-      }
-    }
 
     /* Small Mobile/Small Tablet: 2 columns */
     @media (min-width: 481px) and (max-width: 768px) {
-      .cmp-grid {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 1rem !important;
-        --card-min-width: 280px !important;
-      }
-
       .results-header {
         padding: 1rem;
         border-radius: 0.75rem;
@@ -654,20 +632,10 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
 
     /* Tablet: 3 columns */
     @media (min-width: 769px) and (max-width: 1024px) {
-      .cmp-grid {
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 1.25rem !important;
-        --card-min-width: 300px !important;
-      }
     }
 
     /* Desktop: 4 columns */
     @media (min-width: 1025px) {
-      .cmp-grid {
-        grid-template-columns: repeat(4, 1fr) !important;
-        gap: 1.5rem !important;
-        --card-min-width: 320px !important;
-      }
     }
 
     /* ========================================
