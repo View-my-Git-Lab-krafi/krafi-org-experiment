@@ -65,7 +65,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
     <header class="search-header center margin-block-8">
       <h1 class="hero__title margin-block-3">{pageTitle}</h1>
       <p class="hero__subtitle margin-block-6" style="max-width: 42rem;">{pageDescription}</p>
-      <div class="search-divider" style="width: 4rem; height: 0.25rem; background: linear-gradient(to right, var(--color-primary), var(--color-secondary)); border-radius: var(--radius-full);"></div>
+      <div class="search-divider" style="width: 4rem; height: 0.25rem; background: linear-gradient(to right, var(--theme-color-primary), var(--theme-color-secondary)); border-radius: var(--radius-full);"></div>
     </header>
 
     <!-- Advanced Search Interface -->
@@ -118,28 +118,20 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
         </div>
         <div class="search-controls flex items-center gap-3">
           <div class="view-toggle flex items-center gap-2" role="group" aria-label="View options">
-            <button id="grid-view" class="view-btn active pad-2" data-view="grid" title="Grid View" aria-pressed="true">
-              <svg class="icon icon--lg" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h4a1 1 0 010 2H6.414l2.293 2.293a1 1 0 01-1.414 1.414L5 6.414V8a1 1 0 01-2 0V4zm9 1a1 1 0 010-2h4a1 1 0 011 1v4a1 1 0 01-2 0V6.414l-2.293 2.293a1 1 0 11-1.414-1.414L13.586 5H12zm-9 7a1 1 0 012 0v1.586l2.293-2.293a1 1 0 111.414 1.414L6.414 15H8a1 1 0 010 2H4a1 1 0 01-1-1v-4zm13-1a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 010-2h1.586l-2.293-2.293a1 1 0 111.414-1.414L15 13.586V12a1 1 0 011-1z" clip-rule="evenodd"></path>
-              </svg>
+            <button class="blk-view-btn active" data-view="grid" aria-pressed="true">
+              <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"/></svg>
               <span class="sr-only">Grid view</span>
             </button>
-            <button id="list-view" class="view-btn pad-2" data-view="list" title="List View" aria-pressed="false">
-              <svg class="icon icon--lg" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
-              </svg>
+            <button class="blk-view-btn" data-view="list" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/></svg>
               <span class="sr-only">List view</span>
             </button>
-            <button id="compact-view" class="view-btn pad-2" data-view="compact" title="Compact View" aria-pressed="false">
-              <svg class="icon icon--lg" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                <path d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"></path>
-              </svg>
+            <button class="blk-view-btn" data-view="gridcompact" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><path d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"/></svg>
               <span class="sr-only">Compact view</span>
             </button>
-            <button id="magazine-view" class="view-btn pad-2" data-view="magazine" title="Magazine View" aria-pressed="false">
-              <svg class="icon icon--lg" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                <path fill-rule="evenodd" d="M4 2a2 2 0 00-2 2v12a3 3 0 106 0V4a2 2 0 00-2-2H4zm1 14a1 1 0 100-2 1 1 0 000 2zm5-1.757l4.9-4.9a2 2 0 000-2.828L13.485 5.1a2 2 0 00-2.828 0L10 5.757v8.486zM16 18H9.071l6-6H16a2 2 0 012 2v2a2 2 0 01-2 2z" clip-rule="evenodd"></path>
-              </svg>
+            <button class="blk-view-btn" data-view="magazine" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><path d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"/></svg>
               <span class="sr-only">Magazine view</span>
             </button>
           </div>
@@ -157,9 +149,8 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       <!-- Results Container with Keyboard Navigation -->
       <div
         id="search-results-container"
-        class="search-results-grid"
+        class="cmp-grid cmp-grid--grid"
         role="list"
-        tabindex="0"
         aria-label="Search results list"
       >
         {
@@ -335,7 +326,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       --card-min-width: 280px;
       --transition-fast: 150ms ease;
       --transition-normal: 300ms ease;
-      --focus-ring: 0 0 0 3px rgba(var(--color-primary-rgb, 59, 130, 246), 0.5);
+      --focus-ring: 0 0 0 3px rgba(var(--theme-color-primary-rgb, 59, 130, 246), 0.5);
     }
 
     /* ========================================
@@ -348,38 +339,38 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       --year-hue: 30;
       --super-cat-hue: 120;
       --pop-hue: 180;
-      --color-primary-rgb: 59, 130, 246;
+      --color-primary-rgb: var(--theme-color-primary-rgb, 59, 130, 246);
     }
 
-    /* Add fallback color values for better compatibility */
+    /* Add theme color values for search interface */
     .search-interface {
-      --color-surface: hsl(var(--surface));
-      --color-surface-secondary: hsl(var(--surface-secondary, var(--surface)));
-      --color-surface-tertiary: hsl(var(--surface-tertiary, var(--surface-secondary)));
-      --color-border-primary: hsl(var(--border-primary));
-      --color-text-primary: hsl(var(--text-primary));
-      --color-text-secondary: hsl(var(--text-secondary));
-      --color-text-inverse: hsl(var(--text-inverse));
-      --color-primary: hsl(var(--primary));
-      --color-secondary: hsl(var(--secondary));
-      --color-accent: hsl(var(--accent));
+      --color-surface: var(--theme-bg-surface);
+      --color-surface-secondary: var(--theme-bg-surface-secondary);
+      --color-surface-tertiary: var(--theme-bg-surface-tertiary);
+      --color-border-primary: var(--theme-border-primary);
+      --color-text-primary: var(--theme-text-primary);
+      --color-text-secondary: var(--theme-text-secondary);
+      --color-text-inverse: var(--theme-text-inverse);
+      --color-primary: var(--theme-color-primary);
+      --color-secondary: var(--theme-color-secondary);
+      --color-accent: var(--theme-color-accent);
     }
 
     /* ========================================
        Author Link Enhancements
        ======================================== */
     .search-results a[href*="/author/"] {
-      color: var(--color-primary);
+      color: var(--theme-color-primary);
       text-decoration: none;
       border-bottom: 1px solid transparent;
       transition: all 0.2s ease;
     }
 
     .search-results a[href*="/author/"]:hover {
-      color: var(--color-primary);
+      color: var(--theme-color-primary-hover, var(--theme-color-primary));
       text-decoration: underline;
       text-underline-offset: 2px;
-      border-bottom-color: var(--color-primary);
+      border-bottom-color: var(--theme-color-primary);
     }
 
     /* ========================================
@@ -410,27 +401,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
     }
 
     /* ========================================
-       Search Results Grid - CSS Grid Layout
-       ======================================== */
-    .search-results-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--grid-gap);
-      margin-bottom: 2rem;
-      position: relative;
-    }
-
-    .search-results-grid:focus {
-      outline: none;
-    }
-
-    .search-results-grid:focus-visible {
-      box-shadow: var(--focus-ring);
-      border-radius: var(--radius-lg);
-    }
-
-    /* ========================================
-       Result Item Container
+       Result Item Container (Search-specific)
        ======================================== */
     .search-result-item-container {
       transition: opacity var(--transition-normal), transform var(--transition-normal);
@@ -454,7 +425,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
     .search-result-item-container.highlight-match :global(.post-title),
     .search-result-item-container.highlight-match :global(.post-description) {
       mark {
-        background: linear-gradient(120deg, rgba(var(--color-primary-rgb, 59, 130, 246), 0.3) 0%, rgba(var(--color-primary-rgb, 59, 130, 246), 0.15) 100%);
+        background: linear-gradient(120deg, rgba(var(--theme-color-primary-rgb, 59, 130, 246), 0.3) 0%, rgba(var(--theme-color-primary-rgb, 59, 130, 246), 0.15) 100%);
         color: inherit;
         padding: 0.1em 0.2em;
         border-radius: 0.2em;
@@ -462,37 +433,8 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
     }
 
     /* ========================================
-       View Toggle & Control Buttons
+       Clear Button (Search-specific)
        ======================================== */
-    .view-btn {
-      padding: 0.5rem;
-      border-radius: var(--radius-md);
-      background-color: var(--color-surface-secondary);
-      color: var(--color-text-secondary);
-      transition: all var(--transition-fast);
-      border: 2px solid transparent;
-    }
-
-    .view-btn:hover {
-      background-color: var(--color-surface-tertiary);
-      color: var(--color-text-primary);
-    }
-
-    .view-btn:focus-visible {
-      outline: none;
-      box-shadow: var(--focus-ring);
-    }
-
-    .view-btn.active {
-      background-color: var(--color-primary);
-      color: var(--color-text-inverse);
-    }
-
-    .view-btn[aria-pressed="true"] {
-      background-color: var(--color-primary);
-      color: var(--color-text-inverse);
-    }
-
     .clear-btn {
       display: flex;
       align-items: center;
@@ -500,15 +442,15 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       padding: 0.5rem 1rem;
       font-size: 0.875rem;
       font-weight: 500;
-      color: var(--color-text-secondary);
+      color: var(--theme-text-secondary);
       background: transparent;
       border-radius: var(--radius-md);
       transition: all var(--transition-fast);
     }
 
     .clear-btn:hover {
-      color: var(--color-text-primary);
-      background-color: var(--color-surface-secondary);
+      color: var(--theme-text-primary);
+      background-color: var(--theme-bg-surface-secondary);
     }
 
     .clear-btn:focus-visible {
@@ -517,258 +459,13 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
     }
 
     /* ========================================
-       Soft Colored Tag Buttons
-       ======================================== */
-    .tag-soft {
-      background: linear-gradient(135deg,
-        hsla(var(--hue-var, 200), 70%, 65%, 0.15) 0%,
-        hsla(var(--hue-var, 200), 60%, 75%, 0.18) 100%
-      );
-      color: var(--color-text-primary);
-      border: 1px solid hsla(var(--hue-var, 200), 60%, 50%, 0.2);
-      box-shadow: 0 1px 3px hsla(var(--hue-var, 200), 40%, 50%, 0.08);
-    }
-
-    .tag-soft:hover {
-      background: linear-gradient(135deg,
-        hsla(var(--hue-var, 200), 70%, 60%, 0.25) 0%,
-        hsla(var(--hue-var, 200), 60%, 70%, 0.28) 100%
-      );
-      border-color: hsla(var(--hue-var, 200), 60%, 50%, 0.35);
-    }
-
-    .tag-soft.active,
-    .tag-soft[aria-pressed="true"] {
-      background: linear-gradient(135deg,
-        hsla(var(--hue-var, 200), 65%, 55%, 0.4) 0%,
-        hsla(var(--hue-var, 200), 55%, 65%, 0.45) 100%
-      );
-      border-color: hsla(var(--hue-var, 200), 60%, 45%, 0.5);
-      font-weight: 600;
-    }
-
-    .tag-filter-btn:not(.tag-soft) {
-      background-color: var(--color-surface-secondary);
-      border: 1px solid var(--color-border-primary);
-    }
-
-    .tag-filter-btn:not(.tag-soft):hover {
-      background-color: var(--color-surface-tertiary);
-    }
-
-    .tag-filter-btn:not(.tag-soft).active {
-      background-color: var(--color-primary);
-      color: var(--color-text-inverse);
-      border-color: var(--color-primary);
-    }
-
-    /* ========================================
-       Author Filter with Profile Pictures
-       ======================================== */
-    .author-filter-btn img {
-      border-radius: 50%;
-      border: 1px solid hsla(var(--author-hue), 40%, 50%, 0.2);
-    }
-
-    .author-filter-btn:hover img {
-      border-color: hsla(var(--author-hue), 60%, 50%, 0.4);
-    }
-
-    .author-filter-btn.active img {
-      border-color: hsla(var(--author-hue), 65%, 45%, 0.6);
-    }
-
-    /* ========================================
-       Soft Colored Category/Author/Year Buttons
-       Shared gradient patterns for maintainability
-       ======================================== */
-    .cat-soft {
-      --hue-var: var(--cat-hue);
-    }
-
-    .author-soft {
-      --hue-var: var(--author-hue);
-    }
-
-    .year-soft {
-      --hue-var: var(--year-hue);
-    }
-
-    .super-cat-soft {
-      --hue-var: var(--super-cat-hue);
-    }
-
-    .tag-soft {
-      --hue-var: var(--tag-hue);
-    }
-
-    .cat-soft, .author-soft, .year-soft, .super-cat-soft, .tag-soft {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: linear-gradient(135deg,
-        hsla(var(--hue-var, 200), 65%, 60%, 0.12) 0%,
-        hsla(var(--hue-var, 200), 55%, 70%, 0.18) 100%
-      );
-      color: var(--color-text-primary);
-      border: 1px solid hsla(var(--hue-var, 200), 50%, 55%, 0.2);
-      box-shadow: 0 1px 3px hsla(var(--hue-var, 200), 40%, 50%, 0.08);
-    }
-
-    .cat-soft:hover, .author-soft:hover, .year-soft:hover, .super-cat-soft:hover, .tag-soft:hover {
-      background: linear-gradient(135deg,
-        hsla(var(--hue-var, 200), 65%, 55%, 0.22) 0%,
-        hsla(var(--hue-var, 200), 55%, 65%, 0.28) 100%
-      );
-      border-color: hsla(var(--hue-var, 200), 50%, 50%, 0.35);
-      transform: translateY(-1px);
-    }
-
-    .cat-soft.active, .author-soft.active, .year-soft.active, .super-cat-soft.active, .tag-soft.active,
-    .cat-soft[aria-pressed="true"], .author-soft[aria-pressed="true"], .year-soft[aria-pressed="true"], .super-cat-soft[aria-pressed="true"], .tag-soft[aria-pressed="true"] {
-      background: linear-gradient(135deg,
-        hsla(var(--hue-var, 200), 60%, 50%, 0.35) 0%,
-        hsla(var(--hue-var, 200), 50%, 60%, 0.4) 100%
-      );
-      border-color: hsla(var(--hue-var, 200), 55%, 45%, 0.5);
-      font-weight: 600;
-    }
-
-    .cat-soft .cat-icon::before {
-      content: '';
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: hsla(var(--cat-hue), 60%, 50%, 0.6);
-    }
-
-    .cat-soft.active .cat-icon::before {
-      background-color: hsla(var(--cat-hue), 65%, 45%, 0.9);
-    }
-
-    .category-filter-btn:not(.cat-soft),
-    .author-filter-btn:not(.author-soft),
-    .year-filter-btn:not(.year-soft) {
-      background-color: var(--color-surface-secondary);
-      border: 1px solid var(--color-border-primary);
-    }
-
-    .category-filter-btn:not(.cat-soft):hover,
-    .author-filter-btn:not(.author-soft):hover,
-    .year-filter-btn:not(.year-soft):hover {
-      background-color: var(--color-surface-tertiary);
-    }
-
-    .category-filter-btn:not(.cat-soft).active,
-    .author-filter-btn:not(.author-soft).active,
-    .year-filter-btn:not(.year-soft).active {
-      background-color: var(--color-primary);
-      color: var(--color-text-inverse);
-      border-color: var(--color-primary);
-    }
-
-    /* ========================================
-       Year Filter Soft Colored Buttons
-       ======================================== */
-    .year-soft {
-      background: linear-gradient(145deg,
-        hsla(var(--year-hue), 70%, 65%, 0.12) 0%,
-        hsla(var(--year-hue), 60%, 75%, 0.15) 100%
-      );
-      color: var(--color-text-primary);
-      border: 1px solid hsla(var(--year-hue), 55%, 55%, 0.15);
-      box-shadow:
-        0 2px 4px hsla(var(--year-hue), 40%, 50%, 0.05),
-        inset 0 1px 0 hsla(var(--year-hue), 80%, 90%, 0.1);
-    }
-
-    .year-soft:hover {
-      background: linear-gradient(145deg,
-        hsla(var(--year-hue), 70%, 60%, 0.22) 0%,
-        hsla(var(--year-hue), 60%, 70%, 0.25) 100%
-      );
-      border-color: hsla(var(--year-hue), 55%, 50%, 0.28);
-      transform: translateY(-1px);
-      box-shadow:
-        0 3px 6px hsla(var(--year-hue), 40%, 45%, 0.08),
-        inset 0 1px 0 hsla(var(--year-hue), 80%, 90%, 0.15);
-    }
-
-    .year-soft.active,
-    .year-soft[aria-pressed="true"] {
-      background: linear-gradient(135deg,
-        hsla(var(--year-hue), 60%, 50%, 0.3) 0%,
-        hsla(var(--year-hue), 50%, 60%, 0.35) 100%
-      );
-      border-color: hsla(var(--year-hue), 55%, 45%, 0.4);
-      font-weight: 600;
-    }
-
-    .year-filter-btn:not(.year-soft) {
-      background-color: var(--color-surface-secondary);
-      border: 1px solid var(--color-border-primary);
-    }
-
-    .year-filter-btn:not(.year-soft):hover {
-      background-color: var(--color-surface-tertiary);
-    }
-
-    .year-filter-btn:not(.year-soft).active {
-      background-color: var(--color-primary);
-      color: var(--color-text-inverse);
-      border-color: var(--color-primary);
-    }
-
-    /* ========================================
-       Popular Topics Soft Colored Buttons
-       ======================================== */
-    .pop-soft {
-      background: linear-gradient(145deg,
-        hsla(var(--pop-hue), 70%, 65%, 0.15) 0%,
-        hsla(var(--pop-hue), 60%, 75%, 0.2) 100%
-      );
-      color: var(--color-text-primary);
-      border: 1px solid hsla(var(--pop-hue), 55%, 55%, 0.18);
-      box-shadow:
-        0 2px 4px hsla(var(--pop-hue), 40%, 50%, 0.06),
-        inset 0 1px 0 hsla(var(--pop-hue), 80%, 90%, 0.15);
-    }
-
-    .pop-soft:hover {
-      background: linear-gradient(145deg,
-        hsla(var(--pop-hue), 70%, 60%, 0.28) 0%,
-        hsla(var(--pop-hue), 60%, 70%, 0.32) 100%
-      );
-      border-color: hsla(var(--pop-hue), 55%, 50%, 0.35);
-      transform: translateY(-2px);
-      box-shadow:
-        0 4px 8px hsla(var(--pop-hue), 40%, 45%, 0.12),
-        inset 0 1px 0 hsla(var(--pop-hue), 80%, 90%, 0.2);
-    }
-
-    .pop-soft:active {
-      transform: translateY(0);
-    }
-
-    /* ========================================
-       Results Header
+       Results Header (Search-specific)
        ======================================== */
     .results-header {
-      background: linear-gradient(135deg, var(--color-surface-secondary) 0%, var(--color-surface-tertiary) 100%);
+      background: linear-gradient(135deg, var(--theme-bg-surface-secondary) 0%, var(--theme-bg-surface-tertiary) 100%);
       padding: 1.5rem;
       border-radius: 1rem;
-      border: 1px solid var(--color-border-primary);
-    }
-
-    .results-header .view-btn {
-      --color-surface-secondary: hsl(var(--surface-secondary));
-      --color-surface-tertiary: hsl(var(--surface-tertiary));
-      --color-text-secondary: hsl(var(--text-secondary));
-      --color-text-primary: hsl(var(--text-primary));
-      --color-text-inverse: hsl(var(--text-inverse));
-      --color-primary: hsl(var(--primary));
-      --color-border-primary: hsl(var(--border-primary));
+      border: 1px solid var(--theme-border-primary);
     }
 
     .results-header .search-controls {
@@ -783,171 +480,29 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       gap: 0.5rem;
     }
 
-    .results-header .view-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.5rem;
-      border-radius: var(--radius-md);
-      background-color: var(--color-surface-secondary);
-      color: var(--color-text-secondary);
-      transition: all var(--transition-fast);
-      border: 2px solid transparent;
-      cursor: pointer;
-    }
-
-    .results-header .view-btn:hover {
-      background-color: var(--color-surface-tertiary);
-      color: var(--color-text-primary);
-    }
-
-    .results-header .view-btn:focus-visible {
-      outline: none;
-      box-shadow: var(--focus-ring);
-    }
-
-    .results-header .view-btn.active {
-      background-color: var(--color-primary);
-      color: var(--color-text-inverse);
-    }
-
-    .results-header .view-btn[aria-pressed="true"] {
-      background-color: var(--color-primary);
-      color: var(--color-text-inverse);
-    }
-
-    .results-header .view-btn svg {
-      width: 1.25rem;
-      height: 1.25rem;
-    }
-
     /* ========================================
-       List View Mode
+       List View Mode (Search-specific with wrapper)
        ======================================== */
-    .search-results-grid.list-view {
-      grid-template-columns: 1fr;
+    .cmp-grid--list .search-result-item-container .blk-card {
+      flex-direction: row;
+      align-items: stretch;
     }
 
-    .search-results-grid.list-view .search-result-item-container {
-      max-width: 100%;
-    }
-
-    /* ========================================
-       Compact View Mode
-       ======================================== */
-    .search-results-grid.compact-view {
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1rem;
-    }
-
-    .search-results-grid.compact-view .blk-card {
-      padding: 1rem;
-    }
-
-    .search-results-grid.compact-view .blk-card__media {
-      display: none;
-    }
-
-    .search-results-grid.compact-view .blk-card__title {
-      font-size: 0.95rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .search-results-grid.compact-view .blk-card__desc {
-      display: none;
-    }
-
-    .search-results-grid.compact-view .blk-card__meta-desktop {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.25rem;
-    }
-
-    .search-results-grid.compact-view .blk-card__tags-section {
-      margin-top: 0.5rem;
-    }
-
-    .search-results-grid.compact-view .blk-card__tags-container {
-      flex-wrap: wrap;
-    }
-
-    .search-results-grid.compact-view .blk-tag {
-      font-size: 0.7rem;
-      padding: 0.15rem 0.4rem;
-    }
-
-    .search-results-grid.compact-view .blk-btn {
-      display: none;
-    }
-
-    /* ========================================
-       Magazine View Mode
-       ======================================== */
-    .search-results-grid.magazine-view {
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .search-results-grid.magazine-view .blk-card {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .search-results-grid.magazine-view .blk-card__media {
+    .cmp-grid--list .search-result-item-container .blk-card__media {
+      width: 200px;
+      flex-shrink: 0;
       aspect-ratio: 16/9;
-      overflow: hidden;
-      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     }
 
-    .search-results-grid.magazine-view .blk-card__img {
-      transition: transform 0.4s ease;
-    }
-
-    .search-results-grid.magazine-view .blk-card:hover .blk-card__img {
-      transform: scale(1.05);
-    }
-
-    .search-results-grid.magazine-view .blk-card__body {
+    .cmp-grid--list .search-result-item-container .blk-card__body {
       flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: 1.25rem;
-    }
-
-    .search-results-grid.magazine-view .blk-card__title {
-      font-size: 1.1rem;
-      line-height: 1.4;
-      margin-bottom: 0.75rem;
-    }
-
-    .search-results-grid.magazine-view .blk-card__desc {
-      font-size: 0.9rem;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-      flex-grow: 1;
-    }
-
-    .search-results-grid.magazine-view .blk-card__meta-desktop {
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--color-border-primary);
-      margin-bottom: 0.75rem;
-    }
-
-    .search-results-grid.magazine-view .blk-card__tags-section {
-      margin-top: auto;
-    }
-
-    .search-results-grid.magazine-view .blk-btn {
-      margin-top: 1rem;
-      width: 100%;
-      text-align: center;
+      justify-content: center;
     }
 
     /* ========================================
        Loading State
        ======================================== */
-    .search-results-grid.is-loading {
+    .cmp-grid.is-loading {
       opacity: 0.5;
       pointer-events: none;
     }
@@ -970,161 +525,6 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       }
     }
 
-    /* Super Category Filter Animations */
-    .super-category-filter-btn {
-      animation: slideInScale 0.6s ease forwards;
-      animation-delay: calc(var(--animation-order, 0) * 50ms);
-      opacity: 0;
-      transform: translateY(20px) scale(0.9);
-    }
-
-    /* Disabled Super Category Buttons */
-    .super-category-filter-btn:disabled {
-      cursor: not-allowed;
-      opacity: 0.5;
-      filter: grayscale(100%) brightness(0.6);
-      transform: none !important;
-      pointer-events: none;
-    }
-
-    .super-category-filter-btn:disabled:hover {
-      opacity: 0.5 !important;
-      transform: none !important;
-    }
-
-    /* Disabled Filter Buttons */
-    .category-filter-btn:disabled,
-    .tag-filter-btn:disabled,
-    .author-filter-btn:disabled,
-    .year-filter-btn:disabled,
-    .super-category-filter-btn:disabled {
-      cursor: not-allowed;
-      opacity: 0.5;
-      filter: grayscale(100%) brightness(0.6);
-      transform: none !important;
-      pointer-events: none;
-    }
-
-    .category-filter-btn:disabled:hover,
-    .tag-filter-btn:disabled:hover,
-    .author-filter-btn:disabled:hover,
-    .year-filter-btn:disabled:hover,
-    .super-category-filter-btn:disabled:hover {
-      opacity: 0.5 !important;
-      transform: none !important;
-    }
-
-    /* Category Filter Animations */
-    .category-filter-btn {
-      animation: slideInUp 0.5s ease forwards;
-      animation-delay: calc(var(--animation-order, 0) * 30ms);
-      opacity: 0;
-      transform: translateY(15px);
-    }
-
-    /* Tag Filter Animations */
-    .tag-filter-btn {
-      animation: fadeInScale 0.4s ease forwards;
-      animation-delay: calc(var(--animation-order, 0) * 25ms);
-      opacity: 0;
-      transform: scale(0.95);
-    }
-
-    /* Author Filter Animations */
-    .author-filter-btn {
-      animation: slideInLeft 0.5s ease forwards;
-      animation-delay: calc(var(--animation-order, 0) * 35ms);
-      opacity: 0;
-      transform: translateX(-20px);
-    }
-
-    /* Year Filter Animations */
-    .year-filter-btn {
-      animation: slideInRight 0.5s ease forwards;
-      animation-delay: calc(var(--animation-order, 0) * 40ms);
-      opacity: 0;
-      transform: translateX(20px);
-    }
-
-    /* Popular Topics Animations */
-    .popular-search-tag {
-      animation: bounceIn 0.6s ease forwards;
-      animation-delay: calc(var(--animation-order, 0) * 50ms);
-      opacity: 0;
-      transform: scale(0.8) rotate(-5deg);
-    }
-
-    @keyframes slideInScale {
-      from {
-        opacity: 0;
-        transform: translateY(20px) scale(0.9);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes slideInUp {
-      from {
-        opacity: 0;
-        transform: translateY(15px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes fadeInScale {
-      from {
-        opacity: 0;
-        transform: scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    @keyframes slideInLeft {
-      from {
-        opacity: 0;
-        transform: translateX(-20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    @keyframes slideInRight {
-      from {
-        opacity: 0;
-        transform: translateX(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    @keyframes bounceIn {
-      0% {
-        opacity: 0;
-        transform: scale(0.8) rotate(-5deg);
-      }
-      50% {
-        transform: scale(1.05) rotate(2deg);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) rotate(0deg);
-      }
-    }
-
-
-
     /* ========================================
        Screen Reader Only
        ======================================== */
@@ -1141,11 +541,11 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
     }
 
     /* ========================================
-       Responsive Breakpoints
+       Responsive Breakpoints (Search-specific)
        ======================================== */
     /* PROFESSIONAL BLOG GRID SYSTEM - 1-2-3-4 COLUMNS */
     /* Force high specificity to override conflicts */
-    .search-results-grid[data-astro-cid-pkqpxzae] {
+    .cmp-grid {
       grid-template-columns: 1fr !important;
       gap: 0.75rem !important;
       --card-min-width: 260px !important;
@@ -1153,7 +553,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
 
     /* Mobile: 1 column */
     @media (max-width: 480px) {
-      .search-results-grid[data-astro-cid-pkqpxzae] {
+      .cmp-grid {
         grid-template-columns: 1fr !important;
         gap: 0.75rem !important;
         --card-min-width: 260px !important;
@@ -1162,7 +562,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
 
     /* Small Mobile/Small Tablet: 2 columns */
     @media (min-width: 481px) and (max-width: 768px) {
-      .search-results-grid[data-astro-cid-pkqpxzae] {
+      .cmp-grid {
         grid-template-columns: repeat(2, 1fr) !important;
         gap: 1rem !important;
         --card-min-width: 280px !important;
@@ -1206,7 +606,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
         transform: translateY(-50%);
         width: 0.5rem;
         height: 0.5rem;
-        background-color: var(--color-primary);
+        background-color: var(--theme-color-primary);
         border-radius: 50%;
         transition: all 0.3s ease;
       }
@@ -1254,7 +654,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
 
     /* Tablet: 3 columns */
     @media (min-width: 769px) and (max-width: 1024px) {
-      .search-results-grid[data-astro-cid-pkqpxzae] {
+      .cmp-grid {
         grid-template-columns: repeat(3, 1fr) !important;
         gap: 1.25rem !important;
         --card-min-width: 300px !important;
@@ -1263,7 +663,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
 
     /* Desktop: 4 columns */
     @media (min-width: 1025px) {
-      .search-results-grid[data-astro-cid-pkqpxzae] {
+      .cmp-grid {
         grid-template-columns: repeat(4, 1fr) !important;
         gap: 1.5rem !important;
         --card-min-width: 320px !important;
@@ -1285,17 +685,14 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
     }
 
     /* ========================================
-       Pagination Styles
-       ======================================== */
-    /* ========================================
-       Pagination Layout Structure
+       Pagination Styles (Search-specific)
        ======================================== */
     .search-pagination {
-      background: var(--color-surface-secondary);
+      background: var(--theme-bg-surface-secondary);
       border-radius: var(--radius-lg);
       padding: 1.5rem;
       margin-top: 2rem;
-      border: 1px solid var(--color-border-primary);
+      border: 1px solid var(--theme-border-primary);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
 
@@ -1303,7 +700,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
     .pagination-top-controls {
       margin-bottom: 1.5rem;
       padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--color-border-primary);
+      border-bottom: 1px solid var(--theme-border-primary);
     }
 
     .pagination-controls-group {
@@ -1323,7 +720,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
     .control-label {
       font-size: 0.875rem;
       font-weight: 600;
-      color: var(--color-text-primary);
+      color: var(--theme-text-primary);
       white-space: nowrap;
       margin: 0;
     }
@@ -1331,9 +728,9 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
     .control-select {
       padding: 0.5rem 0.75rem;
       font-size: 0.875rem;
-      background: var(--color-surface);
-      color: var(--color-text-primary);
-      border: 1px solid var(--color-border-primary);
+      background: var(--theme-bg-surface);
+      color: var(--theme-text-primary);
+      border: 1px solid var(--theme-border-primary);
       border-radius: var(--radius-md);
       outline: none;
       transition: all 0.2s ease;
@@ -1342,8 +739,8 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
     }
 
     .control-select:focus {
-      border-color: var(--color-primary);
-      box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb, 59, 130, 246), 0.1);
+      border-color: var(--theme-color-primary);
+      box-shadow: 0 0 0 3px rgba(var(--theme-color-primary-rgb, 59, 130, 246), 0.1);
     }
 
     .jump-controls {
@@ -1355,9 +752,9 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
     .jump-input {
       padding: 0.5rem 0.75rem;
       font-size: 0.875rem;
-      background: var(--color-surface);
-      color: var(--color-text-primary);
-      border: 1px solid var(--color-border-primary);
+      background: var(--theme-bg-surface);
+      color: var(--theme-text-primary);
+      border: 1px solid var(--theme-border-primary);
       border-radius: var(--radius-md);
       outline: none;
       transition: all 0.2s ease;
@@ -1366,17 +763,17 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
     }
 
     .jump-input:focus {
-      border-color: var(--color-primary);
-      box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb, 59, 130, 246), 0.1);
+      border-color: var(--theme-color-primary);
+      box-shadow: 0 0 0 3px rgba(var(--theme-color-primary-rgb, 59, 130, 246), 0.1);
     }
 
     .jump-btn {
       padding: 0.5rem 1rem;
       font-size: 0.875rem;
       font-weight: 600;
-      background: var(--color-primary);
-      color: var(--color-text-inverse);
-      border: 1px solid var(--color-primary);
+      background: var(--theme-color-primary);
+      color: var(--theme-text-inverse);
+      border: 1px solid var(--theme-color-primary);
       border-radius: var(--radius-md);
       cursor: pointer;
       transition: all 0.2s ease;
@@ -1384,9 +781,9 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
     }
 
     .jump-btn:hover {
-      background: rgba(var(--color-primary-rgb, 59, 130, 246), 0.9);
+      background: rgba(var(--theme-color-primary-rgb, 59, 130, 246), 0.9);
       transform: translateY(-1px);
-      box-shadow: 0 2px 4px rgba(var(--color-primary-rgb, 59, 130, 246), 0.2);
+      box-shadow: 0 2px 4px rgba(var(--theme-color-primary-rgb, 59, 130, 246), 0.2);
     }
 
     /* Bottom Navigation Section */
@@ -1429,21 +826,21 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       padding: 0.75rem 1rem;
       font-size: 0.875rem;
       font-weight: 600;
-      border: 1px solid var(--color-border-primary);
+      border: 1px solid var(--theme-border-primary);
       border-radius: var(--radius-md);
       cursor: pointer;
       transition: all 0.2s ease;
       outline: none;
-      background: var(--color-surface);
-      color: var(--color-text-primary);
+      background: var(--theme-bg-surface);
+      color: var(--theme-text-primary);
       min-width: 120px;
       justify-content: center;
     }
 
     .nav-btn:hover:not(:disabled) {
-      background: var(--color-surface-muted);
+      background: var(--theme-bg-surface-muted, var(--theme-bg-surface-secondary));
       transform: translateY(-1px);
-      border-color: var(--color-primary);
+      border-color: var(--theme-color-primary);
     }
 
     .nav-btn:disabled,
@@ -1464,32 +861,32 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       padding: 0 0.75rem;
       font-size: 0.875rem;
       font-weight: 500;
-      border: 1px solid var(--color-border-primary);
+      border: 1px solid var(--theme-border-primary);
       border-radius: var(--radius-md);
-      background: var(--color-surface);
-      color: var(--color-text-primary);
+      background: var(--theme-bg-surface);
+      color: var(--theme-text-primary);
       cursor: pointer;
       transition: all 0.2s ease;
       outline: none;
     }
 
     .page-btn:hover {
-      background: var(--color-surface-muted);
-      border-color: var(--color-primary);
+      background: var(--theme-bg-surface-muted, var(--theme-bg-surface-secondary));
+      border-color: var(--theme-color-primary);
       transform: translateY(-1px);
     }
 
     .page-btn.active {
-      background: var(--color-primary);
-      color: var(--color-text-inverse);
-      border-color: var(--color-primary);
+      background: var(--theme-color-primary);
+      color: var(--theme-text-inverse);
+      border-color: var(--theme-color-primary);
       font-weight: 600;
     }
 
     .page-btn[aria-current="page"] {
-      background: var(--color-primary);
-      color: var(--color-text-inverse);
-      border-color: var(--color-primary);
+      background: var(--theme-color-primary);
+      color: var(--theme-text-inverse);
+      border-color: var(--theme-color-primary);
     }
 
     /* Ellipsis Buttons */
@@ -1502,23 +899,23 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       padding: 0 0.75rem;
       font-size: 0.875rem;
       font-weight: 500;
-      border: 1px solid var(--color-border-primary);
+      border: 1px solid var(--theme-border-primary);
       border-radius: var(--radius-md);
-      background: var(--color-surface);
-      color: var(--color-text-secondary);
+      background: var(--theme-bg-surface);
+      color: var(--theme-text-secondary);
       cursor: pointer;
       transition: all 0.2s ease;
       outline: none;
     }
 
     .ellipsis-btn:hover {
-      background: var(--color-surface-muted);
-      color: var(--color-text-primary);
+      background: var(--theme-bg-surface-muted, var(--theme-bg-surface-secondary));
+      color: var(--theme-text-primary);
     }
 
     .ellipsis-btn.expanded {
-      background: var(--color-primary);
-      color: var(--color-text-inverse);
+      background: var(--theme-color-primary);
+      color: var(--theme-text-inverse);
     }
 
     /* Page Info */
@@ -1533,12 +930,12 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
     .page-counter {
       font-size: 0.875rem;
       font-weight: 600;
-      color: var(--color-text-primary);
+      color: var(--theme-text-primary);
     }
 
     .results-info {
       font-size: 0.75rem;
-      color: var(--color-text-secondary);
+      color: var(--theme-text-secondary);
     }
 
     /* Navigation Icons */
@@ -1623,10 +1020,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
         resultsContainer: HTMLElement | null;
         resultsCount: HTMLElement | null;
         noResultsMessage: HTMLElement | null;
-        gridViewBtn: HTMLElement | null;
-        listViewBtn: HTMLElement | null;
-        compactViewBtn: HTMLElement | null;
-        magazineViewBtn: HTMLElement | null;
+        viewButtons: NodeListOf<HTMLButtonElement> | null;
         popularTags: NodeListOf<HTMLElement> | null;
         toggleSearchFilters: HTMLElement | null;
         searchFiltersContent: HTMLElement | null;
@@ -1659,8 +1053,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
         resultsContainer: null,
         resultsCount: null,
         noResultsMessage: null,
-        gridViewBtn: null,
-        listViewBtn: null,
+        viewButtons: null,
         popularTags: null,
         toggleSearchFilters: null,
         searchFiltersContent: null,
@@ -1691,7 +1084,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
         contentMatch: boolean;
         sort: string;
         query: string;
-        view: 'grid' | 'list';
+        view: 'grid' | 'list' | 'gridcompact' | 'magazine';
         currentPage: number;
         resultsPerPage: number;
         totalPages: number;
@@ -1754,6 +1147,8 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       }
 
       function cacheDOMElements() {
+        console.log('🔍 [CACHE] Caching DOM elements...');
+
         DOM.searchInput = document.getElementById('advanced-search-input') as HTMLInputElement | null;
         DOM.filterTypeButtons = document.querySelectorAll('.filter-type-btn');
         DOM.categoryButtons = document.querySelectorAll('.category-filter-btn');
@@ -1769,10 +1164,9 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
         DOM.resultsContainer = document.getElementById('search-results-container');
         DOM.resultsCount = document.getElementById('search-results-count');
         DOM.noResultsMessage = document.getElementById('no-search-results');
-        DOM.gridViewBtn = document.getElementById('grid-view');
-        DOM.listViewBtn = document.getElementById('list-view');
-        DOM.compactViewBtn = document.getElementById('compact-view');
-        DOM.magazineViewBtn = document.getElementById('magazine-view');
+        DOM.viewButtons = document.querySelectorAll('.blk-view-btn');
+
+        console.log('🔍 [CACHE] view buttons:', DOM.viewButtons);
         DOM.popularTags = document.querySelectorAll('.popular-search-tag');
         DOM.toggleSearchFilters = document.getElementById('toggle-search-filters');
         DOM.searchFiltersContent = document.getElementById('search-filters-content');
@@ -1836,7 +1230,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
         state.author = urlParams.get('author') || 'all';
         state.year = urlParams.get('year') || 'all';
         state.sort = urlParams.get('sort') || 'relevance';
-        state.view = (urlParams.get('view') as 'grid' | 'list') || 'grid';
+        state.view = (urlParams.get('view') as 'grid' | 'list' | 'gridcompact' | 'magazine') || 'grid';
         state.currentPage = parseInt(urlParams.get('page') || '1', 10);
         state.resultsPerPage = parseInt(urlParams.get('per_page') || '12', 10);
 
@@ -2292,10 +1686,15 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
         DOM.resetAllFiltersButton?.addEventListener('click', clearSearch);
 
         // View toggle
-        DOM.gridViewBtn?.addEventListener('click', () => switchView('grid'));
-        DOM.listViewBtn?.addEventListener('click', () => switchView('list'));
-        DOM.compactViewBtn?.addEventListener('click', () => switchView('compact'));
-        DOM.magazineViewBtn?.addEventListener('click', () => switchView('magazine'));
+        // View toggle buttons
+        DOM.viewButtons?.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const viewMode = btn.dataset.view as 'grid' | 'list' | 'gridcompact' | 'magazine';
+            if (viewMode) {
+              switchView(viewMode);
+            }
+          });
+        });
 
         // Pagination controls
         if (DOM.resultsPerPageSelect) {
@@ -2522,20 +1921,22 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       // ========================================
       // View Toggle
       // ========================================
-      function switchView(viewType: 'grid' | 'list' | 'compact' | 'magazine', updateState = true) {
+      function switchView(viewType: 'grid' | 'list' | 'gridcompact' | 'magazine', updateState = true) {
+        console.log('🔍 [VIEW] switchView called with:', viewType);
+        console.log('🔍 [VIEW] resultsContainer:', DOM.resultsContainer);
+
         if (updateState) state.view = viewType;
 
-        DOM.gridViewBtn?.classList.toggle('active', viewType === 'grid');
-        DOM.listViewBtn?.classList.toggle('active', viewType === 'list');
-        DOM.compactViewBtn?.classList.toggle('active', viewType === 'compact');
-        DOM.magazineViewBtn?.classList.toggle('active', viewType === 'magazine');
-        DOM.gridViewBtn?.setAttribute('aria-pressed', (viewType === 'grid').toString());
-        DOM.listViewBtn?.setAttribute('aria-pressed', (viewType === 'list').toString());
-        DOM.compactViewBtn?.setAttribute('aria-pressed', (viewType === 'compact').toString());
-        DOM.magazineViewBtn?.setAttribute('aria-pressed', (viewType === 'magazine').toString());
+        // Update button states
+        DOM.viewButtons?.forEach((btn) => {
+          const isActive = btn.dataset.view === viewType;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', isActive.toString());
+        });
 
-        DOM.resultsContainer?.classList.remove('grid-view', 'list-view', 'compact-view', 'magazine-view');
-        DOM.resultsContainer?.classList.add(`${viewType}-view`);
+        // Update grid class - remove old classes, add new one
+        DOM.resultsContainer?.classList.remove('cmp-grid--grid', 'cmp-grid--list', 'cmp-grid--gridcompact', 'cmp-grid--magazine');
+        DOM.resultsContainer?.classList.add(`cmp-grid--${viewType}`);
 
         if (updateState) syncStateToURL();
       }

@@ -80,7 +80,12 @@ const safeImage = typeof postImage === 'string' ? { src: postImage, alt: safeTit
 
 // Check if image is valid and exists
 const hasValidImage = safeImage && safeImage.src && safeImage.src.trim() !== '';
-const isLocalImage = hasValidImage && (safeImage.src.startsWith('/images/') || safeImage.src.startsWith('./images/') || safeImage.src.startsWith('../images/'));
+const isLocalImage = hasValidImage && (
+  safeImage.src.startsWith('/images/') ||
+  safeImage.src.startsWith('./images/') ||
+  safeImage.src.startsWith('../images/') ||
+  safeImage.src.includes('/images/blog/')
+);
 const Tag = finalTagType;
 
 // Generate category URL
