@@ -1,0 +1,402 @@
+---
+// Enhanced SearchBox Component - Advanced search interface with filtering
+// Provides comprehensive search functionality across the site
+
+interface Props {
+  placeholder?: string;
+  class?: string;
+  showFilters?: boolean;
+  searchPage?: boolean;
+  searchData?: any[];
+  enableAdvancedFilters?: boolean;
+}
+
+const {
+  placeholder = "Search content...",
+  class: className = "",
+  showFilters = false,
+  searchPage: _searchPage = false,
+  searchData = [],
+  enableAdvancedFilters = false
+} = Astro.props;
+---
+
+<div class={`enhanced-search-box ${className}`}>
+  <!-- Search Input Container -->
+  <div class="search-input-container relative">
+    <input
+      type="text"
+      placeholder={placeholder}
+      aria-label="Search"
+      class="enhanced-search-input width-full p-4 text-base border border-border outline-none transition-all focus:border-primary focus:shadow-lg hover:border-primary/70 bg-surface text-primary placeholder-primary/60"
+      style="border-radius: var(--radius-lg);"
+    />
+    <div class="absolute right-4 top-1/2 -translate-y-1/2">
+      <svg class="w-5 h-5 text-primary/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+    </div>
+
+    <!-- Search Results Dropdown -->
+    <div class="search-results-dropdown absolute top-full left-0 right-0 mt-2 bg-surface border border-border/50 rounded-lg shadow-lg z-dropdown max-h-96 overflow-y-auto hidden">
+      <div class="search-results-content p-4">
+        <!-- Results will be populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  {showFilters && (
+    <div class="search-filters mt-4 p-4 bg-surface/5 border border-border/20" style="border-radius: var(--radius-md);">
+      <!-- Content Type Filters -->
+      <div class="filter-section mb-4">
+        <h3 class="text-sm font-semibold text-primary mb-2">Content Type:</h3>
+        <div class="flex flex-wrap gap-2">
+          <button class="filter-btn active px-3 py-1 bg-primary text-inverse text-sm font-medium transition-all hover:bg-primary/90" style="border-radius: var(--radius-sm);" data-filter="all">
+            All
+          </button>
+          <button class="filter-btn px-3 py-1 bg-surface/20 text-primary text-sm font-medium transition-all hover:bg-surface/30" style="border-radius: var(--radius-sm);" data-filter="posts">
+            Posts
+          </button>
+          <button class="filter-btn px-3 py-1 bg-surface/20 text-primary text-sm font-medium transition-all hover:bg-surface/30" style="border-radius: var(--radius-sm);" data-filter="tutorials">
+            Tutorials
+          </button>
+          <button class="filter-btn px-3 py-1 bg-surface/20 text-primary text-sm font-medium transition-all hover:bg-surface/30" style="border-radius: var(--radius-sm);" data-filter="projects">
+            Projects
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter (if enabled) -->
+      {enableAdvancedFilters && (
+        <div class="filter-section mb-4">
+          <h3 class="text-sm font-semibold text-primary mb-2">Category:</h3>
+          <select class="category-filter px-3 py-2 bg-surface text-primary text-sm border border-border outline-none hover:border-primary/70" style="border-radius: var(--radius-sm);">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+      )}
+
+      <!-- Sort Options (if enabled) -->
+      {enableAdvancedFilters && (
+        <div class="filter-section">
+          <h3 class="text-sm font-semibold text-primary mb-2">Sort by:</h3>
+          <select class="sort-filter px-3 py-2 bg-surface text-primary text-sm border border-border outline-none hover:border-primary/70" style="border-radius: var(--radius-sm);">
+            <option value="relevance">Relevance</option>
+            <option value="date-desc">Newest First</option>
+            <option value="date-asc">Oldest First</option>
+            <option value="title">Title A-Z</option>
+          </select>
+        </div>
+      )}
+    </div>
+  )}
+</div>
+
+<!-- Search Data (JSON for client-side processing) -->
+{searchData.length > 0 && (
+  <script type="application/json" class="search-data" is:inline>
+    {JSON.stringify(searchData)}
+  </script>
+)}
+
+<style>
+  .enhanced-search-box {
+    width: 100%;
+  }
+
+  .enhanced-search-input:focus {
+    box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+  }
+
+  .search-filters {
+    backdrop-filter: blur(8px);
+  }
+
+  .search-results-dropdown {
+    max-height: 24rem;
+  }
+
+  .search-result-item {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color var(--transition-normal);
+    cursor: pointer;
+  }
+
+  .search-result-item:last-child {
+    border-bottom: none;
+  }
+
+  .search-result-item:hover {
+    background-color: rgba(49, 130, 206, 0.05);
+  }
+
+  .search-result-title {
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-1);
+  }
+
+  .search-result-description {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-1);
+  }
+
+  .search-result-meta {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-tertiary);
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .search-highlight {
+    background-color: rgba(49, 130, 206, 0.2);
+    color: var(--color-primary);
+    padding: 0.125em 0.375em;
+    border-radius: var(--radius-sm);
+  }
+
+  .no-results {
+    text-align: center;
+    padding: var(--space-8);
+    color: var(--color-text-secondary);
+  }
+
+  .loading-indicator {
+    text-align: center;
+    padding: var(--space-4);
+    color: var(--color-text-tertiary);
+  }
+</style>
+
+<script is:inline>
+  // Enhanced SearchBox functionality
+  if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      const searchBox = document.querySelector('.enhanced-search-box');
+      if (!searchBox) return;
+
+      const searchInput = searchBox.querySelector('.enhanced-search-input');
+      const searchDropdown = searchBox.querySelector('.search-results-dropdown');
+      const searchResultsContent = searchBox.querySelector('.search-results-content');
+      const filterButtons = searchBox.querySelectorAll('.filter-btn');
+      const categoryFilter = searchBox.querySelector('.category-filter');
+      const sortFilter = searchBox.querySelector('.sort-filter');
+      const searchDataElement = searchBox.querySelector('.search-data');
+
+      // Get search data
+      const searchData = searchDataElement ? JSON.parse(searchDataElement.textContent) : [];
+
+      let currentFilter = 'all';
+      let currentCategory = 'all';
+      let currentSort = 'relevance';
+      let searchTimeout;
+      let isDropdownOpen = false;
+
+      // Search functionality with debouncing
+      function performSearch(searchTerm) {
+        if (!searchTerm || searchTerm.trim() === '') {
+          hideDropdown();
+          return;
+        }
+
+        const term = searchTerm.toLowerCase().trim();
+        let results = [];
+
+        // Filter by content type
+        let filteredData = [...searchData];
+        if (currentFilter !== 'all') {
+          filteredData = filteredData.filter(item => {
+            switch(currentFilter) {
+              case 'posts':
+                return item.contentType === 'post' || !item.contentType;
+              case 'tutorials':
+                return item.title.toLowerCase().includes('tutorial') ||
+                       item.title.toLowerCase().includes('guide') ||
+                       item.content.toLowerCase().includes('tutorial');
+              case 'projects':
+                return item.title.toLowerCase().includes('project') ||
+                       item.title.toLowerCase().includes('made') ||
+                       item.title.toLowerCase().includes('created');
+              default:
+                return true;
+            }
+          });
+        }
+
+        // Filter by category
+        if (currentCategory !== 'all') {
+          filteredData = filteredData.filter(item =>
+            item.category.toLowerCase().replace(/\s+/g, '-') === currentCategory
+          );
+        }
+
+        // Perform search
+        filteredData.forEach(item => {
+          const title = item.title.toLowerCase();
+          const description = item.description.toLowerCase();
+          const content = item.content.toLowerCase();
+          const tags = item.tags.join(' ').toLowerCase();
+          const category = item.category.toLowerCase();
+
+          let score = 0;
+          const matches = [];
+
+          // Calculate relevance score
+          if (title.includes(term)) {
+            score += 100;
+            matches.push('title');
+          }
+          if (description.includes(term)) {
+            score += 50;
+            matches.push('description');
+          }
+          if (tags.includes(term)) {
+            score += 30;
+            matches.push('tags');
+          }
+          if (category.includes(term)) {
+            score += 20;
+            matches.push('category');
+          }
+          if (content.includes(term)) {
+            score += 10;
+            matches.push('content');
+          }
+
+          if (score > 0) {
+            results.push({ ...item, score, matches });
+          }
+        });
+
+        // Sort results
+        results.sort((a, b) => {
+          switch(currentSort) {
+            case 'date-desc':
+              return new Date(b.date).getTime() - new Date(a.date).getTime();
+            case 'date-asc':
+              return new Date(a.date).getTime() - new Date(b.date).getTime();
+            case 'title':
+              return a.title.localeCompare(b.title);
+            case 'relevance':
+            default:
+              return b.score - a.score;
+          }
+        });
+
+        displaySearchResults(results.slice(0, 8)); // Limit to 8 results
+      }
+
+      function displaySearchResults(results) {
+        if (!searchResultsContent) return;
+
+        if (results.length === 0) {
+          searchResultsContent.innerHTML = `
+            <div class="no-results">
+              <svg class="w-12 h-12 mx-auto mb-2 text-primary/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+              <p>No results found</p>
+            </div>
+          `;
+        } else {
+          searchResultsContent.innerHTML = results.map(result => {
+            const highlightedTitle = highlightSearchTerm(result.title, searchInput.value);
+            const highlightedDescription = highlightSearchTerm(result.description, searchInput.value);
+
+            return `
+              <div class="search-result-item" data-url="${result.url}">
+                <div class="search-result-title">${highlightedTitle}</div>
+                <div class="search-result-description">${highlightedDescription}</div>
+                <div class="search-result-meta">
+                  <span>${result.category}</span>
+                  <span>•</span>
+                  <span>${result.tags.slice(0, 2).join(', ')}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        showDropdown();
+      }
+
+      function highlightSearchTerm(text, searchTerm) {
+        if (!searchTerm || searchTerm.trim() === '') return text;
+        const regex = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+        return text.replace(regex, '<span class="search-highlight">$1</span>');
+      }
+
+      function showDropdown() {
+        if (searchDropdown) {
+          searchDropdown.classList.remove('hidden');
+          isDropdownOpen = true;
+        }
+      }
+
+      function hideDropdown() {
+        if (searchDropdown) {
+          searchDropdown.classList.add('hidden');
+          isDropdownOpen = false;
+        }
+      }
+
+      // Event listeners
+      searchInput?.addEventListener('input', function(e) {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+          performSearch(e.target.value);
+        }, 300);
+      });
+
+      // Filter button handlers
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          filterButtons.forEach(b => b.classList.remove('active', 'bg-primary', 'text-white'));
+          filterButtons.forEach(b => b.classList.add('bg-surface/20', 'text-foreground'));
+
+          this.classList.add('active', 'bg-primary', 'text-white');
+          this.classList.remove('bg-surface/20', 'text-foreground');
+
+          currentFilter = this.dataset.filter;
+          performSearch(searchInput.value);
+        });
+      });
+
+      // Search result click handlers
+      searchResultsContent?.addEventListener('click', function(e) {
+        const resultItem = e.target.closest('.search-result-item');
+        if (resultItem) {
+          const url = resultItem.dataset.url;
+          if (url) {
+            window.location.href = url;
+          }
+        }
+      });
+
+      // Hide dropdown when clicking outside
+      document.addEventListener('click', function(e) {
+        if (!searchBox.contains(e.target)) {
+          hideDropdown();
+        }
+      });
+
+      // Handle keyboard navigation
+      searchInput?.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          hideDropdown();
+          this.blur();
+        } else if (e.key === 'Enter' && isDropdownOpen) {
+          const firstResult = searchResultsContent?.querySelector('.search-result-item');
+          if (firstResult) {
+            const url = firstResult.dataset.url;
+            if (url) {
+              window.location.href = url;
+            }
+          }
+        }
+      });
+    });
+  }
+</script>

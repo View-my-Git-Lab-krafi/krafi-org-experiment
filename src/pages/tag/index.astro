@@ -1,0 +1,58 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { slugify } from "../../js/utils";
+import { getAllBlogPosts } from "../../js/blogData";
+
+const allPosts = getAllBlogPosts();
+
+const tagCounts: Record<string, { name: string; count: number }> = {};
+
+allPosts.forEach((post) => {
+  if (post.frontmatter.tags) {
+    post.frontmatter.tags.forEach((tag) => {
+      const sluggedTag = slugify(tag);
+      if (tagCounts[sluggedTag]) {
+        tagCounts[sluggedTag].count += 1;
+      } else {
+        tagCounts[sluggedTag] = { name: tag, count: 1 };
+      }
+    });
+  }
+});
+
+const uniqueTags = Object.keys(tagCounts);
+
+// Generate tag URLs
+const tagData = uniqueTags.map(sluggedTag => ({
+    sluggedTag,
+    url: "/tag/" + sluggedTag + "/",
+    name: tagCounts[sluggedTag].name,
+    count: tagCounts[sluggedTag].count
+}));
+---
+
+<MainLayout title="All Tags">
+  <section class="container margin-inline-auto" aria-label="All Tags">
+    <div class="grid gap-lg">
+      <div class="center">
+        <h1 class="h1 margin-block-6">All Tags</h1>
+        <p class="text-primary text-lg leading-relaxed max-width-xl margin-inline-auto">Browse all available tags to discover content by topic and find exactly what interests you.</p>
+      </div>
+      <div class="tag-list">
+        <ul class="grid grid--auto-fit gap-4">
+          {tagData.map((tag) => (
+            <li>
+              <a href={tag.url} class="flex--inline items-center justify-between width-full p-4 bg-surface border border-border/50 hover:bg-surface-muted/10 transition-all duration-300 hover-scale" style="border-radius: var(--radius-lg);">
+                <span class="font-medium text-primary">{tag.name}</span>
+                <span class="text-sm text-primary/70 bg-surface-muted/30 px-2 py-1" style="border-radius: var(--radius-md);">{tag.count}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="smile-wrapper margin-block-12">
+        <div class="smile"></div>
+    </div>
+  </section>
+</MainLayout>

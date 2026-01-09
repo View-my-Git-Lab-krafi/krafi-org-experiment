@@ -1,0 +1,69 @@
+---
+import Icon from "./Icon.astro";
+import type { LinkProps } from "../types/index";
+
+interface Props extends LinkProps {
+  icon?: {
+    name: string;
+    side: "left" | "right";
+  };
+  borderVisible?: boolean;
+  classes?: string;
+}
+
+const {
+  text,
+  href,
+  style = "primary",
+  icon,
+  isFilled = false,
+  borderVisible = false,
+  classes,
+  target,
+  rel,
+  external = false,
+  ...rest
+} = Astro.props as Props;
+
+// For now, require text prop - slots will be handled in a future update
+const linkText = text || 'Link';
+
+// Build class list using enhanced component classes
+const linkClasses = [
+  // Use enhanced button classes based on style
+  style === "primary" ? "btn-primary" : 
+  style === "secondary" ? "btn-secondary" : 
+  style === "outline" ? "btn-outline" : 
+  style === "ghost" ? "btn-ghost" : "btn",
+  
+  // Additional classes
+  classes,
+  borderVisible ? "border-border" : "",
+  "focus-ring",
+];
+
+// Remove empty strings
+const filteredClasses = linkClasses.filter(Boolean);
+---
+
+<a
+  href={href}
+  class={filteredClasses.join(" ")}
+  target={external ? "_blank" : target}
+  rel={external ? "noopener noreferrer" : rel}
+  {...rest}
+>
+  {
+    icon && icon.side === "left" && (
+      <Icon name={icon.name} height={24} width={24} />
+    )
+  }
+
+  <span>{linkText}</span>
+
+  {
+    icon && icon.side === "right" && (
+      <Icon name={icon.name} height={24} width={24} />
+    )
+  }
+</a>

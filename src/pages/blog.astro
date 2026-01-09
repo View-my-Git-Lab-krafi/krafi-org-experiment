@@ -1,0 +1,166 @@
+---
+// Blog page - using SearchPage component with collapsed filters
+// This provides the same search functionality as /search/ but with filters hidden by default
+
+import SearchPage from "../components/SearchPage.astro";
+import { getAllBlogPosts } from "../js/blogData.ts";
+import { 
+  getSuperCategoriesFromPosts,
+  getSuperCategoryForPost
+} from "../utils/contentOrganization.ts";
+import uiConfig from "../data/ui-config.ts";
+
+// Load search configuration
+const searchConfig = uiConfig.search;
+
+// SEO-optimized metadata for blog page
+const pageTitle = "Blog - All Posts | krafi.info";
+const pageDescription = "Browse all blog posts, tutorials, and articles. Find content about web development, programming, Linux, DevOps, AI/ML, and more.";
+
+// Get all blog posts for search indexing
+const allPosts = getAllBlogPosts();
+
+// Get super-categories from actual posts
+let superCategories = getSuperCategoriesFromPosts(allPosts);
+
+// Fallback: Ensure we always have super categories
+if (superCategories.length === 0) {
+  console.warn('⚠️ No super categories found from posts, using fallback');
+  superCategories = [
+    { id: 'ai_ml', name: 'AI & Machine Learning', icon: '🤖', color: '#3B82F6', description: 'AI and ML tutorials', tags: ['AI', 'Machine Learning', 'Python'], subcategories: ['Neural Networks', 'LLM Training', 'AI Integration'] },
+    { id: 'automation', name: 'Automation', icon: '⚙️', color: '#10B981', description: 'Automation scripts and tools', tags: ['Bash', 'Python', 'CLI'], subcategories: ['Desktop Automation', 'System Scripts', 'Productivity Tools'] },
+    { id: 'blockchain', name: 'Blockchain', icon: '⛓️', color: '#8B5CF6', description: 'Blockchain development', tags: ['Blockchain', 'Ethereum', 'Smart Contracts'], subcategories: ['Smart Contracts', 'DeFi', 'Web3 Applications'] },
+    { id: 'data_apis', name: 'Data & APIs', icon: '📊', color: '#F59E0B', description: 'Database and API design', tags: ['Database', 'API', 'REST'], subcategories: ['Database Design', 'API Development', 'Data Management'] },
+    { id: 'devops', name: 'DevOps', icon: '🚀', color: '#EF4444', description: 'DevOps and deployment', tags: ['Docker', 'Kubernetes', 'AWS'], subcategories: ['Containerization', 'Cloud Services', 'CI/CD Pipelines'] },
+    { id: 'gaming', name: 'Gaming', icon: '🎮', color: '#06B6D4', description: 'Game development', tags: ['Game Development', 'Python', 'Pygame'], subcategories: ['Desktop Games', 'Web Games', 'Interactive Apps'] },
+    { id: 'system_admin', name: 'System Administration', icon: '🛠️', color: '#6B7280', description: 'System administration', tags: ['Git', 'Linux', 'System Administration'], subcategories: ['Version Control', 'System Administration', 'Programming Patterns'] },
+    { id: 'web', name: 'Web Development', icon: '🌐', color: '#F97316', description: 'Web development tutorials', tags: ['JavaScript', 'React', 'TypeScript'], subcategories: ['Frontend', 'Backend', 'Full-Stack'] }
+  ];
+}
+
+// Sort posts by date (newest first)
+const sortedPosts = allPosts.sort((a, b) => 
+  new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime()
+);
+
+// Prepare search data for client-side indexing
+const searchData = sortedPosts.map((post: any) => ({
+  id: post.url,
+  title: String(post.frontmatter.title || ''),
+  description: String(post.frontmatter.description || ''),
+  content: String(post.frontmatter.content || ''),
+  category: String(post.frontmatter.category || ''),
+  tags: Array.isArray(post.frontmatter.tags) ? post.frontmatter.tags.map((tag: string) => String(tag)) : [],
+  date: String(post.frontmatter.date || ''),
+  author: String(post.frontmatter.author || ''),
+  url: String(post.url || ''),
+  image: String(post.frontmatter.image?.src || ''),
+  priority: Number(post.frontmatter.priority || 5),
+  difficulty: String(post.frontmatter.difficulty || 'Intermediate'),
+  superCategory: getSuperCategoryForPost(post.url) // Add super category for filtering
+}));
+
+// Add counts to superCategories and mark empty ones
+// Calculate counts from searchData (which has correct super categories)
+const superCategoryCounts = searchData.reduce((acc: Record<string, number>, post: any) => {
+  const category = post.superCategory || 'unknown';
+  acc[category] = (acc[category] || 0) + 1;
+  return acc;
+}, {});
+
+superCategories = superCategories.map((category: any) => ({
+  ...category,
+  count: superCategoryCounts[category.id] || 0,
+  isEmpty: (superCategoryCounts[category.id] || 0) === 0
+}));
+
+// Get unique categories, tags, and authors for advanced filtering
+const allCategories = [...new Set(
+  allPosts
+    .map(post => post.frontmatter?.category)
+    .filter(category => category && category.trim() !== '')
+)];
+
+// Calculate category counts
+const categoryCounts = searchData.reduce((acc: Record<string, number>, post: any) => {
+  const category = post.category || 'unknown';
+  acc[category] = (acc[category] || 0) + 1;
+  return acc;
+}, {});
+
+const allTags = [...new Set(
+  allPosts
+    .flatMap(post => {
+      if (!post.frontmatter?.tags) return [];
+      return Array.isArray(post.frontmatter.tags) 
+        ? post.frontmatter.tags 
+        : [post.frontmatter.tags];
+    })
+    .filter(tag => tag && tag.trim() !== '')
+)];
+
+// Calculate tag counts
+const tagCounts = searchData.reduce((acc: Record<string, number>, post: any) => {
+  if (post.tags && Array.isArray(post.tags)) {
+    post.tags.forEach((tag: string) => {
+      const tagName = String(tag);
+      acc[tagName] = (acc[tagName] || 0) + 1;
+    });
+  }
+  return acc;
+}, {});
+
+const allAuthors = [...new Set(
+  allPosts
+    .map(post => post.frontmatter?.author)
+    .filter(author => author && author.trim() !== '')
+)];
+
+// Calculate author counts
+const authorCounts = searchData.reduce((acc: Record<string, number>, post: any) => {
+  const author = post.author || 'unknown';
+  acc[author] = (acc[author] || 0) + 1;
+  return acc;
+}, {});
+
+// Get unique years
+const allYears = [...new Set(
+  allPosts
+    .map(post => {
+      const date = new Date(post.frontmatter?.date);
+      return isNaN(date.getTime()) ? null : date.getFullYear();
+    })
+    .filter(year => year !== null)
+)].sort((a, b) => b - a);
+
+// Calculate year counts
+const yearCounts = searchData.reduce((acc: Record<string, number>, post: any) => {
+  const date = new Date(post.date);
+  const year = isNaN(date.getTime()) ? null : date.getFullYear();
+  if (year) {
+    acc[year] = (acc[year] || 0) + 1;
+  }
+  return acc;
+}, {});
+---
+
+<SearchPage 
+  pageType="blog"
+  pageTitle={pageTitle}
+  pageDescription={pageDescription}
+  bodyClass="blog-page"
+  searchConfig={searchConfig}
+  superCategories={superCategories}
+  allCategories={allCategories}
+  allTags={allTags}
+  allAuthors={allAuthors}
+  allYears={allYears}
+  categoryCounts={categoryCounts}
+  tagCounts={tagCounts}
+  authorCounts={authorCounts}
+  yearCounts={yearCounts}
+  totalPosts={allPosts.length}
+  searchData={searchData}
+  sortedPosts={sortedPosts}
+  filtersInitiallyCollapsed={true}
+/>

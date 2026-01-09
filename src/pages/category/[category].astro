@@ -1,0 +1,111 @@
+---
+
+import MainLayout from "../../layouts/MainLayout.astro";
+import PostCard from "../../components/PostCard.astro";
+import { slugify, formatBlogPosts } from "../../js/utils";
+import { getAllBlogPosts } from "../../js/blogData";
+
+
+export async function getStaticPaths() {
+  const allPosts = getAllBlogPosts();
+
+  // Filter out posts without categories and get unique categories
+  const categories = allPosts
+    .map((post) => post.frontmatter?.category)
+    .filter(category => category && category.trim() !== '');
+
+  // Include common categories that might be referenced but have no posts yet
+  const commonCategories = [
+    'open-source',
+    'programming',
+    'tutorials',
+    'tools',
+    'tips',
+    'AI & Machine Learning',
+    'Linux',
+    'Python',
+    'Web',
+    'Technology',
+    'Gaming',
+    // Additional commonly requested categories
+    'DevOps',
+    'Web Development',
+    'Machine Learning'
+  ];
+
+  const uniqueCategories = [...new Set([...categories, ...commonCategories])];
+
+  return uniqueCategories.map((category) => ({
+    params: { category: slugify(category) },
+    props: { name: category },
+  }));
+}
+
+const { category } = Astro.params;
+const { name } = Astro.props;
+
+const allPosts = getAllBlogPosts();
+const formattedPosts = formatBlogPosts(allPosts);
+const catPosts = formattedPosts.filter(
+  (post) => post.frontmatter.category && slugify(post.frontmatter.category) === category
+);
+
+// Handle case where category doesn't exist or has no posts
+const hasPosts = catPosts.length > 0;
+const allCategories = [...new Set(
+  formattedPosts
+    .map(post => post.frontmatter?.category)
+    .filter(cat => cat && cat.trim() !== '')
+)];
+---
+
+
+<MainLayout title={name}>
+  <section class="container margin-inline-auto" aria-label={`Posts about ${name}`}>
+    <h1 class="text-3xl md:text-4xl font-bold text-primary margin-block-8" style="margin-bottom: var(--radius-lg);">
+      {hasPosts ? (
+        <>
+          Posts about <span class="text-primary">{name}</span>
+        </>
+      ) : (
+        <>
+          Category: <span class="text-primary">{name}</span>
+        </>
+      )}
+    </h1>
+
+    {hasPosts ? (
+      <div class="post-container grid gap-6 margin-block-6">
+        {
+          catPosts.map((post) => (
+            <PostCard
+              frontmatter={post.frontmatter}
+              url={post.url}
+              tagType="h2"
+            />
+          ))
+        }
+      </div>
+    ) : (
+      <div class="empty-category-message center py-12" style="padding: 3rem 0;">
+        <p class="text-lg text-primary margin-block-6">
+          No posts found in the <strong>{name}</strong> category yet.
+        </p>
+        <p class="text-tertiary margin-block-8">Check out these available categories:</p>
+        <div class="category-links grid gap-4 grid--md-3 grid--lg-4 max-width-4xl margin-inline-auto">
+          {
+            allCategories.map((category) => (
+              <a
+                href={`/category/${slugify(category)}`}
+                class="category-link p-3 bg-surface/50 hover:bg-surface/80 transition-colors text-sm font-medium"
+                style="border-radius: var(--radius-lg);"
+              >
+                {category}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    )}
+  </section>
+</MainLayout>

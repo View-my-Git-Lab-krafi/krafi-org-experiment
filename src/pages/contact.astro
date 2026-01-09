@@ -1,0 +1,444 @@
+---
+// component imports
+import MainLayout from "../layouts/MainLayout.astro";
+import SubscriptionForm from '../components/SubscriptionForm.astro';
+import MessageForm from '../components/MessageForm.astro';
+import LetsConnect from '../components/LetsConnect.astro';
+
+---
+
+<MainLayout
+  title="Contact"
+  description="Get in touch with me. I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions."
+>
+  <!-- Hero Section -->
+  <section class="wrapper wrapper--padding">
+    <div class="container container--narrow center">
+      <h1 class="heading heading--xl margin-block-6">
+        <span class="heading-gradient">Let's Connect</span>
+      </h1>
+      <p class="text text--lg text--secondary margin-block-8">
+        I'd love to hear from you. Whether you have a question, want to collaborate,
+        or just want to say hello, feel free to reach out.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="wrapper wrapper--padding">
+    <div class="grid grid--2-cols gap-12 max-w-6xl margin-inline-auto">
+      <!-- Contact Information -->
+      <div class="stack gap-8">
+        <div class="surface surface--elevated radius-xl padding-8">
+          <h2 class="heading heading--lg margin-block-6 text--primary">Get in Touch</h2>
+
+          <div class="stack gap-6">
+            <!-- Email -->
+            <div class="flex items-start gap-4">
+              <div class="icon-box icon-box--primary icon-box--small flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text text--base font-semibold text--primary margin-block-1">Email</h3>
+                <p class="text text--secondary">hello@krafi.info</p>
+                <p class="text text--sm text--muted margin-block-1">Best for detailed inquiries</p>
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div class="flex items-start gap-4">
+              <div class="icon-box icon-box--secondary icon-box--small flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text text--base font-semibold text--primary">Location</h3>
+                <p class="text text--secondary">Moscow, Russia</p>
+                <p class="text text--sm text--muted margin-block-1">Available for remote collaboration</p>
+              </div>
+            </div>
+
+            <!-- Response Time -->
+            <div class="flex items-start gap-4">
+              <div class="icon-box icon-box--primary icon-box--small flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text text--base font-semibold text--primary">Response Time</h3>
+                <p class="text text--secondary">Usually within 24 hours</p>
+                <p class="text text--sm text--muted margin-block-1">I'll get back to you as soon as possible</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Let's Connect Component -->
+        <LetsConnect
+          title="Connect with Me"
+          description="I'm always excited to connect with fellow developers, students, and anyone passionate about technology. Whether you have a project idea, want to collaborate, or just want to chat about tech—reach out!"
+          showTitle={false}
+          columns="lg:grid-cols-2"
+        />
+      </div>
+
+      <!-- Contact Form -->
+      <div class="surface surface--elevated radius-xl padding-8">
+        <h2 class="heading heading--lg margin-block-6 text--primary">Send a Message</h2>
+        <MessageForm />
+      </div>
+    </div>
+  </section>
+
+  <!-- Author Quick Stats & Links -->
+  <section class="wrapper wrapper--divider">
+    <div class="container-content max-w-4xl margin-inline-auto">
+      <h2 class="heading heading--lg center margin-block-8 text--primary">Why Work With Me?</h2>
+
+      <div class="grid grid--3-cols gap-6">
+        <!-- Articles Published -->
+        <div class="surface surface--elevated radius-xl padding-6 text-center">
+          <div class="icon-box icon-box--primary icon-box--xl margin-inline-auto margin-block-4">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="heading heading--base font-semibold text--primary margin-block-2">30+ Articles</h3>
+          <p class="text text--sm text--secondary mb-4">Published tutorials and guides covering AI/ML, DevOps, Linux, and web development.</p>
+          <a href="/author/rafi" class="link link--primary text--sm font-medium">View my work →</a>
+        </div>
+
+        <!-- Tech Expertise -->
+        <div class="surface surface--elevated radius-xl padding-6 text-center">
+          <div class="icon-box icon-box--secondary icon-box--xl margin-inline-auto margin-block-4">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm0 4a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1V8zm8 0a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V8zm0 4a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1v-2z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <h3 class="heading heading--base font-semibold text--primary">Full-Stack Developer</h3>
+          <p class="text text--sm text--secondary mb-4">Experienced in Python, TypeScript, Node.js, Astro, and modern DevOps practices.</p>
+          <a href="/resources" class="link link--primary text--sm font-medium">See my skills →</a>
+        </div>
+
+        <!-- Open Source -->
+        <div class="surface surface--elevated radius-xl padding-6 text-center">
+          <div class="icon-box icon-box--primary icon-box--xl margin-inline-auto margin-block-4">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <h3 class="heading heading--base font-semibold text--primary">Open Source Advocate</h3>
+          <p class="text text--sm text--secondary mb-4">Passionate about FOSS, contributing to projects, and building collaborative solutions.</p>
+          <a href="https://gitlab.com/krafi/krafi-org" class="link link--primary text--sm font-medium" target="_blank" rel="noopener noreferrer">View projects →</a>
+        </div>
+      </div>
+
+      <div class="center margin-block-8">
+        <p class="text text--secondary margin-block-4">
+          I'm always interested in new collaborations, project ideas, or just having a tech conversation!
+        </p>
+        <a href="/author/rafi" class="button button--secondary button--lg flex--inline items-center gap-4">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+          </svg>
+          Learn More About My Work
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="wrapper wrapper--divider">
+    <div class="container container--narrow margin-inline-auto">
+      <h2 class="heading heading--lg margin-block-4 text--primary center">Stay Updated</h2>
+      <p class="text text--secondary margin-block-8 center">
+        Subscribe to my newsletter for the latest blog posts, tutorials, and tech insights.
+      </p>
+      <SubscriptionForm />
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  /* Cube CSS utility extensions for contact page */
+  .heading-gradient {
+    background: linear-gradient(to right, var(--theme-color-primary), var(--theme-color-secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border-radius-full);
+  }
+
+  .icon-box--small {
+    width: var(--spacing-12);
+    height: var(--spacing-12);
+  }
+
+  .icon-box--xl {
+    width: var(--spacing-16);
+    height: var(--spacing-16);
+  }
+
+  .icon-box--primary {
+    background: var(--theme-color-primary-light);
+    color: var(--theme-color-primary);
+  }
+
+  .icon-box--secondary {
+    background: var(--theme-color-secondary-light);
+    color: var(--theme-color-secondary);
+  }
+
+  .heading {
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .heading--xl {
+    font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl));
+  }
+
+  .heading--lg {
+    font-size: clamp(var(--text-xl), 3vw, var(--text-2xl));
+  }
+
+  .heading--base {
+    font-size: var(--text-lg);
+  }
+
+  .text {
+    line-height: 1.6;
+  }
+
+  .text--lg {
+    font-size: var(--text-lg);
+  }
+
+  .text--base {
+    font-size: var(--text-base);
+  }
+
+  .text--sm {
+    font-size: var(--text-sm);
+  }
+
+  .text--secondary {
+    color: var(--theme-text-secondary);
+  }
+
+  .text--muted {
+    color: var(--theme-text-muted);
+  }
+
+  .text--primary {
+    color: var(--theme-text-primary);
+  }
+
+  .surface--elevated {
+    background: var(--theme-bg-surface-secondary);
+    border: 1px solid var(--theme-border-primary);
+  }
+
+  .wrapper {
+    padding-block: var(--spacing-10);
+  }
+
+  .wrapper--padding {
+    padding-block: var(--spacing-10);
+  }
+
+  .wrapper--divider {
+    padding-block: var(--spacing-10);
+    border-top: 1px solid var(--theme-border-primary);
+  }
+
+  .container-content {
+    max-width: var(--container-4xl);
+    margin-inline: auto;
+    padding-inline: var(--spacing-4);
+  }
+
+  .grid--3-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-6);
+  }
+
+  .grid--2-cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-12);
+  }
+
+  @media (min-width: 1024px) {
+    .grid--2-cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stack-gap-6 > * + * {
+    margin-block-start: var(--spacing-6);
+  }
+
+  .stack-gap-8 > * + * {
+    margin-block-start: var(--spacing-8);
+  }
+
+  .flex {
+    display: flex;
+  }
+
+  .flex--inline {
+    display: inline-flex;
+  }
+
+  .items-center {
+    align-items: center;
+  }
+
+  .items-start {
+    align-items: flex-start;
+  }
+
+  .gap-4 {
+    gap: var(--spacing-4);
+  }
+
+  .gap-6 {
+    gap: var(--spacing-6);
+  }
+
+  .gap-12 {
+    gap: var(--spacing-12);
+  }
+
+  .center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .margin-inline-auto {
+    margin-inline: auto;
+  }
+
+  .margin-block-1 {
+    margin-block: var(--spacing-1);
+  }
+
+  .margin-block-2 {
+    margin-block: var(--spacing-2);
+  }
+
+  .margin-block-4 {
+    margin-block: var(--spacing-4);
+  }
+
+  .margin-block-6 {
+    margin-block: var(--spacing-6);
+  }
+
+  .margin-block-8 {
+    margin-block: var(--spacing-8);
+  }
+
+  .padding-6 {
+    padding: var(--spacing-6);
+  }
+
+  .padding-8 {
+    padding: var(--spacing-8);
+  }
+
+  .radius-xl {
+    border-radius: var(--border-radius-xl);
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .link {
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .link--primary {
+    color: var(--theme-color-primary);
+  }
+
+  .link--primary:hover {
+    color: var(--theme-color-primary-hover);
+    text-decoration: underline;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-3) var(--spacing-6);
+    border-radius: var(--border-radius-full);
+    font-weight: 600;
+    font-size: var(--text-base);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    gap: var(--spacing-2);
+  }
+
+  .button--secondary {
+    background: var(--theme-color-secondary);
+    color: var(--theme-color-on-secondary);
+  }
+
+  .button--secondary:hover {
+    background: var(--theme-color-secondary-hover);
+  }
+
+  .button--lg {
+    padding: var(--spacing-4) var(--spacing-8);
+    font-size: var(--text-lg);
+  }
+
+  .max-w-6xl {
+    max-width: 72rem;
+  }
+
+  .max-w-4xl {
+    max-width: 56rem;
+  }
+
+  .mb-4 {
+    margin-block-end: var(--spacing-4);
+  }
+
+  .font-semibold {
+    font-weight: 600;
+  }
+
+  .font-medium {
+    font-weight: 500;
+  }
+
+  .flex-shrink-0 {
+    flex-shrink: 0;
+  }
+</style>

@@ -1,0 +1,80 @@
+---
+// Import necessary components and utilities
+import MainLayout from "../../layouts/MainLayout.astro";
+import PostCard from "../../components/PostCard.astro";
+import { slugify, formatBlogPosts } from "../../js/utils";
+import { getAllBlogPosts } from "../../js/blogData";
+
+// Fetch dynamic paths for tags
+export async function getStaticPaths() {
+  const allPosts = getAllBlogPosts();
+
+  // Extract all unique tags from the posts with proper filtering
+  let allTags: string[] = [];
+  allPosts.forEach((post) => {
+    if (post.frontmatter?.tags) {
+      const tags = Array.isArray(post.frontmatter.tags)
+        ? post.frontmatter.tags.filter((tag: string) => tag && tag.trim() !== '')
+        : typeof post.frontmatter.tags === 'string'
+        ? [post.frontmatter.tags].filter((tag: string) => tag && tag.trim() !== '')
+        : [];
+      allTags = allTags.concat(tags);
+    }
+  });
+
+  const uniqueTags = [...new Set(allTags)].filter((tag: string) => tag && tag.trim() !== '');
+
+  return uniqueTags.map((tag) => ({
+    params: { tag: slugify(tag) },
+    props: { name: tag },
+  }));
+}
+
+// Get the tag name from props
+const { name } = Astro.props;
+
+// Fetch all blog posts and filter them by the current tag
+const allPosts = getAllBlogPosts();
+const formattedPosts = formatBlogPosts(allPosts);
+const tagPosts = formattedPosts.filter((post) => {
+  if (!post.frontmatter?.tags) return false;
+
+  const tags = Array.isArray(post.frontmatter.tags)
+    ? post.frontmatter.tags
+    : [post.frontmatter.tags];
+
+  return tags.includes(name);
+});
+
+// Handle case where tag doesn't exist
+if (tagPosts.length === 0) {
+  // Get all available tags for suggestions
+  [...new Set(
+    formattedPosts
+      .flatMap(post => {
+        if (!post.frontmatter?.tags) return [];
+        return Array.isArray(post.frontmatter.tags)
+          ? post.frontmatter.tags
+          : [post.frontmatter.tags];
+      })
+      .filter(tag => tag && tag.trim() !== '')
+  )];
+}
+---
+
+<MainLayout title={name}>
+  <section class="container margin-inline-auto" aria-label={`Posts tagged with ${name}`}>
+    <h1 class="text-3xl md:text-4xl font-bold text-primary margin-block-8">Posts tagged with <span class="text-primary">{name}</span></h1>
+    <div class="post-container grid gap-6 margin-block-6">
+      {
+        tagPosts.map((post) => (
+          <PostCard
+            frontmatter={post.frontmatter}
+            url={post.url}
+            tagType="h2"
+          />
+        ))
+      }
+    </div>
+  </section>
+</MainLayout>

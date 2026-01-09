@@ -1,0 +1,82 @@
+---
+// Message Form Component
+interface Props {
+    title?: string;
+    placeholderName?: string;
+    placeholderEmail?: string;
+    placeholderMessage?: string;
+    submitButtonText?: string;
+}
+
+const {
+    title = "Send us a message",
+    placeholderName = "Enter your name (optional)",
+    placeholderEmail = "Enter your email (optional)",
+    placeholderMessage = "Enter your message here...",
+    submitButtonText = "Send Message"
+} = Astro.props;
+---
+
+<div class="modal form-overlay" role="dialog">
+    <form class="form-container" novalidate>
+        <button class="form-close" data-action="close-form" aria-label="Close message form">&times;</button>
+
+        <h1>{title}</h1>
+        <p class="form-description">Send us a message and we'll get back to you as soon as possible.</p>
+
+        <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" name="name" placeholder={placeholderName} autocomplete="name" />
+            <p class="form-hint">Optional - helps us personalize our response</p>
+        </div>
+
+        <div class="form-group">
+            <label>Your Email</label>
+            <input type="email" name="email" placeholder={placeholderEmail} autocomplete="email" inputmode="email" />
+            <p class="form-hint">Optional - we'll only use this to reply to your message</p>
+        </div>
+
+        <div class="form-group">
+            <label>Your Message</label>
+            <textarea name="message" placeholder={placeholderMessage} rows="6" maxlength="1000"></textarea>
+            <div class="form-meta">
+                <p>Please provide as much detail as possible</p>
+                <span>0/1000</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="checkbox-label">
+                <input type="checkbox" name="terms" required />
+                <span>I agree to the <a href="/privacy">privacy policy</a> and <a href="/terms">terms of service</a></span>
+            </label>
+        </div>
+
+        <button type="submit" class="btn btn--secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+            </svg>
+            {submitButtonText}
+        </button>
+
+        <div class="form-success">
+            <p>Thank you for your message! We'll get back to you soon.</p>
+        </div>
+    </form>
+</div>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.querySelector('.form-container');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const success = form.querySelector('.form-success');
+        if (success) {
+          success.classList.add('form-success--visible');
+          form.reset();
+        }
+      });
+    }
+  });
+</script>

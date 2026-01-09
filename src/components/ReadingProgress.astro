@@ -1,0 +1,431 @@
+---
+// Reading Progress Component - Shows reading progress and estimated time
+interface Props {
+  title?: string;
+  content?: string;
+  wordCount?: number;
+  readingSpeed?: number; // words per minute
+}
+
+const {
+  title: _title = '',
+  content = '',
+  wordCount,
+  readingSpeed = 200
+} = Astro.props;
+
+// Calculate word count if not provided
+const calculatedWordCount = wordCount || (content ? content.split(/\s+/).length : 0);
+const estimatedMinutes = Math.max(1, Math.ceil(calculatedWordCount / readingSpeed));
+const readingTimeText = estimatedMinutes === 1 ? '1 min read' : `${estimatedMinutes} min read`;
+
+// Progress calculation (will be updated by JavaScript)
+const initialProgress = 0;
+---
+
+<div class="reading-progress-container fixed inset-x-0 top-0 z-fixed transition-all">
+  <!-- Progress bar background -->
+  <div class="width-full height-1 bg-surface backdrop-blur-sm cursor-pointer" id="reading-progress-bar">
+    <!-- Progress bar fill -->
+    <div
+      class="reading-progress-bar width-full height-full relative overflow-hidden"
+      style={`width: ${initialProgress}%`}
+      role="progressbar"
+      aria-valuenow={initialProgress}
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-label="Reading progress - Click to navigate"
+    >
+      <!-- Hover indicator -->
+      <div class="absolute inset-0 bg-white/10"></div>
+    </div>
+  </div>
+
+  <!-- Floating reading info (appears on scroll) -->
+  <div class="reading-info hidden fixed top-4 right-4 bg-surface/95 backdrop-blur-md border border-radius-xl padding-4 shadow-xl z-40 transition-all">
+    <div class="flex items-center gap-3 text-sm">
+      <div class="flex items-center gap-1.5 text-primary">
+        <svg class="width-4 height-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <span class="font-medium">{readingTimeText}</span>
+      </div>
+      <div class="width-1 height-1 bg-tertiary rounded-full"></div>
+      <div class="text-tertiary">
+        <span class="reading-percentage">0%</span> complete
+      </div>
+      <button
+        class="toggle-position margin-left-2 padding-1 text-tertiary"
+        aria-label="Toggle reading info position"
+        type="button"
+        onclick="toggleReadingInfoPosition()"
+        title="Toggle position (Top/Bottom)"
+      >
+        <svg class="width-4 height-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
+        </svg>
+      </button>
+      <button
+        class="back-to-top margin-left-1 padding-1 text-tertiary"
+        aria-label="Back to top"
+        type="button"
+        onclick="smoothScrollToTop()"
+      >
+        <svg class="width-4 height-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .reading-progress-container {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+  }
+
+  .reading-progress-container.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reading-progress-bar {
+    box-shadow: 0 0 10px rgba(var(--color-primary-rgb, 59, 130, 246), 0.3);
+    transform-origin: left;
+  }
+
+  .reading-progress-bar:hover {
+    box-shadow: 0 0 15px rgba(var(--color-primary-rgb, 59, 130, 246), 0.5);
+  }
+
+  .reading-progress-container {
+    backdrop-filter: blur(10px);
+  }
+
+  .reading-info {
+    animation: slideInRight 0.3s ease-out;
+  }
+
+  .reading-info.bottom-4 {
+    animation: slideInUp 0.3s ease-out;
+  }
+
+  .reading-info.hidden {
+    opacity: 0;
+    transform: translateX(20px);
+    pointer-events: none;
+  }
+
+  .reading-info.bottom-4.hidden {
+    opacity: 0;
+    transform: translateX(20px) translateY(20px);
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateX(20px) translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0) translateY(0);
+    }
+  }
+
+  /* Mobile adjustments */
+  @media (max-width: 768px) {
+    .reading-info {
+      top: 1rem;
+      right: 1rem;
+      left: 1rem;
+    }
+
+    .reading-info.bottom-4 {
+      top: auto;
+      bottom: 1rem;
+      right: 1rem;
+      left: 1rem;
+    }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .reading-progress-container,
+    .reading-progress-bar,
+    .reading-info {
+      transition: none;
+      animation: none;
+    }
+  }
+
+  /* Additional animations for better UX */
+  .reading-progress-bar {
+    position: relative;
+  }
+
+  .reading-progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform: translateX(-100%);
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  /* Click feedback animation */
+  .reading-progress-bar.clicked {
+    animation: clickFeedback 0.3s ease;
+  }
+
+  @keyframes clickFeedback {
+    0% { transform: scaleY(1); }
+    50% { transform: scaleY(1.5); }
+    100% { transform: scaleY(1); }
+  }
+</style>
+
+<script is:inline>
+  // Initialize reading progress tracking
+  function initializeReadingProgress() {
+    const progressContainer = document.querySelector('.reading-progress-container');
+    const progressBar = document.querySelector('.reading-progress-bar');
+    const readingInfo = document.querySelector('.reading-info');
+    const percentageText = document.querySelector('.reading-percentage');
+    const backToTopBtn = document.querySelector('.back-to-top');
+    const progressBarClick = document.getElementById('reading-progress-bar');
+
+    if (!progressContainer || !progressBar || !readingInfo) return;
+
+    let ticking = false;
+
+    function updateProgress() {
+      const article = document.querySelector('article[role="article"]');
+      if (!article) return;
+
+      const articleTop = article.offsetTop;
+      const articleHeight = article.offsetHeight;
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const windowHeight = window.innerHeight;
+
+      // Calculate progress
+      const startProgress = Math.max(0, scrollTop - articleTop + windowHeight * 0.1);
+      const maxProgress = articleHeight - windowHeight * 0.8;
+      const progress = Math.min(100, Math.max(0, (startProgress / maxProgress) * 100));
+
+      // Update progress bar
+      progressBar.style.width = progress + '%';
+      progressBar.setAttribute('aria-valuenow', Math.round(progress));
+
+      // Update percentage text
+      if (percentageText) {
+        percentageText.textContent = Math.round(progress) + '%';
+      }
+
+      // Add subtle animation to progress bar
+      if (progressBar) {
+        if (progress > 0 && progress < 100) {
+          progressBar.style.boxShadow = '0 0 20px rgba(var(--color-primary-rgb, 59, 130, 246), 0.4)';
+        } else {
+          progressBar.style.boxShadow = '0 0 10px rgba(var(--color-primary-rgb, 59, 130, 246), 0.3)';
+        }
+      }
+
+      // Show/hide reading info
+      if (scrollTop > 100) {
+        readingInfo.classList.remove('hidden');
+        progressContainer.classList.add('visible');
+      } else {
+        readingInfo.classList.add('hidden');
+        progressContainer.classList.remove('visible');
+      }
+
+      // Show/hide progress bar
+      if (scrollTop > 50) {
+        progressContainer.classList.add('visible');
+      } else {
+        progressContainer.classList.remove('visible');
+      }
+
+      ticking = false;
+    }
+
+    function requestTick() {
+      if (!ticking) {
+        requestAnimationFrame(updateProgress);
+        ticking = true;
+      }
+    }
+
+    // Add scroll listener
+    window.addEventListener('scroll', requestTick, { passive: true });
+
+    // Add resize listener
+    window.addEventListener('resize', requestTick);
+
+    // Enhanced back to top functionality
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', smoothScrollToTop);
+    }
+
+    // Jump to progress functionality
+    if (progressBarClick) {
+      progressBarClick.addEventListener('click', function(event) {
+        event.preventDefault();
+        const rect = progressBarClick.getBoundingClientRect();
+        const clickX = event.clientX - rect.left;
+        const percentage = (clickX / rect.width) * 100;
+
+        // Find the article element
+        const article = document.querySelector('article[role="article"]');
+        if (!article) return;
+
+        const articleTop = article.offsetTop;
+        const articleHeight = article.offsetHeight;
+        const windowHeight = window.innerHeight;
+
+        // Calculate target scroll position
+        const targetScroll = articleTop + (articleHeight * percentage / 100) - (windowHeight * 0.3);
+
+        // Smooth scroll to target position
+        window.scrollTo({
+          top: Math.max(0, targetScroll),
+          behavior: 'smooth'
+        });
+      });
+    }
+
+    // Jump to progress functionality
+    function jumpToProgress(element, event) {
+      event.preventDefault();
+      const progressBar = element;
+      const rect = progressBar.getBoundingClientRect();
+      const clickX = event.clientX - rect.left;
+      const percentage = (clickX / rect.width) * 100;
+
+      // Find the article element
+      const article = document.querySelector('article[role="article"]');
+      if (!article) return;
+
+      const articleTop = article.offsetTop;
+      const articleHeight = article.offsetHeight;
+      const windowHeight = window.innerHeight;
+
+      // Calculate target scroll position
+      const targetScroll = articleTop + (articleHeight * percentage / 100) - (windowHeight * 0.1);
+
+      // Smooth scroll to position
+      window.scrollTo({
+        top: Math.max(0, targetScroll),
+        behavior: 'smooth'
+      });
+
+      // Add visual feedback
+      const progressBarFill = progressBar.querySelector('.reading-progress-bar');
+      if (progressBarFill) {
+        progressBarFill.classList.add('clicked');
+        setTimeout(() => {
+          progressBarFill.classList.remove('clicked');
+        }, 300);
+      }
+    }
+
+    // Global function for back to top
+    window.smoothScrollToTop = function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    };
+
+    // Global function for jump to progress
+    window.jumpToProgress = jumpToProgress;
+
+    // Toggle reading info position between top and bottom
+    let isAtTop = true;
+    function toggleReadingInfoPosition() {
+      const readingInfo = document.querySelector('.reading-info');
+      if (!readingInfo) return;
+
+      if (isAtTop) {
+        // Move to bottom
+        readingInfo.classList.remove('top-4');
+        readingInfo.classList.add('bottom-4');
+        isAtTop = false;
+      } else {
+        // Move to top
+        readingInfo.classList.remove('bottom-4');
+        readingInfo.classList.add('top-4');
+        isAtTop = true;
+      }
+    }
+
+    // Global function for toggle position
+    window.toggleReadingInfoPosition = toggleReadingInfoPosition;
+
+    // Add keyboard navigation
+    document.addEventListener('keydown', function(event) {
+      if (event.ctrlKey || event.metaKey) {
+        switch(event.key) {
+          case 'Home':
+            event.preventDefault();
+            smoothScrollToTop();
+            break;
+          case 'End':
+            event.preventDefault();
+            const article = document.querySelector('article[role="article"]');
+            if (article) {
+              window.scrollTo({
+                top: article.offsetTop + article.offsetHeight,
+                behavior: 'smooth'
+              });
+            }
+            break;
+        }
+      }
+    });
+
+    // Initial calculation
+    updateProgress();
+
+    // Store the article element for reference
+    const article = document.querySelector('article[role="article"]');
+    if (article) {
+      article.style.scrollMarginTop = '4rem'; // Account for the progress bar
+    }
+  }
+
+  // Initialize when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeReadingProgress);
+  } else {
+    initializeReadingProgress();
+  }
+
+  // Re-initialize after Astro hydrate islands
+  if (window.requestAnimationFrame) {
+    window.requestAnimationFrame(() => {
+      setTimeout(initializeReadingProgress, 100);
+    });
+  }
+</script>

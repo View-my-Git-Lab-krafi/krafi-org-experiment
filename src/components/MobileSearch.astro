@@ -1,0 +1,462 @@
+---
+// Mobile-Optimized Search Component
+// Features: Mobile-first design, touch-friendly, accessible
+
+interface Props {
+  placeholder?: string;
+  action?: string;
+  method?: string;
+  className?: string;
+  id?: string;
+  showResults?: boolean;
+  results?: Array<{
+    title: string;
+    url: string;
+    excerpt?: string;
+    category?: string;
+  }>;
+}
+
+const {
+  placeholder = "Search posts...",
+  action = "/search",
+  method = "GET",
+  className = "",
+  id = "mobile-search",
+  showResults = false,
+  results = []
+} = Astro.props;
+---
+
+<!-- Mobile-Optimized Search Component -->
+<div class={`mobile-search-container ${className}`} id={id}>
+  <form
+    action={action}
+    method={method}
+    class="mobile-search-form"
+    role="search"
+    aria-label="Search content"
+  >
+    <!-- Search Input Wrapper -->
+    <div class="search-input-wrapper">
+      <div class="search-icon-wrapper">
+        <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+      </div>
+
+      <input
+        type="search"
+        name="q"
+        placeholder={placeholder}
+        class="mobile-search-input"
+        aria-label="Search"
+        autocomplete="off"
+        spellcheck="false"
+      />
+
+      <!-- Clear Button (appears when typing) -->
+      <button
+        type="button"
+        class="search-clear-button hidden"
+        aria-label="Clear search"
+        title="Clear search"
+      >
+        <svg class="clear-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Search Button (Mobile) -->
+    <button
+      type="submit"
+      class="mobile-search-button"
+      aria-label="Submit search"
+    >
+      <svg class="search-submit-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+      <span class="sr-only">Search</span>
+    </button>
+  </form>
+
+  <!-- Search Results (Optional) -->
+  {showResults && results.length > 0 && (
+    <div class="search-results-container" role="region" aria-label="Search results">
+      <div class="search-results-header">
+        <h3 class="search-results-title">Search Results</h3>
+        <span class="search-results-count">{results.length} result{results.length !== 1 ? 's' : ''}</span>
+      </div>
+
+      <ul class="search-results-list" role="list">
+        {results.map((result) => (
+          <li class="search-result-item" role="listitem">
+            <a href={result.url} class="search-result-link">
+              <div class="search-result-content">
+                <h4 class="search-result-title">{result.title}</h4>
+                {result.excerpt && (
+                  <p class="search-result-excerpt">{result.excerpt}</p>
+                )}
+                {result.category && (
+                  <span class="search-result-category">{result.category}</span>
+                )}
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</div>
+
+<style>
+  /* Mobile Search Component Styles */
+  .mobile-search-container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .mobile-search-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    position: relative;
+  }
+
+  .search-input-wrapper {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-icon-wrapper {
+    position: absolute;
+    left: 1rem;
+    z-index: var(--z-content);
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+
+  .search-icon {
+    w-5 h-5;
+  }
+
+  .mobile-search-input {
+    width: 100%;
+    padding: 0.875rem 3rem 0.875rem 2.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-text-primary);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: 0.75rem;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+    /* Mobile optimizations */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    touch-action: manipulation;
+    min-height: 48px; /* Apple HIG recommended */
+  }
+
+  .mobile-search-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 20%, transparent 80%);
+    background-color: var(--color-surface-secondary);
+  }
+
+  .mobile-search-input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.8;
+  }
+
+  .search-clear-button {
+    position: absolute;
+    right: 3.5rem;
+    z-index: var(--z-content);
+    padding: 0.5rem;
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    border-radius: 0.375rem;
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+  }
+
+  .search-clear-button:hover {
+    color: var(--color-text-primary);
+    background-color: var(--color-surface-secondary);
+  }
+
+  .search-clear-button:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .clear-icon {
+    w-4 h-4;
+  }
+
+  .mobile-search-button {
+    padding: 0.875rem;
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    border: none;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    min-height: 48px;
+    touch-action: manipulation;
+  }
+
+  .mobile-search-button:hover {
+    background-color: color-mix(in oklab, var(--color-primary) 85%, black 15%);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .mobile-search-button:active {
+    transform: translateY(0);
+  }
+
+  .mobile-search-button:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .search-submit-icon {
+    w-5 h-5;
+  }
+
+  /* Search Results Styles */
+  .search-results-container {
+    margin-top: 1rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .search-results-header {
+    padding: 1rem 1.25rem;
+    background-color: var(--color-surface-secondary);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .search-results-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin: 0;
+  }
+
+  .search-results-count {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .search-results-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .search-result-item {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .search-result-item:last-child {
+    border-bottom: none;
+  }
+
+  .search-result-link {
+    display: block;
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.2s ease;
+    touch-action: manipulation;
+  }
+
+  .search-result-link:hover {
+    background-color: var(--color-surface-secondary);
+  }
+
+  .search-result-link:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+
+  .search-result-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin: 0 0 0.5rem 0;
+    line-height: 1.4;
+  }
+
+  .search-result-excerpt {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin: 0 0 0.5rem 0;
+    line-height: 1.5;
+  }
+
+  .search-result-category {
+    display: inline-block;
+    font-size: 0.75rem;
+    color: var(--color-primary);
+    background-color: color-mix(in oklab, var(--color-primary) 10%, transparent 90%);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    font-weight: 500;
+  }
+
+  /* Desktop Enhancements */
+  @media (min-width: 768px) {
+    .mobile-search-input {
+      font-size: 1.125rem;
+      padding: 1rem 3.5rem 1rem 3rem;
+    }
+
+    .search-clear-button {
+      right: 4rem;
+    }
+
+    .mobile-search-button {
+      padding: 1rem;
+      min-width: 56px;
+      min-height: 56px;
+    }
+
+    .search-results-container {
+      margin-top: 1.5rem;
+    }
+  }
+
+  /* High Contrast Mode */
+  @media (prefers-contrast: high) {
+    .mobile-search-input {
+      border-width: 2px;
+    }
+
+    .mobile-search-button {
+      border: 2px solid var(--color-primary);
+    }
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-search-input,
+    .mobile-search-button,
+    .search-clear-button,
+    .search-result-link {
+      transition: none;
+    }
+  }
+
+  /* Dark Theme Adjustments */
+  [data-theme="dark"] .mobile-search-input {
+    background-color: var(--color-surface-secondary);
+  }
+
+  [data-theme="dark"] .mobile-search-input:focus {
+    background-color: var(--color-surface-tertiary);
+  }
+</style>
+
+<script is:inline>
+  // Mobile Search Component JavaScript with JSDoc type hints
+  if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      /** @type {HTMLElement|null} */
+      const searchContainer = document.querySelector('.mobile-search-container');
+      if (!searchContainer) return;
+
+      /** @type {HTMLInputElement|null} */
+      const searchInput = searchContainer.querySelector('.mobile-search-input');
+      /** @type {HTMLButtonElement|null} */
+      const clearButton = searchContainer.querySelector('.search-clear-button');
+      /** @type {HTMLFormElement|null} */
+      const searchForm = searchContainer.querySelector('.mobile-search-form');
+
+      if (!searchInput || !clearButton) return;
+
+      // Show/hide clear button based on input
+      function toggleClearButton() {
+        if (searchInput.value.trim()) {
+          clearButton.classList.remove('hidden');
+        } else {
+          clearButton.classList.add('hidden');
+        }
+      }
+
+      // Clear search input
+      function clearSearch() {
+        searchInput.value = '';
+        toggleClearButton();
+        searchInput.focus();
+      }
+
+      // Handle input events
+      searchInput.addEventListener('input', toggleClearButton);
+
+      // Handle clear button click
+      clearButton.addEventListener('click', clearSearch);
+
+      // Handle form submission
+      if (searchForm) {
+        searchForm.addEventListener('submit', function(_e) {
+          // Add visual feedback
+          /** @type {HTMLElement|null} */
+          const submitButton = searchContainer.querySelector('.mobile-search-button');
+          if (submitButton) {
+            submitButton.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+              submitButton.style.transform = 'scale(1)';
+            }, 150);
+          }
+        });
+      }
+
+      // Handle keyboard shortcuts
+      searchInput.addEventListener('keydown', function(e) {
+        /** @type {KeyboardEvent} */
+        const keyboardEvent = e;
+        // Escape to clear
+        if (keyboardEvent.key === 'Escape') {
+          e.preventDefault();
+          clearSearch();
+        }
+
+        // Ctrl/Cmd + K to focus
+        if ((keyboardEvent.ctrlKey || keyboardEvent.metaKey) && keyboardEvent.key === 'k') {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      // Initial state
+      toggleClearButton();
+
+      // Add keyboard shortcut hint
+      const hint = document.createElement('div');
+      hint.className = 'search-hint text-xs text-muted-foreground margin-block-start-2 text-center';
+      hint.innerHTML = 'Press <kbd class="padding-inline-1 padding-block-0.5 bg-muted radius text-xs">Ctrl</kbd> + <kbd class="padding-inline-1 padding-block-0.5 bg-muted radius text-xs">K</kbd> to search';
+      searchContainer.appendChild(hint);
+    });
+  }
+</script>

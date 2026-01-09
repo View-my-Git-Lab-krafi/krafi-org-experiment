@@ -1,0 +1,652 @@
+---
+// OptimizedSearchBox Component - Modern, performant search interface
+// Combines best practices for accessibility, performance, and user experience
+
+import SearchInput from './search/SearchInput.astro';
+import SearchResults from './search/SearchResults.astro';
+import { searchService, type SearchableContent, type SearchFilters, type SearchResult } from '../services/optimizedSearchService';
+
+interface Props {
+  contentData?: SearchableContent[];
+  placeholder?: string;
+  showFilters?: boolean;
+  showResults?: boolean;
+  showSuggestions?: boolean;
+  maxResults?: number;
+  enableAnalytics?: boolean;
+  class?: string;
+  onSearch?: (query: string, results: SearchResult[]) => void;
+  onResultSelect?: (result: SearchResult) => void;
+  initialFilters?: SearchFilters;
+}
+
+const {
+  contentData = [],
+  placeholder = "Search content...",
+  showFilters = false,
+  showResults = true,
+  showSuggestions = true,
+  maxResults = 10,
+  enableAnalytics = false,
+  class: className = "",
+  onSearch: _onSearch,
+  onResultSelect,
+  initialFilters: _initialFilters
+} = Astro.props;
+
+// Pre-initialize search service if content data is provided
+if (contentData.length > 0) {
+  searchService.initialize(contentData);
+}
+
+// Component state management (would be handled by framework in real implementation)
+let currentQuery = '';
+let searchResults: SearchResult[] = [];
+let isLoading = false;
+let suggestions: Array<{ term: string; count: number; category?: string }> = [];
+let error: string | null = null;
+
+// Search handlers
+function handleSearch(query: string) {
+  currentQuery = query;
+  // Perform search logic would go here
+  // For now, we'll update the currentQuery
+}
+
+function handleClear() {
+  currentQuery = '';
+  searchResults = [];
+  error = null;
+}
+---
+
+<div class={`optimized-search-box ${className}`}>
+  <!-- Search Input -->
+  <SearchInput
+    placeholder={placeholder}
+    ariaLabel="Search content"
+    onSearch={handleSearch}
+    onClear={handleClear}
+    autoFocus={false}
+  />
+
+  <!-- Search Filters -->
+  {showFilters && (
+    <div class="search-filters margin-block-4 padding-4 bg-surface border border-radius-lg">
+      <div class="filter-row flex flex--wrap gap-4 items-end">
+        <!-- Content Type Filter -->
+        <div class="filter-group">
+          <label class="block text-sm font-medium text-primary margin-bottom-2">Content Type</label>
+          <select class="content-type-filter padding-inline-3 padding-block-2 bg-surface text-primary text-sm border border-radius-md" data-filter="contentType">
+            <option value="all">All Content</option>
+            <option value="posts">Blog Posts</option>
+            <option value="tutorials">Tutorials</option>
+            <option value="projects">Projects</option>
+          </select>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="filter-group">
+          <label class="block text-sm font-medium text-primary margin-bottom-2">Category</label>
+          <select class="category-filter padding-inline-3 padding-block-2 bg-surface text-primary text-sm border border-radius-md" data-filter="category">
+            <option value="all">All Categories</option>
+            <!-- Categories will be populated by JavaScript -->
+          </select>
+        </div>
+
+        <!-- Sort Filter -->
+        <div class="filter-group">
+          <label class="block text-sm font-medium text-primary margin-bottom-2">Sort By</label>
+          <select class="sort-filter padding-inline-3 padding-block-2 bg-surface text-primary text-sm border border-radius-md" data-filter="sortBy">
+            <option value="relevance">Relevance</option>
+            <option value="date-desc">Newest First</option>
+            <option value="date-asc">Oldest First</option>
+            <option value="title">Title A-Z</option>
+            <option value="popularity">Most Popular</option>
+          </select>
+        </div>
+
+        <!-- Clear Filters Button -->
+        <button
+          type="button"
+          class="clear-filters-btn padding-inline-4 padding-block-2 bg-primary text-primary text-sm font-medium border-radius-md"
+          data-action="clear-filters"
+        >
+          Clear Filters
+        </button>
+      </div>
+    </div>
+  )}
+
+  <!-- Search Suggestions -->
+  {showSuggestions && suggestions.length > 0 && (
+    <div class="search-suggestions margin-top-2">
+      <div class="suggestions-header text-xs text-tertiary margin-block-end-2">Popular searches:</div>
+      <div class="suggestions-list flex flex--wrap gap-2">
+        {
+          suggestions.slice(0, 5).map((suggestion) => (
+            <button
+              class="suggestion-btn padding-inline-3 padding-block-1 bg-primary text-primary text-sm border-radius-full"
+              data-suggestion={suggestion.term}
+            >
+              {suggestion.term}
+              {suggestion.count > 1 && (
+                <span class="suggestion-count margin-inline-start-1 text-xs opacity-60">({suggestion.count})</span>
+              )}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  )}
+
+  <!-- Search Results -->
+  {showResults && (
+    <div class="search-results-wrapper margin-block-4">
+      <!-- Results Count and Controls -->
+      {searchResults.length > 0 && (
+        <div class="results-header flex items-center justify-between margin-block-3">
+          <div class="results-info text-sm text-tertiary">
+            <span class="font-medium">{searchResults.length}</span> result{searchResults.length !== 1 ? 's' : ''} found
+            {currentQuery && ` for "${currentQuery}"`}
+          </div>
+
+          <div class="results-controls flex items-center gap-2">
+            <!-- View Toggle -->
+            <div class="view-toggle flex border-radius-md overflow-hidden border">
+              <button
+                class="view-btn active padding-inline-3 padding-block-1 bg-primary text-inverse text-xs"
+                data-view="list"
+              >
+                List
+              </button>
+              <button
+                class="view-btn padding-inline-3 padding-block-1 bg-secondary text-primary text-xs"
+                data-view="grid"
+              >
+                Grid
+              </button>
+            </div>
+
+            <!-- Export Results -->
+            <button
+              class="export-btn padding-inline-3 padding-block-1 bg-primary text-primary text-xs border-radius-md"
+              data-action="export"
+            >
+              Export
+            </button>
+          </div>
+        </div>
+      )}
+
+      <!-- Results Display -->
+      <SearchResults
+        results={searchResults}
+        isLoading={isLoading}
+        isEmpty={Boolean(!isLoading && currentQuery && searchResults.length === 0)}
+        searchQuery={currentQuery}
+        onResultClick={onResultSelect}
+        maxHeight="500px"
+        showSnippets={true}
+      />
+
+      <!-- Load More Results -->
+      {searchResults.length > 0 && searchResults.length >= maxResults && (
+        <div class="load-more text-center margin-block-4">
+          <button
+            class="load-more-btn padding-inline-6 padding-block-2 bg-primary text-primary border-radius-md"
+            data-action="load-more"
+          >
+            Load More Results ({searchResults.length - maxResults} remaining)
+          </button>
+        </div>
+      )}
+    </div>
+  )}
+
+  <!-- Search Analytics (if enabled) -->
+  {enableAnalytics && (
+    <div class="search-analytics margin-block-6 padding-4 bg-surface border border-radius-lg">
+      <h4 class="text-sm font-semibold text-primary margin-block-end-3">Search Analytics</h4>
+      <div class="analytics-grid grid grid--2 grid--lg-4 gap-4 center">
+        <div class="analytics-item">
+          <div class="text-lg font-bold text-primary" id="analytics-search-count">0</div>
+          <div class="text-xs text-tertiary">Total Searches</div>
+        </div>
+        <div class="analytics-item">
+          <div class="text-lg font-bold text-secondary" id="analytics-avg-time">0ms</div>
+          <div class="text-xs text-tertiary">Avg Response Time</div>
+        </div>
+        <div class="analytics-item">
+          <div class="text-lg font-bold text-accent" id="analytics-popular-term">-</div>
+          <div class="text-xs text-tertiary">Popular Term</div>
+        </div>
+        <div class="analytics-item">
+          <div class="text-lg font-bold text-primary" id="analytics-success-rate">100%</div>
+          <div class="text-xs text-tertiary">Success Rate</div>
+        </div>
+      </div>
+    </div>
+  )}
+
+  <!-- Error Display -->
+  {error && (
+    <div class="search-error margin-block-4 padding-4 bg-error border border-error border-radius-lg" role="alert">
+      <div class="flex items-center">
+        <svg class="width-5 height-5 text-error margin-inline-end-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <span class="text-error text-sm">{error}</span>
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  .optimized-search-box {
+    width: 100%;
+  }
+
+  .filter-row {
+    gap: var(--space-4);
+  }
+
+  .filter-group {
+    min-width: 140px;
+  }
+
+  .view-btn.active {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+  }
+
+  .suggestion-btn {
+    transition: background-color var(--transition-normal);
+  }
+
+  .analytics-grid {
+    gap: var(--space-4);
+  }
+
+  .analytics-item {
+    text-align: center;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .filter-row {
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .filter-group {
+      min-width: 100%;
+    }
+
+    .results-controls {
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .analytics-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+
+<script is:inline>
+  // Optimized search box functionality
+  if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      const searchBox = document.querySelector('.optimized-search-box');
+      if (!searchBox) return;
+
+      // State management
+      let currentQuery = '';
+      let searchResults = [];
+      let isLoading = false;
+      let isOpen = false;
+      let selectedIndex = -1;
+      let suggestions = [];
+      let error = null;
+      let searchAnalytics = {
+        searchCount: 0,
+        totalTime: 0,
+        popularTerms: new Map(),
+        successRate: 100
+      };
+
+      // Elements
+      const searchInput = searchBox.querySelector('.enhanced-search-input');
+      const searchResultsWrapper = searchBox.querySelector('.search-results-wrapper');
+      const suggestionsList = searchBox.querySelector('.suggestions-list');
+      const filterSelects = searchBox.querySelectorAll('select[data-filter]');
+      const clearFiltersBtn = searchBox.querySelector('[data-action="clear-filters"]');
+      const suggestionBtns = searchBox.querySelectorAll('.suggestion-btn');
+      const loadMoreBtn = searchBox.querySelector('[data-action="load-more"]');
+      const exportBtn = searchBox.querySelector('[data-action="export"]');
+      const viewBtns = searchBox.querySelectorAll('.view-btn');
+
+      // Configuration
+      const DEBOUNCE_DELAY = 300;
+      const MAX_RESULTS = parseInt(searchBox.dataset.maxResults) || 10;
+      const MIN_SEARCH_LENGTH = 2;
+
+      let searchTimeout;
+      let currentFilters = {
+        contentType: 'all',
+        category: 'all',
+        sortBy: 'relevance'
+      };
+
+      // Search functionality
+      async function performSearch(query, filters = currentFilters) {
+        if (!query || query.trim().length < MIN_SEARCH_LENGTH) {
+          updateResults([]);
+          return;
+        }
+
+        const startTime = performance.now();
+        isLoading = true;
+        error = null;
+        updateLoadingState();
+
+        try {
+          // Use optimized search service
+          const results = searchService.search(query.trim(), filters, {
+            limit: MAX_RESULTS,
+            sortBy: filters.sortBy,
+            highlight: true,
+            includeSnippet: true
+          });
+
+          // Update analytics
+          const searchTime = performance.now() - startTime;
+          updateAnalytics(query, searchTime);
+
+          // Update state
+          searchResults = results;
+          currentQuery = query;
+
+          // Update UI
+          updateResults(results);
+          updateSuggestions(query);
+
+          // Trigger callback
+          if (typeof onSearch === 'function') {
+            onSearch(query, results);
+          }
+
+        } catch (err) {
+          error = err.message || 'Search failed';
+          searchResults = [];
+          updateErrorState();
+        } finally {
+          isLoading = false;
+          updateLoadingState();
+        }
+      }
+
+      function updateResults(results) {
+        const searchResultsComponent = searchBox.querySelector('search-results');
+        if (searchResultsComponent) {
+          // Update component props (would be handled by framework)
+          searchResultsComponent.results = results;
+        }
+
+        // Update results count
+        const resultsInfo = searchBox.querySelector('.results-info');
+        if (resultsInfo) {
+          const count = results.length;
+          resultsInfo.innerHTML = `
+            <span class="font-medium">${count}</span> result${count !== 1 ? 's' : ''} found
+            ${currentQuery ? ` for "${currentQuery}"` : ''}
+          `;
+        }
+
+        // Show/hide load more button
+        if (loadMoreBtn) {
+          const remaining = results.length - MAX_RESULTS;
+          loadMoreBtn.style.display = remaining > 0 ? 'block' : 'none';
+          if (remaining > 0) {
+            loadMoreBtn.textContent = `Load More Results (${remaining} remaining)`;
+          }
+        }
+      }
+
+      function updateSuggestions(query) {
+        if (!suggestionsList) return;
+
+        const newSuggestions = searchService.getSuggestions(query, 5);
+        suggestions = newSuggestions;
+
+        if (newSuggestions.length === 0) {
+          suggestionsList.style.display = 'none';
+          return;
+        }
+
+        suggestionsList.innerHTML = newSuggestions.map(suggestion => `
+          <button
+            class="suggestion-btn padding-inline-3 padding-block-1 bg-primary text-primary text-sm border-radius-full"
+            data-suggestion="${suggestion.term}"
+          >
+            ${suggestion.term}
+            ${suggestion.count > 1 ? `<span class="suggestion-count margin-inline-start-1 text-xs opacity-60">(${suggestion.count})</span>` : ''}
+          </button>
+        `).join('');
+
+        suggestionsList.style.display = 'flex';
+      }
+
+      function updateLoadingState() {
+        const loadingIndicator = searchBox.querySelector('.loading-indicator');
+        if (loadingIndicator) {
+          loadingIndicator.style.display = isLoading ? 'block' : 'none';
+        }
+      }
+
+      function updateErrorState() {
+        const errorDiv = searchBox.querySelector('.search-error');
+        if (errorDiv) {
+          errorDiv.style.display = error ? 'block' : 'none';
+          if (error) {
+            const errorSpan = errorDiv.querySelector('span');
+            if (errorSpan) {
+              errorSpan.textContent = error;
+            }
+          }
+        }
+      }
+
+      function updateAnalytics(query, searchTime) {
+        searchAnalytics.searchCount++;
+        searchAnalytics.totalTime += searchTime;
+
+        // Track popular terms
+        const current = searchAnalytics.popularTerms.get(query) || 0;
+        searchAnalytics.popularTerms.set(query, current + 1);
+
+        // Update display
+        const searchCountEl = document.getElementById('analytics-search-count');
+        const avgTimeEl = document.getElementById('analytics-avg-time');
+        const popularTermEl = document.getElementById('analytics-popular-term');
+
+        if (searchCountEl) {
+          searchCountEl.textContent = searchAnalytics.searchCount;
+        }
+
+        if (avgTimeEl) {
+          const avgTime = searchAnalytics.totalTime / searchAnalytics.searchCount;
+          avgTimeEl.textContent = `${Math.round(avgTime)}ms`;
+        }
+
+        if (popularTermEl) {
+          const topTerm = Array.from(searchAnalytics.popularTerms.entries())
+            .sort(([,a], [,b]) => b - a)[0];
+          if (topTerm) {
+            popularTermEl.textContent = topTerm[0];
+          }
+        }
+      }
+
+      // Event handlers
+      function handleSearch(query) {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+          performSearch(query);
+        }, DEBOUNCE_DELAY);
+      }
+
+      function handleClear() {
+        currentQuery = '';
+        searchResults = [];
+        suggestions = [];
+        error = null;
+
+        updateResults([]);
+        if (suggestionsList) {
+          suggestionsList.style.display = 'none';
+        }
+        updateErrorState();
+      }
+
+      // Filter handlers
+      filterSelects.forEach(select => {
+        select.addEventListener('change', function() {
+          const filterType = this.dataset.filter;
+          const value = this.value;
+
+          currentFilters[filterType] = value;
+
+          if (currentQuery) {
+            performSearch(currentQuery);
+          }
+        });
+      });
+
+      // Clear filters
+      clearFiltersBtn?.addEventListener('click', function() {
+        filterSelects.forEach(select => {
+          select.value = 'all';
+          const filterType = select.dataset.filter;
+          currentFilters[filterType] = 'all';
+        });
+
+        if (currentQuery) {
+          performSearch(currentQuery);
+        }
+      });
+
+      // Suggestion handlers
+      suggestionBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const suggestion = this.dataset.suggestion;
+          if (suggestion && searchInput) {
+            searchInput.value = suggestion;
+            performSearch(suggestion);
+          }
+        });
+      });
+
+      // Load more results
+      loadMoreBtn?.addEventListener('click', function() {
+        // Implementation would fetch more results
+        console.log('Load more results clicked');
+      });
+
+      // Export results
+      exportBtn?.addEventListener('click', function() {
+        const data = {
+          query: currentQuery,
+          filters: currentFilters,
+          results: searchResults,
+          timestamp: new Date().toISOString()
+        };
+
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `search-results-${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // View toggle
+      viewBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          viewBtns.forEach(b => b.classList.remove('active', 'bg-primary', 'text-inverse'));
+          viewBtns.forEach(b => b.classList.add('bg-secondary', 'text-primary'));
+
+          this.classList.add('active', 'bg-primary', 'text-inverse');
+          this.classList.remove('bg-secondary', 'text-primary');
+
+          const view = this.dataset.view;
+          // Toggle between list and grid view
+          const resultsContainer = searchBox.querySelector('.results-list');
+          if (resultsContainer) {
+            resultsContainer.className = `results-list ${view === 'grid' ? 'grid-view' : 'list-view'}`;
+          }
+        });
+      });
+
+      // Keyboard navigation
+      searchInput?.addEventListener('keydown', function(e) {
+        switch(e.key) {
+          case 'ArrowDown':
+            e.preventDefault();
+            selectedIndex = Math.min(selectedIndex + 1, searchResults.length - 1);
+            highlightSelected();
+            break;
+          case 'ArrowUp':
+            e.preventDefault();
+            selectedIndex = Math.max(selectedIndex - 1, 0);
+            highlightSelected();
+            break;
+          case 'Enter':
+            e.preventDefault();
+            if (selectedIndex >= 0 && selectedIndex < searchResults.length) {
+              const result = searchResults[selectedIndex];
+              window.location.href = result.content.url;
+            }
+            break;
+          case 'Escape':
+            e.preventDefault();
+            selectedIndex = -1;
+            clearHighlight();
+            break;
+        }
+      });
+
+      function highlightSelected() {
+        const items = searchBox.querySelectorAll('.search-result-item');
+        items.forEach((item, index) => {
+          if (index === selectedIndex) {
+            item.classList.add('selected');
+            item.scrollIntoView({ block: 'nearest' });
+          } else {
+            item.classList.remove('selected');
+          }
+        });
+      }
+
+      function clearHighlight() {
+        const items = searchBox.querySelectorAll('.search-result-item');
+        items.forEach(item => item.classList.remove('selected'));
+      }
+
+      // Result click handlers
+      searchBox.addEventListener('click', function(e) {
+        const resultItem = e.target.closest('.search-result-item');
+        if (resultItem) {
+          const url = resultItem.dataset.url;
+          if (url) {
+            window.location.href = url;
+          }
+        }
+      });
+
+      console.log('✅ Optimized SearchBox initialized');
+    });
+  }
+</script>

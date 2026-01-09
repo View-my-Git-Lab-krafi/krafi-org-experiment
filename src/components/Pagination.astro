@@ -1,0 +1,102 @@
+---
+// Pagination component
+interface Props {
+    currentPage: number;
+    totalPages: number;
+    baseUrl: string;
+}
+
+const { currentPage, totalPages, baseUrl } = Astro.props;
+
+// Generate navigation URLs
+const prevUrl = baseUrl + "/" + (currentPage - 1);
+const lastPageUrl = baseUrl + "/" + totalPages;
+const nextUrl = baseUrl + "/" + (currentPage + 1);
+
+// Calculate range of pages to show
+const getPageRange = () => {
+    const range = [];
+    const delta = 2;
+
+    const start = Math.max(1, currentPage - delta);
+    const end = Math.min(totalPages, currentPage + delta);
+
+    for (let i = start; i <= end; i++) {
+        range.push(i);
+    }
+
+    return range;
+};
+
+const pageRange = getPageRange();
+---
+
+<nav
+  class="pagination"
+  aria-label="Pagination Navigation"
+  role="navigation"
+>
+  <h2 class="visually-hidden">Page navigation</h2>
+
+    <!-- Previous button -->
+    {currentPage > 1 && (
+        <a href={prevUrl} class="pagination__link pagination__link--prev" aria-label={`Go to previous page (page ${currentPage - 1})`}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          <span class="pagination__label">Previous</span>
+        </a>
+    )}
+
+    <!-- First page -->
+    {pageRange[0] > 1 && (
+        <a href={baseUrl} class="pagination__link">1</a>
+    )}
+
+    <!-- Ellipsis -->
+    {pageRange[0] > 2 && (
+        <span class="pagination__ellipsis">...</span>
+    )}
+
+    <!-- Page numbers -->
+    {pageRange.map((page) => (
+        <a
+          href={page === 1 ? baseUrl : baseUrl + "/" + page}
+          class={`pagination__link ${page === currentPage ? 'pagination__link--active' : ''}`}
+          aria-label={page === currentPage ? "Current page" : `Go to page ${page}`}
+          aria-current={page === currentPage ? 'page' : undefined}
+        >
+          {page}
+        </a>
+    ))}
+
+    <!-- Ellipsis -->
+    {pageRange[pageRange.length - 1] < totalPages - 1 && (
+        <span class="pagination__ellipsis">...</span>
+    )}
+
+    <!-- Last page -->
+    {pageRange[pageRange.length - 1] < totalPages && (
+        <a href={lastPageUrl} class="pagination__link">{totalPages}</a>
+    )}
+
+    <!-- Next button -->
+    {currentPage < totalPages && (
+        <a href={nextUrl} class="pagination__link pagination__link--next" aria-label={`Go to next page (page ${currentPage + 1})`}>
+          <span class="pagination__label">Next</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </a>
+    )}
+
+    <!-- Page progress indicator -->
+    <div class="pagination__progress" role="status" aria-live="polite">
+      <span class="pagination__progress-text">
+        Page <span class="pagination__current">{currentPage}</span> of <span class="pagination__total">{totalPages}</span>
+      </span>
+      <div class="pagination__progress-bar">
+        <div class="pagination__progress-fill" style={`width: ${(currentPage / totalPages) * 100}%`}></div>
+      </div>
+    </div>
+</nav>

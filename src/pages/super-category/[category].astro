@@ -1,0 +1,214 @@
+---
+// Super Category Page - Individual category display
+import MainLayout from "../../layouts/MainLayout.astro";
+import PostCard from "../../components/PostCard.astro";
+import { formatBlogPosts } from "../../js/utils";
+import { getAllBlogPosts } from "../../js/blogData";
+import {
+  SUPER_CATEGORIES,
+  getSuperCategoryFromUrl,
+  filterPostsBySuperCategory,
+  getSmartEmoji
+} from "../../utils/contentOrganization";
+
+// Helper function to generate display name from directory name
+function generateDisplayName(dirName: string): string {
+  return dirName
+    .split(/[-_]/g)
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
+// Generate static paths for all super categories
+export async function getStaticPaths() {
+  const allPosts = getAllBlogPosts();
+  const formattedPosts = formatBlogPosts(allPosts);
+
+  // Get all unique super categories from posts
+  const usedSuperCategories = new Set(
+    formattedPosts.map(post => {
+      const superCategory = getSuperCategoryFromUrl(post.url);
+      return superCategory || 'web'; // default to web
+    })
+  );
+
+  // Get detailed super category info
+  const superCategoryDetails = SUPER_CATEGORIES.filter(cat =>
+    usedSuperCategories.has(cat.id)
+  );
+
+  return superCategoryDetails.map((category) => ({
+    params: { category: category.id },
+    props: {
+      categoryDetails: category,
+      allSuperCategories: superCategoryDetails
+    },
+  }));
+}
+
+const { category } = Astro.params;
+const { categoryDetails, allSuperCategories } = Astro.props;
+
+// Get all posts and filter by current super category
+const allPosts = getAllBlogPosts();
+const formattedPosts = formatBlogPosts(allPosts);
+const superCategoryPosts = filterPostsBySuperCategory(formattedPosts, category!);
+
+// Handle case where super category doesn't exist or has no posts
+const hasPosts = superCategoryPosts.length > 0;
+const displayName = categoryDetails?.name || generateDisplayName(category!);
+const displayEmoji = categoryDetails?.icon || getSmartEmoji(category!);
+
+// Generate breadcrumb navigation
+const breadcrumb = [
+  { name: 'Home', url: '/' },
+  { name: 'Super Categories', url: '/super-category/' },
+  { name: displayName, url: `/super-category/${category}/` }
+];
+---
+
+<MainLayout title={displayName}>
+  <section class="container mx-auto" aria-label={`Posts in ${displayName}`}>
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb mb-6" aria-label="Breadcrumb">
+      <ol class="flex items-center gap-2 text-sm text-tertiary">
+        {breadcrumb.map((item, index) => (
+          <li class="flex items-center">
+            {index > 0 && <span class="mx-2">/</span>}
+            {index === breadcrumb.length - 1 ? (
+              <span class="text-foreground font-medium">{item.name}</span>
+            ) : (
+              <a href={item.url} class="hover:text-foreground transition-colors">
+                {item.name}
+              </a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <!-- Category Header -->
+    <div class="category-header mb-8">
+      <div class="flex items-center gap-4 mb-4">
+        <div class="text-4xl">{displayEmoji}</div>
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold text-primary">
+            {hasPosts ? (
+              <>Posts in <span class="text-primary">{displayName}</span></>
+            ) : (
+              <>Super Category: <span class="text-primary">{displayName}</span></>
+            )}
+          </h1>
+          {categoryDetails?.description && (
+            <p class="text-tertiary mt-2 text-lg max-w-2xl">
+              {categoryDetails.description}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <!-- Category Stats -->
+      {hasPosts && (
+        <div class="flex items-center gap-6 text-sm text-tertiary">
+          <span class="flex items-center gap-2">
+            <span class="width-2 height-2 radius-full bg-primary"></span>
+            {superCategoryPosts.length} post{superCategoryPosts.length !== 1 ? 's' : ''}
+          </span>
+          {categoryDetails?.tags && (
+            <span class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-secondary"></span>
+              {categoryDetails.tags.length} tag{categoryDetails.tags.length !== 1 ? 's' : ''}
+            </span>
+          )}
+        </div>
+      )}
+    </div>
+
+    <!-- Posts Grid -->
+    {hasPosts ? (
+      <>
+        <!-- Filter and Sort Options -->
+        <div class="flex items-center justify-between mb-6">
+          <div class="text-sm text-tertiary">
+            Showing {superCategoryPosts.length} post{superCategoryPosts.length !== 1 ? 's' : ''} in {displayName}
+          </div>
+          <!-- You could add sort options here in the future -->
+        </div>
+
+        <div class="post-container grid gap-6">
+          {
+            superCategoryPosts.map((post) => (
+              <PostCard
+                frontmatter={post.frontmatter}
+                url={post.url}
+                tagType="h2"
+              />
+            ))
+          }
+        </div>
+      </>
+    ) : (
+      <!-- Empty State -->
+      <div class="empty-category-message text-center py-12">
+        <div class="text-6xl mb-4 opacity-50">{displayEmoji}</div>
+        <p class="text-lg text-primary mb-6">
+          No posts found in the <strong>{displayName}</strong> super category yet.
+        </p>
+        <p class="text-tertiary mb-8">Check out these available super categories:</p>
+
+        <!-- Show other available super categories -->
+        <div class="category-links grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-width-4xl margin-inline-auto">
+          {
+            allSuperCategories.filter(cat => cat.id !== category).map((cat) => (
+              <a
+                href={`/super-category/${cat.id}/`}
+                class="category-link p-4 bg-surface-muted hover:bg-surface-secondary transition-all text-sm font-medium border border-border/20 hover:border-border/40 radius-lg"
+              >
+                <div class="text-2xl margin-block-2">{cat.icon}</div>
+                <div class="font-semibold text-foreground">{cat.name}</div>
+                <div class="text-xs text-muted-foreground mt-1">
+                  {cat.description}
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    )}
+
+    <!-- Related Categories (when posts exist) -->
+    {hasPosts && allSuperCategories.length > 1 && (
+      <div class="related-categories mt-12 pt-8 border-t border-border/20">
+        <h2 class="text-xl font-semibold text-foreground mb-4">Explore Other Super Categories</h2>
+        <div class="category-links grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {
+            allSuperCategories.filter(cat => cat.id !== category).slice(0, 8).map((cat) => (
+              <a
+                href={`/super-category/${cat.id}/`}
+                class="category-link p-3 bg-surface-light hover:bg-surface-muted transition-colors text-sm font-medium radius-lg"
+              >
+                <div class="text-xl margin-block-1">{cat.icon}</div>
+                <div class="font-medium text-foreground">{cat.name}</div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    )}
+  </section>
+</MainLayout>
+
+<style>
+  .breadcrumb {
+    font-size: 0.875rem;
+  }
+
+  .category-link:hover {
+    transform: translateY(-1px);
+  }
+
+  .category-header {
+    border-bottom: 1px solid hsl(var(--border) / 0.2);
+    padding-bottom: 1.5rem;
+  }
+</style>

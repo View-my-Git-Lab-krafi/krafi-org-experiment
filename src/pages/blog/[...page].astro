@@ -1,0 +1,205 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import PostCard from "../../components/PostCard.astro";
+import CategoryCloud from "../../components/CategoryCloud.astro";
+import Pagination from "../../components/Pagination.astro";
+import { formatBlogPosts } from "../../js/utils";
+import { getAllBlogPosts } from "../../js/blogData";
+
+export async function getStaticPaths({ paginate }: { paginate: any }) {
+  const allPosts = getAllBlogPosts();
+  const formattedPosts = formatBlogPosts(allPosts);
+
+  return paginate(formattedPosts, {
+    pageSize: 9,
+  });
+}
+
+interface PageProps {
+  page: {
+    data: any[];
+    currentPage: number;
+    lastPage: number;
+    total: number;
+    url: {
+      current: string;
+      prev: string | null;
+      next: string | null;
+    };
+  };
+}
+
+const { page } = Astro.props as PageProps;
+const totalPages = page.lastPage;
+const currentPage = page.currentPage || 1;
+
+// Animation styles now handled via CSS classes
+---
+
+<MainLayout title="Krafi.info Blog - Latest Posts">
+  <!-- Hero Section -->
+  <section class="relative pad-block-20 px-6 bg-gradient-to-br from-primary/5 via-secondary/5 to-accent/5 overflow-hidden">
+    <div class="absolute inset-0 bg-[url('/images/noise.svg')] opacity-5"></div>
+    <div class="container max-width-4xl margin-inline-auto text-center relative z-10 animate-fade-in-up">
+      <h1 class="text-4xl font-bold text-primary margin-block-6">
+        <span class="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+          Latest Blog Posts
+        </span>
+      </h1>
+      <p class="text-xl text-primary leading-relaxed max-width-2xl margin-inline-auto">
+        Discover insights, tutorials, and stories about web development, AI, and technology
+      </p>
+
+      <!-- Search Bar -->
+      <div class="margin-block-8 max-width-xl margin-inline-auto">
+        <div class="relative group">
+          <input
+            type="text"
+            placeholder="Search posts..."
+            aria-label="Search posts"
+            id="fake-search-bar-2"
+            class="width-full px-6 py-4 pl-12 bg-surface/80 backdrop-blur-sm border border-border/50 radius-2xl text-foreground placeholder-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-300 text-lg"
+          />
+          <div class="absolute left-4 top-1/2 transform -translate-y-1/2 text-foreground">
+            🔍
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-r from-primary/10 to-secondary/10 radius-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="max-width-7xl margin-inline-auto px-6 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-12">
+
+      <!-- Posts Grid -->
+      <div class="lg:col-span-3">
+        <div class="margin-block-8">
+          <div class="flex items-center justify-between margin-block-6">
+            <h2 class="text-2xl font-bold text-foreground flex items-center gap-3">
+              <span class="w-8 h-8 bg-primary/10 radius-full flex items-center justify-center">
+                <span class="text-primary text-lg">📝</span>
+              </span>
+              Recent Posts
+            </h2>
+            <div class="text-sm text-foreground">
+              Page {currentPage} of {totalPages}
+            </div>
+          </div>
+        </div>
+
+        <!-- Posts Grid -->
+        <div class="grid grid--1 md:grid--2 xl:grid--3 gap-8" id="post-container">
+          {page.data.map((post) => (
+            <div class="animate-fade-in-up animation-delay-100">
+              <PostCard
+                frontmatter={post.frontmatter}
+                url={post.url}
+                tagType="h2"
+              />
+            </div>
+          ))}
+        </div>
+
+        <!-- Pagination -->
+        <div class="margin-block-12">
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            baseUrl="/blog"
+          />
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="lg:col-span-1">
+        <div class="sticky top-24 space-y-8">
+
+          <!-- Categories Widget -->
+          <div class="p-6 bg-surface radius-2xl border border-border/50 shadow-lg animate-fade-in-up">
+            <h3 class="text-xl font-bold text-primary margin-block-4 flex items-center gap-2">
+              <span class="w-8 h-8 bg-secondary/10 radius-full flex items-center justify-center">
+                <span class="text-secondary text-lg">🏷️</span>
+              </span>
+              Categories
+            </h3>
+            <CategoryCloud showCount={true} />
+          </div>
+
+          <!-- Blog Stats -->
+          <div class="p-6 bg-surface radius-2xl border border-border/50 shadow-lg animate-fade-in-up-1">
+            <h3 class="text-xl font-bold text-primary margin-block-4 flex items-center gap-2">
+              <span class="w-8 h-8 bg-accent/10 radius-full flex items-center justify-center">
+                <span class="text-accent text-lg">📊</span>
+              </span>
+              Blog Stats
+            </h3>
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <span class="text-primary">Total Posts</span>
+                <span class="font-bold text-primary">{page.data.length * currentPage}</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-primary">Categories</span>
+                <span class="font-bold text-primary">8</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-primary">Updated</span>
+                <span class="font-bold text-primary">Recently</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Newsletter Signup -->
+          <div class="p-6 bg-gradient-to-br from-primary/10 to-secondary/10 radius-2xl border border-primary/20 shadow-lg animate-fade-in-up-2">
+            <h3 class="text-xl font-bold text-primary margin-block-4 flex items-center gap-2">
+              <span class="w-8 h-8 bg-primary/20 radius-full flex items-center justify-center">
+                <span class="text-primary text-lg">📧</span>
+              </span>
+              Newsletter
+            </h3>
+            <p class="text-primary margin-block-4">Get the latest posts delivered to your inbox</p>
+            <button
+              data-action="open-subscribe"
+              class="width-full px-4 py-3 bg-primary hover-bg-primary/90 text-white font-medium radius-xl transition-all duration-300 hover-scale-105 shadow-lg"
+            >
+              Subscribe
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script is:inline>
+    // Search bar functionality with JSDoc type hints
+    /** @type {HTMLInputElement|null} */
+    const searchBar2 = document.getElementById('fake-search-bar-2');
+    if (searchBar2) {
+      searchBar2.addEventListener('focus', function () {
+        window.location.href = '/blog/0';
+      });
+      searchBar2.addEventListener('click', function () {
+        window.location.href = '/blog/0';
+      });
+    }
+
+    // Event delegation for action buttons
+    document.addEventListener('click', function(e) {
+      if (e.target && (/** @type {Element} */(e.target)).hasAttribute('data-action')) {
+        /** @type {Element} */
+        const target = e.target;
+        const action = target.getAttribute('data-action');
+        if (action === 'open-subscribe') {
+          // Trigger subscription form opening
+          /** @type {HTMLButtonElement|null} */
+          const subscribeButton = document.querySelector('[data-action="open-form"][data-target="my-susform"]');
+          if (subscribeButton && typeof subscribeButton.click === 'function') {
+            subscribeButton.click();
+          }
+        }
+      }
+    });
+  </script>
+</MainLayout>

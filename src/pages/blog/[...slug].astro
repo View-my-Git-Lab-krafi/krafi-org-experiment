@@ -1,0 +1,76 @@
+---
+// Dynamic blog post route with super category support
+
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import { getAllBlogPosts } from "../../js/blogData";
+
+// This route handles both old format (/blog/post-name) and new format (/blog/super-category/post-name)
+export async function getStaticPaths() {
+  const allPosts = getAllBlogPosts();
+  
+  return allPosts.map((post) => {
+    // Extract the slug parts from the URL
+    // URL format: /blog/superCategory/post-slug/ or /blog/post-slug/
+    const urlParts = post.url.split('/').filter((part: string) => part && part !== 'blog' && part !== '');
+    
+    // Handle different URL formats:
+    // 1. /blog/web/prayer-tracker/ -> ["web", "prayer-tracker"]
+    // 2. /blog/prayer-tracker/ -> ["prayer-tracker"]
+    let slug;
+    if (urlParts.length === 2) {
+      // New format with super category
+      slug = `${urlParts[0]}/${urlParts[1]}`;
+    } else if (urlParts.length === 1) {
+      // Old format without super category
+      slug = urlParts[0];
+    } else {
+      // Fallback for unexpected formats
+      slug = urlParts[urlParts.length - 1] || 'unknown';
+    }
+    
+    return {
+      params: { 
+        slug: slug 
+      },
+      props: { 
+        post: post 
+      }
+    };
+  });
+}
+
+interface Props {
+  post: any;
+}
+
+const { post } = Astro.props as Props;
+const { frontmatter, content } = post;
+
+// Extract super category from URL for display
+const urlParts = post.url.split('/').filter((part: string) => part && part !== 'blog' && part !== '');
+// Handle both formats: ["web", "prayer-tracker"] or ["prayer-tracker"]
+const hasSuperCategory = urlParts.length === 2;
+const superCategory = hasSuperCategory ? urlParts[0] : null;
+
+// Update frontmatter to include super category info for components that need it
+const enhancedFrontmatter = {
+  ...frontmatter,
+  superCategory: superCategory,
+  url: post.url
+};
+---
+
+{hasSuperCategory ? (
+  <BlogPostLayout frontmatter={enhancedFrontmatter}>
+    <div class="mb-4 p-3 bg-primary/5 border border-primary/20 rounded-lg">
+      <p class="text-sm text-primary">
+        <span class="font-semibold">Category:</span> {superCategory}
+      </p>
+    </div>
+    <div set:html={content} />
+  </BlogPostLayout>
+) : (
+  <BlogPostLayout frontmatter={enhancedFrontmatter}>
+    <div set:html={content} />
+  </BlogPostLayout>
+)}

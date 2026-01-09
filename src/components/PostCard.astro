@@ -1,0 +1,359 @@
+---
+// Enhanced PostCard component with improved styling, consistent border radius, and modern tag design
+import { Image } from "astro:assets";
+import authorsData from '../data/authors.json';
+import { slugify, formatDate } from "../js/utils";
+import { getSuperCategoryFromUrl, SUPER_CATEGORIES } from "../utils/contentOrganization";
+import type { PostCardProps } from "../types/index";
+
+const {
+  frontmatter,
+  title,
+  description,
+  url,
+  date,
+  category,
+  tags,
+  author,
+  image,
+  readingTime,
+  views = 0,
+  likes,
+  difficulty,
+  prerequisites,
+  priority = 5,
+  tagType = "h3",
+  class: className = "",
+  context = "home",
+  showExcerpt = true,
+  showTags = true,
+  showStats = true,
+  compactMode = false
+}: PostCardProps = Astro.props;
+
+// Handle both frontmatter pattern and individual props pattern
+const postData = frontmatter || {
+  title: title || '',
+  description: description || '',
+  date: date || '',
+  category: category || '',
+  tags: tags || [],
+  author: author || '',
+  image: image || { src: '/images/default-post.jpg', alt: 'Default post image' },
+  readingTime: readingTime || '',
+  views: views || 0,
+  likes: likes || 0,
+  difficulty: difficulty || undefined,
+  prerequisites: Array.isArray(prerequisites) ? prerequisites : undefined,
+  priority: priority || 5,
+  draft: false
+};
+
+const { title: postTitle, date: postDate, author: postAuthor, image: postImage, description: postDescription, category: postCategory, tags: postTags, priority: postPriority = 5 } = postData;
+
+// Context-aware configuration
+const getContextConfig = (ctx: string) => {
+  const configs = {
+    home: { defaultTagType: "h3" as const, showStats: true, showTags: true, compactMode: false },
+    search: { defaultTagType: "h2" as const, showStats: true, showTags: true, compactMode: false },
+    blog: { defaultTagType: "h2" as const, showStats: true, showTags: true, compactMode: false },
+    category: { defaultTagType: "h3" as const, showStats: true, showTags: true, compactMode: true },
+    tag: { defaultTagType: "h3" as const, showStats: true, showTags: true, compactMode: true }
+  };
+
+  return configs[ctx as keyof typeof configs] || configs.home;
+};
+
+const contextConfig = getContextConfig(context);
+const finalTagType = tagType || contextConfig.defaultTagType;
+const finalShowStats = showStats !== undefined ? showStats : contextConfig.showStats;
+const finalShowTags = showTags !== undefined ? showTags : contextConfig.showTags;
+const finalCompactMode: boolean = compactMode !== undefined ? Boolean(compactMode) : contextConfig.compactMode;
+
+// Provide fallback values with strong typing
+const safeTitle = String(postTitle || 'Untitled Post');
+const safeDescription = String(postDescription || 'No description available');
+const safeCategory = String(postCategory || 'General');
+const safeAuthor = String(postAuthor || 'Unknown');
+const safeTags = Array.isArray(postTags) ? postTags : [];
+const safeImage = typeof postImage === 'string' ? { src: postImage, alt: safeTitle } : (postImage || { src: '/images/default-post.jpg', alt: 'Default post image' });
+
+// Check if image is valid and exists
+const hasValidImage = safeImage && safeImage.src && safeImage.src.trim() !== '';
+const isLocalImage = hasValidImage && (safeImage.src.startsWith('/images/') || safeImage.src.startsWith('./images/') || safeImage.src.startsWith('../images/'));
+const Tag = finalTagType;
+
+// Generate category URL
+const categoryUrl = "/category/" + slugify(safeCategory || 'general') + "/";
+
+// Get super category from URL and find the matching SUPER_CATEGORY
+const postSuperCategoryId = getSuperCategoryFromUrl(url || '');
+const postSuperCategory = SUPER_CATEGORIES.find(cat => cat.id === postSuperCategoryId);
+const superCategoryName = postSuperCategory?.name || '';
+const superCategoryColor = postSuperCategory?.color || '#6B7280';
+
+// Generate super-category URL
+const superCategoryUrl = postSuperCategoryId ? "/super-category/" + postSuperCategoryId + "/" : '';
+
+// Generate unique hue pair for category badge based on category name
+const catHash = safeCategory.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+const hue1 = (catHash * 47 + 180) % 360;
+const hue2 = (hue1 + 47) % 360;
+
+// Generate author URL
+const authorUrl = "/author/" + slugify(safeAuthor || 'unknown') + "/";
+
+// Generate tag URLs
+const tagUrls = safeTags
+  .filter(tag => tag && typeof tag === 'string' && tag.trim().length > 0)
+  .map(tag => ({
+    tag,
+    url: "/tag/" + slugify(tag) + "/"
+  }));
+
+// Convert priority to decimal star rating (1=5.0 stars, 2=4.75 stars, 3=4.5 stars, ..., 20=0.25 stars)
+const getStarRating = (priority: number): number => {
+  return Math.max(0.25, (21 - priority) * 0.25);
+};
+
+const starRating = getStarRating(postPriority);
+const getContentDensity = (title: string, description: string, tags: string[], hasStats: boolean) => {
+  const titleLength = title?.length || 0;
+  const descriptionLength = description?.length || 0;
+  const tagCount = tags?.length || 0;
+  const hasDescription = descriptionLength > 50;
+  const hasMultipleTags = tagCount > 2;
+
+  let densityScore = 0;
+  if (titleLength > 50) densityScore += 1;
+  if (hasDescription) densityScore += 2;
+  if (hasMultipleTags) densityScore += 1;
+  if (hasStats) densityScore += 1;
+
+  if (densityScore <= 1) return 'compact';
+  if (densityScore >= 4) return 'spacious';
+  return 'normal';
+};
+
+const contentDensity = getContentDensity(safeTitle, safeDescription, safeTags, views > 0);
+const estimatedHeight = 300;
+---
+
+<article
+  class={`blk-card ${finalCompactMode ? 'blk-card-compact' : ''} ${className}`}
+  role="article"
+  aria-labelledby={`post-title-${slugify(safeTitle || 'untitled')}`}
+  aria-describedby={`post-meta-${slugify(safeTitle || 'untitled')} post-description-${slugify(safeTitle || 'untitled')}`}
+  tabindex="0"
+  data-density={contentDensity}
+  data-height={estimatedHeight}
+  data-content-type={finalCompactMode ? 'compact' : 'standard'}
+  style={`--cat-hue1: ${hue1}; --cat-hue2: ${hue2};`}
+>
+
+  <!-- Enhanced Category Badge with Animated Gradient (Top Left) -->
+  <div class="blk-card__badge-container">
+    <a
+      href={categoryUrl}
+      class="blk-badge blk-badge--left"
+      aria-label={`View articles in ${safeCategory} category`}
+    >
+      <span class="blk-badge__dot"></span>
+      <span>{safeCategory}</span>
+    </a>
+  </div>
+
+  <!-- Super Category Badge with Same Animation (Top Right) -->
+  {postSuperCategory && superCategoryUrl && (
+    <div class="blk-card__super-badge-container">
+      <a
+        href={superCategoryUrl}
+        class="blk-badge blk-badge--right"
+        style={`--cat-hue1: ${hue1}; --cat-hue2: ${hue2};`}
+        aria-label={`View articles in ${superCategoryName} technology stack`}
+      >
+        <span>{postSuperCategory.icon}</span>
+        <span class="blk-card__super-name">{superCategoryName}</span>
+      </a>
+    </div>
+  )}
+
+  <!-- Optimized Blog Post Image with 16:9 Aspect Ratio -->
+  {hasValidImage && (
+    <div class="blk-card__media">
+      <a href={url} class="blk-card__image-link">
+        {isLocalImage ? (
+          <img
+            src={safeImage.src}
+            alt={safeImage.alt}
+            width={600}
+            height={338}
+            loading="lazy"
+            class="blk-card__img"
+          />
+        ) : (
+          <Image
+            src={safeImage.src}
+            alt={safeImage.alt}
+            widths={[320, 400, 600, 800, 1200]}
+            sizes="(max-width: 640px) 320px, (max-width: 768px) 400px, (max-width: 1024px) 600px, 800px"
+            format="webp"
+            quality={85}
+            loading="lazy"
+            width={600}
+            height={338}
+            class="blk-card__img"
+          />
+        )}
+      </a>
+    </div>
+  )}
+
+  {!hasValidImage && (
+    <div class="blk-card__no-image"></div>
+  )}
+
+  <!-- Enhanced Content Section -->
+  <div class="blk-card__body">
+    <!-- Title Section -->
+    <div class="blk-card__header">
+      <Tag
+        id={`post-title-${slugify(safeTitle || 'untitled')}`}
+        class="blk-card__title"
+      >
+        <a href={url} class="blk-card__title-link">
+          {safeTitle}
+        </a>
+      </Tag>
+
+      <!-- Progressive Meta Information -->
+      <div class="blk-card__meta">
+        <!-- Mobile: Compact Meta -->
+        <div class="blk-card__meta-mobile">
+          <a href={authorUrl} class="blk-card__avatar-small">
+            <img
+              src={(authorsData.authors as any)[safeAuthor?.toLowerCase()]?.avatar || "/images/author/default_author.webp"}
+              alt={`${safeAuthor}'s profile picture`}
+            />
+          </a>
+          <a href={authorUrl} class="blk-card__author-name">{safeAuthor}</a>
+          <span class="blk-card__separator"></span>
+          <time>{formatDate(postDate || new Date().toISOString())}</time>
+        </div>
+
+        <!-- Desktop: Full Meta Information -->
+        <div class="blk-card__meta-desktop">
+          <div class="blk-card__author">
+            <a href={authorUrl} class="blk-card__avatar">
+              <img
+                src={(authorsData.authors as any)[safeAuthor?.toLowerCase()]?.avatar || "/images/author/default_author.webp"}
+                alt={`${safeAuthor}'s profile picture`}
+                width="32"
+                height="32"
+                loading="lazy"
+              />
+            </a>
+            <a href={authorUrl} class="blk-card__author-name">{safeAuthor}</a>
+          </div>
+
+          <div class="blk-card__date">
+            <span class="blk-card__dot"></span>
+            <time>{formatDate(postDate || new Date().toISOString())}</time>
+          </div>
+
+          <!-- Star Rating (Desktop Only) -->
+          {starRating > 0 && (
+            <div class="blk-card__rating-wrapper" aria-label={`${starRating} out of 5 stars`}>
+              <span class="visually-hidden">Rating: </span>
+              <div class="blk-card__stars">
+                <span>★★★★★</span>
+                <span class="blk-card__stars-fill" style={`--fill-pct: ${(starRating / 5) * 100}%`}>★★★★★</span>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <!-- Smart Description Section -->
+    {showExcerpt && safeDescription && (
+      <div class="blk-card__description-section">
+        <p
+          id={`post-description-${slugify(safeTitle || 'untitled')}`}
+          class="blk-card__desc"
+        >
+          {safeDescription}
+        </p>
+      </div>
+    )}
+
+    <!-- Smart Tags Section -->
+    {safeTags && safeTags.length > 0 && finalShowTags && (
+      <div class="blk-card__tags-section" data-tag-count={safeTags.length}>
+        <div class="blk-card__tags" role="list" aria-label="Article tags">
+
+          <div class="blk-card__tags-container">
+            {tagUrls.slice(0, Math.min(4, tagUrls.length)).map((tagData, i) => {
+              const hue = (i * 137.5) % 360;
+              return (
+                <a
+                  href={tagData.url}
+                  class="blk-tag"
+                  style={`--tag-hue: ${hue};`}
+                  role="listitem"
+                  aria-label={`View articles tagged with ${tagData.tag}`}
+                >
+                  <span class="blk-tag__dot"></span>
+                  <span class="blk-tag-name">#{tagData.tag}</span>
+                </a>
+              );
+            })}
+
+            {tagUrls.length > 4 && (
+              <>
+                {tagUrls.slice(4).map((tagData, i) => {
+                  const hue = ((i + 4) * 137.5) % 360;
+                  return (
+                    <a
+                      href={tagData.url}
+                      class="blk-tag blk-tag--hidden"
+                      style={`--tag-hue: ${hue};`}
+                      role="listitem"
+                      aria-label={`View articles tagged with ${tagData.tag}`}
+                    >
+                      <span class="blk-tag__dot"></span>
+                      <span class="blk-tag-name">#{tagData.tag}</span>
+                    </a>
+                  );
+                })}
+
+                <button class="blk-card__show-more-tags">
+                  <span class="blk-card__show-more-text">+{safeTags.length - 4} more</span>
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    )}
+
+    <!-- Smart Stats Section -->
+    {views > 0 && finalShowStats && (
+      <div class="blk-card__stats-section">
+        <div class="blk-card__stats">
+          <span class="blk-card__stats-icon">📊</span>
+          <span class="blk-card__stats-value">{views.toLocaleString()}</span>
+          <span class="blk-card__stats-label">quizzes</span>
+        </div>
+      </div>
+    )}
+
+    <!-- CTA Button -->
+    <a
+      href={url || '#'}
+      class="blk-btn"
+    >
+      Read More
+    </a>
+  </div>
+</article>

@@ -1,0 +1,248 @@
+---
+// Enhanced Table of Contents Component with smooth navigation
+interface Props {
+  title?: string;
+  collapsible?: boolean;
+}
+
+const { 
+  title = "Table of Contents",
+  collapsible = false 
+} = Astro.props;
+
+const tocId = `toc-${Math.random().toString(36).slice(2, 11)}`;
+---
+
+<div class="enhanced-toc-container" id={tocId}>
+  {collapsible ? (
+    <!-- Collapsible TOC -->
+    <div class="bg-surface rounded-xl border border-border shadow-lg">
+      <button 
+        class="toc-toggle w-full flex items-center justify-between p-4 text-left hover:bg-surface-muted/30 transition-colors rounded-t-xl"
+        aria-expanded="true"
+        aria-controls={`toc-content-${tocId}`}
+      >
+        <h3 class="text-xl font-bold text-foreground flex items-center gap-2">
+          <span class="text-primary" aria-hidden="true">📋</span>
+          {title}
+        </h3>
+        <svg 
+          class="w-5 h-5 text-foreground transition-transform duration-200 rotate-180" 
+          fill="none" 
+          stroke="currentColor" 
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+        </svg>
+      </button>
+      <div 
+        id={`toc-content-${tocId}`}
+        class="toc-content p-4 pt-0 transition-all duration-300"
+      >
+        <div class="toc-list space-y-1 max-h-96 overflow-y-auto">
+          <slot />
+        </div>
+      </div>
+    </div>
+  ) : (
+    <!-- Regular TOC -->
+    <div class="bg-surface rounded-xl border border-border shadow-lg p-6">
+      <h3 class="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+        <span class="text-primary" aria-hidden="true">📋</span>
+        {title}
+      </h3>
+      <div class="toc-list space-y-1 max-h-96 overflow-y-auto">
+        <slot />
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  .enhanced-toc-container {
+    position: sticky;
+    top: 6rem;
+    z-index: var(--z-content);
+  }
+
+  .toc-list::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .toc-list::-webkit-scrollbar-track {
+    background: theme('colors.surface.muted / 0.3');
+    border-radius: 2px;
+  }
+
+  .toc-list::-webkit-scrollbar-thumb {
+    background: theme('colors.border.DEFAULT');
+    border-radius: 2px;
+  }
+
+  .toc-list::-webkit-scrollbar-thumb:hover {
+    background: theme('colors.foreground.muted');
+  }
+
+  .toc-item a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .toc-item a:hover {
+    background-color: rgba(var(--color-primary-rgb), 0.1);
+    color: var(--color-primary);
+    transform: translateX(2px);
+  }
+
+  .toc-item a.active {
+    background-color: rgba(var(--color-primary-rgb), 0.15);
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .toc-item a.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--color-primary);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .toc-level-2 { font-weight: 600; }
+  .toc-level-3 { padding-left: 1.5rem; font-size: 0.95em; }
+  .toc-level-4 { padding-left: 3rem; font-size: 0.9em; }
+  .toc-level-5 { padding-left: 4.5rem; font-size: 0.85em; }
+  .toc-level-6 { padding-left: 6rem; font-size: 0.8em; }
+
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .toc-item a {
+      transition: none;
+    }
+    
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Mobile optimizations */
+  @media (max-width: 768px) {
+    .enhanced-toc-container {
+      position: static;
+    }
+    
+    .toc-list {
+      max-height: 300px;
+    }
+  }
+</style>
+
+<script is:inline>
+  // Enhanced TOC functionality
+  function initializeEnhancedTOC() {
+    const tocContainer = document.getElementById('{tocId}');
+    if (!tocContainer) return;
+
+    // Handle collapsible TOC
+    const toggle = tocContainer.querySelector('.toc-toggle');
+    const content = tocContainer.querySelector('.toc-content');
+    
+    if (toggle && content) {
+      toggle.addEventListener('click', () => {
+        const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+        const newState = !isExpanded;
+        
+        toggle.setAttribute('aria-expanded', newState);
+        const icon = toggle.querySelector('svg');
+        
+        if (newState) {
+          content.classList.remove('hidden');
+          if (icon) icon.style.transform = 'rotate(180deg)';
+        } else {
+          content.classList.add('hidden');
+          if (icon) icon.style.transform = 'rotate(0deg)';
+        }
+      });
+    }
+
+    // Active section highlighting
+    const tocLinks = tocContainer.querySelectorAll('a[href^=\"#\"]');
+    const headings = document.querySelectorAll('h1, h2, h3, h4, h5, h6');
+    
+    function updateActiveHeading() {
+      let currentActive = '';
+      const scrollPosition = window.scrollY + 100; // Offset for fixed header
+      
+      headings.forEach(heading => {
+        const headingTop = heading.offsetTop;
+        if (scrollPosition >= headingTop) {
+          currentActive = heading.id;
+        }
+      });
+      
+      // Update active state
+      tocLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + currentActive) {
+          link.classList.add('active');
+        }
+      });
+    }
+    
+    // Add scroll listener for active highlighting
+    let ticking = false;
+    function requestTick() {
+      if (!ticking) {
+        requestAnimationFrame(updateActiveHeading);
+        ticking = true;
+      }
+    }
+    
+    window.addEventListener('scroll', requestTick, { passive: true });
+    
+    // Smooth scroll for all internal links
+    document.querySelectorAll('a[href^=\"#\"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const targetId = link.getAttribute('href')?.substring(1);
+        const target = document.getElementById(targetId);
+        
+        if (target) {
+          e.preventDefault();
+          const headerOffset = 80;
+          const elementPosition = target.offsetTop;
+          const offsetPosition = elementPosition - headerOffset;
+          
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
+          
+          // Update URL without triggering scroll
+          history.pushState(null, null, '#' + targetId);
+        }
+      });
+    });
+    
+    // Initial active heading update
+    updateActiveHeading();
+  }
+  
+  // Initialize when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeEnhancedTOC);
+  } else {
+    initializeEnhancedTOC();
+  }
+</script>

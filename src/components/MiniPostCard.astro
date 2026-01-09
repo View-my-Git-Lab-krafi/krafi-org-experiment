@@ -1,0 +1,208 @@
+---
+// Mini PostCard component for embedding within blog posts
+import { Image } from "astro:assets";
+import { slugify, formatDate } from "../js/utils";
+
+interface MiniPostCardProps {
+  title: string;
+  description: string;
+  url: string;
+  image?: {
+    src: string;
+    alt: string;
+  };
+  date?: string;
+  category?: string;
+  tags?: string[];
+  author?: string;
+  class?: string;
+}
+
+const {
+  title,
+  description,
+  url,
+  image,
+  date,
+  category,
+  tags = [],
+  author = "MiniMax Agent",
+  class: className = ""
+}: MiniPostCardProps = Astro.props as MiniPostCardProps;
+
+// Provide fallback values
+const safeTitle = String(title || 'Untitled Post');
+const safeDescription = String(description || 'No description available');
+const safeCategory = String(category || 'General');
+const safeAuthor = String(author || 'Unknown');
+const safeImage = image || { src: '/images/categories/default.webp', alt: safeTitle };
+const safeDate = date || new Date().toISOString();
+
+// Check if image is valid and exists
+const hasValidImage = safeImage && safeImage.src && safeImage.src.trim() !== '';
+const isLocalImage = hasValidImage && (safeImage.src.startsWith('/images/') || safeImage.src.startsWith('./images/') || safeImage.src.startsWith('../images/'));
+
+// Generate category URL
+const categoryUrl = "/category/" + slugify(safeCategory || 'general') + "/";
+
+// Generate author URL
+const authorUrl = "/author/" + slugify(safeAuthor || 'unknown') + "/";
+
+// Generate tag URLs
+const tagUrls = tags
+  .filter(tag => tag && typeof tag === 'string' && tag.trim().length > 0)
+  .slice(0, 3) // Limit to 3 tags for mini card
+  .map(tag => ({
+    tag,
+    url: "/tag/" + slugify(tag) + "/"
+  }));
+---
+
+<!-- Mini PostCard for in-content referencing -->
+<article
+  class={`mini-post-card group relative flex gap-4 padding-4 bg-surface/50 border-radius-xl border border hover:border-primary transition-all duration-300 hover:shadow-lg hover:translate-y-1 ${className}`}
+  role="article"
+  aria-labelledby={`mini-post-title-${slugify(safeTitle || 'untitled')}`}
+>
+
+  <!-- Image Section -->
+  {hasValidImage && (
+    <div class="mini-post-image-container relative overflow-hidden border-radius-lg flex--shrink-0">
+      <a href={url} class="block group/image">
+        {isLocalImage ? (
+          <img
+            src={safeImage.src}
+            alt={safeImage.alt}
+            width={120}
+            height={80}
+            loading="lazy"
+            class="width-24 height-16 object-cover border-radius-lg transition-all duration-300 group-hover/image:scale-105"
+          />
+        ) : (
+          <Image
+            src={safeImage.src}
+            alt={safeImage.alt}
+            widths={[120, 160]}
+            sizes="(max-width: 640px) 120px, 160px"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            width={160}
+            height={107}
+            class="width-24 height-16 object-cover border-radius-lg transition-all duration-300 group-hover/image:scale-105"
+          />
+        )}
+      </a>
+    </div>
+  )}
+
+  <!-- Content Section -->
+  <div class="flex-1 min-width-0">
+    <!-- Category Badge -->
+    {safeCategory && (
+      <a
+        href={categoryUrl}
+        class="inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-medium border-radius-full bg-primary text-primary"
+        aria-label={`View articles in ${safeCategory} category`}
+      >
+        <div class="width-1.5 height-1.5 bg-primary border-radius-full" aria-hidden="true"></div>
+        {safeCategory}
+      </a>
+    )}
+
+    <!-- Title -->
+    <h4
+      id={`mini-post-title-${slugify(safeTitle || 'untitled')}`}
+      class="text-base font-semibold leading-tight margin-block-3 group-hover:text-primary transition-colors duration-300"
+    >
+      <a
+        href={url}
+        class="text-decoration-underline decoration-2 decoration-primary/30 underline-offset-4"
+        aria-describedby={`mini-post-desc-${slugify(safeTitle || 'untitled')}`}
+      >
+        {safeTitle.length > 80 ? safeTitle.slice(0, 80) + '...' : safeTitle}
+      </a>
+    </h4>
+
+    <!-- Description -->
+    <p
+      id={`mini-post-desc-${slugify(safeTitle || 'untitled')}`}
+      class="text-sm text-tertiary leading-relaxed margin-bottom-3 line-clamp-2"
+    >
+      {safeDescription.length > 100 ? safeDescription.slice(0, 100) + '...' : safeDescription}
+    </p>
+
+    <!-- Meta Information -->
+    <div class="flex flex--wrap items-center gap-2 text-xs text-tertiary">
+      <div class="flex items-center gap-1.5">
+        <a
+          href={authorUrl}
+          class="font-medium"
+          aria-label={`View more articles by ${safeAuthor}`}
+        >
+          {safeAuthor}
+        </a>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <div class="width-1 height-1 bg-tertiary border-radius-full" aria-hidden="true"></div>
+        <span class="whitespace-nowrap">
+          <time datetime={safeDate} aria-label={`Published on ${formatDate(safeDate)}`}>
+            {formatDate(safeDate)}
+          </time>
+        </span>
+      </div>
+    </div>
+
+    <!-- Tags -->
+    {tagUrls.length > 0 && (
+      <div class="flex flex--wrap gap-1.5 margin-top-3">
+        {tagUrls.map((tagData) => (
+          <a
+            href={tagData.url}
+            class="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium border-radius-full bg-accent/20 text-accent border border-accent/30"
+            aria-label={`View articles tagged with ${tagData.tag}`}
+          >
+            <div class="width-0.5 height-0.5 bg-accent border-radius-full" aria-hidden="true"></div>
+            #{tagData.tag}
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .mini-post-card {
+    animation: fadeInUp 0.5s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .mini-post-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .mini-post-card:hover {
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+  }
+</style>

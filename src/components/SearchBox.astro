@@ -1,0 +1,99 @@
+---
+// SearchBox Component - Reusable search interface
+interface Props {
+  placeholder?: string;
+  class?: string;
+  showFilters?: boolean;
+  searchPage?: boolean;
+}
+
+const {
+  placeholder = "Search content...",
+  class: className = "",
+  showFilters = false,
+  searchPage = false
+} = Astro.props;
+---
+
+<div class={`search ${className}`}>
+  <div class="search__input-container">
+    <input
+      type="text"
+      placeholder={placeholder}
+      aria-label="Search"
+      class="search__input"
+    />
+    <div class="search__icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.35-4.35"></path>
+      </svg>
+    </div>
+  </div>
+
+  {showFilters && (
+    <div class="search__filters">
+      <button class="search__filter-btn search__filter-btn--active" data-filter="all">All</button>
+      <button class="search__filter-btn" data-filter="posts">Posts</button>
+      <button class="search__filter-btn" data-filter="tutorials">Tutorials</button>
+      <button class="search__filter-btn" data-filter="projects">Projects</button>
+    </div>
+  )}
+</div>
+
+{searchPage && (
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', function() {
+      const searchInput = document.querySelector('.search__input');
+      const filterButtons = document.querySelectorAll('.search__filter-btn');
+
+      if (!searchInput) return;
+
+      let currentFilter = 'all';
+      let searchTimeout;
+
+      searchInput.addEventListener('input', function(e) {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+          const searchTerm = e.target.value.toLowerCase().trim();
+          performSearch(searchTerm);
+        }, 300);
+      });
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          filterButtons.forEach(b => b.classList.remove('search__filter-btn--active'));
+          this.classList.add('search__filter-btn--active');
+          currentFilter = this.dataset.filter;
+          performSearch(searchInput.value.toLowerCase().trim());
+        });
+      });
+
+      function performSearch(searchTerm) {
+        if (searchTerm.length > 2) {
+          const searchUrl = `/search?q=${encodeURIComponent(searchTerm)}&filter=${currentFilter}`;
+          if (window.location.pathname !== '/search/') {
+            window.location.href = searchUrl;
+          }
+        }
+      }
+
+      if (window.location.pathname === '/search/') {
+        const urlParams = new URLSearchParams(window.location.search);
+        const query = urlParams.get('q');
+        const filter = urlParams.get('filter');
+
+        if (query) {
+          searchInput.value = query;
+        }
+
+        if (filter) {
+          const filterBtn = document.querySelector(`[data-filter="${filter}"]`);
+          if (filterBtn) {
+            filterBtn.click();
+          }
+        }
+      }
+    });
+  </script>
+)}

@@ -1,0 +1,40 @@
+---
+// SocialMediaIcons.astro
+export interface SocialMediaIcon {
+  platform: string;
+  url: string;
+  username: string;
+}
+
+export const profiles: SocialMediaIcon[] = [];
+---
+
+<div class="social-media-icons">
+  {profiles.map(profile => (
+    <a href={profile.url} target="_blank" rel="noopener noreferrer" aria-label={`Follow on ${profile.platform}`}>
+      <img alt="Website image">
+      <span>{profile.username}</span>
+    </a>
+  ))}
+</div>
+
+<style>
+  .social-media-icons {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .social-media-icons a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .social-media-icons img {
+    width: 24px;
+    height: 24px;
+    margin-right: 0.5rem;
+  }
+</style>

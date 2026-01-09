@@ -1,0 +1,278 @@
+---
+// Enhanced Picture component with advanced responsive optimization and WCAG AAA
+interface Props {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  class?: string;
+  loading?: "lazy" | "eager";
+  quality?: number;
+  maxWidth?: string;
+  responsive?: boolean;
+  sizes?: string;
+  widths?: number[];
+  formats?: string[];
+  priority?: boolean;
+  highPriority?: boolean;
+  intersectionObserver?: boolean;
+  lazyPlaceholder?: boolean;
+  imageDecoding?: "sync" | "async" | "auto";
+  imageFetchPriority?: "high" | "low" | "auto";
+}
+
+const {
+  src,
+  alt,
+  width = 800,
+  height,
+  class: className = "",
+  loading = "lazy",
+  maxWidth = "100%",
+  responsive = true,
+  sizes,
+  widths = [320, 640, 800, 1200, 1600],
+  formats = ["webp", "avif", "jpg"],
+  priority = false,
+  highPriority = false,
+  intersectionObserver = true,
+  lazyPlaceholder = true,
+  imageDecoding = "async",
+  imageFetchPriority = "auto"
+} = Astro.props;
+
+// Remove file extension and generate optimized versions
+const getOptimizedSrc = (srcPath: string, format: string): string => {
+  const pathParts = srcPath.split('/');
+  const filename = pathParts[pathParts.length - 1];
+  const nameWithoutExt = filename.split('.')[0];
+  
+  // For fallback jpg, try to use original file first, then convert to jpg
+  if (format === 'jpg') {
+    // If original is jpg/jpeg, use it directly
+    const originalExt = filename.split('.').pop()?.toLowerCase();
+    if (originalExt === 'jpg' || originalExt === 'jpeg') {
+      return srcPath; // Use original jpg file
+    }
+    // Otherwise, convert to jpg extension for compatibility
+    pathParts[pathParts.length - 1] = `${nameWithoutExt}.jpg`;
+    return pathParts.join('/');
+  }
+  
+  // For WebP and AVIF, use the format extension
+  pathParts[pathParts.length - 1] = `${nameWithoutExt}.${format}`;
+  return pathParts.join('/');
+};
+
+// Generate srcset for each format
+const srcsets = formats.map(format => ({
+  format,
+  srcset: widths.map(w => `${getOptimizedSrc(src, format)} ${w}w`).join(', '),
+  type: format === 'jpg' ? 'image/jpeg' : `image/${format}`
+}));
+
+// Default sizes if not provided
+const defaultSizes = sizes || "(max-width: 640px) 320px, (max-width: 768px) 640px, (max-width: 1024px) 800px, 1200px";
+
+// Build responsive image classes
+const responsiveClasses = responsive 
+  ? `max-w-full h-auto object-contain ${className}` 
+  : className;
+
+// Calculate aspect ratio
+const aspectRatio = height ? `${width}/${height}` : "auto";
+
+// Generate inline styles
+const imageStyles = `
+  max-width: ${maxWidth};
+  width: 100%;
+  height: auto;
+  aspect-ratio: ${aspectRatio};
+  object-fit: cover;
+`;
+
+// Generate class string
+const finalClasses = `picture-image ${responsiveClasses}`;
+
+---
+
+<picture 
+  class="picture-enhanced" 
+  role="img"
+  aria-describedby={alt ? undefined : `picture-desc-${Date.now()}`}
+  data-src={src}
+  data-high-priority={highPriority ? 'true' : 'false'}
+>
+  <!-- Generate source elements for each format with enhanced performance -->
+  {srcsets.map(({ srcset, type }) => (
+    <source 
+      srcset={srcset}
+      sizes={defaultSizes}
+      type={type}
+      onerror={`this.style.display='none'; this.parentElement.querySelector('img').style.display='block';`}
+      {...(highPriority ? { 'fetchpriority': 'high' } : {})}
+    />
+  ))}
+  
+  <!-- Fallback image with advanced performance features -->
+  <img 
+    src={getOptimizedSrc(src, 'jpg')}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={priority || highPriority ? "eager" : loading}
+    class={finalClasses}
+    style={imageStyles}
+    decoding={imageDecoding}
+    onerror={`this.src='${src}';`}
+    {...(imageFetchPriority !== 'auto' ? { 'fetchpriority': imageFetchPriority } : {})}
+    {...(height ? { 'aspectratio': `${width}/${height}` } : {})}
+    data-original-src={src}
+    {...(intersectionObserver ? { 'data-observer': 'true' } : {})}
+    {...(lazyPlaceholder ? { 'data-lazy': 'true' } : {})}
+    loading={priority || highPriority ? "eager" : loading}
+    aria-hidden={alt ? "false" : "true"}
+  />
+  
+  <!-- Screen reader description for decorative images -->
+  {!alt && (
+    <span id={`picture-desc-${Date.now()}`} class="sr-only">Decorative image element</span>
+  )}
+  
+  <!-- Loading state placeholder -->
+  {lazyPlaceholder && (
+    <div class="picture-placeholder absolute inset-0 bg-muted/20 animate-pulse rounded" aria-hidden="true"></div>
+  )}
+</picture>
+
+<!-- Enhanced styles for better image optimization -->
+<style>
+  .picture-enhanced {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+  }
+  
+  .picture-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease;
+  }
+  
+  .picture-enhanced:hover .picture-image {
+    transform: scale(1.02);
+  }
+  
+  /* Responsive sizing improvements */
+  @media (max-width: 640px) {
+    .picture-image {
+      object-position: center;
+    }
+  }
+  
+  /* High DPI display optimization */
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .picture-image {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+  }
+  
+  /* Performance optimizations */
+  .picture-enhanced {
+    contain: layout style paint;
+    will-change: transform;
+  }
+  
+  .picture-image {
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+  
+  /* Loading placeholder animation */
+  .picture-placeholder {
+    transition: opacity 0.3s ease-out;
+  }
+  
+  .picture-enhanced.loaded .picture-placeholder {
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  /* Progressive enhancement */
+  .picture-enhanced[data-high-priority="true"] {
+    content-visibility: auto;
+  }
+</style>
+
+<!-- Advanced Performance Enhancement Script -->
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Intersection Observer for lazy loading
+    if ('IntersectionObserver' in window) {
+      const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const picture = entry.target;
+            const img = picture.querySelector('img');
+            
+            if (img && img.dataset.lazy === 'true') {
+              // Enable lazy loading
+              img.loading = 'lazy';
+              img.decoding = 'async';
+              
+              // Load actual image if not loaded yet
+              if (img.dataset.originalSrc && !img.src) {
+                img.src = img.dataset.originalSrc;
+              }
+              
+              // Remove lazy marker
+              img.dataset.lazy = 'false';
+              
+              // Mark as loaded for placeholder
+              picture.classList.add('loaded');
+              
+              observer.unobserve(picture);
+            }
+          }
+        });
+      }, {
+        rootMargin: '50px 0px', // Start loading 50px before entering viewport
+        threshold: 0.1
+      });
+      
+      // Observe all picture elements
+      document.querySelectorAll('picture[data-observer="true"]').forEach(picture => {
+        imageObserver.observe(picture);
+      });
+    }
+    
+    // Performance monitoring
+    const pictures = document.querySelectorAll('.picture-enhanced');
+    pictures.forEach(picture => {
+      const img = picture.querySelector('img');
+      if (img) {
+        img.addEventListener('load', function() {
+          picture.classList.add('loaded');
+        });
+        
+        img.addEventListener('error', function() {
+          picture.classList.add('error');
+        });
+      }
+    });
+    
+    // Preload critical images
+    const criticalImages = document.querySelectorAll('picture[data-high-priority="true"] img');
+    criticalImages.forEach(img => {
+      if (img.dataset.originalSrc) {
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.href = img.dataset.originalSrc;
+        document.head.appendChild(link);
+      }
+    });
+  });
+</script>

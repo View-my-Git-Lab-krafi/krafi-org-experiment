@@ -1,0 +1,60 @@
+---
+// ArticleMeta - Displays article metadata (author, date, read time, difficulty)
+interface Props {
+  author: string;
+  date: string;
+  readTime: number;
+  difficulty: string;
+  authorRating?: number;
+}
+
+const { author, date, readTime, difficulty, authorRating = 4.5 } = Astro.props;
+
+const difficultyLower = difficulty.toLowerCase();
+const difficultyClass = difficultyLower === 'beginner' ? 'diff-easy' :
+                        difficultyLower === 'advanced' ? 'diff-hard' : 'diff-intermediate';
+
+const stars = Array(5).fill(false).map((_, i) => i < Math.floor(authorRating));
+---
+
+<div class="card card-pad-lg co-grid-meta">
+  <div class="meta-item">
+    <div class="author-avatar author-avatar-1"></div>
+    <div class="meta-content">
+      <span class="meta-label">Written by</span>
+      <span class="meta-value">{author}</span>
+      <div class="star-rating" title={`Author Rating: ${authorRating}`}>
+        {stars.map((filled) => (
+          <svg class={`star-icon ${filled ? 'filled' : ''}`} viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+        ))}
+        <span class="rating-score">{authorRating}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="meta-item">
+    <span class="meta-icon">📅</span>
+    <div class="meta-content">
+      <span class="meta-label">Published</span>
+      <span class="meta-value">{date}</span>
+    </div>
+  </div>
+
+  <div class="meta-item">
+    <span class="meta-icon">⏱️</span>
+    <div class="meta-content">
+      <span class="meta-label">Read Time</span>
+      <span class="meta-value">{readTime} min</span>
+    </div>
+  </div>
+
+  <div class="meta-item">
+    <span class="meta-icon">📊</span>
+    <div class="meta-content">
+      <span class="meta-label">Difficulty</span>
+      <span class={`badge-difficulty ${difficultyClass}`}>{difficulty}</span>
+    </div>
+  </div>
+</div>

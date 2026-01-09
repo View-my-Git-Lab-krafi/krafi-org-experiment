@@ -1,0 +1,3037 @@
+---
+// Reusable Search Page Component
+// Supports configurable default states for different page contexts
+
+import MainLayout from "../layouts/MainLayout.astro";
+import SearchFilters from "./SearchFilters.astro";
+import PostCard from "./PostCard.astro";
+
+interface Props {
+  pageType: 'search' | 'blog';
+  pageTitle: string;
+  pageDescription: string;
+  bodyClass: string;
+  searchConfig: any;
+  superCategories: any[];
+  allCategories: string[];
+  allTags: string[];
+  allAuthors: string[];
+  allYears: (number | undefined)[];
+  categoryCounts: Record<string, number>;
+  tagCounts: Record<string, number>;
+  authorCounts: Record<string, number>;
+  yearCounts: Record<string, number>;
+  totalPosts: number;
+  searchData: any[];
+  sortedPosts: any[];
+  filtersInitiallyCollapsed?: boolean;
+}
+
+const {
+  pageType,
+  pageTitle,
+  pageDescription,
+  bodyClass,
+  searchConfig,
+  superCategories,
+  allCategories,
+  allTags,
+  allAuthors,
+  allYears,
+  categoryCounts,
+  tagCounts,
+  authorCounts,
+  yearCounts,
+  totalPosts,
+  searchData,
+  sortedPosts,
+  filtersInitiallyCollapsed = false
+} = Astro.props;
+
+// Set initial filter state based on page type
+const initialFiltersCollapsed = pageType === 'blog' || filtersInitiallyCollapsed;
+const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotate(180deg)';
+---
+
+<MainLayout
+  title={pageTitle}
+  description={pageDescription}
+  lang="en"
+  robots="index, follow"
+  bodyClass={bodyClass}
+>
+  <section class="container-custom" aria-label="Search Content">
+    <!-- SEO-Optimized Header -->
+    <header class="search-header center margin-block-8">
+      <h1 class="hero__title margin-block-3">{pageTitle}</h1>
+      <p class="hero__subtitle margin-block-6" style="max-width: 42rem;">{pageDescription}</p>
+      <div class="search-divider" style="width: 4rem; height: 0.25rem; background: linear-gradient(to right, var(--color-primary), var(--color-secondary)); border-radius: var(--radius-full);"></div>
+    </header>
+
+    <!-- Advanced Search Interface -->
+    <div class="search-interface margin-block-8 pad-6 bg-surface-muted border radius-lg">
+      <!-- Main Search Bar -->
+      <div class="search-bar margin-block-6">
+        <div class="relative margin-inline-auto" style="max-width: 56rem;">
+          <input
+            type="text"
+            placeholder="Search for articles, tutorials, guides, and insights across all topics... Try keywords like 'linux', 'programming', 'web development', or any topic you're interested in"
+            aria-label="Search content"
+            id="advanced-search-input"
+            class="form-input w-full pad-4 font-size-lg radius-lg"
+          />
+          <div class="absolute search-icon" style="inset-inline-end: var(--space-4); inset-block-start: 50%; transform: translateY(-50%);">
+            <svg class="icon icon--xl" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEO-Optimized Search Filters -->
+      <SearchFilters
+        searchConfig={searchConfig}
+        superCategories={superCategories}
+        allCategories={allCategories}
+        allTags={allTags}
+        allAuthors={allAuthors}
+        allYears={allYears}
+        categoryCounts={categoryCounts}
+        tagCounts={tagCounts}
+        authorCounts={authorCounts}
+        yearCounts={yearCounts}
+        totalPosts={totalPosts}
+        filtersInitiallyCollapsed={initialFiltersCollapsed}
+        initialChevronRotation={initialChevronRotation}
+      />
+    </div>
+
+    <!-- Search Results -->
+    <div class="search-results" role="region" aria-label="Search results">
+      <!-- Results Header -->
+      <div class="results-header-container margin-inline-auto margin-block-6 pad-inline-6">
+        <div class="results-header flex flex-col items-start gap-4 md:flex-row md:justify-between md:items-center">
+        <div class="results-count" aria-live="polite" aria-atomic="true">
+          <span id="search-results-count" class="text-lg font-semibold color-text-primary">
+            Showing all {sortedPosts.length} posts
+          </span>
+        </div>
+        <div class="search-controls flex items-center gap-3">
+          <div class="view-toggle flex items-center gap-2" role="group" aria-label="View options">
+            <button id="grid-view" class="view-btn active pad-2" data-view="grid" title="Grid View" aria-pressed="true">
+              <svg class="icon icon--lg" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h4a1 1 0 010 2H6.414l2.293 2.293a1 1 0 01-1.414 1.414L5 6.414V8a1 1 0 01-2 0V4zm9 1a1 1 0 010-2h4a1 1 0 011 1v4a1 1 0 01-2 0V6.414l-2.293 2.293a1 1 0 11-1.414-1.414L13.586 5H12zm-9 7a1 1 0 012 0v1.586l2.293-2.293a1 1 0 111.414 1.414L6.414 15H8a1 1 0 010 2H4a1 1 0 01-1-1v-4zm13-1a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 010-2h1.586l-2.293-2.293a1 1 0 111.414-1.414L15 13.586V12a1 1 0 011-1z" clip-rule="evenodd"></path>
+              </svg>
+              <span class="sr-only">Grid view</span>
+            </button>
+            <button id="list-view" class="view-btn pad-2" data-view="list" title="List View" aria-pressed="false">
+              <svg class="icon icon--lg" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+              </svg>
+              <span class="sr-only">List view</span>
+            </button>
+            <button id="compact-view" class="view-btn pad-2" data-view="compact" title="Compact View" aria-pressed="false">
+              <svg class="icon icon--lg" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"></path>
+              </svg>
+              <span class="sr-only">Compact view</span>
+            </button>
+            <button id="magazine-view" class="view-btn pad-2" data-view="magazine" title="Magazine View" aria-pressed="false">
+              <svg class="icon icon--lg" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill-rule="evenodd" d="M4 2a2 2 0 00-2 2v12a3 3 0 106 0V4a2 2 0 00-2-2H4zm1 14a1 1 0 100-2 1 1 0 000 2zm5-1.757l4.9-4.9a2 2 0 000-2.828L13.485 5.1a2 2 0 00-2.828 0L10 5.757v8.486zM16 18H9.071l6-6H16a2 2 0 012 2v2a2 2 0 01-2 2z" clip-rule="evenodd"></path>
+              </svg>
+              <span class="sr-only">Magazine view</span>
+            </button>
+          </div>
+          <button id="clear-search" class="clear-btn pad-2" type="button">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+            <span class="clear-btn__text">Clear</span>
+          </button>
+        </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- Results Container with Keyboard Navigation -->
+      <div
+        id="search-results-container"
+        class="search-results-grid"
+        role="list"
+        tabindex="0"
+        aria-label="Search results list"
+      >
+        {
+          sortedPosts.map((post: any, index: number) => (
+            <article
+              class="search-result-item-container"
+              data-url={post.url}
+              data-index={index}
+              role="listitem"
+              tabindex="-1"
+            >
+              <PostCard
+                frontmatter={post.frontmatter}
+                url={post.url}
+                tagType="h2"
+                class="search-result-item"
+                context="search"
+                showStats={true}
+                showTags={true}
+                showExcerpt={true}
+                compactMode={false}
+                data-category={post.frontmatter.category?.toLowerCase().replace(/\s+/g, '-')}
+                data-date={post.frontmatter.date}
+                data-content-type={post.frontmatter.contentType || 'post'}
+              />
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- Pagination Controls -->
+      <div class="pagination-container margin-inline-auto pad-inline-6">
+        <div id="search-pagination" class="search-pagination hidden" aria-label="Search results pagination">
+      <!-- Top Controls Row -->
+      <div class="pagination-top-controls">
+        <div class="pagination-controls-group">
+          <!-- Results per page selector -->
+          <div class="control-group">
+            <label for="results-per-page" class="control-label">Show:</label>
+            <select id="results-per-page" class="control-select" title="Results per page">
+              <option value="12">12 per page</option>
+              <option value="24">24 per page</option>
+              <option value="36">36 per page</option>
+              <option value="48">48 per page</option>
+            </select>
+          </div>
+
+          <!-- Quick jump to page -->
+          <div class="control-group">
+            <label for="quick-jump" class="control-label">Go to page:</label>
+            <div class="jump-controls">
+              <input
+                type="number"
+                id="quick-jump"
+                class="jump-input"
+                min="1"
+                placeholder="1"
+                title="Enter page number"
+              />
+              <button id="jump-btn" class="jump-btn" type="button" title="Jump to page">
+                Go
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Row -->
+      <div class="pagination-bottom-nav">
+        <!-- Page numbers with expandable ellipsis -->
+        <div class="page-numbers-container">
+          <div id="page-numbers" class="page-numbers"></div>
+        </div>
+
+        <!-- Navigation controls -->
+        <div class="nav-controls">
+          <button id="prev-page-btn" class="nav-btn prev-btn" type="button" title="Previous page">
+            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+            <span class="nav-text">Previous</span>
+          </button>
+
+          <div class="page-info">
+            <div id="page-info" class="page-counter">
+              Page 1 of 1
+            </div>
+            <div id="total-info" class="results-info">
+              Showing 1-12 of 12 results
+            </div>
+          </div>
+
+          <button id="next-page-btn" class="nav-btn next-btn" type="button" title="Next page">
+            <span class="nav-text">Next</span>
+            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+      </div>
+
+      <!-- Enhanced No Results Message -->
+      <div class="no-results-container margin-inline-auto pad-inline-6">
+        <div id="no-search-results" class="hidden center pad-16">
+        <div class="max-w-md">
+          <div class="color-text-tertiary margin-block-6">
+            <svg class="icon icon--2xl margin-block-6" style="width: 5rem; height: 5rem; margin-inline: auto;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold color-text-primary margin-block-4">No results found</h3>
+          <p class="color-text-secondary margin-block-8 text-lg">Try different keywords or adjust your filters.</p>
+          <div class="search-suggestions pad-6 bg-surface-muted radius-2xl border">
+            <p class="text-sm font-semibold color-text-primary margin-block-4">Search suggestions:</p>
+            <ul class="text-sm color-text-secondary stack gap-3 text-start">
+              <li class="flex items-center gap-3">
+                <span class="w-2 h-2 bg-primary radius-full flex-shrink-0"></span>
+                Use different keywords
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-2 h-2 bg-secondary radius-full flex-shrink-0"></span>
+                Try broader terms
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-2 h-2 bg-accent radius-full flex-shrink-0"></span>
+                Check your spelling
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-2 h-2 opacity-60 bg-primary radius-full flex-shrink-0"></span>
+                Remove some filters
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popular Searches -->
+    <div class="popular-searches-container margin-inline-auto pad-inline-6">
+      <div class="popular-searches margin-block-12 pad-6 bg-surface-muted border radius-lg">
+      <h3 class="text-lg font-semibold color-text-primary margin-block-4">Popular Topics</h3>
+      <div class="flex flex-wrap gap-3">
+        {
+          allTags.slice(0, 12).map((tag: string, i: number) => {
+            const hue = searchConfig.colorScheme.popular.hues[i % searchConfig.colorScheme.popular.hues.length];
+            return (
+              <button
+                class="popular-search-tag pop-soft pad-3 font-medium transition-all hover-translate-y"
+                style={`--pop-hue: ${hue}; animation-delay: ${i * 50}ms;`}
+                data-tag={tag.toLowerCase()}
+              >
+                {tag}
+              </button>
+            );
+          })
+        }
+      </div>
+    </div>
+      </div>
+  </section>
+
+  <!-- Search Data (for client-side indexing) -->
+  <div id="search-data" data-posts={JSON.stringify(searchData)} style="display: none;"></div>
+
+  <style>
+    /* ========================================
+       CSS Custom Properties (Scoped)
+       ======================================== */
+    .search-results {
+      --grid-gap: clamp(0.75rem, 3vw, 1.5rem);
+      --card-min-width: 280px;
+      --transition-fast: 150ms ease;
+      --transition-normal: 300ms ease;
+      --focus-ring: 0 0 0 3px rgba(var(--color-primary-rgb, 59, 130, 246), 0.5);
+    }
+
+    /* ========================================
+       Search Filter Theme Variables
+       ======================================== */
+    .search-interface {
+      --cat-hue: 210;
+      --tag-hue: 280;
+      --author-hue: 340;
+      --year-hue: 30;
+      --super-cat-hue: 120;
+      --pop-hue: 180;
+      --color-primary-rgb: 59, 130, 246;
+    }
+
+    /* Add fallback color values for better compatibility */
+    .search-interface {
+      --color-surface: hsl(var(--surface));
+      --color-surface-secondary: hsl(var(--surface-secondary, var(--surface)));
+      --color-surface-tertiary: hsl(var(--surface-tertiary, var(--surface-secondary)));
+      --color-border-primary: hsl(var(--border-primary));
+      --color-text-primary: hsl(var(--text-primary));
+      --color-text-secondary: hsl(var(--text-secondary));
+      --color-text-inverse: hsl(var(--text-inverse));
+      --color-primary: hsl(var(--primary));
+      --color-secondary: hsl(var(--secondary));
+      --color-accent: hsl(var(--accent));
+    }
+
+    /* ========================================
+       Author Link Enhancements
+       ======================================== */
+    .search-results a[href*="/author/"] {
+      color: var(--color-primary);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .search-results a[href*="/author/"]:hover {
+      color: var(--color-primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      border-bottom-color: var(--color-primary);
+    }
+
+    /* ========================================
+       Search Interface Typography
+       ======================================== */
+    .search-interface {
+      /* Ensure consistent font weights */
+    }
+
+    .search-interface input[type="text"] {
+      font-weight: 500; /* medium */
+      letter-spacing: 0.01em;
+    }
+
+    .search-interface input[type="text"]::placeholder {
+      font-weight: 400; /* normal */
+      opacity: 0.8;
+    }
+
+    .search-interface select {
+      font-weight: 500; /* medium */
+      letter-spacing: 0.01em;
+    }
+
+    .search-interface label span {
+      font-weight: 500; /* medium */
+      letter-spacing: 0.01em;
+    }
+
+    /* ========================================
+       Search Results Grid - CSS Grid Layout
+       ======================================== */
+    .search-results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--grid-gap);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .search-results-grid:focus {
+      outline: none;
+    }
+
+    .search-results-grid:focus-visible {
+      box-shadow: var(--focus-ring);
+      border-radius: var(--radius-lg);
+    }
+
+    /* ========================================
+       Result Item Container
+       ======================================== */
+    .search-result-item-container {
+      transition: opacity var(--transition-normal), transform var(--transition-normal);
+      will-change: opacity, transform;
+      contain: layout style;
+    }
+
+    .search-result-item-container:hover {
+      transform: translateY(-4px);
+    }
+
+    .search-result-item-container:focus {
+      outline: none;
+    }
+
+    .search-result-item-container:focus-visible {
+      box-shadow: var(--focus-ring);
+      border-radius: var(--radius-lg);
+    }
+
+    .search-result-item-container.highlight-match :global(.post-title),
+    .search-result-item-container.highlight-match :global(.post-description) {
+      mark {
+        background: linear-gradient(120deg, rgba(var(--color-primary-rgb, 59, 130, 246), 0.3) 0%, rgba(var(--color-primary-rgb, 59, 130, 246), 0.15) 100%);
+        color: inherit;
+        padding: 0.1em 0.2em;
+        border-radius: 0.2em;
+      }
+    }
+
+    /* ========================================
+       View Toggle & Control Buttons
+       ======================================== */
+    .view-btn {
+      padding: 0.5rem;
+      border-radius: var(--radius-md);
+      background-color: var(--color-surface-secondary);
+      color: var(--color-text-secondary);
+      transition: all var(--transition-fast);
+      border: 2px solid transparent;
+    }
+
+    .view-btn:hover {
+      background-color: var(--color-surface-tertiary);
+      color: var(--color-text-primary);
+    }
+
+    .view-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .view-btn.active {
+      background-color: var(--color-primary);
+      color: var(--color-text-inverse);
+    }
+
+    .view-btn[aria-pressed="true"] {
+      background-color: var(--color-primary);
+      color: var(--color-text-inverse);
+    }
+
+    .clear-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      background: transparent;
+      border-radius: var(--radius-md);
+      transition: all var(--transition-fast);
+    }
+
+    .clear-btn:hover {
+      color: var(--color-text-primary);
+      background-color: var(--color-surface-secondary);
+    }
+
+    .clear-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* ========================================
+       Soft Colored Tag Buttons
+       ======================================== */
+    .tag-soft {
+      background: linear-gradient(135deg,
+        hsla(var(--hue-var, 200), 70%, 65%, 0.15) 0%,
+        hsla(var(--hue-var, 200), 60%, 75%, 0.18) 100%
+      );
+      color: var(--color-text-primary);
+      border: 1px solid hsla(var(--hue-var, 200), 60%, 50%, 0.2);
+      box-shadow: 0 1px 3px hsla(var(--hue-var, 200), 40%, 50%, 0.08);
+    }
+
+    .tag-soft:hover {
+      background: linear-gradient(135deg,
+        hsla(var(--hue-var, 200), 70%, 60%, 0.25) 0%,
+        hsla(var(--hue-var, 200), 60%, 70%, 0.28) 100%
+      );
+      border-color: hsla(var(--hue-var, 200), 60%, 50%, 0.35);
+    }
+
+    .tag-soft.active,
+    .tag-soft[aria-pressed="true"] {
+      background: linear-gradient(135deg,
+        hsla(var(--hue-var, 200), 65%, 55%, 0.4) 0%,
+        hsla(var(--hue-var, 200), 55%, 65%, 0.45) 100%
+      );
+      border-color: hsla(var(--hue-var, 200), 60%, 45%, 0.5);
+      font-weight: 600;
+    }
+
+    .tag-filter-btn:not(.tag-soft) {
+      background-color: var(--color-surface-secondary);
+      border: 1px solid var(--color-border-primary);
+    }
+
+    .tag-filter-btn:not(.tag-soft):hover {
+      background-color: var(--color-surface-tertiary);
+    }
+
+    .tag-filter-btn:not(.tag-soft).active {
+      background-color: var(--color-primary);
+      color: var(--color-text-inverse);
+      border-color: var(--color-primary);
+    }
+
+    /* ========================================
+       Author Filter with Profile Pictures
+       ======================================== */
+    .author-filter-btn img {
+      border-radius: 50%;
+      border: 1px solid hsla(var(--author-hue), 40%, 50%, 0.2);
+    }
+
+    .author-filter-btn:hover img {
+      border-color: hsla(var(--author-hue), 60%, 50%, 0.4);
+    }
+
+    .author-filter-btn.active img {
+      border-color: hsla(var(--author-hue), 65%, 45%, 0.6);
+    }
+
+    /* ========================================
+       Soft Colored Category/Author/Year Buttons
+       Shared gradient patterns for maintainability
+       ======================================== */
+    .cat-soft {
+      --hue-var: var(--cat-hue);
+    }
+
+    .author-soft {
+      --hue-var: var(--author-hue);
+    }
+
+    .year-soft {
+      --hue-var: var(--year-hue);
+    }
+
+    .super-cat-soft {
+      --hue-var: var(--super-cat-hue);
+    }
+
+    .tag-soft {
+      --hue-var: var(--tag-hue);
+    }
+
+    .cat-soft, .author-soft, .year-soft, .super-cat-soft, .tag-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: linear-gradient(135deg,
+        hsla(var(--hue-var, 200), 65%, 60%, 0.12) 0%,
+        hsla(var(--hue-var, 200), 55%, 70%, 0.18) 100%
+      );
+      color: var(--color-text-primary);
+      border: 1px solid hsla(var(--hue-var, 200), 50%, 55%, 0.2);
+      box-shadow: 0 1px 3px hsla(var(--hue-var, 200), 40%, 50%, 0.08);
+    }
+
+    .cat-soft:hover, .author-soft:hover, .year-soft:hover, .super-cat-soft:hover, .tag-soft:hover {
+      background: linear-gradient(135deg,
+        hsla(var(--hue-var, 200), 65%, 55%, 0.22) 0%,
+        hsla(var(--hue-var, 200), 55%, 65%, 0.28) 100%
+      );
+      border-color: hsla(var(--hue-var, 200), 50%, 50%, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .cat-soft.active, .author-soft.active, .year-soft.active, .super-cat-soft.active, .tag-soft.active,
+    .cat-soft[aria-pressed="true"], .author-soft[aria-pressed="true"], .year-soft[aria-pressed="true"], .super-cat-soft[aria-pressed="true"], .tag-soft[aria-pressed="true"] {
+      background: linear-gradient(135deg,
+        hsla(var(--hue-var, 200), 60%, 50%, 0.35) 0%,
+        hsla(var(--hue-var, 200), 50%, 60%, 0.4) 100%
+      );
+      border-color: hsla(var(--hue-var, 200), 55%, 45%, 0.5);
+      font-weight: 600;
+    }
+
+    .cat-soft .cat-icon::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: hsla(var(--cat-hue), 60%, 50%, 0.6);
+    }
+
+    .cat-soft.active .cat-icon::before {
+      background-color: hsla(var(--cat-hue), 65%, 45%, 0.9);
+    }
+
+    .category-filter-btn:not(.cat-soft),
+    .author-filter-btn:not(.author-soft),
+    .year-filter-btn:not(.year-soft) {
+      background-color: var(--color-surface-secondary);
+      border: 1px solid var(--color-border-primary);
+    }
+
+    .category-filter-btn:not(.cat-soft):hover,
+    .author-filter-btn:not(.author-soft):hover,
+    .year-filter-btn:not(.year-soft):hover {
+      background-color: var(--color-surface-tertiary);
+    }
+
+    .category-filter-btn:not(.cat-soft).active,
+    .author-filter-btn:not(.author-soft).active,
+    .year-filter-btn:not(.year-soft).active {
+      background-color: var(--color-primary);
+      color: var(--color-text-inverse);
+      border-color: var(--color-primary);
+    }
+
+    /* ========================================
+       Year Filter Soft Colored Buttons
+       ======================================== */
+    .year-soft {
+      background: linear-gradient(145deg,
+        hsla(var(--year-hue), 70%, 65%, 0.12) 0%,
+        hsla(var(--year-hue), 60%, 75%, 0.15) 100%
+      );
+      color: var(--color-text-primary);
+      border: 1px solid hsla(var(--year-hue), 55%, 55%, 0.15);
+      box-shadow:
+        0 2px 4px hsla(var(--year-hue), 40%, 50%, 0.05),
+        inset 0 1px 0 hsla(var(--year-hue), 80%, 90%, 0.1);
+    }
+
+    .year-soft:hover {
+      background: linear-gradient(145deg,
+        hsla(var(--year-hue), 70%, 60%, 0.22) 0%,
+        hsla(var(--year-hue), 60%, 70%, 0.25) 100%
+      );
+      border-color: hsla(var(--year-hue), 55%, 50%, 0.28);
+      transform: translateY(-1px);
+      box-shadow:
+        0 3px 6px hsla(var(--year-hue), 40%, 45%, 0.08),
+        inset 0 1px 0 hsla(var(--year-hue), 80%, 90%, 0.15);
+    }
+
+    .year-soft.active,
+    .year-soft[aria-pressed="true"] {
+      background: linear-gradient(135deg,
+        hsla(var(--year-hue), 60%, 50%, 0.3) 0%,
+        hsla(var(--year-hue), 50%, 60%, 0.35) 100%
+      );
+      border-color: hsla(var(--year-hue), 55%, 45%, 0.4);
+      font-weight: 600;
+    }
+
+    .year-filter-btn:not(.year-soft) {
+      background-color: var(--color-surface-secondary);
+      border: 1px solid var(--color-border-primary);
+    }
+
+    .year-filter-btn:not(.year-soft):hover {
+      background-color: var(--color-surface-tertiary);
+    }
+
+    .year-filter-btn:not(.year-soft).active {
+      background-color: var(--color-primary);
+      color: var(--color-text-inverse);
+      border-color: var(--color-primary);
+    }
+
+    /* ========================================
+       Popular Topics Soft Colored Buttons
+       ======================================== */
+    .pop-soft {
+      background: linear-gradient(145deg,
+        hsla(var(--pop-hue), 70%, 65%, 0.15) 0%,
+        hsla(var(--pop-hue), 60%, 75%, 0.2) 100%
+      );
+      color: var(--color-text-primary);
+      border: 1px solid hsla(var(--pop-hue), 55%, 55%, 0.18);
+      box-shadow:
+        0 2px 4px hsla(var(--pop-hue), 40%, 50%, 0.06),
+        inset 0 1px 0 hsla(var(--pop-hue), 80%, 90%, 0.15);
+    }
+
+    .pop-soft:hover {
+      background: linear-gradient(145deg,
+        hsla(var(--pop-hue), 70%, 60%, 0.28) 0%,
+        hsla(var(--pop-hue), 60%, 70%, 0.32) 100%
+      );
+      border-color: hsla(var(--pop-hue), 55%, 50%, 0.35);
+      transform: translateY(-2px);
+      box-shadow:
+        0 4px 8px hsla(var(--pop-hue), 40%, 45%, 0.12),
+        inset 0 1px 0 hsla(var(--pop-hue), 80%, 90%, 0.2);
+    }
+
+    .pop-soft:active {
+      transform: translateY(0);
+    }
+
+    /* ========================================
+       Results Header
+       ======================================== */
+    .results-header {
+      background: linear-gradient(135deg, var(--color-surface-secondary) 0%, var(--color-surface-tertiary) 100%);
+      padding: 1.5rem;
+      border-radius: 1rem;
+      border: 1px solid var(--color-border-primary);
+    }
+
+    .results-header .view-btn {
+      --color-surface-secondary: hsl(var(--surface-secondary));
+      --color-surface-tertiary: hsl(var(--surface-tertiary));
+      --color-text-secondary: hsl(var(--text-secondary));
+      --color-text-primary: hsl(var(--text-primary));
+      --color-text-inverse: hsl(var(--text-inverse));
+      --color-primary: hsl(var(--primary));
+      --color-border-primary: hsl(var(--border-primary));
+    }
+
+    .results-header .search-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .results-header .view-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .results-header .view-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+      border-radius: var(--radius-md);
+      background-color: var(--color-surface-secondary);
+      color: var(--color-text-secondary);
+      transition: all var(--transition-fast);
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .results-header .view-btn:hover {
+      background-color: var(--color-surface-tertiary);
+      color: var(--color-text-primary);
+    }
+
+    .results-header .view-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .results-header .view-btn.active {
+      background-color: var(--color-primary);
+      color: var(--color-text-inverse);
+    }
+
+    .results-header .view-btn[aria-pressed="true"] {
+      background-color: var(--color-primary);
+      color: var(--color-text-inverse);
+    }
+
+    .results-header .view-btn svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    /* ========================================
+       List View Mode
+       ======================================== */
+    .search-results-grid.list-view {
+      grid-template-columns: 1fr;
+    }
+
+    .search-results-grid.list-view .search-result-item-container {
+      max-width: 100%;
+    }
+
+    /* ========================================
+       Compact View Mode
+       ======================================== */
+    .search-results-grid.compact-view {
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .search-results-grid.compact-view .blk-card {
+      padding: 1rem;
+    }
+
+    .search-results-grid.compact-view .blk-card__media {
+      display: none;
+    }
+
+    .search-results-grid.compact-view .blk-card__title {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .search-results-grid.compact-view .blk-card__desc {
+      display: none;
+    }
+
+    .search-results-grid.compact-view .blk-card__meta-desktop {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+    }
+
+    .search-results-grid.compact-view .blk-card__tags-section {
+      margin-top: 0.5rem;
+    }
+
+    .search-results-grid.compact-view .blk-card__tags-container {
+      flex-wrap: wrap;
+    }
+
+    .search-results-grid.compact-view .blk-tag {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.4rem;
+    }
+
+    .search-results-grid.compact-view .blk-btn {
+      display: none;
+    }
+
+    /* ========================================
+       Magazine View Mode
+       ======================================== */
+    .search-results-grid.magazine-view {
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .search-results-grid.magazine-view .blk-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .search-results-grid.magazine-view .blk-card__media {
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .search-results-grid.magazine-view .blk-card__img {
+      transition: transform 0.4s ease;
+    }
+
+    .search-results-grid.magazine-view .blk-card:hover .blk-card__img {
+      transform: scale(1.05);
+    }
+
+    .search-results-grid.magazine-view .blk-card__body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem;
+    }
+
+    .search-results-grid.magazine-view .blk-card__title {
+      font-size: 1.1rem;
+      line-height: 1.4;
+      margin-bottom: 0.75rem;
+    }
+
+    .search-results-grid.magazine-view .blk-card__desc {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .search-results-grid.magazine-view .blk-card__meta-desktop {
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--color-border-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .search-results-grid.magazine-view .blk-card__tags-section {
+      margin-top: auto;
+    }
+
+    .search-results-grid.magazine-view .blk-btn {
+      margin-top: 1rem;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ========================================
+       Loading State
+       ======================================== */
+    .search-results-grid.is-loading {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    /* ========================================
+       Animations
+       ======================================== */
+    .search-result-item {
+      animation: fadeInUp 0.4s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Super Category Filter Animations */
+    .super-category-filter-btn {
+      animation: slideInScale 0.6s ease forwards;
+      animation-delay: calc(var(--animation-order, 0) * 50ms);
+      opacity: 0;
+      transform: translateY(20px) scale(0.9);
+    }
+
+    /* Disabled Super Category Buttons */
+    .super-category-filter-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+      filter: grayscale(100%) brightness(0.6);
+      transform: none !important;
+      pointer-events: none;
+    }
+
+    .super-category-filter-btn:disabled:hover {
+      opacity: 0.5 !important;
+      transform: none !important;
+    }
+
+    /* Disabled Filter Buttons */
+    .category-filter-btn:disabled,
+    .tag-filter-btn:disabled,
+    .author-filter-btn:disabled,
+    .year-filter-btn:disabled,
+    .super-category-filter-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+      filter: grayscale(100%) brightness(0.6);
+      transform: none !important;
+      pointer-events: none;
+    }
+
+    .category-filter-btn:disabled:hover,
+    .tag-filter-btn:disabled:hover,
+    .author-filter-btn:disabled:hover,
+    .year-filter-btn:disabled:hover,
+    .super-category-filter-btn:disabled:hover {
+      opacity: 0.5 !important;
+      transform: none !important;
+    }
+
+    /* Category Filter Animations */
+    .category-filter-btn {
+      animation: slideInUp 0.5s ease forwards;
+      animation-delay: calc(var(--animation-order, 0) * 30ms);
+      opacity: 0;
+      transform: translateY(15px);
+    }
+
+    /* Tag Filter Animations */
+    .tag-filter-btn {
+      animation: fadeInScale 0.4s ease forwards;
+      animation-delay: calc(var(--animation-order, 0) * 25ms);
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    /* Author Filter Animations */
+    .author-filter-btn {
+      animation: slideInLeft 0.5s ease forwards;
+      animation-delay: calc(var(--animation-order, 0) * 35ms);
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    /* Year Filter Animations */
+    .year-filter-btn {
+      animation: slideInRight 0.5s ease forwards;
+      animation-delay: calc(var(--animation-order, 0) * 40ms);
+      opacity: 0;
+      transform: translateX(20px);
+    }
+
+    /* Popular Topics Animations */
+    .popular-search-tag {
+      animation: bounceIn 0.6s ease forwards;
+      animation-delay: calc(var(--animation-order, 0) * 50ms);
+      opacity: 0;
+      transform: scale(0.8) rotate(-5deg);
+    }
+
+    @keyframes slideInScale {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes bounceIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.8) rotate(-5deg);
+      }
+      50% {
+        transform: scale(1.05) rotate(2deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+
+
+    /* ========================================
+       Screen Reader Only
+       ======================================== */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ========================================
+       Responsive Breakpoints
+       ======================================== */
+    /* PROFESSIONAL BLOG GRID SYSTEM - 1-2-3-4 COLUMNS */
+    /* Force high specificity to override conflicts */
+    .search-results-grid[data-astro-cid-pkqpxzae] {
+      grid-template-columns: 1fr !important;
+      gap: 0.75rem !important;
+      --card-min-width: 260px !important;
+    }
+
+    /* Mobile: 1 column */
+    @media (max-width: 480px) {
+      .search-results-grid[data-astro-cid-pkqpxzae] {
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem !important;
+        --card-min-width: 260px !important;
+      }
+    }
+
+    /* Small Mobile/Small Tablet: 2 columns */
+    @media (min-width: 481px) and (max-width: 768px) {
+      .search-results-grid[data-astro-cid-pkqpxzae] {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1rem !important;
+        --card-min-width: 280px !important;
+      }
+
+      .results-header {
+        padding: 1rem;
+        border-radius: 0.75rem;
+      }
+
+      .search-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      /* Mobile responsive filter sections */
+      .filter-section {
+        margin-bottom: 1rem;
+      }
+
+      .filter-section h3 {
+        font-size: 0.875rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .filter-section .flex {
+        gap: 0.375rem;
+      }
+
+      /* Search Filter Toggle */
+      #toggle-search-filters {
+        position: relative;
+        padding-left: 1.5rem;
+      }
+
+      #toggle-search-filters::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0.5rem;
+        height: 0.5rem;
+        background-color: var(--color-primary);
+        border-radius: 50%;
+        transition: all 0.3s ease;
+      }
+
+      #toggle-search-filters:hover::before {
+        transform: translateY(-50%) scale(1.2);
+        box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.1);
+      }
+
+      #toggle-search-filters .filter-toggle-icon {
+        transition: transform 0.3s ease;
+      }
+
+      #search-filters-content {
+        transition: all 0.3s ease;
+        overflow: hidden;
+      }
+
+      /* Utility classes */
+      .hidden {
+        display: none !important;
+      }
+
+      .author-filter-btn,
+      .year-filter-btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+        white-space: nowrap;
+      }
+
+      .author-filter-btn img {
+        width: 12px;
+        height: 12px;
+      }
+
+      .search-mode-checkboxes {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .search-mode-checkbox {
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    /* Tablet: 3 columns */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .search-results-grid[data-astro-cid-pkqpxzae] {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 1.25rem !important;
+        --card-min-width: 300px !important;
+      }
+    }
+
+    /* Desktop: 4 columns */
+    @media (min-width: 1025px) {
+      .search-results-grid[data-astro-cid-pkqpxzae] {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 1.5rem !important;
+        --card-min-width: 320px !important;
+      }
+    }
+
+    /* ========================================
+       Reduced Motion
+       ======================================== */
+    @media (prefers-reduced-motion: reduce) {
+      .search-result-item-container,
+      .search-result-item,
+      .skeleton-image,
+      .skeleton-title,
+      .skeleton-text {
+        animation: none;
+        transition: none;
+      }
+    }
+
+    /* ========================================
+       Pagination Styles
+       ======================================== */
+    /* ========================================
+       Pagination Layout Structure
+       ======================================== */
+    .search-pagination {
+      background: var(--color-surface-secondary);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-top: 2rem;
+      border: 1px solid var(--color-border-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Top Controls Section */
+    .pagination-top-controls {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--color-border-primary);
+    }
+
+    .pagination-controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .control-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      white-space: nowrap;
+      margin: 0;
+    }
+
+    .control-select {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      background: var(--color-surface);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      min-width: 120px;
+    }
+
+    .control-select:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb, 59, 130, 246), 0.1);
+    }
+
+    .jump-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .jump-input {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      background: var(--color-surface);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: all 0.2s ease;
+      width: 80px;
+      text-align: center;
+    }
+
+    .jump-input:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb, 59, 130, 246), 0.1);
+    }
+
+    .jump-btn {
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      border: 1px solid var(--color-primary);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      min-width: 60px;
+    }
+
+    .jump-btn:hover {
+      background: rgba(var(--color-primary-rgb, 59, 130, 246), 0.9);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(var(--color-primary-rgb, 59, 130, 246), 0.2);
+    }
+
+    /* Bottom Navigation Section */
+    .pagination-bottom-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    /* Page Numbers Container */
+    .page-numbers-container {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .page-numbers {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 100%;
+    }
+
+    /* Navigation Controls */
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      outline: none;
+      background: var(--color-surface);
+      color: var(--color-text-primary);
+      min-width: 120px;
+      justify-content: center;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--color-surface-muted);
+      transform: translateY(-1px);
+      border-color: var(--color-primary);
+    }
+
+    .nav-btn:disabled,
+    .nav-btn.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      pointer-events: none;
+    }
+
+    /* Page Buttons */
+    .page-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.5rem;
+      height: 2.5rem;
+      padding: 0 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      color: var(--color-text-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    .page-btn:hover {
+      background: var(--color-surface-muted);
+      border-color: var(--color-primary);
+      transform: translateY(-1px);
+    }
+
+    .page-btn.active {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      border-color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    .page-btn[aria-current="page"] {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      border-color: var(--color-primary);
+    }
+
+    /* Ellipsis Buttons */
+    .ellipsis-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.5rem;
+      height: 2.5rem;
+      padding: 0 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    .ellipsis-btn:hover {
+      background: var(--color-surface-muted);
+      color: var(--color-text-primary);
+    }
+
+    .ellipsis-btn.expanded {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+    }
+
+    /* Page Info */
+    .page-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      text-align: center;
+    }
+
+    .page-counter {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .results-info {
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+    }
+
+    /* Navigation Icons */
+    .nav-icon {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    /* Responsive Pagination */
+    @media (max-width: 640px) {
+      .pagination-controls-group {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+      }
+
+      .control-group {
+        justify-content: space-between;
+      }
+
+      .nav-controls {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .nav-btn {
+        width: 100%;
+        min-width: unset;
+      }
+
+      .page-numbers {
+        gap: 0.25rem;
+      }
+
+      .page-btn {
+        min-width: 2rem;
+        height: 2rem;
+        padding: 0 0.5rem;
+        font-size: 0.8rem;
+      }
+
+      .ellipsis-btn {
+        min-width: 2rem;
+        height: 2rem;
+      }
+    }
+  </style>
+
+  <script>
+    // ========================================
+    // Search Functionality JavaScript
+    // ========================================
+    (function() {
+      'use strict';
+
+      // ========================================
+      // Constants & Configuration
+      // ========================================
+      const CONSTANTS = {
+        SEARCH_DEBOUNCE_MS: 300,
+        STAGGER_DELAY: 50,
+        MAX_ANIMATION_DELAY: 300,
+        HIDDEN_ORDER: '9999'
+      };
+
+      // ========================================
+      // DOM Cache - Query once, reuse everywhere
+      // ========================================
+      interface SearchPageDOM {
+        searchInput: HTMLInputElement | null;
+        filterTypeButtons: NodeListOf<HTMLElement> | null;
+        categoryButtons: NodeListOf<HTMLElement> | null;
+        superCategoryButtons: NodeListOf<HTMLElement> | null;
+        tagButtons: NodeListOf<HTMLElement> | null;
+        authorButtons: NodeListOf<HTMLElement> | null;
+        yearButtons: NodeListOf<HTMLElement> | null;
+        descriptionMatchCheckbox: HTMLInputElement | null;
+        contentMatchCheckbox: HTMLInputElement | null;
+        sortSelect: HTMLSelectElement | null;
+        clearButton: HTMLElement | null;
+        resetAllFiltersButton: HTMLElement | null;
+        resultsContainer: HTMLElement | null;
+        resultsCount: HTMLElement | null;
+        noResultsMessage: HTMLElement | null;
+        gridViewBtn: HTMLElement | null;
+        listViewBtn: HTMLElement | null;
+        compactViewBtn: HTMLElement | null;
+        magazineViewBtn: HTMLElement | null;
+        popularTags: NodeListOf<HTMLElement> | null;
+        toggleSearchFilters: HTMLElement | null;
+        searchFiltersContent: HTMLElement | null;
+        searchFilterChevron: HTMLElement | null;
+        urlToContainer: Map<string, HTMLElement>;
+        paginationContainer: HTMLElement | null;
+        pageNumbers: HTMLElement | null;
+        pageInfo: HTMLElement | null;
+        totalInfo: HTMLElement | null;
+        prevPageBtn: HTMLButtonElement | null;
+        nextPageBtn: HTMLButtonElement | null;
+        resultsPerPageSelect: HTMLSelectElement | null;
+        quickJumpInput: HTMLInputElement | null;
+        jumpBtn: HTMLButtonElement | null;
+      }
+
+      const DOM: SearchPageDOM = {
+        searchInput: null,
+        filterTypeButtons: null,
+        categoryButtons: null,
+        superCategoryButtons: null,
+        tagButtons: null,
+        authorButtons: null,
+        yearButtons: null,
+        descriptionMatchCheckbox: null,
+        contentMatchCheckbox: null,
+        sortSelect: null,
+        clearButton: null,
+        resetAllFiltersButton: null,
+        resultsContainer: null,
+        resultsCount: null,
+        noResultsMessage: null,
+        gridViewBtn: null,
+        listViewBtn: null,
+        popularTags: null,
+        toggleSearchFilters: null,
+        searchFiltersContent: null,
+        searchFilterChevron: null,
+        urlToContainer: new Map(),
+        paginationContainer: null,
+        pageNumbers: null,
+        pageInfo: null,
+        totalInfo: null,
+        prevPageBtn: null,
+        nextPageBtn: null,
+        resultsPerPageSelect: null,
+        quickJumpInput: null,
+        jumpBtn: null
+      };
+
+      // ========================================
+      // State Management
+      // ========================================
+      interface SearchPageState {
+        filterType: string;
+        category: string;
+        superCategory: string;
+        tag: string;
+        author: string;
+        year: string;
+        descriptionMatch: boolean;
+        contentMatch: boolean;
+        sort: string;
+        query: string;
+        view: 'grid' | 'list';
+        currentPage: number;
+        resultsPerPage: number;
+        totalPages: number;
+        expandedEllipsis: {
+          left: boolean;
+          right: boolean;
+        };
+      }
+
+      const state: SearchPageState = {
+        filterType: 'all',
+        category: 'all',
+        superCategory: 'all',
+        tag: 'all',
+        author: 'all',
+        year: 'all',
+        descriptionMatch: true,
+        contentMatch: true,
+        sort: 'relevance',
+        query: '',
+        view: 'grid',
+        currentPage: 1,
+        resultsPerPage: 12,
+        totalPages: 1,
+        expandedEllipsis: {
+          left: false,
+          right: false
+        }
+      };
+
+      // Global variables
+      let postsData: any[] = [];
+      let visibleResults: any[] = [];
+      let focusedIndex = -1;
+      let searchTimeout: any;
+
+      // ========================================
+      // Initialize when DOM is ready
+      // ========================================
+      function init() {
+        console.log('🔍 [INIT] Initializing search functionality');
+
+        // Cache DOM elements
+        cacheDOMElements();
+
+        // Load posts data
+        loadPostsData();
+
+        // Initialize URL state
+        loadStateFromURL();
+        applyStateToUI();
+
+        // Bind events
+        bindEvents();
+
+        // Initial search
+        performSearch();
+
+        console.log('✅ [INIT] Search functionality initialized');
+      }
+
+      function cacheDOMElements() {
+        DOM.searchInput = document.getElementById('advanced-search-input') as HTMLInputElement | null;
+        DOM.filterTypeButtons = document.querySelectorAll('.filter-type-btn');
+        DOM.categoryButtons = document.querySelectorAll('.category-filter-btn');
+        DOM.superCategoryButtons = document.querySelectorAll('.super-category-filter-btn');
+        DOM.tagButtons = document.querySelectorAll('.tag-filter-btn');
+        DOM.authorButtons = document.querySelectorAll('.author-filter-btn');
+        DOM.yearButtons = document.querySelectorAll('.year-filter-btn');
+        DOM.descriptionMatchCheckbox = document.getElementById('description-match') as HTMLInputElement | null;
+        DOM.contentMatchCheckbox = document.getElementById('content-match') as HTMLInputElement | null;
+        DOM.sortSelect = document.getElementById('search-sort') as HTMLSelectElement | null;
+        DOM.clearButton = document.getElementById('clear-search');
+        DOM.resetAllFiltersButton = document.getElementById('reset-all-filters');
+        DOM.resultsContainer = document.getElementById('search-results-container');
+        DOM.resultsCount = document.getElementById('search-results-count');
+        DOM.noResultsMessage = document.getElementById('no-search-results');
+        DOM.gridViewBtn = document.getElementById('grid-view');
+        DOM.listViewBtn = document.getElementById('list-view');
+        DOM.compactViewBtn = document.getElementById('compact-view');
+        DOM.magazineViewBtn = document.getElementById('magazine-view');
+        DOM.popularTags = document.querySelectorAll('.popular-search-tag');
+        DOM.toggleSearchFilters = document.getElementById('toggle-search-filters');
+        DOM.searchFiltersContent = document.getElementById('search-filters-content');
+        DOM.searchFilterChevron = document.querySelector('#toggle-search-filters .filter-toggle-icon') as HTMLElement | null;
+
+        // Cache URL to container mappings
+        if (DOM.resultsContainer) {
+          DOM.resultsContainer.querySelectorAll('.search-result-item-container').forEach((container: Element) => {
+            const url = (container as HTMLElement).dataset.url;
+            if (url) {
+              DOM.urlToContainer.set(url, container as HTMLElement);
+            }
+          });
+        }
+
+        // Pagination elements
+        DOM.paginationContainer = document.getElementById('search-pagination');
+        DOM.pageNumbers = document.getElementById('page-numbers') as HTMLElement | null;
+        DOM.pageInfo = document.getElementById('page-info') as HTMLElement | null;
+        DOM.totalInfo = document.getElementById('total-info') as HTMLElement | null;
+        DOM.prevPageBtn = document.getElementById('prev-page-btn') as HTMLButtonElement | null;
+        DOM.nextPageBtn = document.getElementById('next-page-btn') as HTMLButtonElement | null;
+        DOM.resultsPerPageSelect = document.getElementById('results-per-page') as HTMLSelectElement | null;
+        DOM.quickJumpInput = document.getElementById('quick-jump') as HTMLInputElement | null;
+        DOM.jumpBtn = document.getElementById('jump-btn') as HTMLButtonElement | null;
+      }
+
+      function loadPostsData() {
+        const searchDataElement = document.getElementById('search-data');
+        if (!searchDataElement) {
+          console.error('❌ [ERROR] Search data element not found');
+          return;
+        }
+
+        try {
+          const postsJson = searchDataElement.getAttribute('data-posts');
+          if (!postsJson) {
+            console.error('❌ [ERROR] No posts data found');
+            return;
+          }
+
+          postsData = JSON.parse(postsJson);
+          console.log(`📊 [DATA] Loaded ${postsData.length} posts for search indexing`);
+        } catch (error) {
+          console.error('❌ [ERROR] Failed to parse posts data:', error);
+          postsData = [];
+        }
+      }
+
+      // ========================================
+      // URL State Management
+      // ========================================
+      function loadStateFromURL() {
+        const urlParams = new URLSearchParams(window.location.search);
+
+        state.query = urlParams.get('q') || '';
+        state.filterType = urlParams.get('filter') || 'all';
+        state.category = urlParams.get('category') || 'all';
+        state.superCategory = urlParams.get('super-category') || 'all';
+        state.tag = urlParams.get('tag') || 'all';
+        state.author = urlParams.get('author') || 'all';
+        state.year = urlParams.get('year') || 'all';
+        state.sort = urlParams.get('sort') || 'relevance';
+        state.view = (urlParams.get('view') as 'grid' | 'list') || 'grid';
+        state.currentPage = parseInt(urlParams.get('page') || '1', 10);
+        state.resultsPerPage = parseInt(urlParams.get('per_page') || '12', 10);
+
+        const descriptionMatch = urlParams.get('desc');
+        const contentMatch = urlParams.get('content');
+
+        state.descriptionMatch = descriptionMatch !== 'false';
+        state.contentMatch = contentMatch !== 'false';
+
+        console.log('🔗 [URL] Loaded state from URL:', state);
+      }
+
+      function syncStateToURL() {
+        const urlParams = new URLSearchParams();
+
+        if (state.query) urlParams.set('q', state.query);
+        if (state.filterType !== 'all') urlParams.set('filter', state.filterType);
+        if (state.category !== 'all') urlParams.set('category', state.category);
+        if (state.superCategory !== 'all') urlParams.set('super-category', state.superCategory);
+        if (state.tag !== 'all') urlParams.set('tag', state.tag);
+        if (state.author !== 'all') urlParams.set('author', state.author);
+        if (state.year !== 'all') urlParams.set('year', state.year);
+        if (state.sort !== 'relevance') urlParams.set('sort', state.sort);
+        if (state.view !== 'grid') urlParams.set('view', state.view);
+        if (state.currentPage > 1) urlParams.set('page', state.currentPage.toString());
+        if (state.resultsPerPage !== 12) urlParams.set('per_page', state.resultsPerPage.toString());
+        if (!state.descriptionMatch) urlParams.set('desc', 'false');
+        if (!state.contentMatch) urlParams.set('content', 'false');
+
+        const newURL = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+        window.history.replaceState({}, '', newURL);
+      }
+
+      function applyStateToUI() {
+        // Apply search input
+        if (DOM.searchInput) {
+          DOM.searchInput.value = state.query;
+        }
+
+        // Apply checkboxes
+        if (DOM.descriptionMatchCheckbox) {
+          DOM.descriptionMatchCheckbox.checked = state.descriptionMatch;
+        }
+        if (DOM.contentMatchCheckbox) {
+          DOM.contentMatchCheckbox.checked = state.contentMatch;
+        }
+
+        // Apply sort select
+        if (DOM.sortSelect) {
+          DOM.sortSelect.value = state.sort;
+        }
+
+        // Apply view
+        switchView(state.view, false);
+
+        // Apply button states
+        updateButtonGroup(DOM.filterTypeButtons, 'filter', state.filterType);
+        updateButtonGroup(DOM.categoryButtons, 'category', state.category);
+        updateButtonGroup(DOM.superCategoryButtons, 'super-category', state.superCategory);
+        updateButtonGroup(DOM.tagButtons, 'tag', state.tag);
+        updateButtonGroup(DOM.authorButtons, 'author', state.author);
+        updateButtonGroup(DOM.yearButtons, 'year', state.year);
+      }
+
+      // ========================================
+      // Button Group Management
+      // ========================================
+      function updateButtonGroup(buttons: NodeListOf<Element> | null, dataAttr: string, activeValue: string) {
+        if (!buttons || buttons.length === 0) return;
+
+        buttons.forEach((btn: Element) => {
+          if (!btn || !(btn as HTMLElement).dataset) return;
+
+          const datasetKey = dataAttr.replace(/-([a-z])/g, (_match: string, letter: string) => letter.toUpperCase());
+          const buttonValue = (btn as HTMLElement).dataset[datasetKey];
+
+          const isActive = buttonValue === activeValue;
+
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', isActive.toString());
+        });
+      }
+
+      function updateFilterCounts() {
+        console.log('🔢 [DEBUG] Updating filter counts based on current filters');
+        console.log('🎯 [DEBUG] Current state:', state);
+
+        // Get currently filtered results (after all active filters)
+        const filteredResults = getFilteredResults();
+        console.log(`📊 [DEBUG] Filtered results count:`, filteredResults.length);
+        console.log('📝 [DEBUG] Filtered results sample:', filteredResults.slice(0, 3).map(post => ({ title: post.title, category: post.category, superCategory: post.superCategory })));
+
+        // Calculate counts for each filter type from filtered results
+        const categoryCounts: Record<string, number> = {};
+        const tagCounts: Record<string, number> = {};
+        const authorCounts: Record<string, number> = {};
+        const yearCounts: Record<number, number> = {};
+        const superCategoryCounts: Record<string, number> = {};
+
+        filteredResults.forEach((post: any) => {
+          // Category counts
+          const category = post.category || 'unknown';
+          categoryCounts[category] = (categoryCounts[category] || 0) + 1;
+
+          // Tag counts
+          if (post.tags && Array.isArray(post.tags)) {
+            post.tags.forEach((tag: string) => {
+              const tagName = String(tag);
+              tagCounts[tagName] = (tagCounts[tagName] || 0) + 1;
+            });
+          }
+
+          // Author counts
+          const author = post.author || 'unknown';
+          authorCounts[author] = (authorCounts[author] || 0) + 1;
+
+          // Year counts
+          const date = new Date(post.date);
+          const year = isNaN(date.getTime()) ? null : date.getFullYear();
+          if (year) {
+            yearCounts[year] = (yearCounts[year] || 0) + 1;
+          }
+
+          // Super category counts
+          const superCategory = post.superCategory || 'unknown';
+          superCategoryCounts[superCategory] = (superCategoryCounts[superCategory] || 0) + 1;
+        });
+
+
+
+        // Update category button displays
+        updateCategoryButtonDisplays(categoryCounts, filteredResults.length);
+
+        // Update tag button displays
+        updateTagButtonDisplays(tagCounts, filteredResults.length);
+
+        // Update author button displays
+        updateAuthorButtonDisplays(authorCounts, filteredResults.length);
+
+        // Update year button displays
+        updateYearButtonDisplays(yearCounts, filteredResults.length);
+
+        // Update super category button displays
+        updateSuperCategoryButtonDisplays(superCategoryCounts, filteredResults.length);
+
+        console.log('✅ [DEBUG] Filter counts update completed');
+      }
+
+      function updateCategoryButtonDisplays(categoryCounts: Record<string, number>, totalFiltered: number) {
+        if (!DOM.categoryButtons) return;
+
+        DOM.categoryButtons.forEach((btn: HTMLElement) => {
+          const categoryValue = (btn as HTMLElement).dataset.category;
+
+          if (categoryValue === 'all') {
+            btn.textContent = `All Categories (${totalFiltered})`;
+            btn.title = `All categories (${totalFiltered} posts)`;
+          } else {
+            // Extract category name from button text, removing all counts and whitespace
+            // Button format: "Category Name (initial-count) (dynamic-count)"
+            const fullText = btn.textContent.trim();
+            const categoryMatch = fullText.match(/^([^(]+)/); // Get text before first "("
+            const categoryName = categoryMatch ? categoryMatch[1].trim() : fullText;
+
+            const count = categoryCounts[categoryName] || 0;
+            btn.textContent = `${categoryName} (${count})`;
+            btn.title = count > 0 ? `${categoryName} (${count} posts)` : `${categoryName} (No posts available)`;
+
+            // Update disabled state
+            const wasDisabled = (btn as HTMLButtonElement).disabled;
+            (btn as HTMLButtonElement).disabled = count === 0;
+
+            // Update styling for disabled state
+            if (count === 0 && !wasDisabled) {
+              btn.classList.add('opacity-50', 'cursor-not-allowed');
+              btn.style.filter = 'grayscale(100%) brightness(0.6)';
+            } else if (count > 0 && wasDisabled) {
+              btn.classList.remove('opacity-50', 'cursor-not-allowed');
+              btn.style.filter = '';
+            }
+          }
+        });
+      }
+
+      function updateTagButtonDisplays(tagCounts: Record<string, number>, totalFiltered: number) {
+        if (!DOM.tagButtons) return;
+
+        DOM.tagButtons.forEach((btn: HTMLElement) => {
+          const tagValue = (btn as HTMLElement).dataset.tag;
+          if (tagValue === 'all') {
+            btn.textContent = `All Tags (${totalFiltered})`;
+            btn.title = `All tags (${totalFiltered} posts)`;
+          } else {
+            // Extract tag name from button text, removing all counts and whitespace
+            const fullText = btn.textContent.trim();
+            const tagMatch = fullText.match(/^([^(]+)/); // Get text before first "("
+            const tagName = tagMatch ? tagMatch[1].trim() : fullText;
+
+            const count = tagCounts[tagName] || 0;
+            btn.textContent = `${tagName} (${count})`;
+            btn.title = count > 0 ? `${tagName} (${count} posts)` : `${tagName} (No posts available)`;
+
+            // Update disabled state
+            const wasDisabled = (btn as HTMLButtonElement).disabled;
+            (btn as HTMLButtonElement).disabled = count === 0;
+
+            // Update styling for disabled state
+            if (count === 0 && !wasDisabled) {
+              btn.classList.add('opacity-50', 'cursor-not-allowed');
+              btn.style.filter = 'grayscale(100%) brightness(0.6)';
+            } else if (count > 0 && wasDisabled) {
+              btn.classList.remove('opacity-50', 'cursor-not-allowed');
+              btn.style.filter = '';
+            }
+          }
+        });
+      }
+
+      function updateAuthorButtonDisplays(authorCounts: Record<string, number>, totalFiltered: number) {
+        if (!DOM.authorButtons) return;
+
+        DOM.authorButtons.forEach((btn: HTMLElement) => {
+          const authorValue = (btn as HTMLElement).dataset.author;
+          if (authorValue === 'all') {
+            btn.textContent = `All Authors (${totalFiltered})`;
+            btn.title = `All authors (${totalFiltered} posts)`;
+          } else {
+            // Extract author name from button text, removing all counts and whitespace
+            const fullText = btn.textContent.trim();
+            const authorMatch = fullText.match(/^([^(]+)/); // Get text before first "("
+            const authorName = authorMatch ? authorMatch[1].trim() : fullText;
+            const count = authorCounts[authorName] || 0;
+
+            // Update text while preserving avatar
+            const avatarElement = btn.querySelector('img');
+            if (avatarElement) {
+              btn.innerHTML = btn.innerHTML.replace(/^(.+?)\s*\(\d+\)/, `${authorName} (${count})`);
+            } else {
+              btn.textContent = `${authorName} (${count})`;
+            }
+
+            btn.title = count > 0 ? `${authorName} (${count} posts)` : `${authorName} (No posts available)`;
+
+            // Update disabled state
+            const wasDisabled = (btn as HTMLButtonElement).disabled;
+            (btn as HTMLButtonElement).disabled = count === 0;
+
+            // Update styling for disabled state
+            if (count === 0 && !wasDisabled) {
+              btn.classList.add('opacity-50', 'cursor-not-allowed');
+              btn.style.filter = 'grayscale(100%) brightness(0.6)';
+            } else if (count > 0 && wasDisabled) {
+              btn.classList.remove('opacity-50', 'cursor-not-allowed');
+              btn.style.filter = '';
+            }
+          }
+        });
+      }
+
+      function updateYearButtonDisplays(yearCounts: Record<string, number>, totalFiltered: number) {
+        if (!DOM.yearButtons) return;
+
+        DOM.yearButtons.forEach((btn: HTMLElement) => {
+          const yearValue = (btn as HTMLElement).dataset.year;
+          if (yearValue === 'all') {
+            btn.textContent = `All Years (${totalFiltered})`;
+            btn.title = `All years (${totalFiltered} posts)`;
+          } else {
+            // Extract year from button text, removing all counts and whitespace
+            const fullText = btn.textContent.trim();
+            const yearMatch = fullText.match(/^([^(]+)/); // Get text before first "("
+            const yearName = yearMatch ? yearMatch[1].trim() : fullText;
+            const count = yearCounts[yearName] || 0;
+            btn.textContent = `${yearName} (${count})`;
+            btn.title = count > 0 ? `${yearName} (${count} posts)` : `${yearName} (No posts available)`;
+
+            // Update disabled state
+            const wasDisabled = (btn as HTMLButtonElement).disabled;
+            (btn as HTMLButtonElement).disabled = count === 0;
+
+            // Update styling for disabled state
+            if (count === 0 && !wasDisabled) {
+              btn.classList.add('opacity-50', 'cursor-not-allowed');
+              btn.style.filter = 'grayscale(100%) brightness(0.6)';
+            } else if (count > 0 && wasDisabled) {
+              btn.classList.remove('opacity-50', 'cursor-not-allowed');
+              btn.style.filter = '';
+            }
+          }
+        });
+      }
+
+      function updateSuperCategoryButtonDisplays(superCategoryCounts: Record<string, number>, totalFiltered: number) {
+        if (!DOM.superCategoryButtons) return;
+
+        DOM.superCategoryButtons.forEach((btn: HTMLElement) => {
+          const superCategoryValue = (btn as HTMLElement).dataset.superCategory;
+          if (superCategoryValue === 'all') {
+            btn.textContent = `🌐 All Categories (${totalFiltered})`;
+            btn.title = `All super categories (${totalFiltered} posts)`;
+          } else {
+            // Extract super category name from button text, removing all counts and whitespace
+            const fullText = btn.textContent.trim();
+            const superCategoryMatch = fullText.match(/^([^(]+)/); // Get text before first "("
+            const superCategoryName = superCategoryMatch ? superCategoryMatch[1].trim() : fullText;
+            const count = superCategoryValue ? superCategoryCounts[superCategoryValue] || 0 : 0;
+            btn.textContent = `${superCategoryName} (${count})`;
+            btn.title = count > 0 ? `${superCategoryName.replace(/^[^\s]+\s/, '')} (${count} posts)` : `${superCategoryName.replace(/^[^\s]+\s/, '')} (No posts available)`;
+
+            // Update disabled state
+            const wasDisabled = (btn as HTMLButtonElement).disabled;
+            (btn as HTMLButtonElement).disabled = count === 0;
+
+            // Update styling for disabled state
+            if (count === 0 && !wasDisabled) {
+              btn.classList.add('opacity-50', 'cursor-not-allowed');
+              btn.style.filter = 'grayscale(100%) brightness(0.6)';
+            } else if (count > 0 && wasDisabled) {
+              btn.classList.remove('opacity-50', 'cursor-not-allowed');
+              btn.style.filter = '';
+            }
+          }
+        });
+      }
+
+      function getFilteredResults() {
+        // This should return the same filtered results that are currently displayed
+        // We'll use the same filtering logic as in performSearch but without pagination
+        let results = [...postsData];
+
+        // Text search with mode controls
+        if (state.query) {
+          const q = state.query.toLowerCase();
+          const queryTerms = q.split(/\s+/).filter(term => term.length > 0);
+
+          results = results.filter(post => {
+            let matched = false;
+
+            // Title search (always included)
+            if (queryTerms.some(term => post.title.toLowerCase().includes(term))) {
+              matched = true;
+            }
+
+            // Description search
+            if (!matched && state.descriptionMatch) {
+              if (queryTerms.some(term => post.description.toLowerCase().includes(term))) {
+                matched = true;
+              }
+            }
+
+            // Content search
+            if (!matched && state.contentMatch) {
+              if (queryTerms.some(term => post.content.toLowerCase().includes(term))) {
+                matched = true;
+              }
+            }
+
+            // Tags search (always included)
+            if (!matched && queryTerms.some(term => post.tags.some((t: string) => t.toLowerCase().includes(term)))) {
+              matched = true;
+            }
+
+            // Category search (always included)
+            if (!matched && queryTerms.some(term => post.category.toLowerCase().includes(term))) {
+              matched = true;
+            }
+
+            return matched;
+          });
+        }
+
+        // Super Category filter
+        if (state.superCategory !== 'all') {
+          results = results.filter(post => post.superCategory === state.superCategory);
+        }
+
+        // Category filter
+        if (state.category !== 'all') {
+          const transformedCategory = state.category; // Should already be transformed
+          results = results.filter(post => post.category.toLowerCase().replace(/\s+/g, '-') === transformedCategory);
+        }
+
+        // Tag filter
+        if (state.tag !== 'all') {
+          const transformedTag = state.tag; // Should already be transformed
+          results = results.filter(post =>
+            post.tags && post.tags.some((tag: string) =>
+              String(tag).toLowerCase().replace(/\s+/g, '-') === transformedTag
+            )
+          );
+        }
+
+        // Author filter
+        if (state.author !== 'all') {
+          const transformedAuthor = state.author; // Should already be transformed
+          results = results.filter(post => post.author.toLowerCase().replace(/\s+/g, '-') === transformedAuthor);
+        }
+
+        // Year filter
+        if (state.year !== 'all') {
+          results = results.filter(post => {
+            const date = new Date(post.date);
+            const year = isNaN(date.getTime()) ? null : date.getFullYear();
+            return year && year.toString() === state.year;
+          });
+        }
+
+        return results;
+      }
+
+      // ========================================
+      // Event Binding
+      // ========================================
+      function bindEvents() {
+        // Search input with debounce
+        DOM.searchInput?.addEventListener('input', (e: Event) => {
+          clearTimeout(searchTimeout);
+          searchTimeout = setTimeout(() => {
+            state.query = (e.target as HTMLInputElement).value.toLowerCase().trim();
+            performSearch();
+          }, CONSTANTS.SEARCH_DEBOUNCE_MS);
+        });
+
+        // Filter buttons
+        bindButtonGroup(DOM.filterTypeButtons, 'filter', 'filterType');
+        bindButtonGroup(DOM.categoryButtons, 'category', 'category');
+        bindButtonGroup(DOM.superCategoryButtons, 'super-category', 'superCategory'); // NEW: Super-category button binding
+        bindButtonGroup(DOM.tagButtons, 'tag', 'tag');
+        bindButtonGroup(DOM.authorButtons, 'author', 'author');
+        bindButtonGroup(DOM.yearButtons, 'year', 'year');
+
+        // Search mode checkboxes
+        DOM.descriptionMatchCheckbox?.addEventListener('change', (e: Event) => {
+          state.descriptionMatch = (e.target as HTMLInputElement).checked;
+          performSearch();
+        });
+
+        DOM.contentMatchCheckbox?.addEventListener('change', (e: Event) => {
+          state.contentMatch = (e.target as HTMLInputElement).checked;
+          performSearch();
+        });
+
+        // Sort select
+        DOM.sortSelect?.addEventListener('change', (e: Event) => {
+          state.sort = (e.target as HTMLSelectElement).value;
+          performSearch();
+        });
+
+        // Clear button
+        DOM.clearButton?.addEventListener('click', clearSearch);
+
+        // Reset all filters button
+        DOM.resetAllFiltersButton?.addEventListener('click', clearSearch);
+
+        // View toggle
+        DOM.gridViewBtn?.addEventListener('click', () => switchView('grid'));
+        DOM.listViewBtn?.addEventListener('click', () => switchView('list'));
+        DOM.compactViewBtn?.addEventListener('click', () => switchView('compact'));
+        DOM.magazineViewBtn?.addEventListener('click', () => switchView('magazine'));
+
+        // Pagination controls
+        if (DOM.resultsPerPageSelect) {
+          DOM.resultsPerPageSelect.addEventListener('change', (e: Event) => {
+            state.resultsPerPage = parseInt((e.target as HTMLSelectElement).value, 10);
+            state.currentPage = 1; // Reset to first page
+            performSearch();
+          });
+        }
+
+        if (DOM.quickJumpInput && DOM.jumpBtn) {
+          DOM.jumpBtn.addEventListener('click', () => {
+            const targetPage = parseInt(DOM.quickJumpInput!.value, 10);
+            if (targetPage >= 1 && targetPage <= state.totalPages) {
+              goToPage(targetPage);
+            }
+          });
+
+          DOM.quickJumpInput.addEventListener('keydown', (e: KeyboardEvent) => {
+            if (e.key === 'Enter') {
+              DOM.jumpBtn!.click();
+            }
+          });
+        }
+
+        if (DOM.prevPageBtn) {
+          DOM.prevPageBtn.addEventListener('click', () => {
+            if (state.currentPage > 1) {
+              goToPage(state.currentPage - 1);
+            }
+          });
+        }
+
+        if (DOM.nextPageBtn) {
+          DOM.nextPageBtn.addEventListener('click', () => {
+            if (state.currentPage < state.totalPages) {
+              goToPage(state.currentPage + 1);
+            }
+          });
+        }
+
+        // Popular tags
+        DOM.popularTags?.forEach(tag => {
+          tag.addEventListener('click', () => {
+            const tagText = tag.dataset.tag;
+            if (tagText && DOM.searchInput) {
+              DOM.searchInput.value = tagText;
+              state.query = tagText.toLowerCase().trim();
+            }
+            performSearch();
+            document.querySelector('.search-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+
+        // Search filter toggle
+        DOM.toggleSearchFilters?.addEventListener('click', () => {
+          if (!DOM.searchFiltersContent || !DOM.searchFilterChevron) return;
+
+          const isHidden = DOM.searchFiltersContent.classList.contains('hidden');
+          if (isHidden) {
+            DOM.searchFiltersContent.classList.remove('hidden');
+            DOM.searchFilterChevron.style.transform = 'rotate(180deg)';
+          } else {
+            DOM.searchFiltersContent.classList.add('hidden');
+            DOM.searchFilterChevron.style.transform = 'rotate(0deg)';
+          }
+        });
+
+        // Auto-expand search filters when user interacts with search (once per session)
+        let searchFiltersAutoExpanded = false;
+
+        const autoExpandSearchFilters = () => {
+          if (!searchFiltersAutoExpanded &&
+              DOM.searchFiltersContent &&
+              DOM.searchFilterChevron &&
+              DOM.searchFiltersContent.classList.contains('hidden')) {
+
+            DOM.searchFiltersContent.classList.remove('hidden');
+            DOM.searchFilterChevron.style.transform = 'rotate(180deg)';
+            searchFiltersAutoExpanded = true;
+
+            // Small visual feedback - highlight the toggle button briefly
+            DOM.toggleSearchFilters?.classList.add('ring-2', 'ring-primary', 'ring-opacity-50');
+            setTimeout(() => {
+              DOM.toggleSearchFilters?.classList.remove('ring-2', 'ring-primary', 'ring-opacity-50');
+            }, 1500);
+          }
+        };
+
+        // Auto-expand on search input focus and first keystroke
+        DOM.searchInput?.addEventListener('focus', autoExpandSearchFilters);
+        DOM.searchInput?.addEventListener('keydown', (e: KeyboardEvent) => {
+          // Only trigger on actual typing (not arrow keys, etc.)
+          if (e.key.length === 1 || e.key === 'Backspace' || e.key === 'Delete' || e.key === 'Enter') {
+            autoExpandSearchFilters();
+          }
+        });
+
+        // Search filters initial state is already set via props in Astro component
+
+        // Keyboard navigation
+        DOM.resultsContainer?.addEventListener('keydown', handleKeyboardNavigation);
+
+        // Browser back/forward
+        window.addEventListener('popstate', () => {
+          loadStateFromURL();
+          applyStateToUI();
+          performSearch(false);
+        });
+
+        // Window resize handler for responsive pagination
+        let resizeTimeout: number;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimeout);
+          resizeTimeout = window.setTimeout(() => {
+            // Reset ellipsis expansion on resize to adapt to new screen size
+            state.expandedEllipsis.left = false;
+            state.expandedEllipsis.right = false;
+            updatePageNumbers(); // Re-render pagination with new screen size
+          }, 250); // Debounce resize events
+        });
+      }
+
+      function bindButtonGroup(buttons: NodeListOf<Element> | null, dataAttr: string, stateKey: keyof SearchPageState) {
+        if (!buttons || buttons.length === 0) {
+          console.warn(`No buttons found for ${dataAttr} filter`);
+          return;
+        }
+
+        buttons.forEach(btn => {
+          if (!btn || !(btn as HTMLElement).dataset) return;
+
+          // Skip disabled buttons for all filter types
+          if ((btn as HTMLButtonElement).disabled) {
+            console.log(`⏭️ [DEBUG] Skipping disabled button:`, btn.textContent.trim());
+            return;
+          }
+
+          btn.addEventListener('click', () => {
+            // Convert hyphenated data attributes to camelCase for dataset access
+            const datasetKey = dataAttr.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+            const newValue = (btn as HTMLElement).dataset[datasetKey];
+            console.log(`🔍 [DEBUG] Button clicked:`, {
+              dataAttr,
+              datasetKey,
+              stateKey,
+              newValue,
+              buttonText: btn.textContent.trim(),
+              buttonDataset: (btn as HTMLElement).dataset
+            });
+
+            if (newValue === undefined || newValue === null) {
+              console.error(`❌ [DEBUG] Invalid newValue:`, newValue);
+              return;
+            }
+
+            console.log(`✅ [DEBUG] Setting state[${stateKey}] = "${newValue}"`);
+            (state as any)[stateKey] = newValue;
+            console.log(`📋 [DEBUG] Current state:`, JSON.stringify(state, null, 2));
+
+            updateButtonGroup(buttons, dataAttr, String(state[stateKey]));
+
+            // Auto-adjust sort for filter types
+            if (stateKey === 'filterType') {
+              if (state.filterType === 'recent') {
+                state.sort = 'date-desc';
+                if (DOM.sortSelect) DOM.sortSelect.value = 'date-desc';
+              } else if (state.filterType === 'high-rating') {
+                state.sort = 'priority-desc';
+                if (DOM.sortSelect) DOM.sortSelect.value = 'priority-desc';
+              }
+            }
+
+            performSearch();
+          });
+        });
+      }
+
+      // ========================================
+      // Keyboard Navigation
+      // ========================================
+      function handleKeyboardNavigation(e: KeyboardEvent) {
+        if (!visibleResults.length) return;
+
+        switch (e.key) {
+          case 'ArrowDown':
+            e.preventDefault();
+            focusedIndex = Math.min(focusedIndex + 1, visibleResults.length - 1);
+            focusResult(focusedIndex);
+            break;
+          case 'ArrowUp':
+            e.preventDefault();
+            focusedIndex = Math.max(focusedIndex - 1, 0);
+            focusResult(focusedIndex);
+            break;
+          case 'Enter':
+            if (focusedIndex >= 0 && visibleResults[focusedIndex]) {
+              const url = visibleResults[focusedIndex].url;
+              if (url) window.location.href = url;
+            }
+            break;
+          case 'Home':
+            e.preventDefault();
+            focusedIndex = 0;
+            focusResult(focusedIndex);
+            break;
+          case 'End':
+            e.preventDefault();
+            focusedIndex = visibleResults.length - 1;
+            focusResult(focusedIndex);
+            break;
+        }
+      }
+
+      function focusResult(index: number) {
+        if (index < 0 || !visibleResults[index]) return;
+        const container = DOM.urlToContainer.get(visibleResults[index].url);
+        if (container) {
+          container.focus();
+          container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      // ========================================
+      // View Toggle
+      // ========================================
+      function switchView(viewType: 'grid' | 'list' | 'compact' | 'magazine', updateState = true) {
+        if (updateState) state.view = viewType;
+
+        DOM.gridViewBtn?.classList.toggle('active', viewType === 'grid');
+        DOM.listViewBtn?.classList.toggle('active', viewType === 'list');
+        DOM.compactViewBtn?.classList.toggle('active', viewType === 'compact');
+        DOM.magazineViewBtn?.classList.toggle('active', viewType === 'magazine');
+        DOM.gridViewBtn?.setAttribute('aria-pressed', (viewType === 'grid').toString());
+        DOM.listViewBtn?.setAttribute('aria-pressed', (viewType === 'list').toString());
+        DOM.compactViewBtn?.setAttribute('aria-pressed', (viewType === 'compact').toString());
+        DOM.magazineViewBtn?.setAttribute('aria-pressed', (viewType === 'magazine').toString());
+
+        DOM.resultsContainer?.classList.remove('grid-view', 'list-view', 'compact-view', 'magazine-view');
+        DOM.resultsContainer?.classList.add(`${viewType}-view`);
+
+        if (updateState) syncStateToURL();
+      }
+
+      // ========================================
+      // Clear Search
+      // ========================================
+      function clearSearch() {
+        state.query = '';
+        state.filterType = 'all';
+        state.category = 'all';
+        state.superCategory = 'all'; // NEW: Reset super-category
+        state.tag = 'all';
+        state.author = 'all';
+        state.year = 'all';
+        state.descriptionMatch = true;
+        state.contentMatch = true;
+        state.sort = 'date-desc';
+        state.currentPage = 1;
+        // Reset ellipsis expansion
+        state.expandedEllipsis.left = false;
+        state.expandedEllipsis.right = false;
+
+        if (DOM.searchInput) DOM.searchInput.value = '';
+        if (DOM.sortSelect) DOM.sortSelect.value = 'date-desc';
+        if (DOM.descriptionMatchCheckbox) DOM.descriptionMatchCheckbox.checked = true;
+        if (DOM.contentMatchCheckbox) DOM.contentMatchCheckbox.checked = true;
+        if (DOM.quickJumpInput) DOM.quickJumpInput.value = '1';
+
+        updateButtonGroup(DOM.filterTypeButtons, 'filter', 'all');
+        updateButtonGroup(DOM.categoryButtons, 'category', 'all');
+        updateButtonGroup(DOM.superCategoryButtons, 'super-category', 'all'); // NEW: Reset super-category buttons
+        updateButtonGroup(DOM.tagButtons, 'tag', 'all');
+        updateButtonGroup(DOM.authorButtons, 'author', 'all');
+        updateButtonGroup(DOM.yearButtons, 'year', 'all');
+
+        performSearch();
+      }
+
+      // ========================================
+      // Search Logic
+      // ========================================
+      function performSearch(updateURL = true) {
+        console.log(`🚀 [DEBUG] performSearch called with updateURL:`, updateURL);
+        console.log(`📊 [DEBUG] Current search state:`, JSON.stringify(state, null, 2));
+
+        // Add loading state
+        DOM.resultsContainer?.classList.add('is-loading');
+
+        // Use requestAnimationFrame for smooth updates
+        requestAnimationFrame(() => {
+          // First get all filtered and sorted results (no pagination yet)
+          const allFilteredResults = filterAndSortResultsForTotal();
+
+          // Calculate total pages based on ALL filtered results
+          state.totalPages = Math.max(1, Math.ceil(allFilteredResults.length / state.resultsPerPage));
+
+          // Ensure current page is valid
+          if (state.currentPage > state.totalPages) {
+            state.currentPage = state.totalPages;
+          }
+
+          // Now slice results for current page display
+          const startIndex = (state.currentPage - 1) * state.resultsPerPage;
+          const endIndex = startIndex + state.resultsPerPage;
+          const pageResults = allFilteredResults.slice(startIndex, endIndex);
+
+          visibleResults = pageResults;
+          focusedIndex = -1;
+
+          // Batch DOM updates
+          requestAnimationFrame(() => {
+            updateResultsUI(pageResults, allFilteredResults.length); // Pass both current page results and total count
+            updateResultsCount(allFilteredResults.length); // Use total count for display
+            updatePaginationUI();
+            DOM.resultsContainer?.classList.remove('is-loading');
+
+            // Update filter counts based on current filtered results
+            updateFilterCounts();
+
+            if (updateURL) syncStateToURL();
+          });
+        });
+      }
+
+      function filterAndSortResultsForTotal() {
+        let results = [...postsData];
+
+        // Text search with mode controls
+        if (state.query) {
+          const q = state.query.toLowerCase();
+          const queryTerms = q.split(/\s+/).filter(term => term.length > 0);
+
+          results = results.filter(post => {
+            let matched = false;
+
+            // Title search (always included)
+            if (queryTerms.some(term => post.title.toLowerCase().includes(term))) {
+              matched = true;
+            }
+
+            // Description search
+            if (!matched && state.descriptionMatch) {
+              if (queryTerms.some(term => post.description.toLowerCase().includes(term))) {
+                matched = true;
+              }
+            }
+
+            // Content search
+            if (!matched && state.contentMatch) {
+              if (queryTerms.some(term => post.content.toLowerCase().includes(term))) {
+                matched = true;
+              }
+            }
+
+            // Tags search (always included)
+            if (!matched && queryTerms.some(term => post.tags.some((t: string) => t.toLowerCase().includes(term)))) {
+              matched = true;
+            }
+
+            // Category search (always included)
+            if (!matched && queryTerms.some(term => post.category.toLowerCase().includes(term))) {
+              matched = true;
+            }
+
+            return matched;
+          });
+        }
+
+        // Filter type - only 'high-rating' applies additional filtering
+        // 'recent' and 'all' don't apply time-based filtering
+        // 'high-rating' can be combined with other filters
+
+        // Category filter
+        if (state.category !== 'all') {
+          results = results.filter(post =>
+            post.category.toLowerCase().replace(/\s+/g, '-') === state.category
+          );
+        }
+
+        // Super-Category filter
+        if (state.superCategory !== 'all') {
+          console.log(`🎯 [DEBUG] Applying super-category filter:`, {
+            filterValue: state.superCategory,
+            totalPostsBefore: results.length
+          });
+
+          results = results.filter(post => {
+            // Use the pre-processed superCategory field from server-side data
+            const matches = post.superCategory === state.superCategory;
+            console.log(`🔍 [DEBUG] Checking post:`, {
+              title: post.frontmatter?.title || 'No title',
+              postSuperCategory: post.superCategory,
+              filterValue: state.superCategory,
+              matches
+            });
+            return matches;
+          });
+
+          console.log(`✅ [DEBUG] Super-category filter applied:`, {
+            filterValue: state.superCategory,
+            totalPostsAfter: results.length,
+            filteredPosts: results.map(p => p.frontmatter?.title || 'No title')
+          });
+        } else {
+          console.log(`ℹ️ [DEBUG] Super-category filter is 'all', showing all posts:`, results.length);
+        }
+
+        // Tag filter
+        if (state.tag !== 'all') {
+          results = results.filter(post =>
+            post.tags.some((t: string) => t.toLowerCase().replace(/\s+/g, '-') === state.tag)
+          );
+        }
+
+        // Author filter
+        if (state.author !== 'all') {
+          results = results.filter(post =>
+            post.author.toLowerCase().replace(/\s+/g, '-') === state.author
+          );
+        }
+
+        // Year filter
+        if (state.year !== 'all') {
+          results = results.filter(post => {
+            const postYear = new Date(post.date).getFullYear();
+            return postYear === parseInt(state.year, 10);
+          });
+        }
+
+        // Sort
+        results.sort((a, b) => {
+          switch (state.sort) {
+            case 'date-desc':
+              return new Date(b.date).getTime() - new Date(a.date).getTime();
+            case 'date-asc':
+              return new Date(a.date).getTime() - new Date(b.date).getTime();
+            case 'title':
+              return a.title.localeCompare(b.title);
+            case 'title-desc':
+              return b.title.localeCompare(a.title);
+            case 'priority-desc':
+              // Convert priority to star rating and sort (higher star rating first)
+              const getStarRating = (priority: number) => Math.max(0.25, (21 - (priority || 5)) * 0.25);
+              return getStarRating(b.priority) - getStarRating(a.priority);
+            case 'priority-asc':
+              // Convert priority to star rating and sort (lower star rating first)
+              const getStarRatingAsc = (priority: number) => Math.max(0.25, (21 - (priority || 5)) * 0.25);
+              return getStarRatingAsc(a.priority) - getStarRatingAsc(b.priority);
+            case 'relevance':
+            default:
+              if (!state.query) return new Date(b.date).getTime() - new Date(a.date).getTime();
+              return getRelevanceScore(b, state.query) - getRelevanceScore(a, state.query);
+          }
+        });
+
+        return results;
+      }
+
+      // Super category helper function (client-side version)
+      function getRelevanceScore(post: any, query: string) {
+        let score = 0;
+        const q = query.toLowerCase();
+
+        if (post.title.toLowerCase().includes(q)) {
+          score += post.title.toLowerCase().indexOf(q) === 0 ? 100 : 50;
+        }
+        if (post.description.toLowerCase().includes(q)) score += 30;
+        if (post.tags.some((t: string) => t.toLowerCase().includes(q))) score += 20;
+        if (post.category.toLowerCase().includes(q)) score += 10;
+        if (post.content.toLowerCase().includes(q)) score += 5;
+
+        return score;
+      }
+
+      // ========================================
+      // UI Updates with requestAnimationFrame
+      // ========================================
+      function updateResultsUI(results: any[], totalResultsCount: number | null = null) {
+        const urlSet = new Set(results.map(r => r.url));
+
+        // Batch hide/show operations
+        DOM.urlToContainer.forEach((container, url) => {
+          if (urlSet.has(url)) {
+            const index = results.findIndex(r => r.url === url);
+            container.style.display = '';
+            container.style.order = index.toString();
+            container.setAttribute('data-visible', 'true');
+
+            // Staggered animation
+            setTimeout(() => {
+              container.style.opacity = '1';
+              container.style.transform = 'translateY(0)';
+            }, Math.min(index * CONSTANTS.STAGGER_DELAY, CONSTANTS.MAX_ANIMATION_DELAY));
+          } else {
+            container.style.display = 'none';
+            container.style.order = CONSTANTS.HIDDEN_ORDER;
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(10px)';
+            container.setAttribute('data-visible', 'false');
+          }
+        });
+
+        // Toggle no results message
+        const hasResults = results.length > 0;
+        DOM.noResultsMessage?.classList.toggle('hidden', hasResults);
+        if (DOM.resultsContainer) DOM.resultsContainer.style.display = hasResults ? '' : 'none';
+
+        // Update pagination container visibility
+        // Use total results count to determine if pagination should show
+        const shouldShowPagination = totalResultsCount !== null ? totalResultsCount > state.resultsPerPage : state.totalPages > 1;
+        if (DOM.paginationContainer) {
+          DOM.paginationContainer.classList.toggle('hidden', !hasResults || !shouldShowPagination);
+        }
+      }
+
+      function updateResultsCount(count: number) {
+        if (!DOM.resultsCount) return;
+
+        let text = '';
+        if (state.query) {
+          text = `Found ${count} result${count !== 1 ? 's' : ''} for "${state.query}"`;
+        } else if (state.filterType === 'recent') {
+          text = `Showing ${count} post${count !== 1 ? 's' : ''} sorted by newest first`;
+        } else {
+          text = `Showing all ${count} posts`;
+        }
+
+        DOM.resultsCount.textContent = text;
+
+        // Update total info in pagination
+        if (DOM.totalInfo) {
+          const start = (state.currentPage - 1) * state.resultsPerPage + 1;
+          const end = Math.min(count, state.currentPage * state.resultsPerPage);
+          DOM.totalInfo.textContent = `Showing ${start}-${end} of ${count} results`;
+        }
+      }
+
+      // ========================================
+      // Pagination Functions
+      // ========================================
+      function goToPage(page: number) {
+        if (page >= 1 && page <= state.totalPages && page !== state.currentPage) {
+          state.currentPage = page;
+          // Reset ellipsis expansion when navigating to new page
+          state.expandedEllipsis.left = false;
+          state.expandedEllipsis.right = false;
+          if (DOM.quickJumpInput) DOM.quickJumpInput.value = page.toString();
+          performSearch();
+
+          // Smooth scroll to top of results
+          document.querySelector('.search-results')?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      }
+
+      function updatePaginationUI() {
+        if (!DOM.paginationContainer || !DOM.pageInfo) return;
+
+        // Update page info
+        DOM.pageInfo.textContent = `Page ${state.currentPage} of ${state.totalPages}`;
+
+        // Update navigation buttons
+        if (DOM.prevPageBtn) {
+          const isDisabled = state.currentPage <= 1;
+          if (DOM.prevPageBtn) DOM.prevPageBtn.disabled = isDisabled;
+          DOM.prevPageBtn.classList.toggle('disabled', isDisabled);
+          DOM.prevPageBtn.setAttribute('aria-disabled', isDisabled.toString());
+        }
+
+        if (DOM.nextPageBtn) {
+          const isDisabled = state.currentPage >= state.totalPages;
+          if (DOM.nextPageBtn) DOM.nextPageBtn.disabled = isDisabled;
+          DOM.nextPageBtn.classList.toggle('disabled', isDisabled);
+          DOM.nextPageBtn.setAttribute('aria-disabled', isDisabled.toString());
+        }
+
+        // Update quick jump input
+        if (DOM.quickJumpInput) {
+          DOM.quickJumpInput.value = state.currentPage.toString();
+          DOM.quickJumpInput.max = state.totalPages.toString();
+        }
+
+        // Update page numbers
+        updatePageNumbers();
+      }
+
+      function updatePageNumbers() {
+        if (!DOM.pageNumbers) return;
+
+        // Clear existing page numbers
+        DOM.pageNumbers.innerHTML = '';
+
+        if (state.totalPages <= 1) return;
+
+        // Determine responsive constraints
+        const isMobile = window.innerWidth <= 640;
+        const isTablet = window.innerWidth <= 1024;
+        const contextSize = isMobile ? 1 : (isTablet ? 2 : 3);
+        const showFirstLastPages = isMobile ? 1 : 2;
+
+        // Calculate maximum pages that can fit in available space
+        const maxPages = isMobile ? 8 : (isTablet ? 10 : 15);
+        const minPageWidth = isMobile ? 32 : (isTablet ? 36 : 40); // px
+        const availableWidth = DOM.pageNumbers?.parentElement?.clientWidth || 600;
+        const maxVisiblePages = Math.min(Math.floor(availableWidth / minPageWidth), maxPages);
+
+        // Build base pagination structure
+        const pageArray = [];
+
+        // Always show first few pages
+        for (let i = 1; i <= Math.min(showFirstLastPages, state.totalPages); i++) {
+          pageArray.push(i);
+        }
+
+        const firstPageEnd = Math.min(showFirstLastPages, state.totalPages);
+        const contextStart = Math.max(1, state.currentPage - contextSize);
+        const contextEnd = Math.min(state.totalPages, state.currentPage + contextSize);
+        const lastPageStart = Math.max(1, state.totalPages - showFirstLastPages + 1);
+
+        // Handle left ellipsis (after first pages)
+        if (contextStart > firstPageEnd + 1) {
+          if (state.expandedEllipsis.left) {
+            // Expanded: show all missing pages up to context start
+            for (let i = firstPageEnd + 1; i < contextStart && pageArray.length < maxVisiblePages - 2; i++) {
+              pageArray.push(i);
+            }
+          } else {
+            // Collapsed: show ellipsis
+            pageArray.push({ type: 'ellipsis', position: 'left' });
+          }
+        }
+
+        // Add pages around current page (avoid duplicates)
+        for (let i = contextStart; i <= contextEnd; i++) {
+          if (i > firstPageEnd && !pageArray.includes(i)) {
+            pageArray.push(i);
+          }
+        }
+
+        // Handle right ellipsis (before last pages)
+        if (contextEnd < lastPageStart - 1) {
+          if (state.expandedEllipsis.right) {
+            // Expanded: show all missing pages up to last pages start
+            for (let i = contextEnd + 1; i < lastPageStart && pageArray.length < maxVisiblePages - 2; i++) {
+              pageArray.push(i);
+            }
+          } else {
+            // Collapsed: show ellipsis
+            pageArray.push({ type: 'ellipsis', position: 'right' });
+          }
+        }
+
+        // Add last few pages if not already included
+        for (let i = Math.max(firstPageEnd + 1, lastPageStart); i <= state.totalPages; i++) {
+          if (!pageArray.includes(i)) {
+            pageArray.push(i);
+          }
+        }
+
+        // Clean up array - remove consecutive duplicates and ensure we don't exceed max
+        const cleanArray: (number | { type: string; position: string; })[] = [];
+        for (let i = 0; i < pageArray.length && cleanArray.length < maxVisiblePages; i++) {
+          const current = pageArray[i];
+          const previous: number | { type: string; position: string; } | undefined = cleanArray[cleanArray.length - 1];
+
+          // Skip if same as previous
+          if (current === previous) continue;
+
+          // For ellipsis, only add if there's a gap
+          if (typeof current === 'object' && current.type === 'ellipsis') {
+            if (typeof previous === 'number' && typeof pageArray[i + 1] === 'number') {
+              if (typeof previous === 'number' && typeof pageArray[i + 1] === 'number' && (pageArray[i + 1] as number) - previous > 1) {
+                cleanArray.push(current);
+              }
+            }
+          } else {
+            cleanArray.push(current);
+          }
+        }
+
+        // Render the pagination
+        cleanArray.forEach(item => {
+          if (typeof item === 'object' && item.type === 'ellipsis') {
+            // Render expandable ellipsis button
+            const isExpanded = state.expandedEllipsis[item.position as 'left' | 'right'];
+            const ellipsisBtn = document.createElement('button');
+            ellipsisBtn.className = `ellipsis-btn ${isExpanded ? 'expanded' : 'collapsed'}`;
+            ellipsisBtn.innerHTML = isExpanded ? '−' : '⋯'; // Minus when expanded, ellipsis when collapsed
+            ellipsisBtn.title = isExpanded ? 'Show less' : 'Show more pages';
+            ellipsisBtn.setAttribute('aria-label', isExpanded ? 'Show less pages' : 'Show more pages');
+            ellipsisBtn.addEventListener('click', () => toggleEllipsis(item.position as 'left' | 'right'));
+            DOM.pageNumbers?.appendChild(ellipsisBtn);
+          } else {
+            // Render regular page button
+            const button = createPageButton(typeof item === 'number' ? item : 1);
+            DOM.pageNumbers?.appendChild(button);
+          }
+        });
+      }
+
+      function createPageButton(page: number) {
+        const button = document.createElement('button');
+        const isActive = page === state.currentPage;
+
+        button.className = `page-btn ${isActive ? 'active' : ''}`;
+        button.textContent = page.toString();
+        button.setAttribute('data-page', page.toString());
+        button.setAttribute('aria-label', `Go to page ${page}`);
+
+        if (isActive) {
+          button.setAttribute('aria-current', 'page');
+        } else {
+          button.addEventListener('click', () => goToPage(parseInt(page.toString(), 10)));
+        }
+
+        return button;
+      }
+
+      function toggleEllipsis(position: 'left' | 'right') {
+        state.expandedEllipsis[position] = !state.expandedEllipsis[position];
+        updatePageNumbers(); // Re-render with new state
+      }
+
+
+
+      // ========================================
+      // Initialize on DOM Ready
+      // ========================================
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</MainLayout>

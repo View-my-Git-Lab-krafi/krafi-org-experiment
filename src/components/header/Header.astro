@@ -32,17 +32,17 @@ const {
   logoIcon: _logoIcon = "K",
   navItems = [
     { label: "Home", href: "/", icon: "home" },
-    { label: "Blog", href: "#blog", icon: "book" },
+    { label: "Blog", href: "/blog", icon: "book" },
     {
       label: "Resources",
-      href: "#resources",
+      href: "/resources",
       icon: "folder",
       children: [
-        { label: "Projects", href: "#projects", description: "View our latest work" },
+        { label: "Projects", href: "/tools", description: "View our latest work" },
       ]
     },
     { label: "About", href: "/about", icon: "user" },
-    { label: "Contact", href: "#contact", icon: "mail" },
+    { label: "Contact", href: "/contact", icon: "mail" },
   ],
   showSearch = true,
 } = Astro.props;
@@ -105,15 +105,16 @@ const currentPath = Astro.url.pathname;
     <!-- Right Section: Actions & Accessibility -->
     <div class="site-actions">
       {showSearch && (
-        <div class="site-search" data-tooltip="Search articles & content">
+        <a href="/search" class="site-search" data-tooltip="Search articles & content">
           <input
             type="search"
             class="site-search__input"
             placeholder="Search articles..."
             aria-label="Search site content"
+            readonly
           />
           <span class="site-search__icon" set:html={getIcon("search")} />
-        </div>
+        </a>
       )}
 
       <!-- Theme Toggle -->
@@ -174,14 +175,15 @@ const currentPath = Astro.url.pathname;
 
       <!-- Mobile Search -->
       {showSearch && (
-        <div class="mobile-search" data-tooltip="Search articles & content">
+        <a href="/search" class="mobile-search" data-tooltip="Search articles & content">
           <input
             type="search"
             class="mobile-search__input"
             placeholder="Search articles..."
             aria-label="Search site content"
+            readonly
           />
-        </div>
+        </a>
       )}
 
       <!-- Mobile Navigation Links -->

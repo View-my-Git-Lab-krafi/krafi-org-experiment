@@ -1,0 +1,32 @@
+---
+// RelatedCards - Shows related article cards
+interface Props {
+  currentSlug?: string;
+  limit?: number;
+}
+
+const { currentSlug = '', limit = 3 } = Astro.props;
+
+// In a real implementation, you would fetch related posts from content
+// For now, show placeholder content
+---
+
+<div class="sidebar-section">
+  <div class="toc-title">Related Articles</div>
+  <div class="related-cards">
+    <a href="#" class="related-card">
+      <div class="related-thumb">📱</div>
+      <div class="related-info">
+        <h4 class="related-title">Mobile-First Design Principles</h4>
+        <span class="related-meta">8 min read</span>
+      </div>
+    </a>
+    <a href="#" class="related-card">
+      <div class="related-thumb">⚡</div>
+      <div class="related-info">
+        <h4 class="related-title">Web Performance Optimization</h4>
+        <span class="related-meta">6 min read</span>
+      </div>
+    </a>
+  </div>
+</div>

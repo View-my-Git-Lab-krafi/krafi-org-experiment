@@ -1,0 +1,800 @@
+---
+// Search Filters Component - Extracted for better organization and maintainability
+// This component handles all filter UI rendering with proper separation of concerns
+
+interface Props {
+  searchConfig: any;
+  superCategories: any[];
+  allCategories: string[];
+  allTags: string[];
+  allAuthors: string[];
+  allYears: (number | undefined)[];
+  categoryCounts: Record<string, number>;
+  tagCounts: Record<string, number>;
+  authorCounts: Record<string, number>;
+  yearCounts: Record<string, number>;
+  totalPosts: number;
+  filtersInitiallyCollapsed?: boolean;
+  initialChevronRotation?: string;
+}
+
+const {
+  searchConfig,
+  superCategories,
+  allCategories,
+  allTags,
+  allAuthors,
+  allYears,
+  categoryCounts,
+  tagCounts,
+  authorCounts,
+  yearCounts,
+  totalPosts,
+  filtersInitiallyCollapsed = false,
+  initialChevronRotation = 'rotate(180deg)'
+} = Astro.props;
+---
+
+<!-- Search Filters Section -->
+<section class="search-filters-section search-filters-responsive" aria-label="Search filters">
+  <!-- Search Filter Toggle -->
+  <div class="filter-section margin-block-3 md:margin-block-6 filter-section-responsive">
+    <button
+      id="toggle-search-filters"
+      class="filter-toggle-btn filter-toggle-btn-responsive"
+      type="button"
+      aria-expanded={!filtersInitiallyCollapsed}
+      aria-controls="search-filters-content"
+    >
+      <span class="filter-toggle-text text-sm md:text-lg filter-toggle-text-responsive">🔍 Search Filters</span>
+      <svg class="filter-toggle-icon width-4 height-4 md:width-6 md:height-6 filter-toggle-icon-responsive" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style={`transform: ${initialChevronRotation}`}>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Search Filters Content (Collapsible) -->
+  <div id="search-filters-content" class={`search-filters-content search-filters-content-responsive ${filtersInitiallyCollapsed ? 'hidden' : ''}`}>
+
+    <!-- Filter Type -->
+    <div class="filter-section filter-section-responsive">
+      <h3 class="filter-section-title text-sm md:text-xl font-semibold text-foreground margin-block-2 md:margin-block-4 filter-section-title-responsive">{searchConfig.filterType.title}</h3>
+      <div class="filter-buttons-group flex flex-wrap gap-2 md:gap-3 filter-buttons-group-responsive">
+        {searchConfig.filterType.buttons.map((button: any) => (
+          <button
+            class={`filter-type-btn filter-type-btn-responsive padding-inline-2 md:padding-inline-4 padding-block-1 md:padding-block-2 text-sm md:text-base ${button.default ? 'active' : ''}`}
+            data-filter={button.id}
+            title={button.title}
+            type="button"
+          >
+            {button.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Super-Category Filter -->
+    <div class="filter-section filter-section-responsive">
+      <h3 class="filter-section-title text-sm md:text-xl font-semibold text-foreground margin-block-2 md:margin-block-4 filter-section-title-responsive">{searchConfig.superCategoryFilter.title}</h3>
+      <div class="filter-buttons-group flex flex-wrap gap-2 md:gap-3 filter-buttons-group-responsive">
+        <button class="super-category-filter-btn super-category-filter-btn-responsive padding-inline-2 md:padding-inline-4 padding-block-1 md:padding-block-2 text-sm md:text-base super-cat-soft active" data-super-category="all" title={`All super categories (${totalPosts} posts)`}>
+          🌐 All Categories ({totalPosts})
+        </button>
+        {
+          superCategories.map((category, index) => {
+            // Calculate hue for this category based on its position
+            const hues = [210, 280, 340, 30, 120, 180, 260, 300];
+            const hue = hues[index % hues.length];
+            return (
+              <button
+                class={`super-category-filter-btn super-category-filter-btn-responsive padding-inline-2 md:padding-inline-4 padding-block-1 md:padding-block-2 text-sm md:text-base ${category.isEmpty ? 'disabled' : ''}`}
+                data-super-category={category.id}
+                title={category.isEmpty ? `${category.description} (No posts available)` : `${category.description} (${category.count} posts)`}
+                style={`--super-cat-hue: ${hue}; animation-delay: ${index * 50}ms;`}
+                disabled={category.isEmpty}
+                type="button"
+              >
+                {category.icon} {category.name} ({category.count})
+              </button>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="filter-section filter-section-responsive">
+      <h3 class="filter-section-title text-sm md:text-xl font-semibold text-foreground margin-block-2 md:margin-block-4 filter-section-title-responsive">{searchConfig.categoryFilter.title}</h3>
+      <div class="filter-buttons-group flex flex-wrap gap-2 md:gap-3 filter-buttons-group-responsive">
+        <button class="category-filter-btn category-filter-btn-responsive padding-inline-2 md:padding-inline-4 padding-block-1 md:padding-block-2 text-sm md:text-base cat-soft active" data-category="all" title={`All categories (${totalPosts} posts)`}>
+          All Categories ({totalPosts})
+        </button>
+        {
+          allCategories.map((category, i) => {
+            const hue = searchConfig.colorScheme.category.hues[i % searchConfig.colorScheme.category.hues.length];
+            const categoryId = category.toLowerCase().replace(/\s+/g, '-');
+            const count = categoryCounts[category] || 0;
+            const isEmpty = count === 0;
+            return (
+              <button
+                class={`category-filter-btn category-filter-btn-responsive padding-inline-2 md:padding-inline-4 padding-block-1 md:padding-block-2 text-sm md:text-base ${isEmpty ? 'disabled' : ''}`}
+                data-category={categoryId}
+                title={isEmpty ? `${category} (No posts available)` : `${category} (${count} posts)`}
+                style={`--cat-hue: ${hue}; animation-delay: ${i * 30}ms;`}
+                disabled={isEmpty}
+                type="button"
+              >
+                {searchConfig.categoryFilter.iconEnabled && <span class="cat-icon" aria-hidden="true"></span>}
+                {category} ({count})
+              </button>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <!-- Tag Filter -->
+    <div class="filter-section filter-section-responsive">
+      <h3 class="filter-section-title text-sm md:text-xl font-semibold text-foreground margin-block-2 md:margin-block-4 filter-section-title-responsive">{searchConfig.tagsFilter.title}</h3>
+      <div class="filter-buttons-group flex flex-wrap gap-2 md:gap-3 filter-buttons-group-responsive">
+        <button class="tag-filter-btn tag-soft active" data-tag="all" title={`All tags (${totalPosts} posts)`}>
+          All Tags ({totalPosts})
+        </button>
+        {
+          allTags.slice(0, searchConfig.tagsFilter.maxVisible).map((tag, i) => {
+            const hue = searchConfig.colorScheme.tags.hues[i % searchConfig.colorScheme.tags.hues.length];
+            const tagId = tag.toLowerCase().replace(/\s+/g, '-');
+            const count = tagCounts[tag] || 0;
+            const isEmpty = count === 0;
+            return (
+              <button
+                class={`tag-filter-btn tag-soft ${isEmpty ? 'disabled' : ''}`}
+                data-tag={tagId}
+                title={isEmpty ? `${tag} (No posts available)` : `${tag} (${count} posts)`}
+                style={`--tag-hue: ${hue}; animation-delay: ${i * 25}ms;`}
+                disabled={isEmpty}
+                type="button"
+              >
+                {tag} ({count})
+              </button>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <!-- Author Filter -->
+    <div class="filter-section">
+      <h3 class="filter-section-title">{searchConfig.authorFilter.title}</h3>
+      <div class="filter-buttons-group">
+        <button class="author-filter-btn author-soft active" data-author="all" title={`All authors (${totalPosts} posts)`}>
+          All Authors ({totalPosts})
+        </button>
+        {
+          allAuthors.map((author, i) => {
+            const hue = searchConfig.colorScheme.author.hues[i % searchConfig.colorScheme.author.hues.length];
+            const authorSlug = author.toLowerCase().replace(/\s+/g, '-');
+            const count = authorCounts[author] || 0;
+            const isEmpty = count === 0;
+            return (
+              <button
+                class={`author-filter-btn author-soft ${isEmpty ? 'disabled' : ''}`}
+                data-author={authorSlug}
+                title={isEmpty ? `${author} (No posts available)` : `${author} (${count} posts)`}
+                style={`--author-hue: ${hue}; animation-delay: ${i * 35}ms;`}
+                disabled={isEmpty}
+                type="button"
+              >
+                {searchConfig.authorFilter.avatarEnabled && (
+                  <div class="author-avatar">
+                    <img
+                      src="/images/authors/rafi-avatar-320w.webp"
+                      alt={`${author}'s avatar`}
+                      width="16"
+                      height="16"
+                      loading="lazy"
+                      onerror="this.src='/images/profilepic.webp'; this.onerror=null;"
+                    />
+                  </div>
+                )}
+                <span class="author-name">{author} ({count})</span>
+              </button>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <!-- Year Filter -->
+    <div class="filter-section">
+      <h3 class="filter-section-title">{searchConfig.yearFilter.title}</h3>
+      <div class="filter-buttons-group">
+        <button class="year-filter-btn year-soft active" data-year="all" title={`All years (${totalPosts} posts)`}>
+          All Years ({totalPosts})
+        </button>
+        {
+          allYears.filter((year): year is number => year !== undefined).map((year, i: number) => {
+            const hue = searchConfig.colorScheme.year.hues[i % searchConfig.colorScheme.year.hues.length];
+            const count = yearCounts[year?.toString() || ''] || 0;
+            const isEmpty = count === 0;
+            return (
+              <button
+                class={`year-filter-btn year-soft ${isEmpty ? 'disabled' : ''}`}
+                data-year={year?.toString() || ''}
+                title={isEmpty ? `${year} (No posts available)` : `${year} (${count} posts)`}
+                style={`--year-hue: ${hue}; animation-delay: ${i * 40}ms;`}
+                disabled={isEmpty}
+                type="button"
+              >
+                {year} ({count})
+              </button>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <!-- Search Mode & Sort -->
+    <div class="filter-section">
+      <!-- Search Mode Checkboxes -->
+      <div class="search-mode-section">
+        <h3 class="filter-section-title">Search Mode:</h3>
+        <div class="search-mode-options">
+          <label class="search-mode-label">
+            <input
+              type="checkbox"
+              id="description-match"
+              class="search-mode-checkbox"
+              checked
+            />
+            <span class="search-mode-text">Match any part of description</span>
+          </label>
+          <label class="search-mode-label">
+            <input
+              type="checkbox"
+              id="content-match"
+              class="search-mode-checkbox"
+              checked
+            />
+            <span class="search-mode-text">Search within content</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Sort Options -->
+      <div class="sort-section">
+        <h3 class="filter-section-title">Sort by:</h3>
+        <select id="search-sort" class="search-sort-select" title="Choose how to sort the results">
+          {searchConfig.sortOptions.map((option: any) => (
+            <option value={option.value} selected={option.default}>{option.label}</option>
+          ))}
+        </select>
+      </div>
+
+      <!-- Reset All Filters Button -->
+      <div class="reset-filters-section">
+        <button
+          id="reset-all-filters"
+          class="reset-all-filters-btn"
+          type="button"
+          title="Reset all search filters"
+        >
+          <svg class="reset-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+          Reset All Filters
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ========================================
+     Search Filters Theme Variables
+     ======================================== */
+  .search-filters-section {
+    --cat-hue: 210;
+    --tag-hue: 280;
+    --author-hue: 340;
+    --year-hue: 30;
+    --super-cat-hue: 120;
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+    --focus-ring: 0 0 0 3px rgba(var(--color-primary-rgb, 59, 130, 246), 0.5);
+  }
+
+  /* ========================================
+     Filter Toggle Button
+     ======================================== */
+  .filter-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .filter-toggle-btn:hover {
+    color: var(--color-primary);
+    transform: translateX(2px);
+  }
+
+  .filter-toggle-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: var(--radius-md);
+  }
+
+  .filter-toggle-icon {
+    width: 1rem;
+    height: 1rem;
+    transition: transform var(--transition-normal);
+  }
+
+  /* ========================================
+     Filter Sections
+     ======================================== */
+  .filter-section {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: var(--color-surface-secondary);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .filter-section-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .filter-section-title::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .filter-buttons-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* ========================================
+     Search Filters Content
+     ======================================== */
+  .search-filters-content {
+    transition: all var(--transition-normal);
+    overflow: hidden;
+  }
+
+  .search-filters-content.hidden {
+    max-height: 0;
+    opacity: 0;
+    margin-bottom: 0;
+    padding: 0;
+  }
+
+  .search-filters-content:not(.hidden) {
+    max-height: 2000px;
+    opacity: 1;
+  }
+
+  /* ========================================
+     Soft Colored Filter Buttons
+     ======================================== */
+  .cat-soft {
+    --hue-var: var(--cat-hue);
+  }
+
+  .author-soft {
+    --hue-var: var(--author-hue);
+  }
+
+  .year-soft {
+    --hue-var: var(--year-hue);
+  }
+
+  .super-cat-soft {
+    --hue-var: var(--super-cat-hue);
+  }
+
+  .tag-soft {
+    --hue-var: var(--tag-hue);
+  }
+
+  /* Base styles for all soft-colored buttons */
+  .cat-soft, .author-soft, .year-soft, .super-cat-soft, .tag-soft {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg,
+      hsla(var(--hue-var, 200), 65%, 60%, 0.12) 0%,
+      hsla(var(--hue-var, 200), 55%, 70%, 0.18) 100%
+    );
+    color: var(--color-text-primary);
+    border: 1px solid hsla(var(--hue-var, 200), 50%, 55%, 0.2);
+    box-shadow: 0 1px 3px hsla(var(--hue-var, 200), 40%, 50%, 0.08);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  /* Hover states */
+  .cat-soft:hover, .author-soft:hover, .year-soft:hover, .super-cat-soft:hover, .tag-soft:hover {
+    background: linear-gradient(135deg,
+      hsla(var(--hue-var, 200), 65%, 55%, 0.22) 0%,
+      hsla(var(--hue-var, 200), 55%, 65%, 0.28) 100%
+    );
+    border-color: hsla(var(--hue-var, 200), 50%, 50%, 0.35);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px hsla(var(--hue-var, 200), 40%, 45%, 0.15);
+  }
+
+  /* Active states */
+  .cat-soft.active, .author-soft.active, .year-soft.active, .super-cat-soft.active, .tag-soft.active,
+  .cat-soft[aria-pressed="true"], .author-soft[aria-pressed="true"], .year-soft[aria-pressed="true"],
+  .super-cat-soft[aria-pressed="true"], .tag-soft[aria-pressed="true"] {
+    background: linear-gradient(135deg,
+      hsla(var(--hue-var, 200), 65%, 45%, 0.55) 0%,
+      hsla(var(--hue-var, 200), 55%, 55%, 0.65) 100%
+    );
+    border-color: hsla(var(--hue-var, 200), 60%, 40%, 0.7);
+    font-weight: 600;
+    box-shadow: 0 3px 8px hsla(var(--hue-var, 200), 50%, 40%, 0.3);
+    transform: translateY(-1px);
+  }
+
+  /* Enhanced Super Category Active State - Stronger visibility */
+  .super-cat-soft.active, .super-cat-soft[aria-pressed="true"] {
+    background: linear-gradient(135deg,
+      hsla(var(--hue-var, 120), 70%, 42%, 0.85) 0%,
+      hsla(var(--hue-var, 120), 60%, 52%, 0.95) 100%
+    );
+    border-color: hsla(var(--hue-var, 120), 65%, 35%, 0.9);
+    color: var(--color-text-inverse);
+    font-weight: 700;
+    box-shadow: 0 4px 12px hsla(var(--hue-var, 120), 60%, 35%, 0.4);
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  /* Ultra-specific Super Category Active State to override conflicts */
+  .super-category-filter-btn.super-cat-soft.active,
+  .super-category-filter-btn.super-cat-soft[aria-pressed="true"] {
+    background: linear-gradient(135deg,
+      hsla(var(--hue-var, 120), 70%, 40%, 0.9) 0%,
+      hsla(var(--hue-var, 120), 60%, 50%, 1) 100%
+    ) !important;
+    border-color: hsla(var(--hue-var, 120), 65%, 35%, 1) !important;
+    color: var(--color-text-inverse) !important;
+    font-weight: 700 !important;
+    box-shadow: 0 6px 16px hsla(var(--hue-var, 120), 60%, 35%, 0.5) !important;
+    transform: translateY(-2px) scale(1.05) !important;
+  }
+
+  /* Focus states */
+  .cat-soft:focus-visible, .author-soft:focus-visible, .year-soft:focus-visible,
+  .super-cat-soft:focus-visible, .tag-soft:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  /* ========================================
+     Category Icon Styling
+     ======================================== */
+  .cat-soft .cat-icon::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: hsla(var(--cat-hue), 60%, 50%, 0.6);
+    transition: all var(--transition-fast);
+  }
+
+  .cat-soft.active .cat-icon::before {
+    background-color: hsla(var(--cat-hue), 65%, 45%, 0.9);
+  }
+
+  /* ========================================
+     Non-Soft Filter Buttons
+     ======================================== */
+  .category-filter-btn:not(.cat-soft),
+  .author-filter-btn:not(.author-soft),
+  .year-filter-btn:not(.year-soft),
+  .super-category-filter-btn:not(.super-cat-soft),
+  .tag-filter-btn:not(.tag-soft),
+  .filter-type-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-secondary);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-primary);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .category-filter-btn:not(.cat-soft):hover,
+  .author-filter-btn:not(.author-soft):hover,
+  .year-filter-btn:not(.year-soft):hover,
+  .super-category-filter-btn:not(.super-cat-soft):hover,
+  .tag-filter-btn:not(.tag-soft):hover,
+  .filter-type-btn:hover {
+    background: linear-gradient(135deg,
+      hsla(var(--color-primary-hsl, 221, 83%, 53%), 70%, 55%, 0.15) 0%,
+      hsla(var(--color-primary-hsl, 221, 83%, 53%), 60%, 65%, 0.2) 100%
+    );
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(var(--color-primary-rgb, 59, 130, 246), 0.2);
+  }
+
+  .category-filter-btn:not(.cat-soft).active,
+  .author-filter-btn:not(.author-soft).active,
+  .year-filter-btn:not(.year-soft).active,
+  .super-category-filter-btn:not(.super-cat-soft).active,
+  .tag-filter-btn:not(.tag-soft).active,
+  .filter-type-btn.active,
+  .category-filter-btn:not(.cat-soft)[aria-pressed="true"],
+  .author-filter-btn:not(.author-soft)[aria-pressed="true"],
+  .year-filter-btn:not(.year-soft)[aria-pressed="true"],
+  .super-category-filter-btn:not(.super-cat-soft)[aria-pressed="true"],
+  .tag-filter-btn:not(.tag-soft)[aria-pressed="true"],
+  .filter-type-btn[aria-pressed="true"] {
+    background: linear-gradient(135deg,
+      hsla(var(--color-primary-hsl, 221, 83%, 53%), 65%, 45%, 0.95) 0%,
+      hsla(var(--color-primary-hsl, 221, 83%, 53%), 55%, 55%, 1) 100%
+    );
+    color: var(--color-text-inverse);
+    border-color: var(--color-primary);
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(var(--color-primary-rgb, 59, 130, 246), 0.3);
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  .category-filter-btn:not(.cat-soft):focus-visible,
+  .author-filter-btn:not(.author-soft):focus-visible,
+  .year-filter-btn:not(.year-soft):focus-visible,
+  .super-category-filter-btn:not(.super-cat-soft):focus-visible,
+  .tag-filter-btn:not(.tag-soft):focus-visible,
+  .filter-type-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  /* ========================================
+     Disabled Button States
+     ======================================== */
+  .super-category-filter-btn.disabled,
+  .category-filter-btn.disabled,
+  .tag-filter-btn.disabled,
+  .author-filter-btn.disabled,
+  .year-filter-btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(100%) brightness(0.6);
+    pointer-events: none;
+    transform: none !important;
+  }
+
+  .super-category-filter-btn.disabled:hover,
+  .category-filter-btn.disabled:hover,
+  .tag-filter-btn.disabled:hover,
+  .author-filter-btn.disabled:hover,
+  .year-filter-btn.disabled:hover {
+    background: inherit;
+    border-color: inherit;
+    transform: none !important;
+  }
+
+  /* ========================================
+     Reset All Filters Section
+     ======================================== */
+  .reset-filters-section {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border-primary);
+    display: flex;
+    justify-content: center;
+  }
+
+  .reset-all-filters-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    background: linear-gradient(135deg,
+      var(--color-surface-secondary) 0%,
+      var(--color-surface-tertiary) 100%
+    );
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .reset-all-filters-btn:hover {
+    color: var(--color-text-primary);
+    background: linear-gradient(135deg,
+      var(--color-surface-tertiary) 0%,
+      var(--color-surface-secondary) 100%
+    );
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(var(--color-primary-rgb, 59, 130, 246), 0.15);
+  }
+
+  .reset-all-filters-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .reset-all-filters-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  .reset-icon {
+    width: 1rem;
+    height: 1rem;
+    transition: transform var(--transition-fast);
+  }
+
+  .reset-all-filters-btn:hover .reset-icon {
+    transform: rotate(180deg);
+  }
+
+  /* ========================================
+     Search Mode & Sort Section
+     ======================================== */
+  .search-mode-section,
+  .sort-section {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border-primary);
+  }
+
+  .search-mode-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .search-mode-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: color var(--transition-fast);
+  }
+
+  .search-mode-label:hover {
+    color: var(--color-text-primary);
+  }
+
+  .search-mode-checkbox {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+  }
+
+  .search-mode-text {
+    font-weight: 500;
+  }
+
+  .search-sort-select {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    outline: none;
+    transition: all var(--transition-fast);
+    cursor: pointer;
+  }
+
+  .search-sort-select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb, 59, 130, 246), 0.1);
+  }
+
+  /* ========================================
+     Author Filter Enhancements
+     ======================================== */
+  .author-avatar {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .author-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid hsla(var(--author-hue), 40%, 50%, 0.2);
+    transition: border-color var(--transition-fast);
+  }
+
+  .author-soft:hover .author-avatar img {
+    border-color: hsla(var(--author-hue), 60%, 50%, 0.4);
+  }
+
+  .author-soft.active .author-avatar img {
+    border-color: hsla(var(--author-hue), 65%, 45%, 0.6);
+  }
+
+  /* ========================================
+     Responsive Design
+     ======================================== */
+  @media (max-width: 640px) {
+    .filter-section {
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+    }
+
+    .filter-section-title {
+      font-size: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .filter-buttons-group {
+      gap: 0.375rem;
+    }
+
+    .cat-soft, .author-soft, .year-soft, .super-cat-soft, .tag-soft,
+    .category-filter-btn:not(.cat-soft),
+    .author-filter-btn:not(.author-soft),
+    .year-filter-btn:not(.year-soft),
+    .super-category-filter-btn:not(.super-cat-soft),
+    .tag-filter-btn:not(.tag-soft),
+    .filter-type-btn {
+      padding: 0.375rem 0.5rem;
+      font-size: 0.7rem;
+    }
+
+    .search-mode-options {
+      gap: 0.375rem;
+    }
+
+    .search-mode-label {
+      font-size: 0.7rem;
+    }
+  }
+</style>

@@ -103,4 +103,15 @@
   --surface-border-width: 1px;
   --surface-transition-duration: 0.3s;
   --surface-transition-timing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Typography Aliases for pages-slug compatibility */
+  --text-xs: var(--text-font-size-xs);
+  --text-sm: var(--text-font-size-sm);
+  --text-base: var(--text-font-size-base);
+  --text-lg: var(--text-font-size-lg);
+  --text-xl: var(--text-font-size-xl);
+  --text-2xl: var(--text-font-size-2xl);
+  --text-3xl: var(--text-font-size-3xl);
+  --text-4xl: var(--text-font-size-4xl);
+  --text-5xl: var(--text-font-size-5xl);
 }

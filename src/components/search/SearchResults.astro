@@ -1,0 +1,44 @@
+---
+// SearchResults Component - Displays search results with highlighting
+
+interface Props {
+  query?: string;
+  results?: any[];
+  loading?: boolean;
+}
+
+const { query = "", results = [], loading = false } = Astro.props;
+---
+
+<div class="search-results">
+  {loading && (
+    <div class="search-results__loading">Loading...</div>
+  )}
+
+  {!loading && results.length === 0 && query && (
+    <div class="search-results__no-results">No results found for "{query}"</div>
+  )}
+
+  {!loading && results.length > 0 && (
+    <div class="search-results__list">
+      {results.map((result) => (
+        <div class="search-result">
+          {result.image && (
+            <img src={result.image} alt="" class="search-result__image" />
+          )}
+          <div class="search-result__content">
+            <a href={result.url} class="search-result__title">
+              {result.title}
+            </a>
+            <p class="search-result__snippet">{result.description}</p>
+            <div class="search-result__meta">
+              <span>{result.category}</span>
+              <span>•</span>
+              <span>{result.date}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  )}
+</div>

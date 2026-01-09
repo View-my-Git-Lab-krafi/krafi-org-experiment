@@ -1,0 +1,484 @@
+---
+// Enhanced Related Posts Component with Smart Matching
+// Avoids duplication and provides multiple matching strategies
+
+import { slugify, formatDate } from "../js/utils";
+import { getSuperCategoryForPost, SUPER_CATEGORIES } from "../utils/contentOrganization";
+import { priorityToStars } from "../js/blogData";
+import type { BlogPost } from "../types/index";
+
+const {
+  currentPost,
+  allPosts,
+  maxPosts = 4,
+  showExcerpt = false,
+  layout = 'grid',
+  matchBy = ['category', 'tags', 'superCategory']
+} = Astro.props;
+
+// Extract current post data
+const currentPostData = currentPost.frontmatter;
+const currentSlug = currentPost.url;
+
+// Function to calculate similarity score between posts
+function calculateSimilarityScore(post1: BlogPost, post2: BlogPost) {
+  let score = 0;
+  const data1 = post1.frontmatter;
+  const data2 = post2.frontmatter;
+
+  // Category match (highest weight)
+  if (data1.category && data2.category && data1.category === data2.category) {
+    score += 10;
+  }
+
+  // Tag matches (medium weight)
+  if (data1.tags && data2.tags) {
+    const commonTags = data1.tags.filter((tag: string) => data2.tags.includes(tag));
+    score += commonTags.length * 3;
+  }
+
+  // Super category match
+  const superCat1 = getSuperCategoryForPost(post1.url);
+  const superCat2 = getSuperCategoryForPost(post2.url);
+  if (superCat1 && superCat2 && superCat1 === superCat2) {
+    score += 5;
+  }
+
+  // Author match (lowest weight)
+  if (data1.author && data2.author && data1.author === data2.author) {
+    score += 2;
+  }
+
+  // Priority similarity (posts with similar ratings)
+  const priority1 = data1.priority || 5;
+  const priority2 = data2.priority || 5;
+  const priorityDiff = Math.abs(priority1 - priority2);
+  if (priorityDiff <= 3) {
+    score += Math.max(0, 3 - priorityDiff);
+  }
+
+  return score;
+}
+
+// Generate related posts with smart matching
+function getRelatedPosts(currentPost: BlogPost, allPosts: BlogPost[], matchBy: string[], maxPosts: number) {
+  // Filter out current post and calculate similarity scores
+  const candidates = allPosts
+    .filter((post: BlogPost) => post.url !== currentSlug)
+    .map((post: BlogPost) => ({
+      post,
+      score: calculateSimilarityScore(currentPost, post),
+      matchReasons: getMatchReasons(currentPost, post, matchBy)
+    }))
+    .filter((candidate: any) => candidate.score > 0)
+    .sort((a: any, b: any) => b.score - a.score);
+
+  // Deduplicate by URL and ensure no content duplication
+  const uniquePosts: any[] = [];
+  const seenUrls = new Set();
+
+  for (const candidate of candidates) {
+    if (!seenUrls.has(candidate.post.url)) {
+      // Check for content similarity to avoid near-duplicates
+      const hasNearDuplicate = uniquePosts.some((existing: any) =>
+        calculateSimilarityScore(candidate.post, existing.post) > 8
+      );
+
+      if (!hasNearDuplicate) {
+        uniquePosts.push(candidate);
+        seenUrls.add(candidate.post.url);
+
+        if (uniquePosts.length >= maxPosts) {
+          break;
+        }
+      }
+    }
+  }
+
+  return uniquePosts;
+}
+
+// Get match reasons for accessibility and user understanding
+function getMatchReasons(currentPost: BlogPost, candidatePost: BlogPost, matchBy: string[]) {
+  const reasons = [];
+  const currentData = currentPost.frontmatter;
+  const candidateData = candidatePost.frontmatter;
+
+  if (matchBy.includes('category') && currentData.category === candidateData.category) {
+    reasons.push('Same category');
+  }
+
+  if (matchBy.includes('tags')) {
+    const commonTags = currentData.tags?.filter((tag: string) => candidateData.tags?.includes(tag)) || [];
+    if (commonTags.length > 0) {
+      reasons.push(`${commonTags.length > 1 ? 'Common tags' : 'Shared tag'}: ${commonTags.join(', ')}`);
+    }
+  }
+
+  if (matchBy.includes('superCategory')) {
+    const superCat1 = getSuperCategoryForPost(currentSlug);
+    const superCat2 = getSuperCategoryForPost(candidatePost.url);
+    if (superCat1 && superCat2 && superCat1 === superCat2) {
+      const categoryInfo = SUPER_CATEGORIES.find(cat => cat.id === superCat2);
+      const categoryName = categoryInfo?.name || 'Similar topic';
+      reasons.push(`${categoryName} related`);
+    }
+  }
+
+  if (matchBy.includes('author') && currentData.author === candidateData.author) {
+    reasons.push('Same author');
+  }
+
+  return reasons;
+}
+
+// Get the related posts
+const relatedPostsData = getRelatedPosts(currentPost, allPosts, matchBy, maxPosts);
+
+// Generate grid classes based on layout
+const gridClasses = layout === 'grid'
+  ? 'grid grid--cols-1 lg:grid--cols-2 gap-4'
+  : 'stack gap-4';
+
+// Generate card classes based on layout
+const cardClasses = layout === 'grid'
+  ? 'related-post-card group relative pad-4 bg-surface radius-xl border border-border hover:border-primary transition-all duration-300 hover:shadow-lg hover:-translate-y-1'
+  : 'related-post-card group relative pad-4 bg-surface radius-xl border border-border hover:border-primary transition-all duration-300 hover:shadow-lg';
+
+// Function to generate star rating for related posts
+function getStarRating(priority: number) {
+  return priorityToStars(priority || 5);
+}
+---
+
+{relatedPostsData.length > 0 && (
+  <section
+    class="enhanced-related-posts-section"
+    aria-labelledby="enhanced-related-posts-heading"
+    role="complementary"
+  >
+    <div class="margin-block-6">
+      <h2
+        id="enhanced-related-posts-heading"
+        class="text-xl font-bold text-foreground margin-block-2"
+      >
+        Related Articles
+      </h2>
+      <p class="text-sm text-muted-foreground">
+        Articles with similar topics, tags, or categories
+      </p>
+    </div>
+
+    <div class={gridClasses} role="list" aria-label="Related articles">
+      {relatedPostsData.map(({ post, matchReasons }: any, index: number) => {
+        const postData = post.frontmatter;
+        const starRating = getStarRating(postData.priority);
+        const authorUrl = "/author/" + slugify(postData.author || 'unknown') + "/";
+        const categoryUrl = "/category/" + slugify(postData.category || 'general') + "/";
+        const superCategory = getSuperCategoryForPost(post.url);
+        const superCategoryInfo = superCategory ? SUPER_CATEGORIES.find(cat => cat.id === superCategory) : null;
+        const superCategoryName = superCategoryInfo?.name || null;
+
+        return (
+          <article
+            class={cardClasses}
+            role="listitem"
+            aria-labelledby={`related-post-enhanced-${index}`}
+            aria-describedby={`related-post-meta-enhanced-${index} related-post-reasons-${index}`}
+          >
+            <!-- Post Header -->
+            <header class="margin-block-3">
+              <h3
+                id={`related-post-enhanced-${index}`}
+                class="text-lg font-bold text-foreground group-hover:text-primary transition-colors duration-300 line-clamp-2"
+              >
+                <a
+                  href={post.url}
+                  class="hover:underline decoration-2 decoration-primary/30 underline-offset-4 transition-all duration-300"
+                >
+                  {postData.title}
+                </a>
+              </h3>
+            </header>
+
+            <!-- Match Reasons (Accessibility) -->
+            {matchReasons.length > 0 && (
+              <div
+                id={`related-post-reasons-${index}`}
+                class="margin-block-3"
+                role="note"
+                aria-label="Why this article is related"
+              >
+                <div class="flex flex-wrap gap-1">
+                  {matchReasons.map((reason: string) => (
+                    <span
+
+                      class="inline-flex items-center gap-1 px-2 py-1 bg-primary/10 text-primary text-xs font-medium radius-md"
+                    >
+                      <svg class="width-3 height-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                      </svg>
+                      {reason}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <!-- Meta Information with Enhanced Accessibility -->
+            <div
+              id={`related-post-meta-enhanced-${index}`}
+              class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground margin-block-3"
+              role="contentinfo"
+            >
+              <!-- Author -->
+              <div class="flex items-center gap-1">
+                <span class="width-4 height-4 bg-primary/10 radius-full flex items-center justify-center" aria-hidden="true">
+                  <span class="text-xs text-primary">✍️</span>
+                </span>
+                <a
+                  href={authorUrl}
+                  class="hover:text-primary transition-colors duration-300 font-medium"
+                  aria-label={`View more articles by ${postData.author}`}
+                >
+                  {postData.author}
+                </a>
+              </div>
+
+              <!-- Separator -->
+              <span class="width-1 height-1 bg-muted-foreground radius-full" aria-hidden="true"></span>
+
+              <!-- Date -->
+              <time
+                datetime={postData.date}
+                class="hover:text-primary transition-colors duration-300"
+                aria-label={`Published on ${formatDate(postData.date || new Date())}`}
+              >
+                {formatDate(postData.date || new Date())}
+              </time>
+
+              <!-- Separator -->
+              <span class="width-1 height-1 bg-muted-foreground radius-full" aria-hidden="true"></span>
+
+              <!-- Category -->
+              <a
+                href={categoryUrl}
+                class="inline-flex items-center gap-1 px-2 py-1 bg-secondary/10 hover-bg-secondary/20 text-secondary radius-md text-xs font-medium transition-colors duration-300"
+                aria-label={`View more articles in ${postData.category} category`}
+              >
+                <span class="width-1.5 height-1.5 bg-secondary radius-full" aria-hidden="true"></span>
+                {postData.category}
+              </a>
+
+              <!-- Super Category (if different from main category) -->
+              {superCategoryName && superCategoryName !== postData.category && (
+                <>
+                  <span class="width-1 height-1 bg-muted-foreground radius-full" aria-hidden="true"></span>
+                  <span class="inline-flex items-center gap-1 px-2 py-1 bg-accent/10 text-accent radius-md text-xs font-medium">
+                    <span class="width-1.5 height-1.5 bg-accent radius-full" aria-hidden="true"></span>
+                    {superCategoryName}
+                  </span>
+                </>
+              )}
+            </div>
+
+            <!-- Star Rating (if available) -->
+            {starRating > 0 && (
+              <div class="flex items-center gap-1 margin-block-3" aria-label={`${starRating} out of 5 stars`}>
+                <span class="sr-only">Rating: </span>
+                {Array.from({ length: 5 }, (_, starIndex) => {
+                  const isFull = starIndex < Math.floor(starRating);
+                  const isHalf = starIndex === Math.floor(starRating) && starRating % 1 >= 0.5;
+
+                  return (
+                    <span
+
+                      class={`width-3 height-3 ${isFull || isHalf ? 'text-yellow-400' : 'text-gray-300'}`}
+                      aria-hidden="true"
+                    >
+                      {isFull || isHalf ? '★' : '☆'}
+                    </span>
+                  );
+                })}
+                <span class="text-xs text-muted-foreground margin-inline-3">({starRating.toFixed(1)})</span>
+              </div>
+            )}
+
+            <!-- Excerpt (optional) -->
+            {showExcerpt && postData.description && (
+              <p class="text-sm text-muted-foreground leading-relaxed line-clamp-2 margin-block-3">
+                {postData.description.length > 120
+                  ? postData.description.slice(0, 120) + '...'
+                  : postData.description
+                }
+              </p>
+            )}
+
+            <!-- Read More Link -->
+            <footer class="margin-block-3">
+              <a
+                href={post.url}
+                class="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary/80 transition-colors duration-300 group/link"
+                aria-label={`Read more about ${postData.title}`}
+              >
+                <span>Read More</span>
+                <svg
+                  class="width-4 height-4 transition-transform duration-300 group-hover/link:translate-x-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </a>
+            </footer>
+
+            <!-- Hover Effect Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none radius-xl"></div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- View All Related Posts Link -->
+    {relatedPostsData.length === maxPosts && (
+      <div class="margin-block-6 text-center">
+        <a
+          href="/search/"
+          class="inline-flex items-center gap-2 px-4 py-2 bg-accent hover:bg-surface-muted text-foreground radius-lg transition-all duration-300 hover-scale-105 text-sm font-medium"
+          aria-label="View more related articles"
+        >
+          <span>Find More Related Articles</span>
+          <svg
+            class="width-4 height-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+          </svg>
+        </a>
+      </div>
+    )}
+  </section>
+)}
+
+<!-- No Related Posts Message -->
+{relatedPostsData.length === 0 && (
+  <section
+    class="no-related-posts-section text-center py-8"
+    aria-labelledby="no-related-posts-heading"
+  >
+    <h2
+      id="no-related-posts-heading"
+      class="text-lg font-semibold text-foreground margin-block-2"
+    >
+      No Related Articles Found
+    </h2>
+    <p class="text-muted-foreground margin-block-4">
+      We couldn't find articles with similar topics to "{currentPostData.title}"
+    </p>
+    <a
+      href="/search/"
+      class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground radius-lg transition-all duration-300 hover-scale-105 text-sm font-medium"
+      aria-label="Browse all articles"
+    >
+      <span>Browse All Articles</span>
+      <svg
+        class="w-4 h-4"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+    </a>
+  </section>
+)}
+
+<style>
+.enhanced-related-posts-section {
+  position: relative;
+}
+
+.related-post-card {
+  transform: translateY(0);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.related-post-card:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.related-post-card a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .enhanced-related-posts-section .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .enhanced-related-posts-section .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.enhanced-related-posts-section .stack .related-post-card {
+  border-left: 4px solid var(--color-primary);
+}
+
+.enhanced-related-posts-section .stack .related-post-card:hover {
+  border-left-color: var(--color-primary);
+}
+
+.related-post-card:nth-child(1) { animation-delay: 0ms; }
+.related-post-card:nth-child(2) { animation-delay: 100ms; }
+.related-post-card:nth-child(3) { animation-delay: 200ms; }
+.related-post-card:nth-child(4) { animation-delay: 300ms; }
+
+@keyframes hover-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(49, 130, 206, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(49, 130, 206, 0.2);
+  }
+}
+
+.related-post-card:hover {
+  animation: hover-glow 2s ease-in-out infinite;
+}
+
+.match-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.match-reason {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: rgba(49, 130, 206, 0.1);
+  border-radius: 0.375rem;
+}
+</style>

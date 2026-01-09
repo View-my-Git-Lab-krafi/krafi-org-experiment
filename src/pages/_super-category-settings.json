@@ -1,0 +1,114 @@
+{
+  "superCategories": {
+    "web": {
+      "displayName": "Web Development",
+      "description": "Master web development with comprehensive tutorials covering frontend frameworks, backend APIs, real-time applications, and modern web technologies. Build interactive websites and web applications from scratch.",
+      "emoji": "🌐",
+      "icon": "globe-alt",
+      "backgroundImage": "/images/super-categories/web.webp",
+      "fallbackDescription": "Frontend, backend, and full-stack web development tutorials",
+      "fallbackTags": ["JavaScript", "React", "TypeScript", "Node.js", "Astro", "HTML", "CSS", "Web APIs"],
+      "fallbackSubcategories": ["Frontend Development", "Backend Development", "Real-time Applications", "Web Performance", "Progressive Web Apps"]
+    },
+    "ai_ml": {
+      "displayName": "AI & Machine Learning",
+      "description": "Explore artificial intelligence and machine learning through hands-on tutorials. Learn to build AI chatbots, fine-tune models, and integrate machine learning into your applications with practical examples.",
+      "emoji": "🤖",
+      "icon": "cpu-chip",
+      "backgroundImage": "/images/super-categories/ai-ml.webp",
+      "fallbackDescription": "Artificial intelligence, machine learning, and neural network tutorials",
+      "fallbackTags": ["AI", "Machine Learning", "Neural Networks", "OpenAI", "ChatGPT", "Fine-tuning", "LLM"],
+      "fallbackSubcategories": ["LLM Training", "AI Integration", "ML Pipelines", "Conversational AI"]
+    },
+    "automation": {
+      "displayName": "Automation",
+      "description": "Boost your productivity with automation tutorials. Learn to create terminal tools, desktop automation, AI integration scripts, and streamline your workflow with powerful automation solutions.",
+      "emoji": "⚙️",
+      "icon": "cog-6-tooth",
+      "backgroundImage": "/images/super-categories/automation.webp",
+      "fallbackDescription": "Automation scripts, terminal tools, and productivity enhancers",
+      "fallbackTags": ["Bash", "Python", "Linux", "CLI", "Automation", "Scripts", "Productivity"],
+      "fallbackSubcategories": ["CLI Tools", "Desktop Automation", "System Administration", "Productivity"]
+    },
+    "devops": {
+      "displayName": "DevOps",
+      "description": "Master modern deployment and infrastructure with DevOps tutorials. Covering containerization, cloud services, CI/CD pipelines, and scalable architecture patterns for production applications.",
+      "emoji": "🚀",
+      "icon": "rocket-launch",
+      "backgroundImage": "/images/super-categories/devops.webp",
+      "fallbackDescription": "Containerization, cloud services, and deployment strategies",
+      "fallbackTags": ["Docker", "Kubernetes", "AWS", "Serverless", "CI/CD", "Cloud", "DevOps"],
+      "fallbackSubcategories": ["Containerization", "Cloud Services", "CI/CD Pipelines", "Infrastructure"]
+    },
+    "gaming": {
+      "displayName": "Gaming",
+      "description": "Create engaging games and interactive applications with game development tutorials. Build everything from rhythm games to interactive web experiences using modern game development frameworks.",
+      "emoji": "🎮",
+      "icon": "puzzle-piece",
+      "backgroundImage": "/images/super-categories/gaming.webp",
+      "fallbackDescription": "Game development, entertainment applications, and interactive projects",
+      "fallbackTags": ["Game Development", "Python", "Pygame", "Interactive", "Entertainment"],
+      "fallbackSubcategories": ["Desktop Games", "Web Games", "Interactive Apps", "Game Engines"]
+    },
+    "data_apis": {
+      "displayName": "Data & APIs",
+      "description": "Design robust data solutions with API and database tutorials. Learn RESTful APIs, GraphQL, database design, web scraping, and modern data management techniques.",
+      "emoji": "📊",
+      "icon": "chart-bar-square",
+      "backgroundImage": "/images/super-categories/data-apis.webp",
+      "fallbackDescription": "Database design, API development, and data management",
+      "fallbackTags": ["Database", "API", "REST", "GraphQL", "SQL", "Data Management"],
+      "fallbackSubcategories": ["Database Design", "API Development", "Data Analysis", "Web Services"]
+    },
+    "system_admin": {
+      "displayName": "System Administration",
+      "description": "Enhance your system administration skills with advanced tutorials. Covering version control, TypeScript advanced patterns, Git workflows, and essential programming concepts.",
+      "emoji": "🛠️",
+      "icon": "wrench-screwdriver",
+      "backgroundImage": "/images/super-categories/system-admin.webp",
+      "fallbackDescription": "System administration, programming concepts, and advanced techniques",
+      "fallbackTags": ["Git", "Linux", "System Administration", "Programming", "Version Control"],
+      "fallbackSubcategories": ["Version Control", "System Administration", "Programming Patterns", "Best Practices"]
+    },
+    "blockchain": {
+      "displayName": "Blockchain",
+      "description": "Dive into blockchain technology with comprehensive tutorials. Learn smart contract development, Ethereum programming, and building decentralized applications on modern blockchain platforms.",
+      "emoji": "⛓️",
+      "icon": "link",
+      "backgroundImage": "/images/super-categories/blockchain.webp",
+      "fallbackDescription": "Blockchain technology, cryptocurrency, and decentralized applications",
+      "fallbackTags": ["Blockchain", "Ethereum", "Smart Contracts", "Web3", "Cryptocurrency"],
+      "fallbackSubcategories": ["Smart Contracts", "DeFi", "Blockchain Development", "Web3 Applications"]
+    }
+  },
+  "categoryImages": {
+    "default": "/images/categories/default.webp",
+    "web": "/images/categories/web.webp",
+    "javascript": "/images/categories/javascript.webp",
+    "frontend": "/images/categories/default.webp",
+    "backend": "/images/categories/default.webp",
+    "devops": "/images/categories/devops.webp",
+    "ai_ml": "/images/categories/default.webp",
+    "ai/ml": "/images/categories/default.webp",
+    "ai": "/images/categories/default.webp",
+    "machine-learning": "/images/categories/default.webp",
+    "technology": "/images/categories/technology.webp",
+    "linux": "/images/categories/linux.webp",
+    "python": "/images/categories/python.webp",
+    "blockchain": "/images/categories/default.webp",
+    "database": "/images/categories/database.webp",
+    "api": "/images/categories/default.webp",
+    "architecture": "/images/categories/default.webp",
+    "cloud": "/images/categories/cloud.webp",
+    "web-development": "/images/categories/default.webp",
+    "gaming": "/images/categories/gaming.webp",
+    "tools": "/images/categories/default.webp",
+    "software": "/images/categories/software.webp"
+  },
+  "fallbackSettings": {
+    "showIfDataFound": true,
+    "showEmptyCategories": false,
+    "defaultEmoji": "📝",
+    "defaultColor": "#6B7280"
+  }
+}

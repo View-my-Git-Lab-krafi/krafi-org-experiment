@@ -1,0 +1,78 @@
+---
+// Enhanced Error Boundary Component with accessibility
+interface Props {
+  /** Fallback error message */
+  fallback?: string;
+  /** Whether to show error details */
+  showDetails?: boolean;
+  /** URL to retry/redirect to */
+  retryUrl?: string;
+  /** Error title for screen readers */
+  errorTitle?: string;
+}
+
+const { 
+  fallback = 'Something went wrong', 
+  showDetails = false, 
+  retryUrl = '/',
+  errorTitle = 'Application Error'
+} = Astro.props;
+---
+
+<div class="error-boundary p-6 max-w-2xl mx-auto my-8 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg" role="alert" aria-labelledby="error-title">
+  <div class="flex items-center mb-4">
+    <div class="text-red-500 text-3xl mr-3" aria-hidden="true">⚠️</div>
+    <h2 id="error-title" class="text-xl font-semibold text-red-800 dark:text-red-200">{errorTitle}</h2>
+  </div>
+  
+  <p class="text-red-700 dark:text-red-300 mb-4">{fallback}</p>
+  
+  {showDetails && (
+    <details class="mb-4">
+      <summary class="cursor-pointer text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-200">
+        Show error details
+      </summary>
+      <div class="mt-2 p-3 bg-red-100 dark:bg-red-900/40 rounded border border-red-300 dark:border-red-700">
+        <p class="text-sm text-red-600 dark:text-red-400 font-mono">
+          {Astro.url.pathname} - {new Date().toISOString()}
+        </p>
+      </div>
+    </details>
+  )}
+  
+  <div class="flex gap-3" role="group" aria-label="Error recovery options">
+    <button 
+      onclick="window.location.reload()" 
+      class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+      type="button"
+      aria-label="Reload the current page to try again"
+    >
+      Reload Page
+    </button>
+    
+    <a 
+      href={retryUrl} 
+      class="px-4 py-2 bg-primary text-white rounded transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+      aria-label="Go to the homepage"
+    >
+      Go Home
+    </a>
+  </div>
+</div>
+
+<style>
+.error-boundary {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>

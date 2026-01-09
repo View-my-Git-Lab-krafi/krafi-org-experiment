@@ -1,0 +1,55 @@
+---
+// TableOfContents - Navigation sidebar with page sections
+interface Heading {
+  id: string;
+  text: string;
+  level: number;
+}
+
+interface Props {
+  headings?: Heading[];
+}
+
+const { headings = [] } = Astro.props;
+---
+
+<nav class="toc" aria-label="Table of Contents">
+  <div class="toc-title">On this page</div>
+  {headings.length > 0 ? (
+    <div class="toc-list">
+      {headings.map((heading) => (
+        <a
+          href={`#${heading.id}`}
+          class={`toc-link toc-link--level-${heading.level}`}
+          data-target={`#${heading.id}`}
+        >
+          {heading.text}
+        </a>
+      ))}
+    </div>
+  ) : (
+    <p class="toc-empty">No sections found</p>
+  )}
+</nav>
+
+<script>
+  // TOC highlight on scroll
+  document.addEventListener('DOMContentLoaded', () => {
+    const links = document.querySelectorAll('.toc-link');
+    const headings = document.querySelectorAll('.co-prose h2, .co-prose h3');
+
+    if (headings.length === 0) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(l => l.classList.remove('is-active'));
+          const active = document.querySelector(`.toc-link[data-target="#${entry.target.id}"]`);
+          active?.classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -60% 0px' });
+
+    headings.forEach(h => observer.observe(h));
+  });
+</script>

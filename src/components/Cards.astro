@@ -1,0 +1,39 @@
+---
+// Enhanced Cards component with responsive grid and consistent styling
+import Card from "./Card.astro";
+import type { Props as CardProps } from "./Card.astro";
+
+type Props = {
+    cards: CardProps[];
+    columns?: 1 | 2 | 3 | 4;
+    gap?: 'sm' | 'md' | 'lg';
+};
+
+const { cards, columns = 3, gap = 'md' } = Astro.props as Props;
+
+// Responsive column configuration
+const columnClasses = {
+    1: 'grid--1',
+    2: 'grid grid--auto-fit',
+    3: 'grid grid--auto-fit',
+    4: 'grid grid--auto-fit'
+};
+
+// Gap configuration
+const gapClasses = {
+    sm: 'gap-4',
+    md: 'gap-6',
+    lg: 'gap-8'
+};
+
+const columnClass = columnClasses[columns];
+const gapClass = gapClasses[gap];
+---
+
+<div class={`cards ${columnClass} ${gapClass}`}>
+    {cards.map((card) => (
+        <div class="cards__item">
+            <Card {...card} />
+        </div>
+    ))}
+</div>

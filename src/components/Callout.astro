@@ -1,0 +1,93 @@
+---
+// Enhanced Callout component for better content structure and visual hierarchy
+interface Props {
+  type?: 'info' | 'warning' | 'success' | 'error' | 'tip' | 'note';
+  title?: string;
+  icon?: string;
+  collapsible?: boolean;
+  defaultExpanded?: boolean;
+}
+
+const {
+  type = 'info',
+  title,
+  icon,
+  collapsible = false,
+  defaultExpanded = true
+} = Astro.props;
+
+// Define type configurations
+const typeConfig = {
+  info: { bgClass: 'alert--info', icon: 'ℹ️', defaultTitle: 'Information' },
+  warning: { bgClass: 'alert--warning', icon: '⚠️', defaultTitle: 'Warning' },
+  success: { bgClass: 'alert--success', icon: '✅', defaultTitle: 'Success' },
+  error: { bgClass: 'alert--error', icon: '❌', defaultTitle: 'Error' },
+  tip: { bgClass: 'alert--tip', icon: '💡', defaultTitle: 'Tip' },
+  note: { bgClass: 'alert--note', icon: '📝', defaultTitle: 'Note' }
+};
+
+const config = typeConfig[type];
+const calloutId = `callout-${Math.random().toString(36).slice(2, 11)}`;
+const displayTitle = title || config.defaultTitle;
+const displayIcon = icon || config.icon;
+---
+
+<div class={`alert ${config.bgClass}`} id={calloutId}>
+  {collapsible ? (
+    <button
+      class="alert__header"
+      aria-expanded={defaultExpanded}
+      aria-controls={`callout-content-${calloutId}`}
+    >
+      <span class="alert__icon">{displayIcon}</span>
+      <span class="alert__title">{displayTitle}</span>
+      <svg class="alert__chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      </svg>
+    </button>
+    <div
+      id={`callout-content-${calloutId}`}
+      class={`alert__content ${defaultExpanded ? '' : 'alert__content--collapsed'}`}
+    >
+      <slot />
+    </div>
+  ) : (
+    <>
+      <div class="alert__header">
+        <span class="alert__icon">{displayIcon}</span>
+        <span class="alert__title">{displayTitle}</span>
+      </div>
+      <div class="alert__content">
+        <slot />
+      </div>
+    </>
+  )}
+</div>
+
+<script is:inline>
+  function initializeCallouts() {
+    const headers = document.querySelectorAll('.alert__header');
+
+    headers.forEach(header => {
+      if (header.tagName === 'BUTTON') {
+        const content = header.nextElementSibling;
+        const chevron = header.querySelector('.alert__chevron');
+
+        if (content && chevron) {
+          header.addEventListener('click', () => {
+            const isExpanded = header.getAttribute('aria-expanded') === 'true';
+            header.setAttribute('aria-expanded', !isExpanded);
+            content.classList.toggle('alert__content--collapsed');
+            chevron.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+          });
+        }
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeCallouts);
+  } else {
+    initializeCallouts();
+  }
+</script>
