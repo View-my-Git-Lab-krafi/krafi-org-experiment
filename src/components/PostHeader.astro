@@ -33,7 +33,7 @@ const {
 } = Astro.props as Props;
 
 // Check if image is a local public image or remote image
-const imageSrc = image?.src || '/images/default-post.jpg';
+const imageSrc = image?.src || '/images/headshots.webp';
 const isLocalImage = image?.src && typeof image.src === 'string' ? image.src.startsWith('/images/') : true;
 
 // Calculate reading time and word count

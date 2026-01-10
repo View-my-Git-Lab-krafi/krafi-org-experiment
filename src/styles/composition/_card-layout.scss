@@ -17,9 +17,16 @@
   --local-color-text-muted: var(--theme-text-secondary);
   --local-color-border: var(--theme-border-primary);
   --local-radius-full: 9999px;
+  --local-radius-md: 0.5rem;
   --local-spacing-sm: 0.5rem;
   --local-spacing-md: 1rem;
   --local-spacing-xl: 2.5rem;
+  --local-text-sm: 0.875rem;
+
+  /* Shadows */
+  --local-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --local-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --local-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 
   /* Theme-aware control backgrounds */
   --local-controls-bg: rgba(var(--theme-bg-surface-rgb, 255, 255, 255), 0.5);
@@ -161,13 +168,9 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: var(--local-spacing-sm);
-  margin-bottom: var(--local-spacing-xl);
-  background: var(--local-controls-bg);
   padding: var(--local-spacing-sm);
   border-radius: var(--local-radius-full);
-  width: fit-content;
-  margin-left: auto;
-  margin-right: auto;
+  background: var(--local-controls-bg);
   box-shadow: var(--local-controls-shadow);
   backdrop-filter: blur(8px);
   border: 1px solid var(--local-color-border);
@@ -285,25 +288,26 @@
   width: 100%;
   height: 100%;
   border-radius: var(--border-radius-lg);
-  z-index: 1;
 }
 
 .cmp-grid--magazine .blk-badge {
-  z-index: 1060;
+  position: absolute;
+  top: var(--local-space-md, 1rem);
+  z-index: 10;
 }
 
 /* Theme-aware overlay - adapts to light/dark backgrounds */
-.cmp-grid--magazine .blk-card::after {
+.cmp-grid--magazine .blk-card::before {
   content: "";
   position: absolute;
   inset: 0;
   background: var(--theme-magazine-overlay, rgba(0, 0, 0, 0.4));
-  z-index: 2;
+  z-index: 1;
   border-radius: var(--border-radius-lg);
   transition: background 0.3s;
 }
 
-.cmp-grid--magazine .blk-card:hover::after {
+.cmp-grid--magazine .blk-card:hover::before {
   background: var(--theme-magazine-overlay-hover, rgba(0, 0, 0, 0.2));
 }
 

@@ -39,7 +39,7 @@ const postData = frontmatter || {
   category: category || '',
   tags: tags || [],
   author: author || '',
-  image: image || { src: '/images/default-post.jpg', alt: 'Default post image' },
+  image: image || { src: '/images/headshots.webp', alt: 'Default post image' },
   readingTime: readingTime || '',
   views: views || 0,
   likes: likes || 0,
@@ -76,7 +76,7 @@ const safeDescription = String(postDescription || 'No description available');
 const safeCategory = String(postCategory || 'General');
 const safeAuthor = String(postAuthor || 'Unknown');
 const safeTags = Array.isArray(postTags) ? postTags : [];
-const safeImage = typeof postImage === 'string' ? { src: postImage, alt: safeTitle } : (postImage || { src: '/images/default-post.jpg', alt: 'Default post image' });
+const safeImage = typeof postImage === 'string' ? { src: postImage, alt: safeTitle } : (postImage || { src: '/images/headshots.webp', alt: 'Default post image' });
 
 // Check if image is valid and exists
 const hasValidImage = safeImage && safeImage.src && safeImage.src.trim() !== '';
@@ -159,28 +159,6 @@ const estimatedHeight = 300;
   <!-- Optimized Blog Post Image with 16:9 Aspect Ratio -->
   {hasValidImage && (
     <div class="blk-card__media">
-      <!-- Enhanced Category Badge with Animated Gradient (Top Left) -->
-      <a
-        href={categoryUrl}
-        class="blk-badge blk-badge--left"
-        aria-label={`View articles in ${safeCategory} category`}
-      >
-        <span class="blk-badge__dot"></span>
-        <span>{safeCategory}</span>
-      </a>
-
-      <!-- Super Category Badge with Same Animation (Top Right) -->
-      {postSuperCategory && superCategoryUrl && (
-        <a
-          href={superCategoryUrl}
-          class="blk-badge blk-badge--right"
-          aria-label={`View articles in ${superCategoryName} technology stack`}
-        >
-          <span>{postSuperCategory.icon}</span>
-          <span class="blk-card__super-name">{superCategoryName}</span>
-        </a>
-      )}
-
       <a href={url} class="blk-card__image-link">
         {isLocalImage ? (
           <img
@@ -213,6 +191,28 @@ const estimatedHeight = 300;
 
   {!hasValidImage && (
     <div class="blk-card__no-image"></div>
+  )}
+
+  <!-- Enhanced Category Badge with Animated Gradient (Top Left) -->
+  <a
+    href={categoryUrl}
+    class="blk-badge blk-badge--left"
+    aria-label={`View articles in ${safeCategory} category`}
+  >
+    <span class="blk-badge__dot"></span>
+    <span>{safeCategory}</span>
+  </a>
+
+  <!-- Super Category Badge with Same Animation (Top Right) -->
+  {postSuperCategory && superCategoryUrl && (
+    <a
+      href={superCategoryUrl}
+      class="blk-badge blk-badge--right"
+      aria-label={`View articles in ${superCategoryName} technology stack`}
+    >
+      <span>{postSuperCategory.icon}</span>
+      <span class="blk-card__super-name">{superCategoryName}</span>
+    </a>
   )}
 
   <!-- Enhanced Content Section -->

@@ -117,25 +117,25 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
           </span>
         </div>
         <div class="search-controls flex items-center gap-3">
-          <div class="view-toggle flex items-center gap-2" role="group" aria-label="View options">
+          <nav class="cmp-controls" aria-label="View Options">
             <button class="blk-view-btn active" data-view="grid" aria-pressed="true">
               <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"/></svg>
-              <span class="sr-only">Grid view</span>
+              Grid
             </button>
             <button class="blk-view-btn" data-view="list" aria-pressed="false">
               <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/></svg>
-              <span class="sr-only">List view</span>
+              List
             </button>
             <button class="blk-view-btn" data-view="gridcompact" aria-pressed="false">
               <svg viewBox="0 0 24 24"><path d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"/></svg>
-              <span class="sr-only">Compact view</span>
+              Compact
             </button>
             <button class="blk-view-btn" data-view="magazine" aria-pressed="false">
               <svg viewBox="0 0 24 24"><path d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"/></svg>
-              <span class="sr-only">Magazine view</span>
+              Magazine
             </button>
-          </div>
-          <button id="clear-search" class="clear-btn pad-2" type="button">
+          </nav>
+          <button id="clear-search" class="clear-btn" type="button">
             <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
             </svg>
@@ -290,28 +290,6 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       </div>
     </div>
 
-    <!-- Popular Searches -->
-    <div class="popular-searches-container margin-inline-auto pad-inline-6">
-      <div class="popular-searches margin-block-12 pad-6 bg-surface-muted border radius-lg">
-      <h3 class="text-lg font-semibold color-text-primary margin-block-4">Popular Topics</h3>
-      <div class="flex flex-wrap gap-3">
-        {
-          allTags.slice(0, 12).map((tag: string, i: number) => {
-            const hue = searchConfig.colorScheme.popular.hues[i % searchConfig.colorScheme.popular.hues.length];
-            return (
-              <button
-                class="popular-search-tag pop-soft pad-3 font-medium transition-all hover-translate-y"
-                style={`--pop-hue: ${hue}; animation-delay: ${i * 50}ms;`}
-                data-tag={tag.toLowerCase()}
-              >
-                {tag}
-              </button>
-            );
-          })
-        }
-      </div>
-    </div>
-      </div>
   </section>
 
   <!-- Search Data (for client-side indexing) -->
@@ -472,6 +450,21 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       display: flex;
       align-items: center;
       gap: 0.75rem;
+    }
+
+    .results-header .cmp-controls {
+      margin: 0;
+      padding: 0.25rem;
+    }
+
+    .results-header .blk-view-btn {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.75rem;
+    }
+
+    .results-header .blk-view-btn svg {
+      width: 1rem;
+      height: 1rem;
     }
 
     .results-header .view-toggle {
