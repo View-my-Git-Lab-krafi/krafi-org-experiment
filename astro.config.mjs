@@ -14,6 +14,8 @@ export default defineConfig({
   adapter: cloudflare({
     // Ensure all routes are prerendered as static
     imageService: "compile",
+    // Use static routes strategy to avoid long path exclusions
+    routesStrategy: "static",
   }),
 
   // Build optimizations
