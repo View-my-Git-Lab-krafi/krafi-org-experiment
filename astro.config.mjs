@@ -9,15 +9,20 @@ export default defineConfig({
   outDir: "./dist",
   site: "https://cube-css-demo.example.com",
 
-  // Static build for Cloudflare Pages (no SSR needed with proper FOUC prevention)
+  // Fully static build - no SSR functions needed
   output: "static",
-  adapter: cloudflare(),
+  adapter: cloudflare({
+    // Ensure all routes are prerendered as static
+    imageService: "compile",
+  }),
 
   // Build optimizations
   build: {
     format: "directory",
     inlineStylesheets: "auto",
     assets: "assets",
+    // Explicitly prerender all pages
+    prerender: true,
   },
 
   // Vite optimizations
