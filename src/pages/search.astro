@@ -4,11 +4,12 @@
 
 import SearchPage from "../components/SearchPage.astro";
 import { getAllBlogPosts } from "../js/blogData.ts";
-import { 
+import {
   getSuperCategoriesFromPosts,
   getSuperCategoryForPost
 } from "../utils/contentOrganization.ts";
 import uiConfig from "../data/ui-config.ts";
+import type { SearchData } from "../types/index";
 
 // Load search configuration
 const searchConfig = uiConfig.search;
@@ -39,16 +40,24 @@ if (superCategories.length === 0) {
 }
 
 // Sort posts by date (newest first)
-const sortedPosts = allPosts.sort((a, b) => 
+const sortedPosts = allPosts.sort((a, b) =>
   new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime()
 );
 
 // Prepare search data for client-side indexing
-const searchData = sortedPosts.map((post: any) => ({
+// NOTE: Only index searchable fields to minimize payload size.
+// Full content is NOT included - it would bloat the JSON payload significantly.
+const searchData: SearchData[] = sortedPosts.map((post) => ({
   id: post.url,
   title: String(post.frontmatter.title || ''),
   description: String(post.frontmatter.description || ''),
-  content: String(post.frontmatter.content || ''),
+  // Create searchable text from title, description, and tags only
+  // This keeps the index lightweight while maintaining search quality
+  searchableText: [
+    String(post.frontmatter.title || ''),
+    String(post.frontmatter.description || ''),
+    ...(Array.isArray(post.frontmatter.tags) ? post.frontmatter.tags.map((tag: string) => String(tag)) : [])
+  ].join(' ').toLowerCase(),
   category: String(post.frontmatter.category || ''),
   tags: Array.isArray(post.frontmatter.tags) ? post.frontmatter.tags.map((tag: string) => String(tag)) : [],
   date: String(post.frontmatter.date || ''),
@@ -56,7 +65,7 @@ const searchData = sortedPosts.map((post: any) => ({
   url: String(post.url || ''),
   image: String(post.frontmatter.image?.src || ''),
   priority: Number(post.frontmatter.priority || 5),
-  difficulty: String(post.frontmatter.difficulty || 'Intermediate'),
+  difficulty: (String(post.frontmatter.difficulty || 'Intermediate') as "Beginner" | "Intermediate" | "Advanced"),
   superCategory: getSuperCategoryForPost(post.url) // Add super category for filtering
 }));
 
@@ -92,8 +101,8 @@ const allTags = [...new Set(
   allPosts
     .flatMap(post => {
       if (!post.frontmatter?.tags) return [];
-      return Array.isArray(post.frontmatter.tags) 
-        ? post.frontmatter.tags 
+      return Array.isArray(post.frontmatter.tags)
+        ? post.frontmatter.tags
         : [post.frontmatter.tags];
     })
     .filter(tag => tag && tag.trim() !== '')
@@ -144,7 +153,7 @@ const yearCounts = searchData.reduce((acc: Record<string, number>, post: any) =>
 }, {});
 ---
 
-<SearchPage 
+<SearchPage
   pageType="search"
   pageTitle={pageTitle}
   pageDescription={pageDescription}

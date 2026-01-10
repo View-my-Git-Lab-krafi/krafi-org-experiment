@@ -263,6 +263,44 @@ export interface PostCardConfig {
   readonly compactMode: boolean;
 }
 
+// Search functionality types
+export interface SearchData {
+  readonly id: string;
+  readonly title: string;
+  readonly description: string;
+  readonly searchableText: string;
+  readonly category: string;
+  readonly tags: readonly string[];
+  readonly date: string;
+  readonly author: string;
+  readonly url: string;
+  readonly image: string;
+  readonly priority: number;
+  readonly difficulty: "Beginner" | "Intermediate" | "Advanced";
+  readonly superCategory: string;
+}
+
+export interface SearchFilters {
+  readonly filterType: string;
+  readonly category: string;
+  readonly superCategory: string;
+  readonly tag: string;
+  readonly author: string;
+  readonly year: string;
+  readonly descriptionMatch: boolean;
+  readonly contentMatch: boolean;
+  readonly sort: string;
+  readonly query: string;
+}
+
+export interface FilterCounts {
+  readonly categories: Record<string, number>;
+  readonly tags: Record<string, number>;
+  readonly authors: Record<string, number>;
+  readonly years: Record<string, number>;
+  readonly superCategories: Record<string, number>;
+}
+
 export interface LinkProps {
   readonly href: string;
   readonly text?: string;

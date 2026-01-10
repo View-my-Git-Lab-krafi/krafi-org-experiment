@@ -1087,8 +1087,6 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       // Initialize when DOM is ready
       // ========================================
       function init() {
-        console.log('🔍 [INIT] Initializing search functionality');
-
         // Cache DOM elements
         cacheDOMElements();
 
@@ -1104,13 +1102,9 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
 
         // Initial search
         performSearch();
-
-        console.log('✅ [INIT] Search functionality initialized');
       }
 
       function cacheDOMElements() {
-        console.log('🔍 [CACHE] Caching DOM elements...');
-
         DOM.searchInput = document.getElementById('advanced-search-input') as HTMLInputElement | null;
         DOM.filterTypeButtons = document.querySelectorAll('.filter-type-btn');
         DOM.categoryButtons = document.querySelectorAll('.category-filter-btn');
@@ -1128,7 +1122,6 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
         DOM.noResultsMessage = document.getElementById('no-search-results');
         DOM.viewButtons = document.querySelectorAll('.blk-view-btn');
 
-        console.log('🔍 [CACHE] view buttons:', DOM.viewButtons);
         DOM.popularTags = document.querySelectorAll('.popular-search-tag');
         DOM.toggleSearchFilters = document.getElementById('toggle-search-filters');
         DOM.searchFiltersContent = document.getElementById('search-filters-content');
@@ -1159,21 +1152,17 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       function loadPostsData() {
         const searchDataElement = document.getElementById('search-data');
         if (!searchDataElement) {
-          console.error('❌ [ERROR] Search data element not found');
           return;
         }
 
         try {
           const postsJson = searchDataElement.getAttribute('data-posts');
           if (!postsJson) {
-            console.error('❌ [ERROR] No posts data found');
             return;
           }
 
           postsData = JSON.parse(postsJson);
-          console.log(`📊 [DATA] Loaded ${postsData.length} posts for search indexing`);
         } catch (error) {
-          console.error('❌ [ERROR] Failed to parse posts data:', error);
           postsData = [];
         }
       }
@@ -1202,7 +1191,6 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
         state.descriptionMatch = descriptionMatch !== 'false';
         state.contentMatch = contentMatch !== 'false';
 
-        console.log('🔗 [URL] Loaded state from URL:', state);
       }
 
       function syncStateToURL() {
@@ -1276,33 +1264,57 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
         });
       }
 
-      function updateFilterCounts() {
-        console.log('🔢 [DEBUG] Updating filter counts based on current filters');
-        console.log('🎯 [DEBUG] Current state:', state);
+      // Debounce timer for filter count updates
+      let filterCountDebounceTimer: any = null;
+      const FILTER_COUNT_DEBOUNCE_MS = 150;
 
+      function updateFilterCounts() {
+        // Debounce filter count updates to avoid excessive recalculations
+        if (filterCountDebounceTimer) {
+          clearTimeout(filterCountDebounceTimer);
+        }
+        filterCountDebounceTimer = setTimeout(() => {
+          performFilterCountUpdate();
+        }, FILTER_COUNT_DEBOUNCE_MS);
+      }
+
+      function performFilterCountUpdate() {
         // Get currently filtered results (after all active filters)
         const filteredResults = getFilteredResults();
-        console.log(`📊 [DEBUG] Filtered results count:`, filteredResults.length);
-        console.log('📝 [DEBUG] Filtered results sample:', filteredResults.slice(0, 3).map(post => ({ title: post.title, category: post.category, superCategory: post.superCategory })));
+        const totalFiltered = filteredResults.length;
+
+        // Early exit if no results
+        if (totalFiltered === 0) {
+          updateCategoryButtonDisplays({}, 0);
+          updateTagButtonDisplays({}, 0);
+          updateAuthorButtonDisplays({}, 0);
+          updateYearButtonDisplays({}, 0);
+          updateSuperCategoryButtonDisplays({}, 0);
+          return;
+        }
 
         // Calculate counts for each filter type from filtered results
         const categoryCounts: Record<string, number> = {};
         const tagCounts: Record<string, number> = {};
         const authorCounts: Record<string, number> = {};
-        const yearCounts: Record<number, number> = {};
+        const yearCounts: Record<string, number> = {};
         const superCategoryCounts: Record<string, number> = {};
 
-        filteredResults.forEach((post: any) => {
+        // Single pass through results to calculate all counts
+        for (let i = 0; i < filteredResults.length; i++) {
+          const post = filteredResults[i];
+
           // Category counts
           const category = post.category || 'unknown';
           categoryCounts[category] = (categoryCounts[category] || 0) + 1;
 
           // Tag counts
-          if (post.tags && Array.isArray(post.tags)) {
-            post.tags.forEach((tag: string) => {
-              const tagName = String(tag);
+          const tags = post.tags;
+          if (tags && Array.isArray(tags)) {
+            for (let j = 0; j < tags.length; j++) {
+              const tagName = String(tags[j]);
               tagCounts[tagName] = (tagCounts[tagName] || 0) + 1;
-            });
+            }
           }
 
           // Author counts
@@ -1319,26 +1331,14 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
           // Super category counts
           const superCategory = post.superCategory || 'unknown';
           superCategoryCounts[superCategory] = (superCategoryCounts[superCategory] || 0) + 1;
-        });
+        }
 
-
-
-        // Update category button displays
-        updateCategoryButtonDisplays(categoryCounts, filteredResults.length);
-
-        // Update tag button displays
-        updateTagButtonDisplays(tagCounts, filteredResults.length);
-
-        // Update author button displays
-        updateAuthorButtonDisplays(authorCounts, filteredResults.length);
-
-        // Update year button displays
-        updateYearButtonDisplays(yearCounts, filteredResults.length);
-
-        // Update super category button displays
-        updateSuperCategoryButtonDisplays(superCategoryCounts, filteredResults.length);
-
-        console.log('✅ [DEBUG] Filter counts update completed');
+        // Update all button displays
+        updateCategoryButtonDisplays(categoryCounts, totalFiltered);
+        updateTagButtonDisplays(tagCounts, totalFiltered);
+        updateAuthorButtonDisplays(authorCounts, totalFiltered);
+        updateYearButtonDisplays(yearCounts, totalFiltered);
+        updateSuperCategoryButtonDisplays(superCategoryCounts, totalFiltered);
       }
 
       function updateCategoryButtonDisplays(categoryCounts: Record<string, number>, totalFiltered: number) {
@@ -1543,9 +1543,10 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
               }
             }
 
-            // Content search
+            // Content search - now uses searchableText (title + description + tags)
+            // Full content is NOT included in the index for performance
             if (!matched && state.contentMatch) {
-              if (queryTerms.some(term => post.content.toLowerCase().includes(term))) {
+              if (queryTerms.some(term => post.searchableText.includes(term))) {
                 matched = true;
               }
             }
@@ -1782,7 +1783,6 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
 
       function bindButtonGroup(buttons: NodeListOf<Element> | null, dataAttr: string, stateKey: keyof SearchPageState) {
         if (!buttons || buttons.length === 0) {
-          console.warn(`No buttons found for ${dataAttr} filter`);
           return;
         }
 
@@ -1791,7 +1791,6 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
 
           // Skip disabled buttons for all filter types
           if ((btn as HTMLButtonElement).disabled) {
-            console.log(`⏭️ [DEBUG] Skipping disabled button:`, btn.textContent.trim());
             return;
           }
 
@@ -1799,23 +1798,12 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
             // Convert hyphenated data attributes to camelCase for dataset access
             const datasetKey = dataAttr.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
             const newValue = (btn as HTMLElement).dataset[datasetKey];
-            console.log(`🔍 [DEBUG] Button clicked:`, {
-              dataAttr,
-              datasetKey,
-              stateKey,
-              newValue,
-              buttonText: btn.textContent.trim(),
-              buttonDataset: (btn as HTMLElement).dataset
-            });
 
             if (newValue === undefined || newValue === null) {
-              console.error(`❌ [DEBUG] Invalid newValue:`, newValue);
               return;
             }
 
-            console.log(`✅ [DEBUG] Setting state[${stateKey}] = "${newValue}"`);
             (state as any)[stateKey] = newValue;
-            console.log(`📋 [DEBUG] Current state:`, JSON.stringify(state, null, 2));
 
             updateButtonGroup(buttons, dataAttr, String(state[stateKey]));
 
@@ -1829,6 +1817,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
                 if (DOM.sortSelect) DOM.sortSelect.value = 'priority-desc';
               }
             }
+
 
             performSearch();
           });
@@ -1884,9 +1873,6 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       // View Toggle
       // ========================================
       function switchView(viewType: 'grid' | 'list' | 'gridcompact' | 'magazine', updateState = true) {
-        console.log('🔍 [VIEW] switchView called with:', viewType);
-        console.log('🔍 [VIEW] resultsContainer:', DOM.resultsContainer);
-
         if (updateState) state.view = viewType;
 
         // Update button states
@@ -1942,9 +1928,6 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       // Search Logic
       // ========================================
       function performSearch(updateURL = true) {
-        console.log(`🚀 [DEBUG] performSearch called with updateURL:`, updateURL);
-        console.log(`📊 [DEBUG] Current search state:`, JSON.stringify(state, null, 2));
-
         // Add loading state
         DOM.resultsContainer?.classList.add('is-loading');
 
@@ -2007,9 +1990,10 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
               }
             }
 
-            // Content search
+            // Content search - now uses searchableText (title + description + tags)
+            // Full content is NOT included in the index for performance
             if (!matched && state.contentMatch) {
-              if (queryTerms.some(term => post.content.toLowerCase().includes(term))) {
+              if (queryTerms.some(term => post.searchableText.includes(term))) {
                 matched = true;
               }
             }
@@ -2041,31 +2025,12 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
 
         // Super-Category filter
         if (state.superCategory !== 'all') {
-          console.log(`🎯 [DEBUG] Applying super-category filter:`, {
-            filterValue: state.superCategory,
-            totalPostsBefore: results.length
-          });
-
           results = results.filter(post => {
             // Use the pre-processed superCategory field from server-side data
-            const matches = post.superCategory === state.superCategory;
-            console.log(`🔍 [DEBUG] Checking post:`, {
-              title: post.frontmatter?.title || 'No title',
-              postSuperCategory: post.superCategory,
-              filterValue: state.superCategory,
-              matches
-            });
-            return matches;
+            return post.superCategory === state.superCategory;
           });
-
-          console.log(`✅ [DEBUG] Super-category filter applied:`, {
-            filterValue: state.superCategory,
-            totalPostsAfter: results.length,
-            filteredPosts: results.map(p => p.frontmatter?.title || 'No title')
-          });
-        } else {
-          console.log(`ℹ️ [DEBUG] Super-category filter is 'all', showing all posts:`, results.length);
         }
+
 
         // Tag filter
         if (state.tag !== 'all') {
@@ -2129,7 +2094,8 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
         if (post.description.toLowerCase().includes(q)) score += 30;
         if (post.tags.some((t: string) => t.toLowerCase().includes(q))) score += 20;
         if (post.category.toLowerCase().includes(q)) score += 10;
-        if (post.content.toLowerCase().includes(q)) score += 5;
+        // searchableText already includes title + description + tags (all lowercase)
+        if (post.searchableText.includes(q)) score += 5;
 
         return score;
       }

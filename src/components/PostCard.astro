@@ -174,16 +174,29 @@ const estimatedHeight = 300;
     <div class="blk-card__media">
       <a href={url} class="blk-card__image-link">
         {isLocalImage ? (
+          // Local images in public/ directory - use responsive img with srcset/sizes
+          // Note: Astro's <Image> component requires images in src/assets/ for optimization
+          // For public/ images, we manually specify responsive behavior
           <img
             src={safeImage.src}
             alt={safeImage.alt}
+            srcset={`
+              ${safeImage.src}?w=320 320w,
+              ${safeImage.src}?w=400 400w,
+              ${safeImage.src}?w=600 600w,
+              ${safeImage.src}?w=800 800w,
+              ${safeImage.src}?w=1200 1200w
+            `}
+            sizes="(max-width: 640px) 320px, (max-width: 768px) 400px, (max-width: 1024px) 600px, 800px"
             width={600}
             height={338}
             loading="lazy"
+            decoding="async"
             class="blk-card__img"
             onerror="this.onerror=null;this.src='/images/404/404.webp'"
           />
         ) : (
+          // External images - use Astro's optimized Image component
           <Image
             src={safeImage.src}
             alt={safeImage.alt}
@@ -192,6 +205,7 @@ const estimatedHeight = 300;
             format="webp"
             quality={85}
             loading="lazy"
+            decoding="async"
             width={600}
             height={338}
             class="blk-card__img"
