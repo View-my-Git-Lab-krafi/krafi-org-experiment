@@ -92,7 +92,7 @@ const twitterMeta = buildTwitterCardMeta({ title, description, image });
     <!-- PWA Manifest -->
     <link rel={MANIFEST_LINK.rel} href={MANIFEST_LINK.href} />
 
-    <!-- Font performance -->
+    <!-- Font performance - preconnect and defer loading -->
     <link rel="dns-prefetch" href="//fonts.googleapis.com" />
     <link rel="dns-prefetch" href="//fonts.gstatic.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -147,8 +147,9 @@ const twitterMeta = buildTwitterCardMeta({ title, description, image });
     <main id="main-content"><slot /></main>
     <Footer />
 
+    <!-- Defer non-critical JS to not block LCP -->
     <script>
-        import "../scripts/index.ts";
+        import("../scripts/index.ts");
     </script>
 
     <noscript>
