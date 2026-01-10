@@ -50,6 +50,17 @@ const catPosts = formattedPosts.filter(
   (post) => post.frontmatter.category && slugify(post.frontmatter.category) === category
 );
 
+// Calculate tag counts
+const tagCounts = formattedPosts.reduce((acc: Record<string, number>, post: any) => {
+  if (post.frontmatter.tags && Array.isArray(post.frontmatter.tags)) {
+    post.frontmatter.tags.forEach((tag: string) => {
+      const tagName = String(tag);
+      acc[tagName] = (acc[tagName] || 0) + 1;
+    });
+  }
+  return acc;
+}, {});
+
 // Handle case where category doesn't exist or has no posts
 const hasPosts = catPosts.length > 0;
 const allCategories = [...new Set(
@@ -82,6 +93,7 @@ const allCategories = [...new Set(
               frontmatter={post.frontmatter}
               url={post.url}
               tagType="h2"
+              tagCounts={tagCounts}
             />
           ))
         }

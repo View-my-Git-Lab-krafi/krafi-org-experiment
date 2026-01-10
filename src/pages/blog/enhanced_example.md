@@ -1,16 +1,9 @@
 ---
-AIGC:
-    ContentProducer: Minimax Agent AI
-    ContentPropagator: Minimax Agent AI
-    Label: AIGC
-    ProduceID: "00000000000000000000000000000000"
-    PropagateID: "00000000000000000000000000000000"
-    ReservedCode1: 30460221008573c142cdc00bce650d3ebe8b6dd9fb60747f448820c93107388115373677cb022100df955d02dbb7f6cea128ff702663ce20851ff679c0463b1fb0bf9c209c5b2ef3
-    ReservedCode2: 304402206440d2f8e071bdee12582658ad09685b0289f044519bb1e933d158d412882b8902202ae2f229ea1a03f544d8ea433aba4c144ed518734712e6fef27bfc28440be985
 author: KRAFI Agent
 category: Web Development
 date: 2024-12-10T00:00:00Z
 description: Learn how to create engaging, accessible, and interactive blog posts with reading progress, enhanced code blocks, callout boxes, and better user experience.
+priority: 10
 difficulty: Intermediate
 draft: false
 image:

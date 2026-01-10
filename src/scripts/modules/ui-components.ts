@@ -326,3 +326,77 @@ export class DescriptionToggle {
     this.initialized = true;
   }
 }
+
+/**
+ * TagsToggle handles "Show more"/"Show less" functionality
+ * for card tags sections with 3-line limit.
+ *
+ * @example
+ * ```typescript
+ * const tagsToggle = new TagsToggle();
+ * tagsToggle.init();
+ * ```
+ */
+export class TagsToggle {
+  /** All tags container elements */
+  private containers: NodeListOf<Element> | null = null;
+
+  /** Flag to prevent double initialization */
+  private initialized = false;
+
+  /**
+   * Initializes the tags toggle functionality.
+   * Sets up click handlers for all show-more-tags buttons.
+   *
+   * @returns {void}
+   */
+  init(): void {
+    if (this.initialized) return;
+
+    this.containers = document.querySelectorAll(".blk-card__tags-container");
+
+    if (!this.containers || this.containers.length === 0) {
+      return;
+    }
+
+    this.containers.forEach((container) => {
+      const showMoreBtn = container.querySelector(
+        ".blk-card__show-more-tags",
+      ) as HTMLButtonElement;
+
+      if (!showMoreBtn) return;
+
+      // Get the max height from CSS
+      const styles = window.getComputedStyle(container);
+      const maxHeight = parseFloat(styles.maxHeight);
+      const scrollHeight = container.scrollHeight;
+
+      // Hide button if tags fit within 3 lines
+      if (scrollHeight <= maxHeight + 10) {
+        showMoreBtn.classList.add("hidden");
+        return;
+      }
+
+      // Toggle click handler
+      showMoreBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const isExpanded = container.classList.contains("expanded");
+        const hiddenCount = showMoreBtn.getAttribute("data-hidden-count");
+
+        if (isExpanded) {
+          container.classList.remove("expanded");
+          showMoreBtn.querySelector(".blk-card__show-more-text")!.textContent =
+            `+${hiddenCount} more`;
+        } else {
+          container.classList.add("expanded");
+          showMoreBtn.querySelector(".blk-card__show-more-text")!.textContent =
+            "Show less";
+        }
+      });
+    });
+
+    this.initialized = true;
+  }
+}

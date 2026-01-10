@@ -28,7 +28,8 @@ const {
   showExcerpt = true,
   showTags = true,
   showStats = true,
-  compactMode = false
+  compactMode = false,
+  tagCounts = {}
 }: PostCardProps = Astro.props;
 
 // Handle both frontmatter pattern and individual props pattern
@@ -121,7 +122,19 @@ const getStarRating = (priority: number): number => {
   return Math.max(0.25, (21 - priority) * 0.25);
 };
 
+// Generate per-star fill levels for quarter-star precision
+const generateDetailedStarRating = (rating: number): number[] => {
+  return Array.from({ length: 5 }, (_, index) => {
+    const starValue = index + 1;
+    const prevStarValue = index;
+    if (rating <= prevStarValue) return 0;
+    if (rating >= starValue) return 1;
+    return rating - prevStarValue;
+  });
+};
+
 const starRating = getStarRating(postPriority);
+const starFills = generateDetailedStarRating(starRating);
 const getContentDensity = (title: string, description: string, tags: string[], hasStats: boolean) => {
   const titleLength = title?.length || 0;
   const descriptionLength = description?.length || 0;
@@ -250,8 +263,14 @@ const estimatedHeight = 300;
           <div class="blk-card__rating-wrapper" aria-label={`${starRating} out of 5 stars`}>
             <span class="visually-hidden">Rating: </span>
             <div class="blk-card__stars">
-              <span>★★★★★</span>
-              <span class="blk-card__stars-fill" style={`--fill-pct: ${(starRating / 5) * 100}%`}>★★★★★</span>
+              {starFills.map((fill, index) => (
+                <span key={index} class="blk-card__star">
+                  <span class="blk-card__star-base">★</span>
+                  <span class="blk-card__star-fill" style={`--fill-pct: ${fill * 100}%`}>
+                    <span class="blk-card__star-filled">★</span>
+                  </span>
+                </span>
+              ))}
             </div>
           </div>
         )}
@@ -278,10 +297,10 @@ const estimatedHeight = 300;
     {safeTags && safeTags.length > 0 && finalShowTags && (
       <div class="blk-card__tags-section" data-tag-count={safeTags.length}>
         <div class="blk-card__tags" role="list" aria-label="Article tags">
-
-          <div class="blk-card__tags-container">
-            {tagUrls.slice(0, Math.min(4, tagUrls.length)).map((tagData, i) => {
+          <div class="blk-card__tags-container" data-max-tags="12">
+            {tagUrls.slice(0, 12).map((tagData, i) => {
               const hue = (i * 137.5) % 360;
+              const count = tagCounts[tagData.tag.toLowerCase()] || 0;
               return (
                 <a
                   href={tagData.url}
@@ -292,34 +311,22 @@ const estimatedHeight = 300;
                 >
                   <span class="blk-tag__dot"></span>
                   <span class="blk-tag-name">#{tagData.tag}</span>
+                  {count > 0 && <span class="blk-tag-count" data-count={count}>{count}</span>}
                 </a>
               );
             })}
-
-            {tagUrls.length > 4 && (
-              <>
-                {tagUrls.slice(4).map((tagData, i) => {
-                  const hue = ((i + 4) * 137.5) % 360;
-                  return (
-                    <a
-                      href={tagData.url}
-                      class="blk-tag blk-tag--hidden"
-                      style={`--tag-hue: ${hue};`}
-                      role="listitem"
-                      aria-label={`View articles tagged with ${tagData.tag}`}
-                    >
-                      <span class="blk-tag__dot"></span>
-                      <span class="blk-tag-name">#{tagData.tag}</span>
-                    </a>
-                  );
-                })}
-
-                <button class="blk-card__show-more-tags">
-                  <span class="blk-card__show-more-text">+{safeTags.length - 4} more</span>
-                </button>
-              </>
+            {tagUrls.length > 12 && (
+              <button class="blk-card__show-more-tags" data-hidden-count={tagUrls.length - 12}>
+                <span class="blk-card__show-more-text">+{tagUrls.length - 12}</span>
+              </button>
             )}
           </div>
+          <!-- Show more/less tags button -->
+          {safeTags.length > 6 && (
+            <button class="blk-card__tags-show-more" aria-label="Show all tags">
+              Show more
+            </button>
+          )}
         </div>
       </div>
     )}
@@ -344,3 +351,53 @@ const estimatedHeight = 300;
     </a>
   </div>
 </article>
+
+<script>
+  // ========================================
+  // PostCard Tags Show More/Less Functionality
+  // ========================================
+  (function() {
+    'use strict';
+
+    function initTagShowMore() {
+      const cards = document.querySelectorAll('.blk-card');
+
+      cards.forEach(card => {
+        const showMoreBtn = card.querySelector('.blk-card__tags-show-more');
+        const tagsContainer = card.querySelector('.blk-card__tags-container');
+
+        if (!showMoreBtn || !tagsContainer) return;
+
+        // Check if expanded state is stored
+        const cardId = card.querySelector('.blk-card__title-link')?.textContent || '';
+        const storageKey = `postcard-tags-expanded-${cardId.trim().replace(/\s+/g, '-').toLowerCase()}`;
+        const isExpanded = sessionStorage.getItem(storageKey) === 'true';
+
+        // Apply expanded state
+        if (isExpanded) {
+          tagsContainer.classList.add('expanded');
+          showMoreBtn.textContent = 'Show less';
+        }
+
+        // Add click handler
+        showMoreBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const currentlyExpanded = tagsContainer.classList.contains('expanded');
+
+          tagsContainer.classList.toggle('expanded');
+          showMoreBtn.textContent = currentlyExpanded ? 'Show more' : 'Show less';
+
+          // Store state
+          sessionStorage.setItem(storageKey, (!currentlyExpanded).toString());
+        });
+      });
+    }
+
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initTagShowMore);
+    } else {
+      initTagShowMore();
+    }
+  })();
+</script>

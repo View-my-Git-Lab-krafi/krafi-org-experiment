@@ -172,6 +172,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
                 showTags={true}
                 showExcerpt={true}
                 compactMode={false}
+                tagCounts={tagCounts}
                 data-category={post.frontmatter.category?.toLowerCase().replace(/\s+/g, '-')}
                 data-date={post.frontmatter.date}
                 data-content-type={post.frontmatter.contentType || 'post'}

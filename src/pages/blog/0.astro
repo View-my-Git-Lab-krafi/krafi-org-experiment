@@ -11,6 +11,17 @@ import { getAllBlogPosts } from "../../js/blogData";
 const allPosts = getAllBlogPosts();
 const formattedPosts = formatBlogPosts(allPosts);
 
+// Calculate tag counts
+const tagCounts = formattedPosts.reduce((acc: Record<string, number>, post: any) => {
+  if (post.frontmatter.tags && Array.isArray(post.frontmatter.tags)) {
+    post.frontmatter.tags.forEach((tag: string) => {
+      const tagName = String(tag);
+      acc[tagName] = (acc[tagName] || 0) + 1;
+    });
+  }
+  return acc;
+}, {});
+
 // Animation styles now handled via CSS classes
 ---
 
@@ -81,6 +92,7 @@ const formattedPosts = formatBlogPosts(allPosts);
                   frontmatter={post.frontmatter}
                   url={post.url}
                   tagType="h2"
+                  tagCounts={tagCounts}
                 />
               </div>
             ))

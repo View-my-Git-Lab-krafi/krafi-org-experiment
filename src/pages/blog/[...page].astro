@@ -15,6 +15,19 @@ export async function getStaticPaths({ paginate }: { paginate: any }) {
   });
 }
 
+// Calculate tag counts from all posts
+const allPosts = getAllBlogPosts();
+const formattedPosts = formatBlogPosts(allPosts);
+const tagCounts = formattedPosts.reduce((acc: Record<string, number>, post: any) => {
+  if (post.frontmatter.tags && Array.isArray(post.frontmatter.tags)) {
+    post.frontmatter.tags.forEach((tag: string) => {
+      const tagName = String(tag);
+      acc[tagName] = (acc[tagName] || 0) + 1;
+    });
+  }
+  return acc;
+}, {});
+
 interface PageProps {
   page: {
     data: any[];
@@ -97,6 +110,7 @@ const currentPage = page.currentPage || 1;
                 frontmatter={post.frontmatter}
                 url={post.url}
                 tagType="h2"
+                tagCounts={tagCounts}
               />
             </div>
           ))}

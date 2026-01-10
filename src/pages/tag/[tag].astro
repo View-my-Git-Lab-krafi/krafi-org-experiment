@@ -46,6 +46,17 @@ const tagPosts = formattedPosts.filter((post) => {
   return tags.includes(name);
 });
 
+// Calculate tag counts
+const tagCounts = formattedPosts.reduce((acc: Record<string, number>, post: any) => {
+  if (post.frontmatter.tags && Array.isArray(post.frontmatter.tags)) {
+    post.frontmatter.tags.forEach((tag: string) => {
+      const tagName = String(tag);
+      acc[tagName] = (acc[tagName] || 0) + 1;
+    });
+  }
+  return acc;
+}, {});
+
 // Handle case where tag doesn't exist
 if (tagPosts.length === 0) {
   // Get all available tags for suggestions
@@ -72,6 +83,7 @@ if (tagPosts.length === 0) {
             frontmatter={post.frontmatter}
             url={post.url}
             tagType="h2"
+            tagCounts={tagCounts}
           />
         ))
       }

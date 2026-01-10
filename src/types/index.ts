@@ -23,7 +23,7 @@ export interface BlogPostFrontmatter {
   readonly views?: number;
   readonly likes?: number;
   readonly readingTime?: string;
-  readonly difficulty?: 'Beginner' | 'Intermediate' | 'Advanced';
+  readonly difficulty?: "Beginner" | "Intermediate" | "Advanced";
   readonly prerequisites?: readonly string[];
   readonly priority?: number;
   readonly quiz?: {
@@ -228,7 +228,7 @@ export interface PostCardProps {
   readonly readingTime?: string;
   readonly views?: number;
   readonly likes?: number;
-  readonly difficulty?: 'Beginner' | 'Intermediate' | 'Advanced';
+  readonly difficulty?: "Beginner" | "Intermediate" | "Advanced";
   readonly prerequisites?: readonly string[];
   readonly priority?: number;
   readonly quiz?: {
@@ -241,7 +241,7 @@ export interface PostCardProps {
   };
   readonly tagType?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
   readonly class?: string;
-  
+
   // New standardized props for unified usage
   readonly context?: "home" | "search" | "blog" | "category" | "tag";
   readonly showExcerpt?: boolean;
@@ -249,6 +249,9 @@ export interface PostCardProps {
   readonly showStats?: boolean;
   readonly compactMode?: boolean;
   readonly debug?: boolean;
+
+  // Tag counts for displaying tag item counts (e.g., { "javascript": 42, "react": 38 })
+  readonly tagCounts?: Record<string, number>;
 }
 
 export interface PostCardConfig {

@@ -38,6 +38,7 @@ import {
   FormHandler,
   ButtonSystem,
   DescriptionToggle,
+  TagsToggle,
 } from "./modules/ui-components.js";
 import { initCookieConsent } from "./modules/cookie-consent.js";
 import { initAccessibilityFonts } from "./modules/accessibility-fonts.js";
@@ -97,6 +98,7 @@ function initializeApp(): void {
   const formHandler = new FormHandler();
   const buttonSystem = new ButtonSystem();
   const descriptionToggle = new DescriptionToggle();
+  const tagsToggle = new TagsToggle();
 
   // Initialize with error handling for each module
   try {
@@ -147,6 +149,12 @@ function initializeApp(): void {
     console.error("DescriptionToggle initialization failed:", error);
   }
 
+  try {
+    tagsToggle.init();
+  } catch (error) {
+    console.error("TagsToggle initialization failed:", error);
+  }
+
   // Cookie consent - handles privacy preferences
   try {
     initCookieConsent();
@@ -180,4 +188,5 @@ export {
   FormHandler,
   ButtonSystem,
   DescriptionToggle,
+  TagsToggle,
 };
