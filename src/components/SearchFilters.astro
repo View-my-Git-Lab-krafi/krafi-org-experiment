@@ -74,23 +74,22 @@ const {
     </div>
 
     <!-- Super-Category Filter -->
-    <div class="filter-section filter-section-responsive">
-      <h3 class="filter-section-title text-sm md:text-xl font-semibold text-foreground margin-block-2 md:margin-block-4 filter-section-title-responsive">{searchConfig.superCategoryFilter.title}</h3>
-      <div class="filter-buttons-group flex flex-wrap gap-2 md:gap-3 filter-buttons-group-responsive">
-        <button class="super-category-filter-btn super-category-filter-btn-responsive padding-inline-2 md:padding-inline-4 padding-block-1 md:padding-block-2 text-sm md:text-base super-cat-soft active" data-super-category="all" title={`All super categories (${totalPosts} posts)`}>
-          🌐 All Categories ({totalPosts})
+    <div class="filter-section">
+      <h3 class="filter-section-title">{searchConfig.superCategoryFilter.title}</h3>
+      <div class="filter-buttons-group">
+        <button class="super-category-filter-btn super-cat-soft active" data-super-category="all" title={`All super categories (${totalPosts} posts)`}>
+          🌐 All ({totalPosts})
         </button>
         {
           superCategories.map((category, index) => {
-            // Calculate hue for this category based on its position
             const hues = [210, 280, 340, 30, 120, 180, 260, 300];
             const hue = hues[index % hues.length];
             return (
               <button
-                class={`super-category-filter-btn super-category-filter-btn-responsive padding-inline-2 md:padding-inline-4 padding-block-1 md:padding-block-2 text-sm md:text-base ${category.isEmpty ? 'disabled' : ''}`}
+                class={`super-category-filter-btn super-cat-soft ${category.isEmpty ? 'disabled' : ''}`}
                 data-super-category={category.id}
                 title={category.isEmpty ? `${category.description} (No posts available)` : `${category.description} (${category.count} posts)`}
-                style={`--super-cat-hue: ${hue}; animation-delay: ${index * 50}ms;`}
+                style={`--super-cat-hue: ${hue};`}
                 disabled={category.isEmpty}
                 type="button"
               >
@@ -103,11 +102,11 @@ const {
     </div>
 
     <!-- Category Filter -->
-    <div class="filter-section filter-section-responsive">
-      <h3 class="filter-section-title text-sm md:text-xl font-semibold text-foreground margin-block-2 md:margin-block-4 filter-section-title-responsive">{searchConfig.categoryFilter.title}</h3>
-      <div class="filter-buttons-group flex flex-wrap gap-2 md:gap-3 filter-buttons-group-responsive">
-        <button class="category-filter-btn category-filter-btn-responsive padding-inline-2 md:padding-inline-4 padding-block-1 md:padding-block-2 text-sm md:text-base cat-soft active" data-category="all" title={`All categories (${totalPosts} posts)`}>
-          All Categories ({totalPosts})
+    <div class="filter-section">
+      <h3 class="filter-section-title">{searchConfig.categoryFilter.title}</h3>
+      <div class="filter-buttons-group">
+        <button class="category-filter-btn cat-soft active" data-category="all" title={`All categories (${totalPosts} posts)`}>
+          All ({totalPosts})
         </button>
         {
           allCategories.map((category, i) => {
@@ -117,14 +116,13 @@ const {
             const isEmpty = count === 0;
             return (
               <button
-                class={`category-filter-btn category-filter-btn-responsive padding-inline-2 md:padding-inline-4 padding-block-1 md:padding-block-2 text-sm md:text-base ${isEmpty ? 'disabled' : ''}`}
+                class={`category-filter-btn cat-soft ${isEmpty ? 'disabled' : ''}`}
                 data-category={categoryId}
                 title={isEmpty ? `${category} (No posts available)` : `${category} (${count} posts)`}
-                style={`--cat-hue: ${hue}; animation-delay: ${i * 30}ms;`}
+                style={`--cat-hue: ${hue};`}
                 disabled={isEmpty}
                 type="button"
               >
-                {searchConfig.categoryFilter.iconEnabled && <span class="cat-icon" aria-hidden="true"></span>}
                 {category} ({count})
               </button>
             );
@@ -291,456 +289,196 @@ const {
 
 <style>
   /* ========================================
-     Search Filters Theme Variables
+     Search Filters - Simplified
      ======================================== */
   .search-filters-section {
+    --filter-space: var(--spacing-3);
+    --filter-radius: var(--border-radius-md);
+    --filter-bg: var(--theme-bg-surface-secondary);
+    --filter-border: var(--theme-border-primary);
     --cat-hue: 210;
     --tag-hue: 280;
     --author-hue: 340;
     --year-hue: 30;
     --super-cat-hue: 120;
-    --transition-fast: 150ms ease;
-    --transition-normal: 300ms ease;
-    --focus-ring: 0 0 0 3px rgba(var(--color-primary-rgb, 59, 130, 246), 0.5);
   }
 
-  /* ========================================
-     Filter Toggle Button
-     ======================================== */
-  .filter-toggle-btn {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 0;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--color-text-primary);
-    background: none;
-    border: none;
-    cursor: pointer;
-    transition: all var(--transition-fast);
-  }
-
-  .filter-toggle-btn:hover {
-    color: var(--color-primary);
-    transform: translateX(2px);
-  }
-
-  .filter-toggle-btn:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring);
-    border-radius: var(--radius-md);
-  }
-
-  .filter-toggle-icon {
-    width: 1rem;
-    height: 1rem;
-    transition: transform var(--transition-normal);
-  }
-
-  /* ========================================
-     Filter Sections
-     ======================================== */
+  /* Filter Section */
   .filter-section {
-    margin-bottom: 1.5rem;
-    padding: 1rem;
-    background: var(--color-surface-secondary);
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--color-border-primary);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-block-end: var(--filter-space);
+    padding: var(--filter-space);
+    background: var(--filter-bg);
+    border-radius: var(--filter-radius);
+    border: 1px solid var(--filter-border);
+  }
+
+  .filter-section:last-child {
+    margin-block-end: 0;
   }
 
   .filter-section-title {
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 600;
-    color: var(--color-text-primary);
-    margin-bottom: 0.75rem;
+    color: var(--theme-text-primary);
+    margin-block-end: var(--spacing-2);
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--spacing-2);
   }
 
   .filter-section-title::before {
     content: '';
-    width: 4px;
-    height: 4px;
-    background: var(--color-primary);
+    width: 6px;
+    height: 6px;
+    background: var(--theme-color-primary);
     border-radius: 50%;
-    flex-shrink: 0;
   }
 
   .filter-buttons-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--spacing-2);
   }
 
-  /* ========================================
-     Search Filters Content
-     ======================================== */
-  .search-filters-content {
-    transition: all var(--transition-normal);
-    overflow: hidden;
-  }
-
-  .search-filters-content.hidden {
-    max-height: 0;
-    opacity: 0;
-    margin-bottom: 0;
-    padding: 0;
-  }
-
-  .search-filters-content:not(.hidden) {
-    max-height: 2000px;
-    opacity: 1;
-  }
-
-  /* ========================================
-     Soft Colored Filter Buttons
-     ======================================== */
-  .cat-soft {
-    --hue-var: var(--cat-hue);
-  }
-
-  .author-soft {
-    --hue-var: var(--author-hue);
-  }
-
-  .year-soft {
-    --hue-var: var(--year-hue);
-  }
-
-  .super-cat-soft {
-    --hue-var: var(--super-cat-hue);
-  }
-
-  .tag-soft {
-    --hue-var: var(--tag-hue);
-  }
-
-  /* Base styles for all soft-colored buttons */
+  /* Filter Buttons */
+  .filter-type-btn,
   .cat-soft, .author-soft, .year-soft, .super-cat-soft, .tag-soft {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.75rem;
+    gap: var(--spacing-1);
+    padding: var(--spacing-1) var(--spacing-3);
+    font-size: var(--text-xs);
     font-weight: 500;
-    border-radius: var(--radius-md);
-    background: linear-gradient(135deg,
-      hsla(var(--hue-var, 200), 65%, 60%, 0.12) 0%,
-      hsla(var(--hue-var, 200), 55%, 70%, 0.18) 100%
-    );
-    color: var(--color-text-primary);
-    border: 1px solid hsla(var(--hue-var, 200), 50%, 55%, 0.2);
-    box-shadow: 0 1px 3px hsla(var(--hue-var, 200), 40%, 50%, 0.08);
+    border-radius: var(--filter-radius);
     transition: all var(--transition-fast);
     cursor: pointer;
-    text-decoration: none;
+    border: 1px solid transparent;
   }
 
-  /* Hover states */
-  .cat-soft:hover, .author-soft:hover, .year-soft:hover, .super-cat-soft:hover, .tag-soft:hover {
-    background: linear-gradient(135deg,
-      hsla(var(--hue-var, 200), 65%, 55%, 0.22) 0%,
-      hsla(var(--hue-var, 200), 55%, 65%, 0.28) 100%
-    );
-    border-color: hsla(var(--hue-var, 200), 50%, 50%, 0.35);
+  /* Soft colored buttons */
+  .cat-soft { --hue: var(--cat-hue); }
+  .tag-soft { --hue: var(--tag-hue); }
+  .author-soft { --hue: var(--author-hue); }
+  .year-soft { --hue: var(--year-hue); }
+  .super-cat-soft { --hue: var(--super-cat-hue); }
+
+  .cat-soft, .tag-soft, .author-soft, .year-soft, .super-cat-soft {
+    background: hsla(var(--hue), 65%, 60%, 0.15);
+    color: var(--theme-text-primary);
+    border-color: hsla(var(--hue), 50%, 55%, 0.25);
+  }
+
+  .cat-soft:hover, .tag-soft:hover, .author-soft:hover,
+  .year-soft:hover, .super-cat-soft:hover {
+    background: hsla(var(--hue), 65%, 55%, 0.25);
+    border-color: hsla(var(--hue), 50%, 50%, 0.4);
     transform: translateY(-1px);
-    box-shadow: 0 3px 6px hsla(var(--hue-var, 200), 40%, 45%, 0.15);
   }
 
-  /* Active states */
-  .cat-soft.active, .author-soft.active, .year-soft.active, .super-cat-soft.active, .tag-soft.active,
-  .cat-soft[aria-pressed="true"], .author-soft[aria-pressed="true"], .year-soft[aria-pressed="true"],
-  .super-cat-soft[aria-pressed="true"], .tag-soft[aria-pressed="true"] {
-    background: linear-gradient(135deg,
-      hsla(var(--hue-var, 200), 65%, 45%, 0.55) 0%,
-      hsla(var(--hue-var, 200), 55%, 55%, 0.65) 100%
-    );
-    border-color: hsla(var(--hue-var, 200), 60%, 40%, 0.7);
+  .cat-soft.active, .tag-soft.active, .author-soft.active,
+  .year-soft.active, .super-cat-soft.active {
+    background: hsla(var(--hue), 65%, 45%, 0.9);
+    color: var(--theme-text-inverse);
+    border-color: hsla(var(--hue), 60%, 40%, 0.8);
     font-weight: 600;
-    box-shadow: 0 3px 8px hsla(var(--hue-var, 200), 50%, 40%, 0.3);
-    transform: translateY(-1px);
   }
 
-  /* Enhanced Super Category Active State - Stronger visibility */
-  .super-cat-soft.active, .super-cat-soft[aria-pressed="true"] {
-    background: linear-gradient(135deg,
-      hsla(var(--hue-var, 120), 70%, 42%, 0.85) 0%,
-      hsla(var(--hue-var, 120), 60%, 52%, 0.95) 100%
-    );
-    border-color: hsla(var(--hue-var, 120), 65%, 35%, 0.9);
-    color: var(--color-text-inverse);
-    font-weight: 700;
-    box-shadow: 0 4px 12px hsla(var(--hue-var, 120), 60%, 35%, 0.4);
-    transform: translateY(-2px) scale(1.02);
-  }
-
-  /* Ultra-specific Super Category Active State to override conflicts */
-  .super-category-filter-btn.super-cat-soft.active,
-  .super-category-filter-btn.super-cat-soft[aria-pressed="true"] {
-    background: linear-gradient(135deg,
-      hsla(var(--hue-var, 120), 70%, 40%, 0.9) 0%,
-      hsla(var(--hue-var, 120), 60%, 50%, 1) 100%
-    ) !important;
-    border-color: hsla(var(--hue-var, 120), 65%, 35%, 1) !important;
-    color: var(--color-text-inverse) !important;
-    font-weight: 700 !important;
-    box-shadow: 0 6px 16px hsla(var(--hue-var, 120), 60%, 35%, 0.5) !important;
-    transform: translateY(-2px) scale(1.05) !important;
-  }
-
-  /* Focus states */
-  .cat-soft:focus-visible, .author-soft:focus-visible, .year-soft:focus-visible,
-  .super-cat-soft:focus-visible, .tag-soft:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring);
-  }
-
-  /* ========================================
-     Category Icon Styling
-     ======================================== */
-  .cat-soft .cat-icon::before {
-    content: '';
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: hsla(var(--cat-hue), 60%, 50%, 0.6);
-    transition: all var(--transition-fast);
-  }
-
-  .cat-soft.active .cat-icon::before {
-    background-color: hsla(var(--cat-hue), 65%, 45%, 0.9);
-  }
-
-  /* ========================================
-     Non-Soft Filter Buttons
-     ======================================== */
-  .category-filter-btn:not(.cat-soft),
-  .author-filter-btn:not(.author-soft),
-  .year-filter-btn:not(.year-soft),
-  .super-category-filter-btn:not(.super-cat-soft),
-  .tag-filter-btn:not(.tag-soft),
+  /* Regular buttons */
   .filter-type-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.75rem;
-    font-weight: 500;
-    border-radius: var(--radius-md);
-    background-color: var(--color-surface-secondary);
-    color: var(--color-text-primary);
-    border: 1px solid var(--color-border-primary);
-    transition: all var(--transition-fast);
-    cursor: pointer;
-    text-decoration: none;
+    background: var(--theme-bg-surface);
+    color: var(--theme-text-secondary);
+    border-color: var(--filter-border);
   }
 
-  .category-filter-btn:not(.cat-soft):hover,
-  .author-filter-btn:not(.author-soft):hover,
-  .year-filter-btn:not(.year-soft):hover,
-  .super-category-filter-btn:not(.super-cat-soft):hover,
-  .tag-filter-btn:not(.tag-soft):hover,
   .filter-type-btn:hover {
-    background: linear-gradient(135deg,
-      hsla(var(--color-primary-hsl, 221, 83%, 53%), 70%, 55%, 0.15) 0%,
-      hsla(var(--color-primary-hsl, 221, 83%, 53%), 60%, 65%, 0.2) 100%
-    );
-    border-color: var(--color-primary);
-    transform: translateY(-1px);
-    box-shadow: 0 3px 6px rgba(var(--color-primary-rgb, 59, 130, 246), 0.2);
+    background: var(--theme-bg-surface-secondary);
+    color: var(--theme-text-primary);
+    border-color: var(--theme-color-primary);
   }
 
-  .category-filter-btn:not(.cat-soft).active,
-  .author-filter-btn:not(.author-soft).active,
-  .year-filter-btn:not(.year-soft).active,
-  .super-category-filter-btn:not(.super-cat-soft).active,
-  .tag-filter-btn:not(.tag-soft).active,
-  .filter-type-btn.active,
-  .category-filter-btn:not(.cat-soft)[aria-pressed="true"],
-  .author-filter-btn:not(.author-soft)[aria-pressed="true"],
-  .year-filter-btn:not(.year-soft)[aria-pressed="true"],
-  .super-category-filter-btn:not(.super-cat-soft)[aria-pressed="true"],
-  .tag-filter-btn:not(.tag-soft)[aria-pressed="true"],
-  .filter-type-btn[aria-pressed="true"] {
-    background: linear-gradient(135deg,
-      hsla(var(--color-primary-hsl, 221, 83%, 53%), 65%, 45%, 0.95) 0%,
-      hsla(var(--color-primary-hsl, 221, 83%, 53%), 55%, 55%, 1) 100%
-    );
-    color: var(--color-text-inverse);
-    border-color: var(--color-primary);
-    font-weight: 700;
-    box-shadow: 0 4px 12px rgba(var(--color-primary-rgb, 59, 130, 246), 0.3);
-    transform: translateY(-2px) scale(1.02);
+  .filter-type-btn.active {
+    background: var(--theme-color-primary);
+    color: var(--theme-text-inverse);
+    border-color: var(--theme-color-primary);
   }
 
-  .category-filter-btn:not(.cat-soft):focus-visible,
-  .author-filter-btn:not(.author-soft):focus-visible,
-  .year-filter-btn:not(.year-soft):focus-visible,
-  .super-category-filter-btn:not(.super-cat-soft):focus-visible,
-  .tag-filter-btn:not(.tag-soft):focus-visible,
-  .filter-type-btn:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring);
-  }
-
-  /* ========================================
-     Disabled Button States
-     ======================================== */
-  .super-category-filter-btn.disabled,
-  .category-filter-btn.disabled,
-  .tag-filter-btn.disabled,
-  .author-filter-btn.disabled,
-  .year-filter-btn.disabled {
+  /* Disabled state */
+  .filter-type-btn:disabled,
+  .cat-soft:disabled, .tag-soft:disabled, .author-soft:disabled,
+  .year-soft:disabled, .super-cat-soft:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-    filter: grayscale(100%) brightness(0.6);
+    filter: grayscale(100%);
     pointer-events: none;
-    transform: none !important;
   }
 
-  .super-category-filter-btn.disabled:hover,
-  .category-filter-btn.disabled:hover,
-  .tag-filter-btn.disabled:hover,
-  .author-filter-btn.disabled:hover,
-  .year-filter-btn.disabled:hover {
-    background: inherit;
-    border-color: inherit;
-    transform: none !important;
-  }
-
-  /* ========================================
-     Reset All Filters Section
-     ======================================== */
-  .reset-filters-section {
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--color-border-primary);
+  /* Toggle button */
+  .filter-toggle-btn {
     display: flex;
-    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-2) 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--theme-text-primary);
+    background: none;
+    border: none;
+    cursor: pointer;
   }
 
+  .filter-toggle-btn:hover {
+    color: var(--theme-color-primary);
+  }
+
+  .filter-toggle-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* Reset button */
   .reset-all-filters-btn {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.25rem;
-    font-size: 0.875rem;
+    justify-content: center;
+    gap: var(--spacing-2);
+    width: 100%;
+    padding: var(--spacing-3);
+    margin-block-start: var(--spacing-4);
+    font-size: var(--text-sm);
     font-weight: 600;
-    color: var(--color-text-secondary);
-    background: linear-gradient(135deg,
-      var(--color-surface-secondary) 0%,
-      var(--color-surface-tertiary) 100%
-    );
-    border: 1px solid var(--color-border-primary);
-    border-radius: var(--radius-md);
+    color: var(--theme-text-secondary);
+    background: var(--theme-bg-surface);
+    border: 1px solid var(--filter-border);
+    border-radius: var(--filter-radius);
     cursor: pointer;
-    transition: all var(--transition-fast);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
   }
 
   .reset-all-filters-btn:hover {
-    color: var(--color-text-primary);
-    background: linear-gradient(135deg,
-      var(--color-surface-tertiary) 0%,
-      var(--color-surface-secondary) 100%
-    );
-    border-color: var(--color-primary);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(var(--color-primary-rgb, 59, 130, 246), 0.15);
-  }
-
-  .reset-all-filters-btn:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  }
-
-  .reset-all-filters-btn:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring);
+    background: var(--theme-color-error);
+    color: white;
+    border-color: var(--theme-color-error);
   }
 
   .reset-icon {
     width: 1rem;
     height: 1rem;
-    transition: transform var(--transition-fast);
   }
 
-  .reset-all-filters-btn:hover .reset-icon {
-    transform: rotate(180deg);
+  /* Search filters content */
+  .search-filters-content {
+    transition: all var(--transition-normal);
   }
 
-  /* ========================================
-     Search Mode & Sort Section
-     ======================================== */
-  .search-mode-section,
-  .sort-section {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--color-border-primary);
+  .search-filters-content.hidden {
+    display: none;
   }
 
-  .search-mode-options {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .search-mode-label {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.75rem;
-    color: var(--color-text-secondary);
-    cursor: pointer;
-    transition: color var(--transition-fast);
-  }
-
-  .search-mode-label:hover {
-    color: var(--color-text-primary);
-  }
-
-  .search-mode-checkbox {
-    width: 1rem;
-    height: 1rem;
-    accent-color: var(--color-primary);
-    cursor: pointer;
-  }
-
-  .search-mode-text {
-    font-weight: 500;
-  }
-
-  .search-sort-select {
-    width: 100%;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.75rem;
-    background: var(--color-surface);
-    color: var(--color-text-primary);
-    border: 1px solid var(--color-border-primary);
-    border-radius: var(--radius-md);
-    outline: none;
-    transition: all var(--transition-fast);
-    cursor: pointer;
-  }
-
-  .search-sort-select:focus {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb, 59, 130, 246), 0.1);
-  }
-
-  /* ========================================
-     Author Filter Enhancements
-     ======================================== */
+  /* Author avatar */
   .author-avatar {
     width: 1rem;
     height: 1rem;
     border-radius: 50%;
     overflow: hidden;
-    flex-shrink: 0;
   }
 
   .author-avatar img {
@@ -748,52 +486,21 @@ const {
     height: 100%;
     object-fit: cover;
     border-radius: 50%;
-    border: 1px solid hsla(var(--author-hue), 40%, 50%, 0.2);
-    transition: border-color var(--transition-fast);
   }
 
-  .author-soft:hover .author-avatar img {
-    border-color: hsla(var(--author-hue), 60%, 50%, 0.4);
-  }
-
-  .author-soft.active .author-avatar img {
-    border-color: hsla(var(--author-hue), 65%, 45%, 0.6);
-  }
-
-  /* ========================================
-     Responsive Design
-     ======================================== */
+  /* Responsive */
   @media (max-width: 640px) {
-    .filter-section {
-      margin-bottom: 1rem;
-      padding: 0.75rem;
+    .search-filters-section {
+      --filter-space: var(--spacing-2);
     }
 
     .filter-section-title {
-      font-size: 0.75rem;
-      margin-bottom: 0.5rem;
+      font-size: var(--text-xs);
     }
 
-    .filter-buttons-group {
-      gap: 0.375rem;
-    }
-
-    .cat-soft, .author-soft, .year-soft, .super-cat-soft, .tag-soft,
-    .category-filter-btn:not(.cat-soft),
-    .author-filter-btn:not(.author-soft),
-    .year-filter-btn:not(.year-soft),
-    .super-category-filter-btn:not(.super-cat-soft),
-    .tag-filter-btn:not(.tag-soft),
-    .filter-type-btn {
-      padding: 0.375rem 0.5rem;
-      font-size: 0.7rem;
-    }
-
-    .search-mode-options {
-      gap: 0.375rem;
-    }
-
-    .search-mode-label {
+    .filter-type-btn,
+    .cat-soft, .author-soft, .year-soft, .super-cat-soft, .tag-soft {
+      padding: var(--spacing-1) var(--spacing-2);
       font-size: 0.7rem;
     }
   }

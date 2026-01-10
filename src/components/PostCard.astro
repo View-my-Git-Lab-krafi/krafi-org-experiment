@@ -260,13 +260,17 @@ const estimatedHeight = 300;
 
     <!-- Smart Description Section -->
     {showExcerpt && safeDescription && (
-      <div class="blk-card__description-section">
+      <div class="blk-card__description-section" data-description={safeDescription}>
         <p
           id={`post-description-${slugify(safeTitle || 'untitled')}`}
           class="blk-card__desc"
+          data-full-text={safeDescription}
         >
           {safeDescription}
         </p>
+        <div class="blk-card__description-overlay">
+          <button class="blk-card__show-more" aria-label="Show more">Show more</button>
+        </div>
       </div>
     )}
 

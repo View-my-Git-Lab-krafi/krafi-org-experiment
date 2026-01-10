@@ -139,6 +139,70 @@
   flex-grow: 1;
 }
 
+/* -- Block: Description Section with Line Clamp -- */
+.blk-card__description-section {
+  position: relative;
+}
+
+.blk-card__desc {
+  /* Line clamping to 5 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.6;
+}
+
+/* Expanded state */
+.blk-card__desc.expanded {
+  -webkit-line-clamp: unset;
+}
+
+/* Fade overlay and show more button */
+.blk-card__description-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3.5rem;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--local-color-surface, white) 80%
+  );
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.blk-card__description-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.blk-card__show-more {
+  pointer-events: auto;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--local-color-primary);
+  background: var(--local-color-surface);
+  border: 1px solid var(--local-color-primary);
+  border-radius: var(--local-radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-left: var(--local-space-xs);
+  margin-bottom: var(--local-space-xs);
+}
+
+.blk-card__show-more:hover {
+  background: var(--local-color-primary);
+  color: var(--local-color-text-light, white);
+}
+
 /* -- Block: Meta -- */
 .blk-card__meta {
   display: flex;

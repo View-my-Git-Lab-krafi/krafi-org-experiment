@@ -39,6 +39,10 @@
 
 .container--1400 {
   max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-6);
+  padding-right: var(--spacing-6);
 }
 
 .container--2xl {

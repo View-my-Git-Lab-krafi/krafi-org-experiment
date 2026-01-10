@@ -60,18 +60,18 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
   robots="index, follow"
   bodyClass={bodyClass}
 >
-  <section class="container-custom" aria-label="Search Content">
+  <section class="container--1400 search-page" aria-label="Search Content">
     <!-- SEO-Optimized Header -->
-    <header class="search-header center margin-block-8">
+    <header class="search-header center">
       <h1 class="hero__title margin-block-3">{pageTitle}</h1>
-      <p class="hero__subtitle margin-block-6" style="max-width: 42rem;">{pageDescription}</p>
+      <p class="hero__subtitle margin-block-6">{pageDescription}</p>
       <div class="search-divider" style="width: 4rem; height: 0.25rem; background: linear-gradient(to right, var(--theme-color-primary), var(--theme-color-secondary)); border-radius: var(--radius-full);"></div>
     </header>
 
     <!-- Advanced Search Interface -->
-    <div class="search-interface margin-block-8 pad-6 bg-surface-muted border radius-lg">
+    <div class="search-interface pad-6 bg-surface-muted border radius-lg">
       <!-- Main Search Bar -->
-      <div class="search-bar margin-block-6">
+      <div class="search-bar">
         <div class="relative margin-inline-auto" style="max-width: 56rem;">
           <input
             type="text"
@@ -109,7 +109,7 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
     <!-- Search Results -->
     <div class="search-results" role="region" aria-label="Search results">
       <!-- Results Header -->
-      <div class="results-header-container margin-inline-auto margin-block-6 pad-inline-6">
+      <div class="results-header-container">
         <div class="results-header flex flex-col items-start gap-4 md:flex-row md:justify-between md:items-center">
         <div class="results-count" aria-live="polite" aria-atomic="true">
           <span id="search-results-count" class="text-lg font-semibold color-text-primary">

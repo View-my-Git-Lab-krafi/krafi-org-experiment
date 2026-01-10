@@ -37,6 +37,7 @@ import {
   CodeBlockCopy,
   FormHandler,
   ButtonSystem,
+  DescriptionToggle,
 } from "./modules/ui-components.js";
 import { initCookieConsent } from "./modules/cookie-consent.js";
 import { initAccessibilityFonts } from "./modules/accessibility-fonts.js";
@@ -95,6 +96,7 @@ function initializeApp(): void {
   const codeBlockCopy = new CodeBlockCopy();
   const formHandler = new FormHandler();
   const buttonSystem = new ButtonSystem();
+  const descriptionToggle = new DescriptionToggle();
 
   // Initialize with error handling for each module
   try {
@@ -139,6 +141,12 @@ function initializeApp(): void {
     console.error("ButtonSystem initialization failed:", error);
   }
 
+  try {
+    descriptionToggle.init();
+  } catch (error) {
+    console.error("DescriptionToggle initialization failed:", error);
+  }
+
   // Cookie consent - handles privacy preferences
   try {
     initCookieConsent();
@@ -171,4 +179,5 @@ export {
   CodeBlockCopy,
   FormHandler,
   ButtonSystem,
+  DescriptionToggle,
 };

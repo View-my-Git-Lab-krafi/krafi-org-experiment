@@ -166,9 +166,10 @@
 .cmp-controls {
   display: flex;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
-  gap: var(--local-spacing-sm);
-  padding: var(--local-spacing-sm);
+  gap: var(--local-spacing-xs);
+  padding: var(--local-spacing-xs);
   border-radius: var(--local-radius-full);
   background: var(--local-controls-bg);
   box-shadow: var(--local-controls-shadow);
@@ -178,18 +179,28 @@
 
 /* --- View Toggle Button --- */
 .blk-view-btn {
-  padding: var(--local-spacing-sm) var(--local-spacing-md);
+  padding: var(--local-spacing-xs) var(--local-spacing-sm);
   border-radius: var(--local-radius-full);
   color: var(--local-color-text-muted);
   font-weight: 600;
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   transition: all 0.2s ease;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.25rem;
   background: none;
   border: none;
   cursor: pointer;
+  white-space: nowrap;
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  span:not(.sr-only) {
+    display: none;
+  }
 
   &:hover {
     background: var(--local-controls-hover-bg);
@@ -201,13 +212,29 @@
     color: var(--local-color-primary);
     box-shadow: var(--local-controls-shadow);
   }
+}
 
-  svg {
-    width: 1.25em;
-    height: 1.25em;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
+@media (min-width: 360px) {
+  .blk-view-btn {
+    padding: var(--local-spacing-xs) var(--local-spacing-md);
+    font-size: var(--text-sm);
+
+    span:not(.sr-only) {
+      display: inline;
+    }
+  }
+}
+
+@media (min-width: 640px) {
+  .blk-view-btn {
+    padding: var(--local-spacing-sm) var(--local-spacing-md);
+    font-size: var(--text-sm);
+    gap: 0.5rem;
+
+    svg {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
   }
 }
 
@@ -419,14 +446,12 @@
   }
 
   .cmp-controls {
-    flex-wrap: wrap;
-    gap: var(--spacing-xs);
-    padding: var(--spacing-xs);
+    gap: var(--spacing-2);
+    padding: var(--spacing-2);
   }
 
   .blk-view-btn {
-    padding: var(--spacing-xs) var(--spacing-sm);
-    font-size: var(--text-xs);
+    padding: var(--spacing-2) var(--spacing-3);
   }
 
   /* List mode on small mobile - stack vertically */
