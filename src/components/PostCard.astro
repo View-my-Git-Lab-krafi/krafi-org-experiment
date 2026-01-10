@@ -177,17 +177,18 @@ const estimatedHeight = 300;
           // Local images in public/ directory - use responsive img with srcset/sizes
           // Note: Astro's <Image> component requires images in src/assets/ for optimization
           // For public/ images, we manually specify responsive behavior
+          // Generate responsive srcset from existing -320w, -640w, -800w, -1200w variants
           <img
             src={safeImage.src}
             alt={safeImage.alt}
             srcset={`
-              ${safeImage.src}?w=320 320w,
-              ${safeImage.src}?w=400 400w,
-              ${safeImage.src}?w=600 600w,
-              ${safeImage.src}?w=800 800w,
-              ${safeImage.src}?w=1200 1200w
+              ${safeImage.src.replace('.webp', '-320w.webp')} 320w,
+              ${safeImage.src.replace('.webp', '-400w.webp').replace('/images/blog/', '/images/blog/')} 400w,
+              ${safeImage.src.replace('.webp', '-640w.webp')} 640w,
+              ${safeImage.src.replace('.webp', '-800w.webp')} 800w,
+              ${safeImage.src.replace('.webp', '-1200w.webp')} 1200w
             `}
-            sizes="(max-width: 640px) 320px, (max-width: 768px) 400px, (max-width: 1024px) 600px, 800px"
+            sizes="(max-width: 640px) 320px, (max-width: 768px) 400px, (max-width: 1024px) 640px, 800px"
             width={600}
             height={338}
             loading="lazy"
@@ -259,7 +260,7 @@ const estimatedHeight = 300;
       <div class="blk-card__meta">
         <div class="blk-card__author">
           <img
-            src={(authorsData.authors as any)[safeAuthor?.toLowerCase()]?.avatar || "/images/authors/rafi/Rafi_profile1.webp"}
+            src={(authorsData.authors as any)[safeAuthor?.toLowerCase()]?.avatar || "/images/authors/rafi/Rafi_profile1-thumb.webp"}
             alt={`${safeAuthor}'s profile picture`}
             class="blk-card__avatar"
             width="32"
@@ -360,6 +361,7 @@ const estimatedHeight = 300;
     <a
       href={url || '#'}
       class="blk-btn"
+      aria-label={`Read more about ${safeTitle}`}
     >
       Read More
     </a>

@@ -8,7 +8,7 @@
       "location": "Moscow, Russia",
       "website": "https://krafi.info",
       "email": "krafi@outlook.com",
-      "avatar": "/images/authors/rafi/Rafi_profile2.webp",
+      "avatar": "/images/authors/rafi/Rafi_profile2-thumb.webp",
       "social": {
         "github": "https://gitlab.com/krafi",
         "website": "https://krafi.info"
@@ -40,7 +40,7 @@
       "fullName": "Guest Contributor",
       "bio": "Guest contributor sharing insights and expertise with the community.",
       "title": "Technical Writer",
-      "avatar": "/images/authors/rafi/Rafi_profile1.webp",
+      "avatar": "/images/authors/rafi/Rafi_profile1-thumb.webp",
       "skills": ["Technical Writing", "Documentation"],
       "interests": ["Knowledge Sharing", "Technology Education"]
     },

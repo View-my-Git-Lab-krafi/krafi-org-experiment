@@ -1,0 +1,11 @@
+# Robots.txt for krafi.info
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://krafi.info/sitemap.xml
+
+# Disallow admin/private areas
+Disallow: /api/
+Disallow: /_/
+Disallow: /cdn-cgi/

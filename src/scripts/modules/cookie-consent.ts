@@ -73,10 +73,14 @@ export function initCookieConsent(): void {
     settingsBtn?.addEventListener("click", () => {
       // Ensure banner is visible first (in case consent was already given)
       banner.classList.add("is-active");
-      void banner.offsetHeight;
 
-      // Expand banner upwards to show preferences
-      banner.setAttribute("data-preferences", "true");
+      // Use requestAnimationFrame to defer DOM read and avoid forced reflow
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          // Expand banner upwards to show preferences
+          banner.setAttribute("data-preferences", "true");
+        });
+      });
     });
 
     // Action: Close Preferences (collapses banner)

@@ -310,6 +310,16 @@ const {
     background: var(--filter-bg);
     border-radius: var(--filter-radius);
     border: 1px solid var(--filter-border);
+    /* Prevent CLS by reserving minimum space */
+    min-height: 60px;
+    contain-intrinsic-size: auto 60px;
+    content-visibility: auto;
+  }
+
+  /* Responsive filter sections need more space reservation */
+  .filter-section.filter-section-responsive {
+    min-height: 80px;
+    contain-intrinsic-size: auto 80px;
   }
 
   .filter-section:last-child {
