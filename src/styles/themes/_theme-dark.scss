@@ -94,18 +94,6 @@
   /* Card-specific - shadows using theme-shadow-color */
   --theme-shadow-color: rgba(0, 0, 0, 0.3);
 
-  /* Magazine Mode - Dark theme optimized */
-  --theme-magazine-overlay: rgba(0, 0, 0, 0.5);
-  --theme-magazine-overlay-hover: rgba(0, 0, 0, 0.3);
-  --theme-magazine-footer-bg: rgba(15, 23, 42, 0.75);
-  --theme-magazine-border: rgba(255, 255, 255, 0.15);
-  --theme-magazine-text: #f8fafc;
-  --theme-magazine-text-muted: rgba(248, 250, 252, 0.75);
-  --theme-magazine-text-secondary: #cbd5e1;
-  --theme-magazine-btn-bg: rgba(255, 255, 255, 0.15);
-  --theme-magazine-btn-border: rgba(255, 255, 255, 0.3);
-  --theme-magazine-btn-bg-hover: rgba(255, 255, 255, 0.3);
-
   /* CTA Button - Dark theme */
   --theme-btn-bg: linear-gradient(135deg, #1e293b, #334155);
   --theme-btn-shimmer: rgba(255, 255, 255, 0.15);
@@ -118,4 +106,27 @@
   /* Stars - Dark theme (lighter for visibility) */
   --theme-stars-empty: #64748b;
   --theme-stars-fill: #fbbf24;
+
+  /* Grid System */
+  --grid-gap: var(--spacing-xs);
+  --grid-card-bg: var(--theme-bg-surface);
+  --grid-card-border: var(--theme-border-primary);
+  --grid-card-hover-border: var(--theme-color-primary);
+
+  /* Magazine Mode - Dark theme optimized */
+  --magazine-overlay: rgba(0, 0, 0, 0.5);
+  --magazine-overlay-hover: rgba(0, 0, 0, 0.3);
+  --magazine-footer-bg: rgba(15, 23, 42, 0.85);
+  --magazine-border: rgba(255, 255, 255, 0.1);
+  --magazine-text: #f8fafc;
+  --magazine-text-muted: rgba(248, 250, 252, 0.75);
+  --magazine-text-secondary: #cbd5e1;
+  --magazine-btn-bg: rgba(255, 255, 255, 0.15);
+  --magazine-btn-border: rgba(255, 255, 255, 0.3);
+  --magazine-btn-bg-hover: rgba(255, 255, 255, 0.3);
+
+  /* Card Glass Effect */
+  --card-glass-bg: rgba(30, 41, 59, 0.7);
+  --card-glass-border: rgba(255, 255, 255, 0.1);
+  --card-glass-blur: 12px;
 }

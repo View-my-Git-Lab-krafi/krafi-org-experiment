@@ -65,7 +65,7 @@
 /* Base grid */
 .cmp-grid {
   display: grid;
-  gap: var(--spacing-xs);
+  gap: var(--grid-gap, var(--spacing-xs));
   transition: opacity 0.3s ease;
 }
 
@@ -301,14 +301,14 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--theme-magazine-overlay, rgba(0, 0, 0, 0.4));
+  background: var(--magazine-overlay, rgba(0, 0, 0, 0.4));
   z-index: 1;
   border-radius: var(--border-radius-lg);
   transition: background 0.3s;
 }
 
 .cmp-grid--magazine .blk-card:hover::before {
-  background: var(--theme-magazine-overlay-hover, rgba(0, 0, 0, 0.2));
+  background: var(--magazine-overlay-hover, rgba(0, 0, 0, 0.2));
 }
 
 .cmp-grid--magazine .blk-card__body {
@@ -317,36 +317,34 @@
   left: 0;
   right: 0;
   z-index: 3;
-  background: var(--theme-magazine-footer-bg, rgba(20, 20, 20, 0.45));
+  background: var(--magazine-footer-bg, rgba(20, 20, 20, 0.45));
   backdrop-filter: blur(12px);
-  border-top: 1px solid var(--theme-magazine-border, rgba(255, 255, 255, 0.2));
+  border-top: 1px solid var(--magazine-border, rgba(255, 255, 255, 0.2));
   padding: var(--spacing-xl);
-  color: var(--theme-magazine-text, white);
+  color: var(--magazine-text, white);
   border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
 }
 
 .cmp-grid--magazine .blk-card__title a {
-  color: var(--theme-magazine-text, white);
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  color: var(--magazine-text, white);
 }
 
 .cmp-grid--magazine .blk-card__desc {
-  color: var(--theme-magazine-text-muted, rgba(255, 255, 255, 0.85));
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  color: var(--magazine-text-muted, rgba(255, 255, 255, 0.75));
 }
 
 .cmp-grid--magazine .blk-card__author-name {
-  color: var(--theme-magazine-text-secondary, #f0f0f0);
+  color: var(--magazine-text-secondary, #cbd5e1);
 }
 
 .cmp-grid--magazine .blk-btn {
-  background: var(--theme-magazine-btn-bg, rgba(255, 255, 255, 0.2));
-  color: var(--theme-magazine-text, white);
-  border-color: var(--theme-magazine-btn-border, rgba(255, 255, 255, 0.5));
+  background: var(--magazine-btn-bg, rgba(255, 255, 255, 0.2));
+  color: var(--magazine-text, white);
+  border-color: var(--magazine-btn-border, rgba(255, 255, 255, 0.5));
 
   &:hover {
-    background: var(--theme-magazine-btn-bg-hover, rgba(255, 255, 255, 0.4));
-    color: var(--theme-magazine-text, white);
+    background: var(--magazine-btn-bg-hover, rgba(255, 255, 255, 0.35));
+    color: var(--magazine-text, white);
   }
 }
 
