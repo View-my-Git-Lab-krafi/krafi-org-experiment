@@ -5,16 +5,26 @@ interface Props {
   date: string;
   readTime: number;
   difficulty: string;
-  authorRating?: number;
+  priority?: number;
 }
 
-const { author, date, readTime, difficulty, authorRating = 4.5 } = Astro.props;
+const { author, date, readTime, difficulty, priority = 5 } = Astro.props;
+
+// Convert priority to star rating (1=5.0 stars, 2=4.75 stars, ..., 20=0.25 stars)
+const starRating = Math.max(0.25, (21 - priority) * 0.25);
+
+// Generate per-star fill levels for quarter-star precision
+const starFills = Array.from({ length: 5 }, (_, index) => {
+  const starValue = index + 1;
+  const prevStarValue = index;
+  if (starRating <= prevStarValue) return 0;
+  if (starRating >= starValue) return 1;
+  return starRating - prevStarValue; // 0.75, 0.5, 0.25, etc.
+});
 
 const difficultyLower = difficulty.toLowerCase();
 const difficultyClass = difficultyLower === 'beginner' ? 'diff-easy' :
                         difficultyLower === 'advanced' ? 'diff-hard' : 'diff-intermediate';
-
-const stars = Array(5).fill(false).map((_, i) => i < Math.floor(authorRating));
 ---
 
 <div class="card card-pad-lg co-grid-meta">
@@ -23,13 +33,18 @@ const stars = Array(5).fill(false).map((_, i) => i < Math.floor(authorRating));
     <div class="meta-content">
       <span class="meta-label">Written by</span>
       <span class="meta-value">{author}</span>
-      <div class="star-rating" title={`Author Rating: ${authorRating}`}>
-        {stars.map((filled) => (
-          <svg class={`star-icon ${filled ? 'filled' : ''}`} viewBox="0 0 24 24">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-          </svg>
+      <div class="star-rating" title={`Author Rating: ${starRating}`}>
+        {starFills.map((fill, index) => (
+          <span class="star-wrapper" style={`--fill-pct: ${fill * 100}%`}>
+            <svg class="star-icon star-empty" viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <svg class="star-icon star-filled" viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+          </span>
         ))}
-        <span class="rating-score">{authorRating}</span>
+        <span class="rating-score">{starRating}</span>
       </div>
     </div>
   </div>

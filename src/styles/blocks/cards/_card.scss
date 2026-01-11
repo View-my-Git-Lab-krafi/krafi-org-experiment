@@ -242,20 +242,26 @@
 }
 
 .blk-card__stars {
-  position: relative;
-  display: inline-block;
+  display: inline-flex;
   color: var(--theme-stars-empty, #cbd5e0);
   font-size: 1rem;
+  line-height: 1;
 }
 
 .blk-card__star {
   position: relative;
   display: inline-block;
   width: 1em;
+  height: 1em;
   line-height: 1;
 }
 
 .blk-card__star-base {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   color: var(--theme-stars-empty, #cbd5e0);
 }
 
@@ -263,12 +269,20 @@
   position: absolute;
   top: 0;
   left: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  width: var(--fill-pct, 0%);
-  white-space: nowrap;
+  /* Clip the filled star based on percentage - inset(top right bottom left) */
+  /* For 75% fill, we keep left 75%, clip right 25% → inset(0 25% 0 0) */
+  /* For 100% fill, clip nothing → inset(0 0 0 0) */
+  /* For 0% fill, clip everything → inset(0 100% 0 0) */
+  clip-path: inset(0 calc(100% - var(--fill-pct, 100%)) 0 0);
 }
 
 .blk-card__star-filled {
+  display: block;
+  width: 100%;
+  height: 100%;
   color: var(--theme-stars-fill, #fbbf24);
 }
 

@@ -7,6 +7,7 @@ import ShareButtons from "../components/pages-slug/ShareButtons.astro";
 import RelatedCards from "../components/pages-slug/RelatedCards.astro";
 import ArticleMeta from "../components/pages-slug/ArticleMeta.astro";
 import Breadcrumb from "../components/pages-slug/Breadcrumb.astro";
+import Quiz from "../components/Quiz.astro";
 import { formatDate, slugify } from "../js/utils";
 
 interface Props {
@@ -20,12 +21,20 @@ interface Props {
     image?: { src: string; alt: string };
     superCategory?: string;
     url?: string;
+    quiz?: {
+      title: string;
+      description: string;
+      questions: { q: string; o: string[] }[];
+    };
     [key: string]: any;
   };
 }
 
 const { frontmatter } = Astro.props;
-const { title, description = "", date, author = "Rafi", category, tags = [], image, superCategory } = frontmatter;
+const { title, description = "", date, author = "Rafi", category, tags = [], image, superCategory, quiz } = frontmatter;
+
+// Generate slug for quiz component
+const postSlug = slugify(title);
 
 const formattedDate = new Date(date).toLocaleDateString('en-US', {
   year: 'numeric',
@@ -81,6 +90,7 @@ breadcrumbs.push({ label: title, href: '#', isCurrent: true });
             date={formattedDate}
             readTime={5}
             difficulty="Intermediate"
+            priority={frontmatter.priority || 10}
           />
         </section>
 
@@ -88,6 +98,11 @@ breadcrumbs.push({ label: title, href: '#', isCurrent: true });
         <article id="article-content" class="co-prose">
           <slot />
         </article>
+
+        <!-- Quiz Section (if quiz exists in frontmatter) -->
+        {quiz && (
+          <Quiz quiz={quiz} postSlug={postSlug} />
+        )}
 
         <!-- Share Buttons -->
         <ShareButtons title={title} />
