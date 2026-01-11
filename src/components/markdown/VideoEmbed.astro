@@ -1,8 +1,10 @@
 ---
-// VideoEmbed - Responsive video embed
+// VideoEmbed - Responsive video embed with customizable aspect ratio
 interface Props {
   src: string;
   title?: string;
+  width?: string;
+  ratio?: "16:9" | "4:3" | "3:2" | "1:1" | "9:16" | "21:9";
   autoplay?: boolean;
   loop?: boolean;
   muted?: boolean;
@@ -14,6 +16,8 @@ interface Props {
 const {
   src,
   title = "Video",
+  width,
+  ratio = "16:9",
   autoplay = false,
   loop = false,
   muted = false,
@@ -45,25 +49,39 @@ if (isYouTube) {
   embedSrc = `https://player.vimeo.com/video/${videoId}${params.toString() ? '?' + params.toString() : ''}`;
 }
 
+// Convert ratio to padding-bottom percentage
+const ratioPadding: Record<string, string> = {
+  "16:9": "56.25%",
+  "4:3": "75%",
+  "3:2": "66.67%",
+  "1:1": "100%",
+  "9:16": "177.78%",
+  "21:9": "42.86%"
+};
+
+const videoPaddingBottom = ratioPadding[ratio] || ratioPadding["16:9"];
+
 const videoId = `video-${Math.random().toString(36).substr(2, 9)}`;
 ---
 
 <div class="video-embed" data-video-id={videoId}>
-  <details class="video-details" data-collapsible={collapsible.toString()} open={!defaultCollapsed || !collapsible}>
+  <details class="video-details" data-collapsible={collapsible.toString()} open={collapsible ? !defaultCollapsed : true}>
     <summary class="video-summary">
       <span class="video-icon">🎬</span>
       <span class="video-title">{title}</span>
       {collapsible && <span class="video-chevron">▼</span>}
     </summary>
-    <div class="video-wrapper">
-      <iframe
-        src={embedSrc}
-        title={title}
-        frameborder="0"
-        allow={autoplay || loop ? "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" : "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"}
-        allowfullscreen={controls}
-        loading="lazy"
-      ></iframe>
+    <div class="video-wrapper" style={width ? `max-width: ${width};` : ''}>
+      <div class="video-aspect-ratio" style={`padding-bottom: ${videoPaddingBottom};`}>
+        <iframe
+          src={embedSrc}
+          {title}
+          frameborder="0"
+          allow={autoplay || loop ? "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" : "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"}
+          allowfullscreen={controls}
+          loading="lazy"
+        ></iframe>
+      </div>
     </div>
     {collapsible && <div class="video-caption">{title}</div>}
   </details>
@@ -81,7 +99,6 @@ const videoId = `video-${Math.random().toString(36).substr(2, 9)}`;
     const isCollapsible = details?.dataset.collapsible === 'true';
 
     if (!isCollapsible && details) {
-      details.removeAttribute('open');
       details.addEventListener('toggle', () => {
         if (!details.hasAttribute('open')) details.setAttribute('open', '');
       });
@@ -147,18 +164,22 @@ const videoId = `video-${Math.random().toString(36).substr(2, 9)}`;
 
   .video-wrapper {
     position: relative;
-    padding-bottom: 56.25%;
-    height: 0;
     overflow: hidden;
     background: var(--theme-bg-surface-tertiary);
   }
 
-  .video-wrapper iframe {
+  .video-aspect-ratio {
+    position: relative;
+    width: 100%;
+  }
+
+  .video-aspect-ratio iframe {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
+    border: 0;
   }
 
   .video-caption {

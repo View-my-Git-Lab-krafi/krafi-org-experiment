@@ -1,11 +1,14 @@
 ---
-// Figure - Image with caption
+// Figure - Image with caption, optional aspect ratio and sizing
 interface Props {
   src: string;
   alt: string;
   caption?: string;
   align?: "left" | "center" | "right";
   width?: string;
+  height?: string;
+  ratio?: "16:9" | "4:3" | "3:2" | "1:1" | "9:16" | "auto";
+  fit?: "cover" | "contain" | "fill";
   collapsible?: boolean;
   defaultCollapsed?: boolean;
 }
@@ -16,22 +19,33 @@ const {
   caption,
   align = "center",
   width,
+  height,
+  ratio = "auto",
+  fit = "cover",
   collapsible = false,
   defaultCollapsed = false
 } = Astro.props;
 
 const figureId = `figure-${Math.random().toString(36).substr(2, 9)}`;
+
+// Build style for aspect ratio and sizing
+const aspectRatio = ratio !== "auto" ? ratio.replace(":", "/") : undefined;
+const wrapperStyle: Record<string, string> = {};
+if (aspectRatio) wrapperStyle.aspectRatio = aspectRatio;
+if (width) wrapperStyle.width = width;
+if (height) wrapperStyle.height = height;
+if (ratio !== "auto") wrapperStyle.maxWidth = "100%";
 ---
 
 <figure class="figure" data-figure-id={figureId} data-align={align}>
-  <details class="figure-details" data-collapsible={collapsible.toString()} open={!defaultCollapsed || !collapsible}>
+  <details class="figure-details" data-collapsible={collapsible.toString()} open={collapsible ? !defaultCollapsed : true}>
     <summary class="figure-summary">
       <span class="figure-icon">🖼️</span>
       <span class="figure-title">{caption || "Image"}</span>
       {collapsible && <span class="figure-chevron">▼</span>}
     </summary>
-    <div class="figure-wrapper" style={width ? { maxWidth: width } : {}}>
-      <img {src} {alt} loading="lazy" />
+    <div class="figure-wrapper" style={Object.entries(wrapperStyle).map(([k, v]) => `${k}: ${v}`).join("; ")}>
+      <img {src} {alt} loading="lazy" style={`object-fit: ${fit};`} />
     </div>
   </details>
 </figure>
@@ -48,7 +62,6 @@ const figureId = `figure-${Math.random().toString(36).substr(2, 9)}`;
     const isCollapsible = details?.dataset.collapsible === 'true';
 
     if (!isCollapsible && details) {
-      details.removeAttribute('open');
       details.addEventListener('toggle', () => {
         if (!details.hasAttribute('open')) details.setAttribute('open', '');
       });
@@ -116,28 +129,37 @@ const figureId = `figure-${Math.random().toString(36).substr(2, 9)}`;
     display: inline-block;
     background: var(--theme-bg-surface-secondary);
     padding: var(--space-2);
+    width: 100%;
+    max-width: 100%;
   }
 
   .figure-wrapper img {
     max-width: 100%;
     height: auto;
     border-radius: var(--radius-md);
+    display: block;
+    margin: 0 auto;
   }
 
   /* Alignment */
   .figure[data-align="left"] {
     float: left;
     margin-right: var(--space-6);
-    max-width: 50%;
+    max-width: 45%;
   }
 
   .figure[data-align="right"] {
     float: right;
     margin-left: var(--space-6);
-    max-width: 50%;
+    max-width: 45%;
   }
 
   .figure[data-align="center"] {
     text-align: center;
+  }
+
+  .figure[data-align="center"] .figure-wrapper {
+    margin-left: auto;
+    margin-right: auto;
   }
 </style>

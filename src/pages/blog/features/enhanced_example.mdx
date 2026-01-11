@@ -1,0 +1,315 @@
+---
+author: Rafia
+category: Documentation
+date: 2024-01-11T00:00:00Z
+description: Complete guide to using all markdown features available in this blog.
+priority: 99
+difficulty: Beginner
+draft: false
+image:
+    alt: "Markdown Features Guide"
+    src: "/images/blog/ai_ml/10.Tuna-Asyncio_Fine_Tuning_Llama/10.Tuna-Asyncio_Fine_Tuning_Llama.webp"
+layout: ../../../layouts/BlogPostLayout.astro
+prerequisites:
+    - Basic understanding of markdown syntax
+    - Familiarity with writing blog posts
+tags:
+    - Documentation
+    - Markdown
+    - Tutorial
+    - Guide
+    - Features
+title: 'Complete Guide to Markdown Features'
+---
+
+import Alert from '../../../components/markdown/Alert.astro';
+import Collapsible from '../../../components/markdown/Collapsible.astro';
+import Figure from '../../../components/markdown/Figure.astro';
+import VideoEmbed from '../../../components/markdown/VideoEmbed.astro';
+import TabbedCode from '../../../components/markdown/TabbedCode.astro';
+
+# Complete Guide to Markdown Features
+
+Welcome to the complete documentation for all markdown features available in this blog.
+
+## Table of Contents
+
+- [Frontmatter](#frontmatter)
+- [Alerts](#alerts)
+- [Collapsible Sections](#collapsible-sections)
+- [Code Blocks](#code-blocks)
+- [Tabbed Code Examples](#tabbed-code-examples)
+- [Images and Figures](#images-and-figures)
+- [Video Embeds](#video-embeds)
+- [Smart Typography](#smart-typography)
+- [Emoji Shortcodes](#emoji-shortcodes)
+
+---
+
+## Frontmatter
+
+Every blog post starts with YAML frontmatter:
+
+<Collapsible title="Frontmatter Template" defaultCollapsed={true}>
+
+```yaml
+---
+author: Your Name
+category: Category Name
+date: 2024-01-11T00:00:00Z
+description: A brief description
+priority: 10
+difficulty: Beginner
+draft: false
+image:
+    alt: "Image description"
+    src: "/images/path/to/image.webp"
+layout: ../../../layouts/BlogPostLayout.astro
+prerequisites:
+    - Prerequisite 1
+    - Prerequisite 2
+tags:
+    - Tag1
+    - Tag2
+title: 'Your Post Title'
+---
+```
+
+</Collapsible>
+
+---
+
+## Alerts
+
+Callout boxes for highlighting important information.
+
+### Types: note, tip, warning, important, caution, info
+
+<Alert type="note">
+  This is a **note** alert for general information.
+</Alert>
+
+<Alert type="tip">
+  <h4>Pro Tip</h4>
+  <p>Tips share best practices with readers.</p>
+</Alert>
+
+<Alert type="warning">
+  <h4>⚠️ Warning</h4>
+  <p>Warnings alert about potential issues.</p>
+</Alert>
+
+<Alert type="important">
+  <h4>❗ Important</h4>
+  <p>Critical information readers must not miss.</p>
+</Alert>
+
+<Alert type="caution">
+  <h4>🚧 Caution</h4>
+  <p>Warns about potential risks.</p>
+</Alert>
+
+<Alert type="info">
+  <h4>ℹ️ Information</h4>
+  <p>Provides additional context or details.</p>
+</Alert>
+
+---
+
+## Collapsible Sections
+
+Hide/show content on demand.
+
+<Collapsible title="Click to reveal hidden content">
+  This content is hidden by default. Use for:
+  
+  - Prerequisites
+  - Extended code examples
+  - Detailed explanations
+  - Step-by-step instructions
+</Collapsible>
+
+<Collapsible title="Expanded by Default" defaultCollapsed={false}>
+  This section is **open by default**.
+</Collapsible>
+
+---
+
+## Code Blocks
+
+Standard markdown code blocks with syntax highlighting and copy buttons:
+
+```python
+def example_function():
+    data = {"key": "value"}
+    return data
+```
+
+```javascript
+const greeting = "Hello, World!";
+console.log(greeting);
+```
+
+```bash
+npm install package-name
+npm run dev
+```
+
+---
+
+## Tabbed Code Examples
+
+Compare code in multiple languages:
+
+<TabbedCode tabs={["Python", "JavaScript", "Bash"]}>
+```python
+# API Request Example
+import httpx
+
+async def fetch_data(url: str) -> dict:
+    async with httpx.AsyncClient() as client:
+        response = await client.get(url)
+        return response.json()
+```
+```javascript
+// API Request Example
+async function fetchData(url) {
+  const response = await fetch(url);
+  return response.json();
+}
+fetchData('https://api.example.com/data');
+```
+```bash
+# cURL Example
+curl -X GET https://api.example.com/data
+```
+</TabbedCode>
+
+---
+
+## Images and Figures
+
+Display images with captions and aspect ratios:
+
+```mdx
+<Figure
+  src="/path/to/image.jpg"
+  alt="Image description"
+  caption="Image caption"
+  width="500px"
+  height="300px"
+  ratio="16:9"
+  fit="cover"
+  align="center"
+/>
+```
+
+<div class="callout info">
+  <h4>📸 Supported Ratios</h4>
+  <p>16:9, 4:3, 3:2, 1:1, 9:16, auto</p>
+</div>
+
+### Examples
+
+<Figure
+  src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600"
+  alt="AI Technology Illustration"
+  caption="AI and Machine Learning"
+  ratio="16:9"
+  align="center"
+/>
+
+---
+
+## Video Embeds
+
+Embed YouTube and Vimeo videos:
+
+```mdx
+<VideoEmbed
+  src="https://youtube.com/watch?v=..."
+  title="Video Title"
+  width="800px"
+  ratio="16:9"
+  autoplay={false}
+  loop={false}
+  muted={false}
+  controls={true}
+/>
+```
+
+<div class="callout info">
+  <h4>🎬 Supported Ratios</h4>
+  <p>16:9, 4:3, 3:2, 1:1, 9:16, 21:9</p>
+</div>
+
+<VideoEmbed
+  src="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+  title="Introduction Video"
+  ratio="16:9"
+/>
+
+---
+
+## Smart Typography
+
+Automatic transformations:
+
+| Input | Output |
+|-------|--------|
+| `...` | … (ellipsis) |
+| `--` | – (en dash) |
+| `---` | — (em dash) |
+
+Examples: Three dots... become an ellipsis.
+
+---
+
+## Emoji Shortcodes
+
+Use `:emoji:` for consistent display:
+
+| Shortcode | Output |
+|-----------|--------|
+| `:smile:` | 😊 |
+| `:rocket:` | 🚀 |
+| `:fire:` | 🔥 |
+| `:check:` | ✅ |
+| `:x:` | ❌ |
+| `:warning:` | ⚠️ |
+| `:idea:` | 💡 |
+| `:book:` | 📖 |
+| `:computer:` | 💻 |
+| `:gear:` | ⚙️ |
+| `:trophy:` | 🏆 |
+| `:party:` | 🎉 |
+
+Example: Welcome to the guide :rocket:
+
+---
+
+## Quick Reference
+
+<div class="callout success">
+  <h4>✅ Component Summary</h4>
+  <ul>
+    <li>**Alerts**: <code>&lt;Alert type="info"&gt;...&lt;/Alert&gt;</code></li>
+    <li>**Collapsible**: <code>&lt;Collapsible title="..."&gt;...&lt;/Collapsible&gt;</code></li>
+    <li>**Code**: <code>```python code```</code></li>
+    <li>**Tabs**: <code>&lt;TabbedCode tabs={["A","B"]}&gt;...&lt;/TabbedCode&gt;</code></li>
+    <li>**Images**: <code>&lt;Figure src="..." ratio="16:9" /&gt;</code></li>
+    <li>**Videos**: <code>&lt;VideoEmbed src="..." ratio="16:9" /&gt;</code></li>
+  </ul>
+</div>
+
+<div class="callout note">
+  <h4>📚 Next Steps</h4>
+  <ol>
+    <li>Review existing blog posts for examples</li>
+    <li>Plan your blog post structure</li>
+    <li>Write content with appropriate features</li>
+    <li>Test locally before publishing</li>
+  </ol>
+</div>
+
+Happy writing! ✍️

@@ -4,7 +4,7 @@ import { slugify, getStarRating } from "./utils";
 
 // Use import.meta.glob for blog post data - this provides type safety
 // Using recursive search to support super category directory structure
-const blogPosts = import.meta.glob("../pages/blog/**/*.md", {
+const blogPosts = import.meta.glob("../pages/blog/**/*.{md,mdx}", {
   eager: true,
 }) as Record<
   string,
