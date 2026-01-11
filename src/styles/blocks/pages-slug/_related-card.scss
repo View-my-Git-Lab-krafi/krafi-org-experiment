@@ -1,0 +1,125 @@
+/* ============================================================================
+   Related Card Block
+   Related article card styles for article pages
+   Following CUBE CSS Block layer principles.
+   ============================================================================ */
+
+.related-card {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  margin-block-end: var(--space-4);
+
+  &:last-child {
+    margin-block-end: 0;
+  }
+
+  &:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+.related-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-light),
+    var(--color-surface-tertiary)
+  );
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xl);
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.related-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.related-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-1) 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.related-meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+}
+
+.related-tags {
+  display: flex;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+.related-tag {
+  font-size: var(--text-xs);
+  background: var(--color-surface-tertiary);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 4px;
+  color: var(--color-text-secondary);
+}
+
+// Reading complete widget
+.reading-complete-widget {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-light),
+    rgba(49, 130, 206, 0.05)
+  );
+  border-color: var(--color-primary);
+  text-align: center;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+}
+
+.completion-icon {
+  font-size: var(--text-3xl);
+  margin-block-end: var(--space-2);
+}
+
+.completion-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-block-end: var(--space-1);
+}
+
+.completion-subtitle {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}

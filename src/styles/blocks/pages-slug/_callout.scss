@@ -1,0 +1,75 @@
+/* ============================================================================
+   Callout Block
+   Callout/info box styles for article pages
+   Following CUBE CSS Block layer principles.
+   ============================================================================ */
+
+.callout {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border-left: 4px solid;
+  background: var(--color-surface-secondary);
+  margin: var(--space-8) 0;
+
+  svg {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+  }
+
+  .callout-title {
+    font-weight: 600;
+    margin-bottom: var(--space-1);
+  }
+
+  .callout-text {
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  // Variant: info
+  &.callout-info {
+    border-color: var(--color-info);
+    background: var(--color-info-light);
+
+    svg,
+    .callout-title {
+      color: var(--color-info);
+    }
+  }
+
+  // Variant: warning
+  &.callout-warning {
+    border-color: var(--color-warning);
+    background: var(--color-warning-light);
+
+    svg,
+    .callout-title {
+      color: var(--color-warning);
+    }
+  }
+
+  // Variant: success
+  &.callout-success {
+    border-color: var(--color-success);
+    background: var(--color-success-light);
+
+    svg,
+    .callout-title {
+      color: var(--color-success);
+    }
+  }
+
+  // Variant: error
+  &.callout-error {
+    border-color: var(--color-error);
+    background: var(--color-error-light);
+
+    svg,
+    .callout-title {
+      color: var(--color-error);
+    }
+  }
+}

@@ -1,0 +1,61 @@
+/* ============================================================================
+   Article Layout Composition
+   Layout patterns for article page structure
+   Following CUBE CSS Composition layer principles.
+   ============================================================================ */
+
+// Main container
+.co-container {
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+  width: 100%;
+}
+
+// Main wrapper with sidebar
+.co-main-wrapper {
+  display: grid;
+  grid-template-columns: 1fr var(--sidebar-width);
+  gap: var(--space-10);
+  padding-block: var(--space-10);
+  position: relative;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+}
+
+// Reading complete state - sidebar moves to bottom
+.co-main-wrapper.is-reading-complete {
+  grid-template-columns: 1fr;
+
+  .sidebar {
+    order: 2;
+  }
+
+  .sidebar-scroll-wrapper {
+    position: static;
+    height: auto;
+  }
+}
+
+// Main content area
+.co-main {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+// Article prose content
+.co-prose {
+  max-width: 100%;
+  overflow-x: hidden;
+  contain: layout style paint;
+}
+
+// Meta grid
+.co-grid-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-6);
+}

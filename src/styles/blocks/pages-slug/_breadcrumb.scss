@@ -1,0 +1,47 @@
+/* ============================================================================
+   Breadcrumb Block
+   Breadcrumb navigation styles for article pages
+   Following CUBE CSS Block layer principles.
+   ============================================================================ */
+
+.breadcrumb {
+  display: flex;
+  gap: var(--spacing-2);
+  font-size: var(--text-sm);
+  color: var(--theme-text-muted);
+  flex-wrap: wrap;
+
+  ol {
+    display: flex;
+    gap: var(--spacing-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+
+    &:not(:last-child)::after {
+      content: "/";
+      color: var(--theme-text-muted);
+    }
+  }
+
+  a {
+    color: var(--theme-color-primary);
+    text-decoration: none;
+    transition: text-decoration 0.2s ease;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  span {
+    color: var(--theme-text-secondary);
+  }
+}

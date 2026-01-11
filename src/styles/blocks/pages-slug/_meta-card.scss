@@ -1,0 +1,147 @@
+/* ============================================================================
+   Meta Card Block
+   Meta information card styles for article pages
+   Following CUBE CSS Block layer principles.
+   ============================================================================ */
+
+.meta-card {
+  background: var(--color-surface-secondary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-xl);
+}
+
+.meta-card--pad {
+  padding: var(--space-5);
+}
+
+.meta-card--pad-lg {
+  padding: var(--space-6);
+}
+
+// Author avatar
+.author-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+  border: 2px solid var(--color-border-primary);
+
+  &.size-sm {
+    width: 40px;
+    height: 40px;
+  }
+
+  &.size-lg {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+// Star rating - keeping original structure
+.star-rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.star-icon {
+  width: 16px;
+  height: 16px;
+  fill: var(--color-star-empty);
+  transition:
+    fill var(--transition-fast),
+    transform var(--transition-fast);
+
+  &.filled {
+    fill: var(--color-star-filled);
+  }
+
+  &:hover {
+    transform: scale(1.2);
+  }
+}
+
+.rating-score {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-left: var(--space-2);
+}
+
+// Difficulty badge
+.badge-difficulty {
+  font-size: var(--text-sm);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  display: inline-block;
+  background: var(--color-surface-tertiary);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border-primary);
+
+  &.diff-easy {
+    background: var(--color-success-light);
+    color: var(--color-success);
+    border-color: transparent;
+  }
+
+  &.diff-intermediate {
+    background: var(--color-warning-light);
+    color: var(--color-warning);
+    border-color: transparent;
+  }
+
+  &.diff-hard {
+    background: var(--color-error-light);
+    color: var(--color-error);
+    border-color: transparent;
+  }
+}
+
+// Meta item base styles
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.meta-icon {
+  font-size: var(--text-xl);
+  opacity: 0.8;
+}
+
+.meta-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.meta-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.meta-value {
+  font-size: var(--text-base);
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+// Meta values group for combined values
+.meta-values-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.meta-value-sm {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}

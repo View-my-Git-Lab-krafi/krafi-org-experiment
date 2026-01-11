@@ -39,3 +39,9 @@
 @use "text-overflow";
 @use "will-change";
 @use "isolation";
+
+// State utilities
+@use "state";
+
+// Article-specific utilities
+@use "article-content";

@@ -1,0 +1,202 @@
+/* ============================================================================
+   Article Page Exceptions
+   Page-specific overrides for article content
+   ============================================================================ */
+
+/**
+ * Exception: Reading complete state for article layout
+ */
+.article-layout.is-reading-complete,
+.co-main-wrapper.is-reading-complete {
+  grid-template-columns: 1fr;
+
+  .article-sidebar,
+  .sidebar {
+    position: static;
+    order: 2;
+    margin-top: var(--space-10);
+    border-top: 1px solid var(--color-border-primary);
+    padding-top: var(--space-8);
+  }
+
+  .sidebar-scroll-wrapper {
+    position: static;
+    height: auto;
+  }
+}
+
+/**
+ * Exception: Responsive article hero
+ */
+@media (max-width: 768px) {
+  .article-hero {
+    padding: var(--space-8);
+  }
+}
+
+@media (max-width: 480px) {
+  .article-hero {
+    padding: var(--space-6);
+  }
+}
+
+/**
+ * Exception: Responsive featured image
+ */
+@media (max-width: 480px) {
+  .featured-image-wrapper {
+    height: 200px;
+  }
+
+  .hero-badge {
+    top: var(--space-3);
+    padding: var(--space-1) var(--space-3);
+    font-size: 10px;
+
+    &.left {
+      left: var(--space-3);
+    }
+
+    &.right {
+      right: var(--space-3);
+    }
+  }
+}
+
+/**
+ * Exception: Table responsive overflow
+ */
+@media (max-width: 768px) {
+  .table-wrapper {
+    margin: var(--space-6) 0;
+  }
+
+  .quiz-block {
+    padding: var(--space-6);
+  }
+}
+
+/**
+ * Exception: Sidebar scroll on mobile
+ */
+@media (max-width: 768px) {
+  .sidebar-scroll-wrapper {
+    height: calc(100vh - var(--space-10));
+  }
+}
+
+/**
+ * Exception: Screen reader only content
+ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/**
+ * Exception: Disabled state for interactive elements
+ */
+.is-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/**
+ * Exception: Visible state for floating elements
+ */
+.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/**
+ * Exception: Hidden state
+ */
+.is-hidden {
+  display: none !important;
+}
+
+/**
+ * Exception: Text truncation
+ */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/**
+ * Exception: Focus styles for accessibility
+ */
+:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/**
+ * Exception: Skip link for keyboard navigation
+ */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  padding: var(--space-2) var(--space-4);
+  z-index: 1000;
+  transition: top 0.2s ease;
+
+  &:focus {
+    top: 0;
+  }
+}
+
+/**
+ * Exception: Background pattern for body
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(
+    var(--color-border-primary) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.5;
+}
+
+/**
+ * Exception: Card base styles
+ */
+.card {
+  background: var(--color-surface-secondary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-xl);
+}
+
+.card-pad {
+  padding: var(--space-5);
+}
+
+.card-pad-lg {
+  padding: var(--space-6);
+}

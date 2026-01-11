@@ -1,0 +1,55 @@
+/* ============================================================================
+   Sidebar Block
+   Sidebar styles for article pages
+   Following CUBE CSS Block layer principles.
+   ============================================================================ */
+
+.sidebar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-scroll-wrapper {
+  position: sticky;
+  inset-block-start: var(--space-8);
+  height: calc(100vh - var(--space-16));
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: visible;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-primary) transparent;
+  contain: layout style;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-primary);
+    border-radius: 20px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  &:hover::-webkit-scrollbar-thumb {
+    background-color: var(--color-text-tertiary);
+    background-clip: content-box;
+  }
+
+  @media (max-width: 1024px) {
+    position: static;
+    height: auto;
+  }
+}
+
+.sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-block-end: var(--space-8);
+}
