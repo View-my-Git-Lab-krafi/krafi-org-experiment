@@ -2,7 +2,7 @@
 // Enhanced PostCard component with improved styling, consistent border radius, and modern tag design
 import { Image } from "astro:assets";
 import authorsData from '../data/authors.json';
-import { slugify, formatDate } from "../js/utils";
+import { slugify, formatDate, getStarRating, getStarFills } from "../js/utils";
 import { getSuperCategoryFromUrl, SUPER_CATEGORIES } from "../utils/contentOrganization";
 import type { PostCardProps } from "../types/index";
 
@@ -117,24 +117,10 @@ const tagUrls = safeTags
     url: "/tag/" + slugify(tag) + "/"
   }));
 
-// Convert priority to decimal star rating (1=5.0 stars, 2=4.75 stars, 3=4.5 stars, ..., 20=0.25 stars)
-const getStarRating = (priority: number): number => {
-  return Math.max(0.25, (21 - priority) * 0.25);
-};
-
-// Generate per-star fill levels for quarter-star precision
-const generateDetailedStarRating = (rating: number): number[] => {
-  return Array.from({ length: 5 }, (_, index) => {
-    const starValue = index + 1;
-    const prevStarValue = index;
-    if (rating <= prevStarValue) return 0;
-    if (rating >= starValue) return 1;
-    return rating - prevStarValue;
-  });
-};
-
+// Star rating from priority
 const starRating = getStarRating(postPriority);
-const starFills = generateDetailedStarRating(starRating);
+const starFills = getStarFills(starRating);
+
 const getContentDensity = (title: string, description: string, tags: string[], hasStats: boolean) => {
   const titleLength = title?.length || 0;
   const descriptionLength = description?.length || 0;

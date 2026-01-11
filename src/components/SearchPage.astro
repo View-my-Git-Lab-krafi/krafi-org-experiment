@@ -5,6 +5,7 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import SearchFilters from "./SearchFilters.astro";
 import PostCard from "./PostCard.astro";
+import { getStarRating } from "../js/utils";
 
 interface Props {
   pageType: 'search' | 'blog';
@@ -2067,12 +2068,10 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
               return b.title.localeCompare(a.title);
             case 'priority-desc':
               // Convert priority to star rating and sort (higher star rating first)
-              const getStarRating = (priority: number) => Math.max(0.25, (21 - (priority || 5)) * 0.25);
               return getStarRating(b.priority) - getStarRating(a.priority);
             case 'priority-asc':
               // Convert priority to star rating and sort (lower star rating first)
-              const getStarRatingAsc = (priority: number) => Math.max(0.25, (21 - (priority || 5)) * 0.25);
-              return getStarRatingAsc(a.priority) - getStarRatingAsc(b.priority);
+              return getStarRating(a.priority) - getStarRating(b.priority);
             case 'relevance':
             default:
               if (!state.query) return new Date(b.date).getTime() - new Date(a.date).getTime();

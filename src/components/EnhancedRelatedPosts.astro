@@ -144,11 +144,6 @@ const gridClasses = layout === 'grid'
 const cardClasses = layout === 'grid'
   ? 'related-post-card group relative pad-4 bg-surface radius-xl border border-border hover:border-primary transition-all duration-300 hover:shadow-lg hover:-translate-y-1'
   : 'related-post-card group relative pad-4 bg-surface radius-xl border border-border hover:border-primary transition-all duration-300 hover:shadow-lg';
-
-// Function to generate star rating for related posts
-function getStarRating(priority: number) {
-  return priorityToStars(priority || 5);
-}
 ---
 
 {relatedPostsData.length > 0 && (
@@ -172,7 +167,7 @@ function getStarRating(priority: number) {
     <div class={gridClasses} role="list" aria-label="Related articles">
       {relatedPostsData.map(({ post, matchReasons }: any, index: number) => {
         const postData = post.frontmatter;
-        const starRating = getStarRating(postData.priority);
+        const starRating = priorityToStars(postData.priority || 5);
         const authorUrl = "/author/" + slugify(postData.author || 'unknown') + "/";
         const categoryUrl = "/category/" + slugify(postData.category || 'general') + "/";
         const superCategory = getSuperCategoryForPost(post.url);

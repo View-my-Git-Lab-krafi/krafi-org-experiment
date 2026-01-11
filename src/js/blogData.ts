@@ -1,6 +1,6 @@
 // /src/js/blogData.ts
 import type { BlogPost } from "../types/index.js";
-import { slugify } from "./utils";
+import { slugify, getStarRating } from "./utils";
 
 // Use import.meta.glob for blog post data - this provides type safety
 // Using recursive search to support super category directory structure
@@ -74,31 +74,36 @@ export function getAllAuthors(): string[] {
  * @returns Super category directory name or empty string
  */
 function extractSuperCategoryFromPath(filepath: string): string {
-  const parts = filepath.split('/');
-  
+  const parts = filepath.split("/");
+
   // Handle different path patterns:
   // 1. ../pages/blog/web/post.md -> return "web"
-  // 2. ./blog/web/post.md -> return "web" 
+  // 2. ./blog/web/post.md -> return "web"
   // 3. web/post.md -> return "web"
   // 4. post.md (flat) -> return ""
-  
+
   // Pattern: ../pages/blog/web/post.md
-  if (parts.length >= 4 && parts[0] === '..' && parts[1] === 'pages' && parts[2] === 'blog') {
-    return parts[3] || '';
+  if (
+    parts.length >= 4 &&
+    parts[0] === ".." &&
+    parts[1] === "pages" &&
+    parts[2] === "blog"
+  ) {
+    return parts[3] || "";
   }
-  
+
   // Pattern: ./blog/web/post.md
-  if (parts.length >= 3 && parts[0] === '.' && parts[1] === 'blog') {
-    return parts[2] || '';
+  if (parts.length >= 3 && parts[0] === "." && parts[1] === "blog") {
+    return parts[2] || "";
   }
-  
+
   // Pattern: web/post.md (direct directory reference)
-  if (parts.length >= 2 && !parts[0].includes('.') && parts[1].includes('.')) {
+  if (parts.length >= 2 && !parts[0].includes(".") && parts[1].includes(".")) {
     return parts[0];
   }
-  
+
   // Pattern: post.md (flat structure)
-  return '';
+  return "";
 }
 
 /**
@@ -111,10 +116,10 @@ export function getAllBlogPosts(): BlogPost[] {
   return allPosts.map((post, index) => {
     // Get the file path
     const filepath = Object.keys(blogPosts)[index];
-    
+
     // Extract super category from path (directory name)
     const superCategory = extractSuperCategoryFromPath(filepath);
-    
+
     // Generate slug from filename
     const generatedSlug = filepath
       ? filepath
@@ -125,7 +130,7 @@ export function getAllBlogPosts(): BlogPost[] {
       : "";
 
     // Generate URL with super category structure
-    const url = superCategory 
+    const url = superCategory
       ? `/blog/${superCategory}/${generatedSlug}/`
       : `/blog/${generatedSlug}/`;
 
@@ -370,7 +375,7 @@ export function priorityToStars(priority: number): number {
   if (typeof priority !== "number" || priority < 1 || priority > 20) {
     return 3.0; // Default rating for invalid priority
   }
-  return Math.max(0.25, (21 - priority) * 0.25);
+  return getStarRating(priority);
 }
 
 /**
@@ -383,18 +388,19 @@ export function priorityToStars(priority: number): number {
 export function getHighRatedBlogPosts(
   author?: string,
   limit: number = 6,
-  minRating: number = 3.0
+  minRating: number = 3.0,
 ): BlogPost[] {
   const allPosts = getAllBlogPosts();
-  const filteredPosts = author 
-    ? allPosts.filter(post => 
-        post.frontmatter.author?.toLowerCase() === author.toLowerCase()
+  const filteredPosts = author
+    ? allPosts.filter(
+        (post) =>
+          post.frontmatter.author?.toLowerCase() === author.toLowerCase(),
       )
     : allPosts;
 
   // Convert priority to stars and filter by minimum rating
   return filteredPosts
-    .filter(post => {
+    .filter((post) => {
       const priority = post.frontmatter.priority || 5;
       const stars = priorityToStars(priority);
       return stars >= minRating;
@@ -416,7 +422,7 @@ export function getHighRatedBlogPosts(
  */
 export function getTopRatedPostsByAuthor(
   author: string,
-  limit: number = 3
+  limit: number = 3,
 ): BlogPost[] {
   return getHighRatedBlogPosts(author, limit, 3.5); // Top rated (3.5+ stars)
 }
@@ -429,7 +435,7 @@ export function getTopRatedPostsByAuthor(
  */
 export function getFeaturedPosts(
   author?: string,
-  limit: number = 3
+  limit: number = 3,
 ): BlogPost[] {
   return getHighRatedBlogPosts(author, limit, 4.0); // Featured (4.0+ stars)
 }
@@ -443,11 +449,11 @@ export function getSuperCategoryFromUrl(url: string): string {
   if (!url || typeof url !== "string") {
     return "";
   }
-  
+
   // Extract super category from URL pattern: /blog/{superCategory}/{slug}/
   const urlParts = url.split("/");
   const blogIndex = urlParts.indexOf("blog");
-  
+
   if (blogIndex !== -1 && blogIndex + 2 < urlParts.length) {
     const superCategory = urlParts[blogIndex + 1];
     // Filter out numeric page indexes
@@ -455,7 +461,7 @@ export function getSuperCategoryFromUrl(url: string): string {
       return superCategory;
     }
   }
-  
+
   return "";
 }
 
@@ -485,10 +491,16 @@ function countQuizzesInPost(post: BlogPost): number {
   if (!post.frontmatter.quiz || !post.content) {
     return 0;
   }
-  
+
   // Count quiz questions in the content
-  const quizMatches = post.content.match(/### Quiz Question|\n\d+\.\s*Question|\n#### Question/gi);
-  return quizMatches ? quizMatches.length : (Array.isArray(post.frontmatter.quiz) ? post.frontmatter.quiz.length : 1);
+  const quizMatches = post.content.match(
+    /### Quiz Question|\n\d+\.\s*Question|\n#### Question/gi,
+  );
+  return quizMatches
+    ? quizMatches.length
+    : Array.isArray(post.frontmatter.quiz)
+      ? post.frontmatter.quiz.length
+      : 1;
 }
 
 /**
@@ -508,7 +520,7 @@ function generateDynamicViews(post: BlogPost): number {
 function generateDynamicLikes(post: BlogPost): number {
   const quizCount = countQuizzesInPost(post);
   const baseLikes = quizCount * 2; // 2 likes per quiz on average
-  const randomVariation = 0.8 + (Math.random() * 0.4); // ±20% variation
+  const randomVariation = 0.8 + Math.random() * 0.4; // ±20% variation
   return Math.max(1, Math.floor(baseLikes * randomVariation));
 }
 
@@ -517,11 +529,13 @@ function generateDynamicLikes(post: BlogPost): number {
  * @param post - The blog post
  * @returns Enhanced post with quiz stats and engagement
  */
-export function getEnhancedPostData(post: BlogPost): BlogPost & { views: number; likes: number } {
+export function getEnhancedPostData(
+  post: BlogPost,
+): BlogPost & { views: number; likes: number } {
   return {
     ...post,
     views: generateDynamicViews(post), // Now returns quiz count
-    likes: generateDynamicLikes(post)
+    likes: generateDynamicLikes(post),
   };
 }
 
@@ -529,7 +543,10 @@ export function getEnhancedPostData(post: BlogPost): BlogPost & { views: number;
  * Get all blog posts with enhanced quiz data
  * @returns Array of enhanced blog posts with quiz statistics
  */
-export function getAllBlogPostsWithStats(): (BlogPost & { views: number; likes: number })[] {
+export function getAllBlogPostsWithStats(): (BlogPost & {
+  views: number;
+  likes: number;
+})[] {
   const allPosts = getAllBlogPosts();
-  return allPosts.map(post => getEnhancedPostData(post));
+  return allPosts.map((post) => getEnhancedPostData(post));
 }

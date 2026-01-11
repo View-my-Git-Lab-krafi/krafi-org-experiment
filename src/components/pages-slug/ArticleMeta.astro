@@ -1,5 +1,7 @@
 ---
 // ArticleMeta - Displays article metadata (author, date, read time, difficulty)
+import { getStarRating, getStarFills } from "../../js/utils";
+
 interface Props {
   author: string;
   date: string;
@@ -11,16 +13,10 @@ interface Props {
 const { author, date, readTime, difficulty, priority = 5 } = Astro.props;
 
 // Convert priority to star rating (1=5.0 stars, 2=4.75 stars, ..., 20=0.25 stars)
-const starRating = Math.max(0.25, (21 - priority) * 0.25);
+const starRating = getStarRating(priority);
 
 // Generate per-star fill levels for quarter-star precision
-const starFills = Array.from({ length: 5 }, (_, index) => {
-  const starValue = index + 1;
-  const prevStarValue = index;
-  if (starRating <= prevStarValue) return 0;
-  if (starRating >= starValue) return 1;
-  return starRating - prevStarValue; // 0.75, 0.5, 0.25, etc.
-});
+const starFills = getStarFills(starRating);
 
 const difficultyLower = difficulty.toLowerCase();
 const difficultyClass = difficultyLower === 'beginner' ? 'diff-easy' :

@@ -267,3 +267,28 @@ export function calculateReadingTime(
   const wordCount = content.trim().split(/\s+/).length;
   return Math.ceil(wordCount / wordsPerMinute);
 }
+
+/**
+ * Convert article priority to star rating (1=5.0 stars, 2=4.75 stars, ..., 20=0.25 stars)
+ * Priority range: 1 (highest quality) to 20 (lowest quality)
+ * @param priority - Article priority level
+ * @returns Star rating (0.25 to 5.0)
+ */
+export function getStarRating(priority: number): number {
+  return Math.max(0.25, (21 - priority) * 0.25);
+}
+
+/**
+ * Generate per-star fill levels for quarter-star precision rendering
+ * @param rating - Star rating (0.25 to 5.0)
+ * @returns Array of fill percentages (0 to 1) for each of the 5 stars
+ */
+export function getStarFills(rating: number): number[] {
+  return Array.from({ length: 5 }, (_, index) => {
+    const starValue = index + 1;
+    const prevStarValue = index;
+    if (rating <= prevStarValue) return 0;
+    if (rating >= starValue) return 1;
+    return rating - prevStarValue;
+  });
+}
