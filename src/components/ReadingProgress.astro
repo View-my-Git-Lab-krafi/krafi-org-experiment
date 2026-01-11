@@ -203,17 +203,31 @@ const initialProgress = 0;
     let ticking = false;
 
     function updateProgress() {
-      const article = document.querySelector('article[role="article"]');
+      const article = document.querySelector('.article-content-main');
       if (!article) return;
 
-      const articleTop = article.offsetTop;
-      const articleHeight = article.offsetHeight;
+      const rect = article.getBoundingClientRect();
       const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const articleTop = rect.top + scrollTop;
+      const articleHeight = rect.height;
       const windowHeight = window.innerHeight;
 
       // Calculate progress
+      if (articleHeight <= windowHeight) {
+         // Short article: 100% if bottom is visible
+         const rect = article.getBoundingClientRect();
+         if (rect.bottom <= windowHeight) {
+            progressBar.style.width = '100%';
+            progressBar.setAttribute('aria-valuenow', '100');
+            if (percentageText) percentageText.textContent = '100%';
+            return;
+         }
+      }
+
+      // Start when top enters viewport (or slightly after)
       const startProgress = Math.max(0, scrollTop - articleTop + windowHeight * 0.1);
-      const maxProgress = articleHeight - windowHeight * 0.8;
+      // End when bottom enters viewport (roughly)
+      const maxProgress = Math.max(1, articleHeight - windowHeight * 0.8);
       const progress = Math.min(100, Math.max(0, (startProgress / maxProgress) * 100));
 
       // Update progress bar
@@ -235,7 +249,8 @@ const initialProgress = 0;
       }
 
       // Show/hide reading info
-      if (scrollTop > 100) {
+      // Show when we have scrolled past a bit of the article or header
+      if (progress > 1) { 
         readingInfo.classList.remove('hidden');
         progressContainer.classList.add('visible');
       } else {
@@ -280,15 +295,21 @@ const initialProgress = 0;
         const percentage = (clickX / rect.width) * 100;
 
         // Find the article element
-        const article = document.querySelector('article[role="article"]');
+        const article = document.querySelector('.article-content-main');
         if (!article) return;
 
-        const articleTop = article.offsetTop;
-        const articleHeight = article.offsetHeight;
+        const articleRect = article.getBoundingClientRect();
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const articleTop = articleRect.top + scrollTop;
+        const articleHeight = articleRect.height;
         const windowHeight = window.innerHeight;
 
         // Calculate target scroll position
-        const targetScroll = articleTop + (articleHeight * percentage / 100) - (windowHeight * 0.3);
+        // Reverse calculation: target = articleTop + (percentage/100 * maxProgress) - offset adjustment
+        // Simplified: map percentage to position within "readable" area
+        const maxScrollable = articleHeight - windowHeight * 0.8;
+        const targetScrollRelative = (percentage / 100) * maxScrollable;
+        const targetScroll = articleTop + targetScrollRelative - (windowHeight * 0.1); 
 
         // Smooth scroll to target position
         window.scrollTo({
@@ -307,15 +328,19 @@ const initialProgress = 0;
       const percentage = (clickX / rect.width) * 100;
 
       // Find the article element
-      const article = document.querySelector('article[role="article"]');
+      const article = document.querySelector('.article-content-main');
       if (!article) return;
 
-      const articleTop = article.offsetTop;
-      const articleHeight = article.offsetHeight;
+      const articleRect = article.getBoundingClientRect();
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const articleTop = articleRect.top + scrollTop;
+      const articleHeight = articleRect.height;
       const windowHeight = window.innerHeight;
 
       // Calculate target scroll position
-      const targetScroll = articleTop + (articleHeight * percentage / 100) - (windowHeight * 0.1);
+      const maxScrollable = articleHeight - windowHeight * 0.8;
+      const targetScrollRelative = (percentage / 100) * maxScrollable;
+      const targetScroll = articleTop + targetScrollRelative - (windowHeight * 0.1);
 
       // Smooth scroll to position
       window.scrollTo({
@@ -376,7 +401,7 @@ const initialProgress = 0;
             break;
           case 'End':
             event.preventDefault();
-            const article = document.querySelector('article[role="article"]');
+            const article = document.querySelector('.article-content-main');
             if (article) {
               window.scrollTo({
                 top: article.offsetTop + article.offsetHeight,
@@ -392,7 +417,7 @@ const initialProgress = 0;
     updateProgress();
 
     // Store the article element for reference
-    const article = document.querySelector('article[role="article"]');
+    const article = document.querySelector('.article-content-main');
     if (article) {
       article.style.scrollMarginTop = '4rem'; // Account for the progress bar
     }

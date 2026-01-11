@@ -97,7 +97,30 @@ breadcrumbs.push({ label: title, href: '#', isCurrent: true });
 
         <!-- Article Content -->
         <article id="article-content" class="co-prose">
-          <slot />
+          <div class="article-content-main">
+            <slot />
+          </div>
+
+          <!-- Sidebar -->
+          <aside class="sidebar">
+            <div class="sidebar-scroll-wrapper">
+              <TableOfContents headings={[]} />
+
+              <div class="card card-pad">
+                <h4 class="sidebar-section-title">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                  </svg>
+                  Share Article
+                </h4>
+                <ShareButtons title={title} compact={true} />
+              </div>
+
+              <ReadingComplete />
+
+              <RelatedCards currentSlug={Astro.url.pathname} />
+            </div>
+          </aside>
         </article>
 
         <!-- Quiz Section (if quiz exists in frontmatter) -->
@@ -108,27 +131,6 @@ breadcrumbs.push({ label: title, href: '#', isCurrent: true });
         <!-- Share Buttons -->
         <ShareButtons title={title} />
       </main>
-
-      <!-- Sidebar -->
-      <aside class="sidebar">
-        <div class="sidebar-scroll-wrapper">
-          <TableOfContents headings={[]} />
-
-          <div class="card card-pad">
-            <h4 class="sidebar-section-title">
-              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-              </svg>
-              Share Article
-            </h4>
-            <ShareButtons title={title} compact={true} />
-          </div>
-
-          <ReadingComplete />
-
-          <RelatedCards currentSlug={Astro.url.pathname} />
-        </div>
-      </aside>
     </div>
   </div>
 

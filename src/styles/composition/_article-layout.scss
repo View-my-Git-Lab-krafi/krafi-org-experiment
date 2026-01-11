@@ -14,38 +14,11 @@
 
 // Main wrapper with sidebar
 .co-main-wrapper {
-  display: grid;
-  grid-template-columns: 1fr var(--sidebar-width);
-  gap: var(--space-10);
   padding-block: var(--space-10);
   position: relative;
 
   @media (max-width: 1024px) {
-    grid-template-columns: 1fr;
     gap: var(--space-8);
-  }
-}
-
-// Reading complete state - sidebar moves to bottom
-.co-main-wrapper.is-reading-complete {
-  grid-template-columns: 1fr;
-
-  .sidebar {
-    order: 2;
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .sidebar-scroll-wrapper {
-    position: static;
-    height: auto;
-  }
-
-  .sidebar-inner {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-    padding-block-end: var(--space-8);
   }
 }
 
@@ -60,6 +33,68 @@
   max-width: 100%;
   overflow-x: hidden;
   contain: layout style paint;
+}
+
+// Article with sidebar - sidebar placed before content in DOM for grid layout
+.co-prose:has(.sidebar) {
+  display: grid;
+  grid-template-columns: 1fr var(--sidebar-width);
+  gap: var(--space-8);
+  align-items: start;
+
+  @media (max-width: 1200px) {
+    gap: var(--space-6);
+  }
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+
+  // Sidebar on right, content on left
+  .article-content-main {
+    grid-column: 1;
+    min-width: 0; // Prevent overflow
+  }
+
+  .sidebar {
+    grid-column: 2;
+    width: 100%;
+    position: sticky;
+    top: calc(var(--header-height, 72px) + var(--space-8));
+    align-self: start;
+    height: calc(100vh - var(--header-height, 72px) - var(--space-12));
+    overflow-y: auto;
+
+    @media (max-width: 1024px) {
+      grid-column: 1;
+      position: static;
+      height: auto;
+      overflow: visible;
+    }
+  }
+}
+
+// Reading complete state - sidebar moves to bottom
+.is-reading-complete .co-prose:has(.sidebar) {
+  grid-template-columns: 1fr;
+
+  .sidebar {
+    grid-column: 1;
+    order: 2;
+    margin-top: var(--space-10);
+    border-top: 1px solid var(--color-border-primary);
+    padding-top: var(--space-8);
+    width: 100%;
+
+    .sidebar-scroll-wrapper {
+      position: static;
+      height: auto;
+    }
+  }
+
+  .article-content-main {
+    order: 1;
+  }
 }
 
 // Meta grid

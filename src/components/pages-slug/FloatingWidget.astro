@@ -1,10 +1,6 @@
 ---
 // FloatingWidget - Reading progress and navigation widget
-interface Props {
-  title?: string;
-}
-
-const { title = '' } = Astro.props;
+// Features: Progress bar, scroll tracking, reading completion state, nav button
 ---
 
 <div class="floating-reading-info" id="floating-widget" aria-live="polite">
@@ -17,13 +13,16 @@ const { title = '' } = Astro.props;
       </svg>
     </button>
   </div>
+
   <div class="progress-bar">
     <div class="progress-fill" id="reading-progress-fill"></div>
   </div>
+
   <div class="reading-stats">
     <span class="reading-time-left" id="reading-time-left">4 min left</span>
     <span class="reading-percent" id="reading-percent">0%</span>
   </div>
+
   <button class="nav-action-btn" id="nav-action-btn">
     <svg id="icon-nav-up" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
@@ -36,27 +35,52 @@ const { title = '' } = Astro.props;
 </div>
 
 <script>
+  /**
+   * Floating Widget - Reading Progress Tracker
+   * Manages reading progress, scroll tracking, and completion state
+   */
   document.addEventListener('DOMContentLoaded', () => {
-    const widget = document.getElementById('floating-widget');
-    const progressFill = document.getElementById('reading-progress-fill');
-    const timeLeftEl = document.getElementById('reading-time-left');
-    const percentEl = document.getElementById('reading-percent');
-    const closeBtn = document.getElementById('btn-close-floating');
-    const navBtn = document.getElementById('nav-action-btn');
-    const navText = document.getElementById('nav-action-text');
-    const iconUp = document.getElementById('icon-nav-up');
-    const iconDown = document.getElementById('icon-nav-down');
-    const mainWrapper = document.getElementById('main-wrapper');
-    const completeWidget = document.getElementById('reading-complete-widget');
+    // ============================================
+    // DOM Elements
+    // ============================================
+    const elements = {
+      widget: document.getElementById('floating-widget'),
+      progressFill: document.getElementById('reading-progress-fill'),
+      timeLeft: document.getElementById('reading-time-left'),
+      percent: document.getElementById('reading-percent'),
+      closeBtn: document.getElementById('btn-close-floating'),
+      navBtn: document.getElementById('nav-action-btn'),
+      navText: document.getElementById('nav-action-text'),
+      iconUp: document.getElementById('icon-nav-up'),
+      iconDown: document.getElementById('icon-nav-down'),
+      mainWrapper: document.getElementById('main-wrapper'),
+      completeWidget: document.getElementById('reading-complete-widget'),
+      articleContent: document.getElementById('article-content')
+    };
 
-    // Constants
-    const COMPLETE_THRESHOLD = 90; // Enter complete mode at 90%
-    const EXIT_THRESHOLD = 50;     // Exit complete mode when scrolling back up to 50%
-    const TRANSITION_DELAY = 500;
-    const SCROLL_DIRECTION_THRESHOLD = 30;
+    // ============================================
+    // Configuration
+    // ============================================
+    const CONFIG = {
+      thresholds: {
+        enterComplete: 90,   // Activate complete mode at 90%
+        exitComplete: 50     // Exit complete mode when scrolling back to 50%
+      },
+      scroll: {
+        directionThreshold: 30,
+        visibleThreshold: 200,
+        navButtonThreshold: 100
+      },
+      animation: {
+        transitionDelay: 500
+      },
+      estimatedReadTime: 4 // minutes
+    };
 
-    // State
-    let state = {
+    // ============================================
+    // State Management
+    // ============================================
+    const state = {
       isVisible: false,
       isDismissed: false,
       isComplete: false,
@@ -64,116 +88,186 @@ const { title = '' } = Astro.props;
       direction: 'down',
       lastScrollTop: 0,
       cachedMaxScroll: 0,
-      transitionTimeout: null,
-      lastProgress: 0
+      transitionTimeout: null
     };
 
-    const getScrollMetrics = () => {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const scrollHeight = document.documentElement.scrollHeight;
-      const clientHeight = document.documentElement.clientHeight;
-      const maxScroll = scrollHeight - clientHeight;
-      return { scrollTop, maxScroll, scrollHeight };
+    // ============================================
+    // Utility Functions
+    // ============================================
+
+    /** Get current scroll metrics based on article slot content only (excluding sidebar) */
+    const getArticleScrollMetrics = () => {
+      if (!elements.articleContent) return { scrollTop: 0, maxScroll: 1, absoluteTop: 0, absoluteBottom: 0 };
+
+      const articleRect = elements.articleContent.getBoundingClientRect();
+      const slotContent = elements.articleContent.querySelector('.article-content-main');
+
+      if (!slotContent) return { scrollTop: 0, maxScroll: 1, absoluteTop: 0, absoluteBottom: 0 };
+
+      const slotRect = slotContent.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const currentScrollY = window.scrollY || window.pageYOffset;
+      const absoluteTop = slotRect.top + currentScrollY;
+      const absoluteBottom = absoluteTop + slotRect.height;
+
+      // Progress based on slot content (article main content)
+      if (slotRect.height <= viewportHeight) {
+        if (slotRect.bottom <= viewportHeight) {
+          return { scrollTop: 100, maxScroll: 100, absoluteTop, absoluteBottom };
+        }
+        return { scrollTop: 0, maxScroll: 100, absoluteTop, absoluteBottom };
+      }
+
+      // Long article:
+      const scrollTop = Math.max(0, -slotRect.top);
+      const maxScroll = Math.max(1, slotRect.height - viewportHeight);
+
+      return { scrollTop, maxScroll, absoluteTop, absoluteBottom };
     };
 
+    /** Toggle complete state with anti-oscillation protection */
     const setCompleteState = (complete) => {
-      if (state.isTransitioning) return;
-      if (complete === state.isComplete) return;
+      if (state.isTransitioning || complete === state.isComplete) return;
 
       state.isTransitioning = true;
       state.isComplete = complete;
 
-      // Update classes and display
-      mainWrapper?.classList.toggle('is-reading-complete', complete);
-      if (completeWidget) completeWidget.style.display = complete ? 'block' : 'none';
-      if (widget) {
-        widget.classList.toggle('is-visible', !complete && state.isVisible);
+      // Update DOM
+      elements.mainWrapper?.classList.toggle('is-reading-complete', complete);
+      if (elements.completeWidget) {
+        elements.completeWidget.style.display = complete ? 'block' : 'none';
       }
+      // Keep widget visible even if complete, unless user actively dismissed it?
+      // User complaint: "feature when got 90% +"
+      // Use case: User reaches 90%, widget might hide or show "Complete".
+      // Let's keep it visible but updated.
+      elements.widget?.classList.toggle('is-visible', state.isVisible); // Don't force hide on complete
 
-      // Cache scroll metrics when entering complete mode
+      // Cache scroll position when entering complete mode
       if (complete) {
-        const { maxScroll } = getScrollMetrics();
-        state.cachedMaxScroll = maxScroll;
+        state.cachedMaxScroll = getArticleScrollMetrics().maxScroll;
       }
 
-      // Prevent oscillation with delay
-      if (state.transitionTimeout) {
-        clearTimeout(state.transitionTimeout);
-      }
+      // Prevent rapid state changes
+      if (state.transitionTimeout) clearTimeout(state.transitionTimeout);
       state.transitionTimeout = setTimeout(() => {
         state.isTransitioning = false;
-      }, TRANSITION_DELAY);
+      }, CONFIG.animation.transitionDelay);
     };
+
+    // ============================================
+    // Core Update Logic
+    // ============================================
 
     const update = () => {
       if (state.isDismissed) return;
 
-      const { scrollTop, maxScroll } = getScrollMetrics();
+      const { scrollTop, maxScroll, absoluteTop, absoluteBottom } = getArticleScrollMetrics();
       const scrollDelta = scrollTop - state.lastScrollTop;
 
-      // Detect scroll direction with threshold
-      if (Math.abs(scrollDelta) > SCROLL_DIRECTION_THRESHOLD) {
+      // Detect scroll direction
+      if (Math.abs(scrollDelta) > CONFIG.scroll.directionThreshold) {
         state.direction = scrollDelta > 0 ? 'down' : 'up';
       }
       state.lastScrollTop = scrollTop;
 
-      // Use cached maxScroll when complete to prevent oscillation
-      const calcMaxScroll = state.isComplete ? state.cachedMaxScroll : maxScroll;
-      const progress = Math.min(100, Math.max(0, (scrollTop / calcMaxScroll) * 100));
+      // Calculate progress
+      const effectiveMaxScroll = state.isComplete ? state.cachedMaxScroll : maxScroll;
+      const progress = Math.min(100, Math.max(0, (scrollTop / effectiveMaxScroll) * 100));
 
-      // Only trigger state changes if not transitioning
+      // Update complete state
       if (!state.isTransitioning) {
-        if (progress >= COMPLETE_THRESHOLD) {
+        if (progress >= CONFIG.thresholds.enterComplete) {
           setCompleteState(true);
-        } else if (progress < EXIT_THRESHOLD && state.isComplete) {
+        } else if (progress < CONFIG.thresholds.exitComplete && state.isComplete) {
           setCompleteState(false);
         }
       }
 
       // Update progress bar
-      if (progressFill) progressFill.style.width = `${Math.round(progress)}%`;
+      if (elements.progressFill) {
+        elements.progressFill.style.width = `${Math.round(progress)}%`;
+      }
 
-      if (progress >= COMPLETE_THRESHOLD) {
-        if (timeLeftEl) timeLeftEl.textContent = 'Complete!';
-        if (percentEl) percentEl.textContent = '100%';
+      // Update time/percent text
+      if (progress >= CONFIG.thresholds.enterComplete) {
+        elements.timeLeft.textContent = 'Complete!';
+        elements.percent.textContent = '100%';
       } else {
-        const minutesLeft = Math.max(0, 4 * (1 - progress / 100));
-        if (timeLeftEl) timeLeftEl.textContent = `${minutesLeft.toFixed(1)} min left`;
-        if (percentEl) percentEl.textContent = `${Math.round(progress)}%`;
+        const minutesLeft = Math.max(0, CONFIG.estimatedReadTime * (1 - progress / 100));
+        elements.timeLeft.textContent = `${minutesLeft.toFixed(1)} min left`;
+        elements.percent.textContent = `${Math.round(progress)}%`;
       }
 
-      // Show/hide floating widget
-      const shouldShow = scrollTop > 200 && !state.isDismissed && !state.isComplete;
-      if (widget) {
-        widget.classList.toggle('is-visible', shouldShow);
-        state.isVisible = shouldShow;
+      // Toggle floating widget visibility
+      // Show if we have started reading (scrollTop > visibleThreshold)
+      const shouldShow = scrollTop > CONFIG.scroll.visibleThreshold;
+      elements.widget?.classList.toggle('is-visible', shouldShow);
+      state.isVisible = shouldShow;
+
+      // Update navigation button
+      // At Top: if we are close to the absolute top of the article
+      // At Bottom: if we are close to the max scroll point
+      const atTop = scrollTop <= CONFIG.scroll.navButtonThreshold;
+      const atBottom = scrollTop >= effectiveMaxScroll - CONFIG.scroll.navButtonThreshold;
+
+      if (elements.navText) {
+         // Logic:
+         // If at top -> Show "Bottom" (to go down)
+         // If at bottom -> Show "Top" (to go up)
+         // Else -> Show current direction or context
+         // Using 'Top' / 'Bottom' as destinations
+         if (atTop) {
+            elements.navText.textContent = 'Bottom';
+         } else if (atBottom) {
+            elements.navText.textContent = 'Top';
+         } else {
+            // Context sensitive: if scrolling down, offer 'Bottom'. If scrolling up, offer 'Top'.
+            elements.navText.textContent = state.direction === 'down' ? 'Bottom' : 'Top';
+         }
       }
 
-      // Update nav button
-      const atTop = scrollTop <= 100;
-      const effectiveMaxScroll = state.isComplete ? state.cachedMaxScroll : maxScroll;
-      const atBottom = scrollTop >= effectiveMaxScroll - 100;
-
-      if (navText) {
-        navText.textContent = atTop ? 'Bottom' : atBottom ? 'Top' : state.direction === 'down' ? 'Bottom' : 'Top';
-      }
-
-      if (iconUp && iconDown) {
-        if (atTop) {
-          iconUp.setAttribute('hidden', '');
-          iconDown.removeAttribute('hidden');
-          state.direction = 'down';
-        } else if (atBottom) {
-          iconDown.setAttribute('hidden', '');
-          iconUp.removeAttribute('hidden');
-          state.direction = 'up';
+      // Update navigation icons
+      if (elements.iconUp && elements.iconDown) {
+        const text = elements.navText.textContent;
+        if (text === 'Top') {
+          elements.iconDown.setAttribute('hidden', '');
+          elements.iconUp.removeAttribute('hidden');
+        } else {
+          elements.iconUp.setAttribute('hidden', '');
+          elements.iconDown.removeAttribute('hidden');
         }
       }
-
-      state.lastProgress = progress;
     };
 
-    // Throttled scroll handler
+    // ============================================
+    // Event Handlers
+    // ============================================
+
+    /** Dismiss the widget */
+    const dismiss = () => {
+      state.isDismissed = true;
+      elements.widget?.classList.remove('is-visible');
+    };
+
+    /** Scroll to top or bottom */
+    const handleNavClick = () => {
+      const { absoluteTop, absoluteBottom } = getArticleScrollMetrics();
+      const text = elements.navText.textContent;
+      
+      let targetY = 0;
+      if (text === 'Top') {
+         // Scroll to top of article
+         targetY = absoluteTop - 100; // Little buffer
+      } else {
+         // Scroll to bottom of article (aligned with viewport bottom)
+         targetY = absoluteBottom - window.innerHeight;
+      }
+      
+      window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+    };
+
+    /** Throttled scroll handler using requestAnimationFrame */
     let ticking = false;
     const handleScroll = () => {
       if (!ticking) {
@@ -185,29 +279,17 @@ const { title = '' } = Astro.props;
       }
     };
 
-    const handleResize = () => {
-      update();
-    };
-
-    const dismiss = () => {
-      state.isDismissed = true;
-      if (widget) widget.classList.remove('is-visible');
-    };
-
-    const handleNavClick = () => {
-      const { maxScroll } = getScrollMetrics();
-      const targetTop = state.direction === 'down' ? maxScroll : 0;
-      window.scrollTo({ top: targetTop, behavior: 'smooth' });
-      state.direction = state.direction === 'down' ? 'up' : 'down';
-    };
+    // ============================================
+    // Initialization
+    // ============================================
 
     // Event listeners
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleResize, { passive: true });
-    closeBtn?.addEventListener('click', dismiss);
-    navBtn?.addEventListener('click', handleNavClick);
+    window.addEventListener('resize', update, { passive: true });
+    elements.closeBtn?.addEventListener('click', dismiss);
+    elements.navBtn?.addEventListener('click', handleNavClick);
 
-    // Initial update
+    // Initial state
     update();
   });
 </script>
