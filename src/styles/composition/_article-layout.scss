@@ -25,13 +25,13 @@
 // Main content area
 .co-main {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 // Article prose content
 .co-prose {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   contain: layout style paint;
 }
 
@@ -62,14 +62,10 @@
     position: sticky;
     top: calc(var(--header-height, 72px) + var(--space-8));
     align-self: start;
-    height: calc(100vh - var(--header-height, 72px) - var(--space-12));
-    overflow-y: auto;
 
     @media (max-width: 1024px) {
       grid-column: 1;
       position: static;
-      height: auto;
-      overflow: visible;
     }
   }
 }
