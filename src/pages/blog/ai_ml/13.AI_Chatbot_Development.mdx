@@ -16,6 +16,11 @@ tags:
     - Web Development
 title: Complete Guide to Markdown Features with Beautiful Styling
 ---
+import Alert from '../../../components/markdown/Alert.astro';
+import Collapsible from '../../../components/markdown/Collapsible.astro';
+import TabbedCode from '../../../components/markdown/TabbedCode.astro';
+import VideoEmbed from '../../../components/markdown/VideoEmbed.astro';
+import Figure from '../../../components/markdown/Figure.astro';
 
 Welcome to this comprehensive guide showcasing all markdown features. This article demonstrates how beautiful and readable markdown content can be when styled properly.
 
@@ -30,6 +35,14 @@ Welcome to this comprehensive guide showcasing all markdown features. This artic
 
 > [!IMPORTANT]
 > This information is crucial for understanding the topic and avoiding common mistakes.
+
+<Alert type="note" title="Collapsible Note" collapsible={true}>
+This is a **collapsible note** - users can expand or collapse it. Great for hiding detailed information that not everyone needs to see immediately.
+</Alert>
+
+<Alert type="tip" title="Pro Tip" collapsible={true} defaultCollapsed={true}>
+This collapsible tip starts **collapsed** by default. Users can click to reveal the content. Useful for optional advanced tips.
+</Alert>
 
 ## Introduction to Markdown
 
@@ -117,10 +130,11 @@ LIMIT 10;
 
 ## Tabbed Code Examples
 
-<TabbedCode tabs={["Python", "JavaScript", "TypeScript"]}>
+<TabbedCode tabs={["Python", "JavaScript", "TypeScript"]} collapsible={true}>
 
 ```python
 def greet(name: str) -> str:
+    """Greet someone with a friendly message."""
     return f"Hello, {name}!"
 
 print(greet("World"))
@@ -128,6 +142,7 @@ print(greet("World"))
 
 ```javascript
 function greet(name) {
+  // Greet someone with a friendly message
   return `Hello, ${name}!`;
 }
 
@@ -136,6 +151,7 @@ console.log(greet("World"));
 
 ```typescript
 function greet(name: string): string {
+  /** Greet someone with a friendly message */
   return `Hello, ${name}!`;
 }
 
@@ -246,38 +262,6 @@ $$
 i\hbar \frac{\partial}{\partial t} \Psi(\mathbf{r},t) = \hat{H} \Psi(\mathbf{r},t)
 $$
 
-## Mermaid Diagrams
-
-<MermaidDiagram title="System Architecture">
-
-```mermaid
-graph TD
-    A[User] --> B[API Gateway]
-    B --> C[Auth Service]
-    B --> D[Chat Service]
-    C --> E[(Database)]
-    D --> F[(Vector DB)]
-    F --> G[Embeddings]
-    G --> H[LLM]
-    H --> D
-```
-
-</MermaidDiagram>
-
-<MermaidDiagram title="User Flow" align="left">
-
-```mermaid
-flowchart LR
-    A[Start] --> B{Logged In?}
-    B -->|Yes| C[Dashboard]
-    B -->|No| D[Login]
-    D --> C
-    C --> E[Use Feature]
-    E --> F[End]
-```
-
-</MermaidDiagram>
-
 ## Text Formatting
 
 You can format text in various ways:
@@ -300,18 +284,34 @@ Here are some common emoji you can use: :smile: :rocket: :fire: :warning: :check
 
 ## Video Embeds
 
-<VideoEmbed 
-  src="https://www.youtube.com/watch?v=dQw4w9WgXcQ" 
+<VideoEmbed
+  src="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
   title="Sample Video"
+  collapsible={true}
+/>
+
+<VideoEmbed
+  src="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+  title="Collapsed by Default"
+  collapsible={true}
+  defaultCollapsed={true}
 />
 
 ## Figures with Captions
 
-<Figure 
-  src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800" 
+<Figure
+  src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800"
   alt="Beautiful mountain landscape"
   caption="A stunning mountain landscape at sunset"
   align="center"
+/>
+
+<Figure
+  src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800"
+  alt="Collapsible Image"
+  caption="Click to reveal image"
+  align="center"
+  collapsible={true}
 />
 
 ## Links and References
@@ -326,11 +326,10 @@ Reference-style links: [GitHub][1]
 
 ## Abbreviations
 
-The HTML specification is maintained by the W3C. Markdown is a lightweight markup language.
-
-*[HTML]: HyperText Markup Language
-*[W3C]: World Wide Web Consortium
-*[API]: Application Programming Interface
+> **Note**: Abbreviations like HTML, W3C, and API are commonly used in technical documentation.
+> - **HTML**: HyperText Markup Language
+> - **W3C**: World Wide Web Consortium
+> - **API**: Application Programming Interface
 
 ## Footnotes
 
@@ -362,20 +361,19 @@ This guide has covered all the major markdown features:
 1. Headers (H1-H6)
 2. Text formatting (bold, italic, code, etc.)
 3. Code blocks with syntax highlighting and titles
-4. Tabbed code examples
+4. Tabbed code examples (collapsible)
 5. Lists (ordered, unordered, task)
 6. Tables with alignment
 7. Blockquotes
 8. Math equations (KaTeX)
-9. Mermaid diagrams
-10. Collapsible sections
-11. GitHub-style alerts
-12. Emoji shortcodes
-13. Video embeds
-14. Figures with captions
-15. Footnotes
-16. Abbreviations
-17. Smart typography
+9. Collapsible sections
+10. GitHub-style alerts
+11. Emoji shortcodes
+12. Video embeds
+13. Figures with captions
+14. Footnotes
+15. Abbreviations
+16. Smart typography
 
 Use these features to create beautiful, readable content for your blog or documentation.
 

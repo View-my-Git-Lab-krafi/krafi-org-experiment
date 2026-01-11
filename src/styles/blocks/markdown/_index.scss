@@ -7,13 +7,63 @@
 // See: src/components/markdown/Alert.astro
 
 /* ============================================================================
+   TEXT FORMATTING (mark, ins, del, sub, sup)
+   ============================================================================ */
+
+// Inserted text (ins) - green background, underline
+.co-prose ins,
+.markdown-extensions ins {
+  text-decoration: none;
+  background: var(--color-success-soft-bg);
+  color: var(--color-success-soft-text);
+  padding: 0.1em 0.4em;
+  border-radius: var(--radius-sm);
+  border-bottom: 2px solid var(--color-success-soft-border);
+}
+
+// Highlighted text (mark) - yellow background
+.co-prose mark,
+.markdown-extensions mark {
+  background: var(--color-warning-soft-bg);
+  color: var(--color-warning-soft-text);
+  padding: 0.1em 0.4em;
+  border-radius: var(--radius-sm);
+}
+
+// Deleted text (del) - strikethrough
+.co-prose del,
+.markdown-extensions del {
+  text-decoration: line-through;
+  color: var(--theme-text-muted);
+}
+
+// Subscript
+.co-prose sub,
+.markdown-extensions sub {
+  font-size: 0.7em;
+  vertical-align: sub;
+  color: var(--theme-text-muted);
+}
+
+// Superscript
+.co-prose sup,
+.markdown-extensions sup {
+  font-size: 0.7em;
+  vertical-align: super;
+  color: var(--theme-color-primary);
+}
+
+/* ============================================================================
    MATH EQUATIONS (KaTeX)
    ============================================================================ */
 
+// KaTeX styles - requires katex CSS loaded separately
 .katex-display {
   margin: var(--space-6) 0;
   overflow-x: auto;
   padding: var(--space-4);
+  background: var(--theme-bg-surface-secondary);
+  border-radius: var(--radius-md);
 }
 
 .katex {
@@ -21,17 +71,14 @@
   line-height: 1.5;
 }
 
-/* ============================================================================
-   MERMAID DIAGRAMS
-   ============================================================================ */
-
-.mermaid {
+// Math placeholder styling when KaTeX is not loaded
+.math-equation {
+  padding: var(--space-4);
+  background: var(--theme-bg-surface-secondary);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
   text-align: center;
-
-  svg {
-    max-width: 100%;
-    height: auto;
-  }
+  color: var(--theme-text-muted);
 }
 
 /* ============================================================================

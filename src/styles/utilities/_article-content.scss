@@ -236,13 +236,16 @@
   }
 
   ol {
-    counter-reset: ordered-counter;
+    list-style: none;
+    counter-reset: ol-counter;
 
     li {
-      counter-increment: ordered-counter;
+      list-style: none;
+      position: relative;
 
       &::before {
-        content: counter(ordered-counter);
+        content: counter(ol-counter) ". ";
+        counter-increment: ol-counter;
         position: absolute;
         left: calc(var(--space-6) * -1);
         font-weight: 600;

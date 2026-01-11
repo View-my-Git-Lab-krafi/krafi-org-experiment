@@ -6,55 +6,138 @@ interface Props {
   caption?: string;
   align?: "left" | "center" | "right";
   width?: string;
+  collapsible?: boolean;
+  defaultCollapsed?: boolean;
 }
 
-const { src, alt, caption, align = "center", width } = Astro.props;
+const {
+  src,
+  alt,
+  caption,
+  align = "center",
+  width,
+  collapsible = false,
+  defaultCollapsed = false
+} = Astro.props;
+
+const figureId = `figure-${Math.random().toString(36).substr(2, 9)}`;
 ---
 
-<figure class="figure" data-align={align}>
-  <div class="figure-wrapper" style={width ? { maxWidth: width } : {}}>
-    <img {src} {alt} loading="lazy" />
-  </div>
-  {caption && <figcaption>{caption}</figcaption>}
+<figure class="figure" data-figure-id={figureId} data-align={align}>
+  <details class="figure-details" data-collapsible={collapsible.toString()} open={!defaultCollapsed || !collapsible}>
+    <summary class="figure-summary">
+      <span class="figure-icon">🖼️</span>
+      <span class="figure-title">{caption || "Image"}</span>
+      {collapsible && <span class="figure-chevron">▼</span>}
+    </summary>
+    <div class="figure-wrapper" style={width ? { maxWidth: width } : {}}>
+      <img {src} {alt} loading="lazy" />
+    </div>
+  </details>
 </figure>
+
+<script is:inline define:vars={{ figureId }}>
+  document.addEventListener('DOMContentLoaded', () => initFigure(figureId));
+  document.addEventListener('astro:page-load', () => initFigure(figureId));
+
+  function initFigure(id) {
+    const container = document.querySelector(`[data-figure-id="${id}"]`);
+    if (!container) return;
+
+    const details = container.querySelector('.figure-details');
+    const isCollapsible = details?.dataset.collapsible === 'true';
+
+    if (!isCollapsible && details) {
+      details.removeAttribute('open');
+      details.addEventListener('toggle', () => {
+        if (!details.hasAttribute('open')) details.setAttribute('open', '');
+      });
+    }
+  }
+</script>
 
 <style>
   .figure {
     margin: var(--space-8) 0;
+  }
 
-    &[data-align="left"] {
-      float: left;
-      margin-right: var(--space-6);
-      max-width: 50%;
-    }
+  .figure-details {
+    display: block;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--theme-border-primary);
+  }
 
-    &[data-align="right"] {
-      float: right;
-      margin-left: var(--space-6);
-      max-width: 50%;
-    }
+  .figure-details:not([open]) .figure-wrapper {
+    display: none;
+  }
 
-    &[data-align="center"] {
-      text-align: center;
-    }
+  .figure-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--theme-bg-surface-secondary);
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+  }
+
+  .figure-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .figure-details:not([data-collapsible="true"]) .figure-summary {
+    cursor: default;
+  }
+
+  .figure-icon {
+    font-size: 1.1em;
+  }
+
+  .figure-title {
+    font-weight: 500;
+    font-size: var(--text-sm);
+    color: var(--theme-text-primary);
+  }
+
+  .figure-chevron {
+    font-size: 10px;
+    margin-left: auto;
+    color: var(--theme-text-muted);
+    transition: transform var(--transition-fast) ease;
+  }
+
+  .figure-details[open] .figure-chevron {
+    transform: rotate(180deg);
   }
 
   .figure-wrapper {
     display: inline-block;
-
-    img {
-      max-width: 100%;
-      height: auto;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-    }
+    background: var(--theme-bg-surface-secondary);
+    padding: var(--space-2);
   }
 
-  figcaption {
-    margin-top: var(--space-3);
-    font-size: var(--text-sm);
-    color: var(--theme-text-muted);
-    font-style: italic;
+  .figure-wrapper img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+
+  /* Alignment */
+  .figure[data-align="left"] {
+    float: left;
+    margin-right: var(--space-6);
+    max-width: 50%;
+  }
+
+  .figure[data-align="right"] {
+    float: right;
+    margin-left: var(--space-6);
+    max-width: 50%;
+  }
+
+  .figure[data-align="center"] {
     text-align: center;
   }
 </style>

@@ -7,6 +7,8 @@ interface Props {
   loop?: boolean;
   muted?: boolean;
   controls?: boolean;
+  collapsible?: boolean;
+  defaultCollapsed?: boolean;
 }
 
 const {
@@ -15,7 +17,9 @@ const {
   autoplay = false,
   loop = false,
   muted = false,
-  controls = true
+  controls = true,
+  collapsible = false,
+  defaultCollapsed = false
 } = Astro.props;
 
 const isYouTube = src.includes('youtube.com') || src.includes('youtu.be');
@@ -38,49 +42,129 @@ if (isYouTube) {
   if (loop) embedSrc += '&loop=1';
   if (muted) embedSrc += '&muted=1';
 }
+
+const videoId = `video-${Math.random().toString(36).substr(2, 9)}`;
 ---
 
-<figure class="video-embed" role="group" aria-label={title}>
-  <div class="video-wrapper">
-    <iframe
-      src={embedSrc}
-      title={title}
-      frameborder="0"
-      allow={autoplay || loop ? "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" : "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"}
-      allowfullscreen={controls}
-      loading="lazy"
-    ></iframe>
-  </div>
-  {title && <figcaption>{title}</figcaption>}
-</figure>
+<div class="video-embed" data-video-id={videoId}>
+  <details class="video-details" data-collapsible={collapsible.toString()} open={!defaultCollapsed || !collapsible}>
+    <summary class="video-summary">
+      <span class="video-icon">🎬</span>
+      <span class="video-title">{title}</span>
+      {collapsible && <span class="video-chevron">▼</span>}
+    </summary>
+    <div class="video-wrapper">
+      <iframe
+        src={embedSrc}
+        title={title}
+        frameborder="0"
+        allow={autoplay || loop ? "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" : "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"}
+        allowfullscreen={controls}
+        loading="lazy"
+      ></iframe>
+    </div>
+    {collapsible && <div class="video-caption">{title}</div>}
+  </details>
+</div>
+
+<script is:inline define:vars={{ videoId }}>
+  document.addEventListener('DOMContentLoaded', () => initVideo(videoId));
+  document.addEventListener('astro:page-load', () => initVideo(videoId));
+
+  function initVideo(id) {
+    const container = document.querySelector(`[data-video-id="${id}"]`);
+    if (!container) return;
+
+    const details = container.querySelector('.video-details');
+    const isCollapsible = details?.dataset.collapsible === 'true';
+
+    if (!isCollapsible && details) {
+      details.removeAttribute('open');
+      details.addEventListener('toggle', () => {
+        if (!details.hasAttribute('open')) details.setAttribute('open', '');
+      });
+    }
+  }
+</script>
 
 <style>
   .video-embed {
     margin: var(--space-8) 0;
   }
 
-  .video-wrapper {
-    position: relative;
-    padding-bottom: 56.25%; /* 16:9 aspect ratio */
-    height: 0;
-    overflow: hidden;
+  .video-details {
+    display: block;
     border-radius: var(--radius-lg);
-    background: var(--theme-bg-surface-tertiary);
-
-    iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-    }
+    overflow: hidden;
+    border: 1px solid var(--theme-border-primary);
   }
 
-  figcaption {
-    margin-top: var(--space-3);
+  .video-details:not([open]) .video-wrapper {
+    display: none;
+  }
+
+  .video-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--theme-bg-surface-secondary);
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+  }
+
+  .video-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .video-details:not([data-collapsible="true"]) .video-summary {
+    cursor: default;
+  }
+
+  .video-icon {
+    font-size: 1.1em;
+  }
+
+  .video-title {
+    font-weight: 500;
+    font-size: var(--text-sm);
+    color: var(--theme-text-primary);
+  }
+
+  .video-chevron {
+    font-size: 10px;
+    margin-left: auto;
+    color: var(--theme-text-muted);
+    transition: transform var(--transition-fast) ease;
+  }
+
+  .video-details[open] .video-chevron {
+    transform: rotate(180deg);
+  }
+
+  .video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    background: var(--theme-bg-surface-tertiary);
+  }
+
+  .video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .video-caption {
+    padding: var(--space-3) var(--space-4);
+    background: var(--theme-bg-surface-secondary);
+    text-align: center;
     font-size: var(--text-sm);
     color: var(--theme-text-muted);
-    text-align: center;
     font-style: italic;
   }
 </style>

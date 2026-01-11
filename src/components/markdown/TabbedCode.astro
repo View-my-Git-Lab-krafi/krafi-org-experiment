@@ -1,47 +1,94 @@
 ---
-// TabbedCode - Tabbed code examples
+// TabbedCode - Collapsible tabbed code examples
+// Usage: <TabbedCode tabs={["Python", "JavaScript"]} collapsible={true}>
+//        ```python
+//        code here
+//        ```
+//        </TabbedCode>
+
 interface Props {
   tabs: string[];
   activeTab?: number;
+  collapsible?: boolean;
+  defaultCollapsed?: boolean;
 }
 
-const { tabs = [], activeTab = 0 } = Astro.props;
+const { tabs = [], activeTab = 0, collapsible = false, defaultCollapsed = false } = Astro.props;
 const tabId = `tabbed-${Math.random().toString(36).substr(2, 9)}`;
 ---
 
-<div class="tabbed-code" data-tab-id={tabId} data-active-tab={activeTab}>
-  <div class="tabbed-tabs" role="tablist" aria-label="Code examples">
-    {tabs.map((tab, index) => (
-      <button
-        type="button"
-        class="tabbed-tab"
-        role="tab"
-        aria-selected={index === 0 ? "true" : "false"}
-        aria-controls={`${tabId}-panel-${index}`}
-        id={`${tabId}-tab-${index}`}
-        data-index={index}
-      >
-        {tab}
-      </button>
-    ))}
-  </div>
-  <div class="tabbed-panels">
-    <slot />
-  </div>
+<div class="tabbed-code" data-tab-id={tabId}>
+  <details class="tabbed-details" data-collapsible={collapsible.toString()} open={!defaultCollapsed || !collapsible}>
+    <summary class="tabbed-summary">
+      <span class="tabbed-summary-text">Code</span>
+      <span class="tabbed-chevron">▼</span>
+    </summary>
+
+    <div class="tabbed-tabs" role="tablist" aria-label="Code examples">
+      {tabs.map((tab, index) => (
+        <button
+          type="button"
+          class="tabbed-tab"
+          role="tab"
+          aria-selected={index === 0 ? "true" : "false"}
+          aria-controls={`${tabId}-panel-${index}`}
+          id={`${tabId}-tab-${index}`}
+          data-index={index}
+        >
+          {tab}
+        </button>
+      ))}
+    </div>
+
+    <div class="tabbed-panels">
+      <slot />
+    </div>
+  </details>
 </div>
 
-<script define:vars={{ tabId }}>
-  // Tab switching logic
-  (function() {
-    const container = document.querySelector(`[data-tab-id="${tabId}"]`);
+<script is:inline define:vars={{ tabId }}>
+  document.addEventListener('DOMContentLoaded', () => initTabbedCode(tabId));
+  document.addEventListener('astro:page-load', () => initTabbedCode(tabId));
+
+  function initTabbedCode(id) {
+    const container = document.querySelector(`[data-tab-id="${id}"]`);
     if (!container) return;
 
+    const details = container.querySelector('.tabbed-details');
+    const isCollapsible = details?.dataset.collapsible === 'true';
+
+    // If not collapsible, keep details open and disable toggle
+    if (!isCollapsible && details) {
+      details.removeAttribute('open');
+      // Prevent closing
+      details.addEventListener('toggle', (e) => {
+        if (!details.hasAttribute('open')) {
+          details.setAttribute('open', '');
+        }
+      });
+    }
+
+    // Wrap children in panels
+    const panelContainer = container.querySelector('.tabbed-panels');
+    if (panelContainer) {
+      const children = Array.from(panelContainer.children);
+      children.forEach((child, i) => {
+        if (!child.classList.contains('tabbed-panel')) {
+          const panel = document.createElement('div');
+          panel.className = 'tabbed-panel';
+          panel.hidden = i !== 0;
+          panel.appendChild(child);
+          panelContainer.appendChild(panel);
+        }
+      });
+    }
+
+    // Tab switching
     const tabs = container.querySelectorAll('.tabbed-tab');
     const panels = container.querySelectorAll('.tabbed-panel');
 
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => {
-        // Update active tab
         tabs.forEach(t => {
           t.classList.remove('active');
           t.setAttribute('aria-selected', 'false');
@@ -49,13 +96,12 @@ const tabId = `tabbed-${Math.random().toString(36).substr(2, 9)}`;
         tab.classList.add('active');
         tab.setAttribute('aria-selected', 'true');
 
-        // Show corresponding panel
         panels.forEach((panel, i) => {
           panel.hidden = i !== index;
         });
       });
     });
-  })();
+  }
 </script>
 
 <style>
@@ -64,6 +110,52 @@ const tabId = `tabbed-${Math.random().toString(36).substr(2, 9)}`;
     border-radius: var(--radius-lg);
     overflow: hidden;
     border: 1px solid var(--theme-border-primary);
+  }
+
+  .tabbed-details {
+    display: block;
+  }
+
+  .tabbed-details:not([open]) .tabbed-tabs,
+  .tabbed-details:not([open]) .tabbed-panels {
+    display: none;
+  }
+
+  .tabbed-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-4);
+    background: var(--theme-bg-surface-secondary);
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    border-bottom: 1px solid var(--theme-border-primary);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  .tabbed-summary-text {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--theme-text-secondary);
+  }
+
+  .tabbed-chevron {
+    font-size: 10px;
+    color: var(--theme-text-muted);
+    transition: transform var(--transition-fast) ease;
+  }
+
+  details[open] .tabbed-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* When not collapsible, hide the summary */
+  .tabbed-details[data-collapsible="false"] .tabbed-summary {
+    display: none;
   }
 
   .tabbed-tabs {

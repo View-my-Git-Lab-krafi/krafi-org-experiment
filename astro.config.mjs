@@ -3,6 +3,8 @@ import mdx from "@astrojs/mdx";
 import compress from "@playform/compress";
 import purgecss from "astro-purgecss";
 import cloudflare from "@astrojs/cloudflare";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 
 export default defineConfig({
   srcDir: "./src",
@@ -57,7 +59,10 @@ export default defineConfig({
 
   // Integrations
   integrations: [
-    mdx(),
+    mdx({
+      remarkPlugins: [remarkMath],
+      rehypePlugins: [rehypeKatex],
+    }),
     purgecss({
       safelist: {
         standard: [
@@ -116,5 +121,7 @@ export default defineConfig({
         dark: "github-dark",
       },
     },
+    remarkPlugins: [remarkMath],
+    rehypePlugins: [rehypeKatex],
   },
 });

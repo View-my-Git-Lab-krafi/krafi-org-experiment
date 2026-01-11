@@ -11,6 +11,7 @@ import Breadcrumb from "../components/pages-slug/Breadcrumb.astro";
 import Quiz from "../components/Quiz.astro";
 import AnchorLinks from "../components/markdown/AnchorLinks.astro";
 import MarkdownProcessor from "../components/markdown/MarkdownProcessor.astro";
+import KaTeXStyles from "../components/markdown/KaTeXStyles.astro";
 import { formatDate, slugify } from "../js/utils";
 
 interface Props {
@@ -141,4 +142,7 @@ breadcrumbs.push({ label: title, href: '#', isCurrent: true });
   <!-- Markdown enhancements -->
   <AnchorLinks />
   <MarkdownProcessor />
+
+  <!-- KaTeX -->
+  <KaTeXStyles />
 </BaseLayout>
