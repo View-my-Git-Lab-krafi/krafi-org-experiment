@@ -1,0 +1,343 @@
+/* ============================================================================
+   Markdown Extensions Styles
+   All markdown component styles - no duplicates, organized by category
+   ============================================================================ */
+
+// Alert styles (already defined in Alert.astro, referenced here for completeness)
+// See: src/components/markdown/Alert.astro
+
+/* ============================================================================
+   MATH EQUATIONS (KaTeX)
+   ============================================================================ */
+
+.katex-display {
+  margin: var(--space-6) 0;
+  overflow-x: auto;
+  padding: var(--space-4);
+}
+
+.katex {
+  font-size: 1.1em;
+  line-height: 1.5;
+}
+
+/* ============================================================================
+   MERMAID DIAGRAMS
+   ============================================================================ */
+
+.mermaid {
+  text-align: center;
+
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ============================================================================
+   COLLAPSIBLE SECTIONS
+   ============================================================================ */
+
+// See: src/components/markdown/Collapsible.astro
+
+/* ============================================================================
+   TABBED CODE
+   ============================================================================ */
+
+// See: src/components/markdown/TabbedCode.astro
+
+/* ============================================================================
+   VIDEO EMBED
+   ============================================================================ */
+
+// See: src/components/markdown/VideoEmbed.astro
+
+/* ============================================================================
+   FIGURE & CAPTION
+   ============================================================================ */
+
+// See: src/components/markdown/Figure.astro
+
+/* ============================================================================
+   ANCHOR LINKS ON HEADINGS
+   ============================================================================ */
+
+.co-prose {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    position: relative;
+
+    .anchor-link {
+      position: absolute;
+      left: calc(var(--space-6) * -1);
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0;
+      visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--space-6);
+      height: var(--space-6);
+      color: var(--theme-text-muted);
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      transition: all var(--transition-fast) ease;
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      &:hover {
+        color: var(--theme-color-primary);
+        background: var(--theme-bg-surface-secondary);
+      }
+    }
+
+    &:hover .anchor-link {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+}
+
+/* ============================================================================
+   CODE LINE HIGHLIGHTING
+   ============================================================================ */
+
+pre[class*="language-"],
+pre code {
+  .highlight-line {
+    display: block;
+    margin: 0 calc(var(--space-6) * -1);
+    padding: 0 var(--space-6);
+    background: rgba(var(--theme-color-primary-rgb), 0.08);
+    border-left: 3px solid var(--theme-color-primary);
+  }
+}
+
+/* ============================================================================
+   ENHANCED TABLE STYLES
+   ============================================================================ */
+
+.co-prose {
+  table {
+    // Enhanced table with proper alignment indicators
+    &[data-align="left"] {
+      text-align: left;
+    }
+
+    &[data-align="center"] {
+      text-align: center;
+
+      th,
+      td {
+        text-align: center;
+      }
+    }
+
+    &[data-align="right"] {
+      text-align: right;
+
+      th,
+      td {
+        text-align: right;
+      }
+    }
+
+    // Column-specific alignment
+    th[data-align="left"],
+    td[data-align="left"] {
+      text-align: left;
+    }
+
+    th[data-align="center"],
+    td[data-align="center"] {
+      text-align: center;
+    }
+
+    th[data-align="right"],
+    td[data-align="right"] {
+      text-align: right;
+    }
+  }
+}
+
+/* ============================================================================
+   TASK LIST ENHANCEMENTS
+   ============================================================================ */
+
+.co-prose {
+  ul.contains-task-list {
+    li {
+      input[type="checkbox"] {
+        &:checked + label {
+          text-decoration: line-through;
+          color: var(--theme-text-muted);
+        }
+      }
+
+      label {
+        cursor: pointer;
+        transition: color var(--transition-fast) ease;
+
+        &:hover {
+          color: var(--theme-text-primary);
+        }
+      }
+    }
+  }
+}
+
+/* ============================================================================
+   EMOJI IN TEXT
+   ============================================================================ */
+
+.emoji {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+/* ============================================================================
+   FOOTNOTE REFERENCES
+   ============================================================================ */
+
+.co-prose {
+  .footnote-ref {
+    vertical-align: super;
+    font-size: 0.75em;
+    color: var(--theme-color-primary);
+    text-decoration: none;
+    padding: 0 2px;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* ============================================================================
+   VIDEO/AUDIO embed wrappers
+   ============================================================================ */
+
+.video-container,
+.audio-container {
+  margin: var(--space-6) 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.audio-container {
+  background: var(--theme-bg-surface-secondary);
+  padding: var(--space-4);
+
+  audio {
+    width: 100%;
+  }
+}
+
+/* ============================================================================
+   PROSE IMAGE ENHANCEMENTS
+   ============================================================================ */
+
+.co-prose {
+  > img:first-child:last-child {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  a:has(img) {
+    display: inline-block;
+    border-bottom: none;
+
+    &:hover img {
+      transform: scale(1.02);
+    }
+  }
+}
+
+/* ============================================================================
+   DEFINITION LIST ENHANCEMENTS
+   ============================================================================ */
+
+.co-prose {
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--space-4) var(--space-6);
+    align-items: baseline;
+
+    dt {
+      grid-column: 1;
+    }
+
+    dd {
+      grid-column: 2;
+      margin: 0;
+      padding: 0;
+      border: none;
+    }
+  }
+}
+
+/* ============================================================================
+   SELECTION COLORS
+   ============================================================================ */
+
+::selection {
+  background: rgba(var(--theme-color-primary-rgb), 0.2);
+  color: var(--theme-text-primary);
+}
+
+/* ============================================================================
+   FOCUS VISIBLE
+   ============================================================================ */
+
+:focus-visible {
+  outline: 2px solid var(--theme-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .co-prose {
+    // Adjust anchor link position on mobile
+    h1,
+    h2,
+    h3 {
+      .anchor-link {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        margin-left: var(--space-2);
+        transform: none;
+      }
+    }
+  }
+
+  // Tables scroll horizontally
+  .co-prose table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  // Figures don't float on mobile
+  .figure[data-align="left"],
+  .figure[data-align="right"] {
+    float: none;
+    max-width: 100%;
+    margin-right: 0;
+    margin-left: 0;
+  }
+}

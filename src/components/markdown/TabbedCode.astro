@@ -1,0 +1,113 @@
+---
+// TabbedCode - Tabbed code examples
+interface Props {
+  tabs: string[];
+  activeTab?: number;
+}
+
+const { tabs = [], activeTab = 0 } = Astro.props;
+const tabId = `tabbed-${Math.random().toString(36).substr(2, 9)}`;
+---
+
+<div class="tabbed-code" data-tab-id={tabId} data-active-tab={activeTab}>
+  <div class="tabbed-tabs" role="tablist" aria-label="Code examples">
+    {tabs.map((tab, index) => (
+      <button
+        type="button"
+        class="tabbed-tab"
+        role="tab"
+        aria-selected={index === 0 ? "true" : "false"}
+        aria-controls={`${tabId}-panel-${index}`}
+        id={`${tabId}-tab-${index}`}
+        data-index={index}
+      >
+        {tab}
+      </button>
+    ))}
+  </div>
+  <div class="tabbed-panels">
+    <slot />
+  </div>
+</div>
+
+<script define:vars={{ tabId }}>
+  // Tab switching logic
+  (function() {
+    const container = document.querySelector(`[data-tab-id="${tabId}"]`);
+    if (!container) return;
+
+    const tabs = container.querySelectorAll('.tabbed-tab');
+    const panels = container.querySelectorAll('.tabbed-panel');
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        // Update active tab
+        tabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+
+        // Show corresponding panel
+        panels.forEach((panel, i) => {
+          panel.hidden = i !== index;
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .tabbed-code {
+    margin: var(--space-6) 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--theme-border-primary);
+  }
+
+  .tabbed-tabs {
+    display: flex;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    background: var(--theme-bg-surface-secondary);
+    border-bottom: 1px solid var(--theme-border-primary);
+    overflow-x: auto;
+  }
+
+  .tabbed-tab {
+    padding: var(--space-2) var(--space-4);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--theme-text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast) ease;
+    white-space: nowrap;
+
+    &:hover {
+      color: var(--theme-text-primary);
+      background: var(--theme-bg-surface-tertiary);
+    }
+
+    &.active {
+      color: var(--theme-color-primary);
+      background: var(--theme-bg-primary);
+    }
+  }
+
+  .tabbed-panels {
+    background: var(--theme-bg-surface-secondary);
+  }
+
+  .tabbed-panel {
+    display: none;
+
+    &[hidden="false"],
+    &:not([hidden]) {
+      display: block;
+    }
+  }
+</style>

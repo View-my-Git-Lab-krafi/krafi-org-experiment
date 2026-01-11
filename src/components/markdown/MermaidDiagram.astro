@@ -1,0 +1,49 @@
+---
+// MermaidDiagram - Render Mermaid diagrams
+interface Props {
+  title?: string;
+  align?: "left" | "center" | "right";
+}
+
+const { title, align = "center" } = Astro.props;
+---
+
+<figure class="mermaid-diagram" data-align={align}>
+  {title && <figcaption>{title}</figcaption>}
+  <div class="mermaid-content" role="img" aria-label={title || "Mermaid diagram"}>
+    <slot />
+  </div>
+</figure>
+
+<style>
+  .mermaid-diagram {
+    margin: var(--space-8) 0;
+    text-align: var(--align);
+
+    &[data-align="left"] {
+      text-align: left;
+    }
+
+    &[data-align="right"] {
+      text-align: right;
+    }
+  }
+
+  figcaption {
+    font-size: var(--text-sm);
+    color: var(--theme-text-muted);
+    margin-bottom: var(--space-4);
+    font-style: italic;
+  }
+
+  .mermaid-content {
+    display: inline-block;
+    min-width: 200px;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: var(--space-4);
+    background: var(--theme-bg-surface-secondary);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--theme-border-primary);
+  }
+</style>

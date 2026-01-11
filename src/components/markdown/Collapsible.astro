@@ -1,0 +1,84 @@
+---
+// Collapsible - Collapsible/expandable section
+interface Props {
+  title?: string;
+  open?: boolean;
+}
+
+const { title, open = false } = Astro.props;
+---
+
+<details class="collapsible" open={open}>
+  <summary class="collapsible-trigger">
+    <span class="collapsible-icon">
+      <svg viewBox="0 0 16 16" fill="currentColor">
+        <path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06z"/>
+      </svg>
+    </span>
+    <span class="collapsible-title">{title || "Click to expand"}</span>
+  </summary>
+  <div class="collapsible-content">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .collapsible {
+    margin: var(--space-6) 0;
+    border: 1px solid var(--theme-border-primary);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .collapsible-trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--theme-bg-surface-secondary);
+    cursor: pointer;
+    user-select: none;
+    font-weight: 500;
+    color: var(--theme-text-primary);
+    transition: background var(--transition-fast) ease;
+
+    &:hover {
+      background: var(--theme-bg-surface-tertiary);
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  .collapsible-icon {
+    display: flex;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    transition: transform var(--transition-fast) ease;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .collapsible[open] .collapsible-icon {
+    transform: rotate(90deg);
+  }
+
+  .collapsible-content {
+    padding: var(--space-4);
+    background: var(--theme-bg-primary);
+    border-top: 1px solid var(--theme-border-primary);
+
+    :first-child {
+      margin-top: 0;
+    }
+
+    :last-child {
+      margin-bottom: 0;
+    }
+  }
+</style>

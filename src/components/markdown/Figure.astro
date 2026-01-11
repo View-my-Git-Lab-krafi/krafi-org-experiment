@@ -1,0 +1,60 @@
+---
+// Figure - Image with caption
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  align?: "left" | "center" | "right";
+  width?: string;
+}
+
+const { src, alt, caption, align = "center", width } = Astro.props;
+---
+
+<figure class="figure" data-align={align}>
+  <div class="figure-wrapper" style={width ? { maxWidth: width } : {}}>
+    <img {src} {alt} loading="lazy" />
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .figure {
+    margin: var(--space-8) 0;
+
+    &[data-align="left"] {
+      float: left;
+      margin-right: var(--space-6);
+      max-width: 50%;
+    }
+
+    &[data-align="right"] {
+      float: right;
+      margin-left: var(--space-6);
+      max-width: 50%;
+    }
+
+    &[data-align="center"] {
+      text-align: center;
+    }
+  }
+
+  .figure-wrapper {
+    display: inline-block;
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+  }
+
+  figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--theme-text-muted);
+    font-style: italic;
+    text-align: center;
+  }
+</style>

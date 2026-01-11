@@ -1,0 +1,57 @@
+---
+// AnchorLinks - Add anchor links to headings on hover
+---
+
+<script>
+  function initAnchorLinks() {
+    const prose = document.querySelector('.co-prose');
+    if (!prose) return;
+
+    const headings = prose.querySelectorAll('h1, h2, h3, h4, h5, h6');
+
+    headings.forEach((heading) => {
+      const id = heading.id || heading.textContent
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .trim();
+
+      // Set ID if not present
+      if (!heading.id) {
+        heading.id = id;
+      }
+
+      // Check if anchor already exists
+      if (heading.querySelector('.anchor-link')) return;
+
+      // Create anchor link
+      const anchor = document.createElement('a');
+      anchor.className = 'anchor-link';
+      anchor.href = `#${id}`;
+      anchor.setAttribute('aria-label', `Link to ${heading.textContent}`);
+      anchor.innerHTML = `
+        <svg viewBox="0 0 16 16" fill="currentColor">
+          <path d="M7.775 3.275a.75.75 0 0 0 1.06 0h4.26a.75.75 0 1 0 0-1.5H8.66a.75.75 0 0 0 0 1.5h1.69l-2.72 2.72a.75.75 0 0 0 1.06 1.06l2.72-2.72v1.69a.75.75 0 0 0 1.5 0V6.81a.75.75 0 0 0-.75-.75H6.03a.75.75 0 0 0 0 1.5h1.19l-2.47 2.47a.75.75 0 0 0 .22.53z"/>
+        </svg>
+      `;
+
+      // Click to copy link
+      anchor.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigator.clipboard.writeText(window.location.origin + window.location.pathname + `#${id}`);
+
+        // Show feedback
+        anchor.setAttribute('aria-label', 'Link copied!');
+        setTimeout(() => {
+          anchor.setAttribute('aria-label', `Link to ${heading.textContent}`);
+        }, 2000);
+      });
+
+      heading.appendChild(anchor);
+    });
+  }
+
+  // Initialize on load and after Astro view transitions
+  document.addEventListener('DOMContentLoaded', initAnchorLinks);
+  document.addEventListener('astro:page-load', initAnchorLinks);
+</script>

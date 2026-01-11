@@ -1,0 +1,31 @@
+---
+// MathEquation - KaTeX math rendering for markdown
+interface Props {
+  displayMode?: "inline" | "block";
+  throwOnError?: boolean;
+}
+
+const { displayMode = "inline", throwOnError = false } = Astro.props;
+---
+
+<span class="math-equation" data-display-mode={displayMode} data-throw-on-error={throwOnError}>
+  <slot />
+</span>
+
+<style>
+  .math-equation {
+    /* Math equations are rendered by KaTeX */
+  }
+
+  .math-equation[data-display-mode="inline"] {
+    display: inline;
+  }
+
+  .math-equation[data-display-mode="block"] {
+    display: block;
+    margin: var(--space-6) 0;
+    text-align: center;
+    overflow-x: auto;
+    padding: var(--space-4);
+  }
+</style>

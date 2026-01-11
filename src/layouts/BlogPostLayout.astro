@@ -9,6 +9,8 @@ import ReadingComplete from "../components/pages-slug/ReadingComplete.astro";
 import ArticleMeta from "../components/pages-slug/ArticleMeta.astro";
 import Breadcrumb from "../components/pages-slug/Breadcrumb.astro";
 import Quiz from "../components/Quiz.astro";
+import AnchorLinks from "../components/markdown/AnchorLinks.astro";
+import MarkdownProcessor from "../components/markdown/MarkdownProcessor.astro";
 import { formatDate, slugify } from "../js/utils";
 
 interface Props {
@@ -135,4 +137,8 @@ breadcrumbs.push({ label: title, href: '#', isCurrent: true });
   </div>
 
   <FloatingWidget title={title} />
+
+  <!-- Markdown enhancements -->
+  <AnchorLinks />
+  <MarkdownProcessor />
 </BaseLayout>

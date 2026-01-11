@@ -1,0 +1,86 @@
+---
+// VideoEmbed - Responsive video embed
+interface Props {
+  src: string;
+  title?: string;
+  autoplay?: boolean;
+  loop?: boolean;
+  muted?: boolean;
+  controls?: boolean;
+}
+
+const {
+  src,
+  title = "Video",
+  autoplay = false,
+  loop = false,
+  muted = false,
+  controls = true
+} = Astro.props;
+
+const isYouTube = src.includes('youtube.com') || src.includes('youtu.be');
+const isVimeo = src.includes('vimeo.com');
+
+let embedSrc = src;
+
+if (isYouTube) {
+  const videoId = src.includes('youtu.be')
+    ? src.split('/').pop()
+    : new URL(src).searchParams.get('v');
+  embedSrc = `https://www.youtube.com/embed/${videoId}`;
+  if (autoplay) embedSrc += '&autoplay=1';
+  if (muted) embedSrc += '&mute=1';
+  if (!controls) embedSrc += '&controls=0';
+} else if (isVimeo) {
+  const videoId = src.split('/').pop();
+  embedSrc = `https://player.vimeo.com/video/${videoId}`;
+  if (autoplay) embedSrc += '?autoplay=1';
+  if (loop) embedSrc += '&loop=1';
+  if (muted) embedSrc += '&muted=1';
+}
+---
+
+<figure class="video-embed" role="group" aria-label={title}>
+  <div class="video-wrapper">
+    <iframe
+      src={embedSrc}
+      title={title}
+      frameborder="0"
+      allow={autoplay || loop ? "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" : "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"}
+      allowfullscreen={controls}
+      loading="lazy"
+    ></iframe>
+  </div>
+  {title && <figcaption>{title}</figcaption>}
+</figure>
+
+<style>
+  .video-embed {
+    margin: var(--space-8) 0;
+  }
+
+  .video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    height: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--theme-bg-surface-tertiary);
+
+    iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--theme-text-muted);
+    text-align: center;
+    font-style: italic;
+  }
+</style>

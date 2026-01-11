@@ -73,6 +73,9 @@
 /* Article page blocks */
 @use "blocks/pages-slug/index" as pages-slug-block;
 
+/* Markdown extensions */
+@use "blocks/markdown/index" as markdown-extensions;
+
 /* 9. Exceptions - Override rules that apply conditionally */
 @use "exceptions/overrides";
 @use "exceptions/print";
