@@ -32,11 +32,20 @@
 
   .sidebar {
     order: 2;
+    width: 100%;
+    max-width: 100%;
   }
 
   .sidebar-scroll-wrapper {
     position: static;
     height: auto;
+  }
+
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-block-end: var(--space-8);
   }
 }
 

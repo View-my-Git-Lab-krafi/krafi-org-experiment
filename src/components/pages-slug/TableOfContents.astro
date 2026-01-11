@@ -13,24 +13,28 @@ interface Props {
 const { headings = [] } = Astro.props;
 ---
 
-<nav class="toc" aria-label="Table of Contents">
-  <div class="toc-title">On this page</div>
-  {headings.length > 0 ? (
-    <div class="toc-list">
-      {headings.map((heading) => (
-        <a
-          href={`#${heading.id}`}
-          class={`toc-link toc-link--level-${heading.level}`}
-          data-target={`#${heading.id}`}
-        >
-          {heading.text}
-        </a>
-      ))}
-    </div>
-  ) : (
-    <p class="toc-empty">No sections found</p>
-  )}
-</nav>
+<div class="card card-pad">
+  <h4 class="sidebar-section-title">On this page</h4>
+  <nav aria-label="Table of Contents">
+    {headings.length > 0 ? (
+      <ul class="toc-list">
+        {headings.map((heading) => (
+          <li>
+            <a
+              href={`#${heading.id}`}
+              class={`toc-link toc-link--level-${heading.level}`}
+              data-target={`#${heading.id}`}
+            >
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="toc-empty">No sections found</p>
+    )}
+  </nav>
+</div>
 
 <script>
   // TOC highlight on scroll

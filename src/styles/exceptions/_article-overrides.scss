@@ -17,11 +17,20 @@
     margin-top: var(--space-10);
     border-top: 1px solid var(--color-border-primary);
     padding-top: var(--space-8);
+    width: 100%;
+    max-width: 100%;
   }
 
   .sidebar-scroll-wrapper {
     position: static;
     height: auto;
+  }
+
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-block-end: var(--space-8);
   }
 }
 
@@ -82,6 +91,80 @@
 @media (max-width: 768px) {
   .sidebar-scroll-wrapper {
     height: calc(100vh - var(--space-10));
+  }
+}
+
+/**
+ * Exception: Sidebar responsive at 1024px
+ */
+@media (max-width: 1024px) {
+  .sidebar-inner {
+    gap: var(--space-4);
+    padding-block-end: var(--space-4);
+  }
+
+  .sidebar-section-title {
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-3);
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .related-card {
+    padding: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .related-thumb {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+  }
+
+  .related-title {
+    font-size: var(--text-sm);
+    word-wrap: break-word;
+  }
+}
+
+/**
+ * Exception: Sidebar mobile at 480px
+ */
+@media (max-width: 480px) {
+  .sidebar-inner {
+    gap: var(--space-3);
+    padding-block-end: var(--space-3);
+  }
+
+  .sidebar-section-title {
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-2);
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .related-card {
+    padding: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .related-thumb {
+    width: 48px;
+    height: 48px;
+  }
+
+  .related-title {
+    font-size: var(--text-sm);
+  }
+
+  .related-meta {
+    font-size: var(--text-xs);
   }
 }
 

@@ -1,0 +1,128 @@
+/* ============================================================================
+   Related Cards Block
+   Related articles cards for sidebar
+   Following CUBE CSS Block layer principles.
+   ============================================================================ */
+
+.related-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.related-card {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+
+  &:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.related-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-surface-tertiary));
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xl);
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.related-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.related-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-1) 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.related-meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+}
+
+.related-tags {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.related-tag {
+  font-size: var(--text-xs);
+  background: var(--color-surface-tertiary);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 4px;
+  color: var(--color-text-secondary);
+}
+
+/* ============================================================================
+   Reading Complete Widget
+   Celebratory widget shown when user finishes reading
+   ============================================================================ */
+
+.reading-complete-widget {
+  background: linear-gradient(135deg, var(--color-primary-light), rgba(49, 130, 206, 0.05));
+  border-color: var(--color-primary);
+  text-align: center;
+  padding: var(--space-6);
+}
+
+.completion-icon {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-2);
+}
+
+.completion-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.completion-subtitle {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}

@@ -5,28 +5,35 @@ interface Props {
   limit?: number;
 }
 
-const { currentSlug = '', limit = 3 } = Astro.props;
+const { currentSlug = '', limit = 4 } = Astro.props;
 
-// In a real implementation, you would fetch related posts from content
-// For now, show placeholder content
+// Related articles data - in real implementation, fetch from content collection
+const relatedArticles = [
+  { title: 'React Performance Optimization', slug: 'react-performance', image: 'react', meta: '6 min' },
+  { title: 'CSS Grid vs Flexbox', slug: 'css-grid-flexbox', image: 'css', meta: '5 min' },
+  { title: 'Accessibility Best Practices', slug: 'accessibility-best-practices', image: 'a11y', meta: '8 min' },
+  { title: 'TypeScript Fundamentals', slug: 'typescript-fundamentals', image: 'js', meta: '12 min' },
+];
 ---
 
-<div class="sidebar-section">
-  <div class="toc-title">Related Articles</div>
+<div class="card card-pad">
+  <h4 class="sidebar-section-title">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v12a2 2 0 01-2 2v-2a2 2 0 00-2-2z" />
+    </svg>
+    Related Articles
+  </h4>
   <div class="related-cards">
-    <a href="#" class="related-card">
-      <div class="related-thumb">📱</div>
-      <div class="related-info">
-        <h4 class="related-title">Mobile-First Design Principles</h4>
-        <span class="related-meta">8 min read</span>
-      </div>
-    </a>
-    <a href="#" class="related-card">
-      <div class="related-thumb">⚡</div>
-      <div class="related-info">
-        <h4 class="related-title">Web Performance Optimization</h4>
-        <span class="related-meta">6 min read</span>
-      </div>
-    </a>
+    {relatedArticles.slice(0, limit).map((article) => (
+      <a href={`/blog/${article.slug}`} class="related-card">
+        <div class="related-thumb">
+          <img src={`https://picsum.photos/seed/${article.image}/100/100`} alt={article.title} loading="lazy" />
+        </div>
+        <div class="related-info">
+          <h4 class="related-title">{article.title}</h4>
+          <span class="related-meta">{article.meta}</span>
+        </div>
+      </a>
+    ))}
   </div>
 </div>

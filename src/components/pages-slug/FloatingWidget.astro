@@ -39,101 +39,175 @@ const { title = '' } = Astro.props;
   document.addEventListener('DOMContentLoaded', () => {
     const widget = document.getElementById('floating-widget');
     const progressFill = document.getElementById('reading-progress-fill');
-    const timeLeft = document.getElementById('reading-time-left');
-    const percent = document.getElementById('reading-percent');
+    const timeLeftEl = document.getElementById('reading-time-left');
+    const percentEl = document.getElementById('reading-percent');
     const closeBtn = document.getElementById('btn-close-floating');
     const navBtn = document.getElementById('nav-action-btn');
     const navText = document.getElementById('nav-action-text');
     const iconUp = document.getElementById('icon-nav-up');
     const iconDown = document.getElementById('icon-nav-down');
+    const mainWrapper = document.getElementById('main-wrapper');
+    const completeWidget = document.getElementById('reading-complete-widget');
 
-    let isVisible = false;
-    let isDismissed = false;
-    let direction = 'down';
-    let scrollProgress = 0;
+    // Constants
+    const COMPLETE_THRESHOLD = 90; // Enter complete mode at 90%
+    const EXIT_THRESHOLD = 50;     // Exit complete mode when scrolling back up to 50%
+    const TRANSITION_DELAY = 500;
+    const SCROLL_DIRECTION_THRESHOLD = 30;
 
-    const getScrollProgress = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      return { scrollTop, docHeight, progress: docHeight > 0 ? scrollTop / docHeight : 0 };
+    // State
+    let state = {
+      isVisible: false,
+      isDismissed: false,
+      isComplete: false,
+      isTransitioning: false,
+      direction: 'down',
+      lastScrollTop: 0,
+      cachedMaxScroll: 0,
+      transitionTimeout: null,
+      lastProgress: 0
     };
 
-    const updateProgress = () => {
-      const { scrollTop, progress } = getScrollProgress();
-      scrollProgress = progress;
-
-      const percentage = Math.min(100, Math.round(progress * 100));
-      const remainingTime = Math.max(0, Math.round(4 * (1 - progress)));
-
-      if (progressFill) progressFill.style.width = `${percentage}%`;
-      if (percent) percent.textContent = `${percentage}%`;
-      if (timeLeft) timeLeft.textContent = `${remainingTime} min left`;
+    const getScrollMetrics = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight;
+      const clientHeight = document.documentElement.clientHeight;
+      const maxScroll = scrollHeight - clientHeight;
+      return { scrollTop, maxScroll, scrollHeight };
     };
 
-    const updateNavButton = () => {
-      const { scrollTop } = getScrollProgress();
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const setCompleteState = (complete) => {
+      if (state.isTransitioning) return;
+      if (complete === state.isComplete) return;
+
+      state.isTransitioning = true;
+      state.isComplete = complete;
+
+      // Update classes and display
+      mainWrapper?.classList.toggle('is-reading-complete', complete);
+      if (completeWidget) completeWidget.style.display = complete ? 'block' : 'none';
+      if (widget) {
+        widget.classList.toggle('is-visible', !complete && state.isVisible);
+      }
+
+      // Cache scroll metrics when entering complete mode
+      if (complete) {
+        const { maxScroll } = getScrollMetrics();
+        state.cachedMaxScroll = maxScroll;
+      }
+
+      // Prevent oscillation with delay
+      if (state.transitionTimeout) {
+        clearTimeout(state.transitionTimeout);
+      }
+      state.transitionTimeout = setTimeout(() => {
+        state.isTransitioning = false;
+      }, TRANSITION_DELAY);
+    };
+
+    const update = () => {
+      if (state.isDismissed) return;
+
+      const { scrollTop, maxScroll } = getScrollMetrics();
+      const scrollDelta = scrollTop - state.lastScrollTop;
+
+      // Detect scroll direction with threshold
+      if (Math.abs(scrollDelta) > SCROLL_DIRECTION_THRESHOLD) {
+        state.direction = scrollDelta > 0 ? 'down' : 'up';
+      }
+      state.lastScrollTop = scrollTop;
+
+      // Use cached maxScroll when complete to prevent oscillation
+      const calcMaxScroll = state.isComplete ? state.cachedMaxScroll : maxScroll;
+      const progress = Math.min(100, Math.max(0, (scrollTop / calcMaxScroll) * 100));
+
+      // Only trigger state changes if not transitioning
+      if (!state.isTransitioning) {
+        if (progress >= COMPLETE_THRESHOLD) {
+          setCompleteState(true);
+        } else if (progress < EXIT_THRESHOLD && state.isComplete) {
+          setCompleteState(false);
+        }
+      }
+
+      // Update progress bar
+      if (progressFill) progressFill.style.width = `${Math.round(progress)}%`;
+
+      if (progress >= COMPLETE_THRESHOLD) {
+        if (timeLeftEl) timeLeftEl.textContent = 'Complete!';
+        if (percentEl) percentEl.textContent = '100%';
+      } else {
+        const minutesLeft = Math.max(0, 4 * (1 - progress / 100));
+        if (timeLeftEl) timeLeftEl.textContent = `${minutesLeft.toFixed(1)} min left`;
+        if (percentEl) percentEl.textContent = `${Math.round(progress)}%`;
+      }
+
+      // Show/hide floating widget
+      const shouldShow = scrollTop > 200 && !state.isDismissed && !state.isComplete;
+      if (widget) {
+        widget.classList.toggle('is-visible', shouldShow);
+        state.isVisible = shouldShow;
+      }
+
+      // Update nav button
       const atTop = scrollTop <= 100;
-      const atBottom = scrollTop >= docHeight - 100;
+      const effectiveMaxScroll = state.isComplete ? state.cachedMaxScroll : maxScroll;
+      const atBottom = scrollTop >= effectiveMaxScroll - 100;
 
       if (navText) {
-        navText.textContent = atTop ? 'Bottom' : atBottom ? 'Top' : direction === 'down' ? 'Bottom' : 'Top';
+        navText.textContent = atTop ? 'Bottom' : atBottom ? 'Top' : state.direction === 'down' ? 'Bottom' : 'Top';
       }
 
       if (iconUp && iconDown) {
         if (atTop) {
           iconUp.setAttribute('hidden', '');
           iconDown.removeAttribute('hidden');
-          direction = 'down';
+          state.direction = 'down';
         } else if (atBottom) {
           iconDown.setAttribute('hidden', '');
           iconUp.removeAttribute('hidden');
-          direction = 'up';
+          state.direction = 'up';
         }
       }
+
+      state.lastProgress = progress;
     };
 
-    const updateVisibility = () => {
-      const { scrollTop } = getScrollProgress();
-      const shouldShow = scrollTop > 200 && !isDismissed;
-
-      if (shouldShow && !isVisible && widget) {
-        widget.classList.add('is-visible');
-        isVisible = true;
-      } else if (!shouldShow && isVisible && widget) {
-        widget.classList.remove('is-visible');
-        isVisible = false;
-      }
-    };
-
+    // Throttled scroll handler
+    let ticking = false;
     const handleScroll = () => {
-      updateProgress();
-      updateNavButton();
-      updateVisibility();
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          update();
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
 
     const handleResize = () => {
-      updateProgress();
+      update();
     };
 
     const dismiss = () => {
-      isDismissed = true;
+      state.isDismissed = true;
       if (widget) widget.classList.remove('is-visible');
     };
 
     const handleNavClick = () => {
-      const { docHeight } = getScrollProgress();
-      const targetTop = direction === 'down' ? docHeight : 0;
+      const { maxScroll } = getScrollMetrics();
+      const targetTop = state.direction === 'down' ? maxScroll : 0;
       window.scrollTo({ top: targetTop, behavior: 'smooth' });
-      direction = direction === 'down' ? 'up' : 'down';
-      updateNavButton();
+      state.direction = state.direction === 'down' ? 'up' : 'down';
     };
 
+    // Event listeners
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
     closeBtn?.addEventListener('click', dismiss);
     navBtn?.addEventListener('click', handleNavClick);
 
-    updateProgress();
+    // Initial update
+    update();
   });
 </script>
