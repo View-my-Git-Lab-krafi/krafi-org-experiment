@@ -31,7 +31,7 @@ const alertId = `alert-${Math.random().toString(36).substr(2, 9)}`;
 ---
 
 <div class="alert alert--{type}" data-alert-id={alertId}>
-  <details class="alert-details" data-collapsible={collapsible.toString()} open={!defaultCollapsed || !collapsible}>
+  <details class="alert-details" data-collapsible={collapsible.toString()} open={collapsible ? !defaultCollapsed : true}>
     <summary class="alert-summary">
       <span class="alert-icon">{icons[type]}</span>
       <span class="alert-title">{title || labels[type]}</span>

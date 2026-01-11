@@ -3,9 +3,9 @@
 // Handles emoji shortcodes, smart typography, and other text processing
 ---
 
-<script>
+<script is:inline>
 // Emoji mapping
-const emojiMap: Record<string, string> = {
+const emojiMap = {
   ':smile': '😊', ':smiley': '😃', ':grin': '😄', ':laughing': '😆',
   ':sweat_smile': '😅', ':joy': '😂', ':wink': '😉', ':blush': '😊',
   ':heart_eyes': '😍', ':thumbsup': '👍', ':thumbsdown': '👎',
@@ -24,7 +24,7 @@ const emojiMap: Record<string, string> = {
 };
 
 // Smart typography replacements
-const smartTypographyRules: [RegExp, string][] = [
+const smartTypographyRules = [
   [/\.\.\./g, '…'],
   [/(?<!\s)--(?!\s)/g, '–'],
   [/(?<!\s)---(?!\s)/g, '—'],
@@ -33,7 +33,7 @@ const smartTypographyRules: [RegExp, string][] = [
   [/`([^`]+)`'/g, '»$1«'],
 ];
 
-function processMarkdownText(container: Element) {
+function processMarkdownText(container) {
   // Process emoji shortcodes
   const textNodes = container.querySelectorAll('p, li, td, th, dd, blockquote');
 
@@ -44,11 +44,11 @@ function processMarkdownText(container: Element) {
       null
     );
 
-    const textNodes: Text[] = [];
-    let node_: Node | null;
+    const textNodes = [];
+    let node_;
 
     while ((node_ = walker.nextNode())) {
-      textNodes.push(node_ as Text);
+      textNodes.push(node_);
     }
 
     textNodes.forEach((textNode) => {

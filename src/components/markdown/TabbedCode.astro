@@ -18,7 +18,7 @@ const tabId = `tabbed-${Math.random().toString(36).substr(2, 9)}`;
 ---
 
 <div class="tabbed-code" data-tab-id={tabId}>
-  <details class="tabbed-details" data-collapsible={collapsible.toString()} open={!defaultCollapsed || !collapsible}>
+  <details class="tabbed-details" data-collapsible={collapsible.toString()} open={collapsible ? !defaultCollapsed : true}>
     <summary class="tabbed-summary">
       <span class="tabbed-summary-text">Code</span>
       <span class="tabbed-chevron">▼</span>

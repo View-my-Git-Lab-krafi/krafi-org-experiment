@@ -12,6 +12,7 @@ import Quiz from "../components/Quiz.astro";
 import AnchorLinks from "../components/markdown/AnchorLinks.astro";
 import MarkdownProcessor from "../components/markdown/MarkdownProcessor.astro";
 import KaTeXStyles from "../components/markdown/KaTeXStyles.astro";
+import CodeCopy from "../components/markdown/CodeCopy.astro";
 import { formatDate, slugify } from "../js/utils";
 
 interface Props {
@@ -145,4 +146,7 @@ breadcrumbs.push({ label: title, href: '#', isCurrent: true });
 
   <!-- KaTeX -->
   <KaTeXStyles />
+
+  <!-- Code copy button -->
+  <CodeCopy />
 </BaseLayout>

@@ -8,26 +8,39 @@
     if (!prose) return;
 
     const headings = prose.querySelectorAll('h1, h2, h3, h4, h5, h6');
+    const usedIds = new Set();
 
     headings.forEach((heading) => {
-      const id = heading.id || heading.textContent
+      // Check if anchor already exists
+      if (heading.querySelector('.anchor-link')) return;
+
+      // Generate base ID from heading text
+      let id = heading.id || heading.textContent
         .toLowerCase()
         .replace(/[^\w\s-]/g, '')
         .replace(/\s+/g, '-')
         .trim();
 
+      // Handle duplicate IDs
+      let uniqueId = id;
+      let counter = 1;
+      while (usedIds.has(uniqueId)) {
+        uniqueId = `${id}-${counter}`;
+        counter++;
+      }
+      usedIds.add(uniqueId);
+
       // Set ID if not present
       if (!heading.id) {
-        heading.id = id;
+        heading.id = uniqueId;
+      } else {
+        uniqueId = heading.id;
       }
-
-      // Check if anchor already exists
-      if (heading.querySelector('.anchor-link')) return;
 
       // Create anchor link
       const anchor = document.createElement('a');
       anchor.className = 'anchor-link';
-      anchor.href = `#${id}`;
+      anchor.href = `#${uniqueId}`;
       anchor.setAttribute('aria-label', `Link to ${heading.textContent}`);
       anchor.innerHTML = `
         <svg viewBox="0 0 16 16" fill="currentColor">
@@ -38,7 +51,8 @@
       // Click to copy link
       anchor.addEventListener('click', (e) => {
         e.preventDefault();
-        navigator.clipboard.writeText(window.location.origin + window.location.pathname + `#${id}`);
+        const fullUrl = `${window.location.origin}${window.location.pathname}#${uniqueId}`;
+        navigator.clipboard.writeText(fullUrl);
 
         // Show feedback
         anchor.setAttribute('aria-label', 'Link copied!');

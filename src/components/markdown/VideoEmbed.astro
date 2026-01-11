@@ -31,16 +31,18 @@ if (isYouTube) {
   const videoId = src.includes('youtu.be')
     ? src.split('/').pop()
     : new URL(src).searchParams.get('v');
-  embedSrc = `https://www.youtube.com/embed/${videoId}`;
-  if (autoplay) embedSrc += '&autoplay=1';
-  if (muted) embedSrc += '&mute=1';
-  if (!controls) embedSrc += '&controls=0';
+  const params = new URLSearchParams();
+  if (autoplay) params.set('autoplay', '1');
+  if (muted) params.set('mute', '1');
+  if (!controls) params.set('controls', '0');
+  embedSrc = `https://www.youtube.com/embed/${videoId}${params.toString() ? '?' + params.toString() : ''}`;
 } else if (isVimeo) {
   const videoId = src.split('/').pop();
-  embedSrc = `https://player.vimeo.com/video/${videoId}`;
-  if (autoplay) embedSrc += '?autoplay=1';
-  if (loop) embedSrc += '&loop=1';
-  if (muted) embedSrc += '&muted=1';
+  const params = new URLSearchParams();
+  if (autoplay) params.set('autoplay', '1');
+  if (loop) params.set('loop', '1');
+  if (muted) params.set('muted', '1');
+  embedSrc = `https://player.vimeo.com/video/${videoId}${params.toString() ? '?' + params.toString() : ''}`;
 }
 
 const videoId = `video-${Math.random().toString(36).substr(2, 9)}`;
