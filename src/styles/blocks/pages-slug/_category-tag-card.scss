@@ -1,12 +1,10 @@
 /* ============================================================================
    Category & Tag Card Block - CUBE CSS Block Layer
    Card components for category_and_tag page
-   Matches Topics.html design with theme system integration
    ============================================================================ */
 
-/* --- Block: Card --- */
+// Card
 .cat-tag-card {
-  /* Uses --theme-color and --theme-rgb custom properties for dynamic coloring */
   position: relative;
   background-color: var(--theme-bg-primary);
   border: 1px solid var(--theme-border-primary);
@@ -42,7 +40,7 @@
   }
 }
 
-/* Card Media - Image Header */
+// Card Media
 .cat-tag-card__media {
   position: relative;
   height: 180px;
@@ -71,13 +69,12 @@
   height: 100%;
   object-fit: cover;
   transition: transform 0.7s ease;
-
   .cat-tag-card:hover & {
     transform: scale(1.08);
   }
 }
 
-/* Card Content */
+// Card Content
 .cat-tag-card__content {
   padding: var(--spacing-lg, 1.5rem);
   flex: 1;
@@ -90,7 +87,6 @@
   );
 }
 
-/* Title Row with Icon */
 .cat-tag-card__title-row {
   display: flex;
   align-items: center;
@@ -110,13 +106,11 @@
   color: var(--theme-text-primary);
   transition: color 0.3s ease;
   margin: 0;
-
   .cat-tag-card:hover & {
     color: var(--theme-color);
   }
 }
 
-/* Description */
 .cat-tag-card__desc {
   font-size: 0.9rem;
   color: var(--theme-text-muted);
@@ -126,7 +120,7 @@
   margin-top: 0;
 }
 
-/* --- Block: Badge (Count Badge) --- */
+// Badge
 .cat-tag-badge {
   position: absolute;
   top: var(--spacing-md, 1rem);
@@ -144,6 +138,13 @@
   z-index: 2;
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.3);
+
+  &--inline {
+    position: static;
+    margin-left: 0.25rem;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.65rem;
+  }
 }
 
 .cat-tag-badge__dot {
@@ -154,14 +155,13 @@
   background-color: var(--theme-color);
 }
 
-/* --- Block: Tag Area --- */
+// Tag Area
 .cat-tag-area {
   margin-top: auto;
   display: flex;
   flex-direction: column;
 }
 
-/* Expandable Tag Wrapper */
 .cat-tag-wrapper {
   max-height: 3.4em;
   overflow: hidden;
@@ -179,7 +179,6 @@
   }
 }
 
-/* Tags Container */
 .cat-tags {
   display: flex;
   flex-wrap: wrap;
@@ -187,7 +186,7 @@
   justify-content: flex-start;
 }
 
-/* Individual Tag */
+// Tag
 .cat-tag {
   font-size: 0.75rem;
   font-weight: 600;
@@ -204,7 +203,6 @@
   align-items: center;
   gap: 0.15rem;
 
-  /* Hashtag icon */
   &::before {
     content: "#";
     opacity: 0.6;
@@ -217,7 +215,6 @@
     transform: translateY(-2px) scale(1.02);
     box-shadow: 0 4px 12px rgba(var(--theme-rgb), 0.25);
     border-color: transparent;
-
     &::before {
       opacity: 0.8;
     }
@@ -231,9 +228,13 @@
   &:active {
     transform: translateY(0) scale(0.98);
   }
+
+  &--cloud {
+    padding: 0.3rem 0.75rem;
+  }
 }
 
-/* Expand Button */
+// Expand Button
 .cat-tags-expand-btn {
   font-size: 0.7rem;
   color: var(--theme-text-muted);
@@ -262,10 +263,7 @@
   }
 }
 
-/* ============================================================================
-   COMPACT/LIST VIEW MODIFIER
-   Applies to cards within .cat-tag-grid--compact
-   ============================================================================ */
+// Compact View Modifier
 .cat-tag-grid--compact {
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: var(--spacing-sm, 0.5rem);
@@ -277,7 +275,6 @@
     align-items: center;
     padding: 0;
     border-radius: var(--radius-md, 0.75rem);
-
     &:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-sm);
@@ -295,7 +292,6 @@
     right: var(--spacing-xs, 0.25rem);
     padding: 0.1rem 0.4rem;
     font-size: 0.6rem;
-    border-radius: 4px;
   }
 
   .cat-tag-card__content {
@@ -326,59 +322,44 @@
     text-overflow: ellipsis;
   }
 
-  .cat-tag-card__desc {
-    display: none;
-  }
-
+  .cat-tag-card__desc,
   .cat-tag-area {
     display: none;
   }
 }
 
-/* ============================================================================
-   CARD SIZES - Super Category (Large) vs Category (Medium)
-   ============================================================================ */
-
-/* Large Card - Super Categories */
+// Card Size Variants
 .cat-tag-card--lg {
   .cat-tag-card__media {
     height: 200px;
   }
-
   .cat-tag-card__title {
     font-size: 1.35rem;
   }
-
   .cat-tag-card__desc {
     font-size: 1rem;
   }
 }
 
-/* Medium Card - Categories */
 .cat-tag-card--md {
   .cat-tag-card__media {
     height: 160px;
   }
-
   .cat-tag-card__title {
     font-size: 1.1rem;
     text-align: center;
   }
-
   .cat-tags {
     justify-content: center;
   }
 }
 
-/* ============================================================================
-   RESPONSIVE
-   ============================================================================ */
+// Responsive
 @media (max-width: 768px) {
   .cat-tag-card {
     animation: none;
     opacity: 1;
     transform: none !important;
-
     &:hover {
       transform: translateY(-4px) !important;
     }
@@ -387,42 +368,34 @@
   .cat-tag-card__media {
     height: 160px !important;
   }
-
   .cat-tag-card__title {
     font-size: 1.1rem !important;
   }
 
   .cat-tag-grid--compact {
     grid-template-columns: 1fr;
-
     .cat-tag-card__media {
       width: 80px;
       height: 60px;
     }
-
     .cat-tag-card__title {
       font-size: 0.9rem !important;
     }
   }
 }
 
-/* ============================================================================
-   REDUCED MOTION
-   ============================================================================ */
+// Reduced Motion
 @media (prefers-reduced-motion: reduce) {
   .cat-tag-card {
     animation: none !important;
     transition: none !important;
   }
-
   .cat-tag-card__img {
     transition: none !important;
   }
-
   .cat-tag-wrapper {
     transition: none !important;
   }
-
   .cat-tag {
     transition: none !important;
   }
