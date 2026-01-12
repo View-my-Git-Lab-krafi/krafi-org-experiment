@@ -1,119 +1,12 @@
 /* ============================================================================
-   Code Block Component
-   Unified code block styling for markdown and components
+   Code Block Styles
+   Unified styling for markdown code blocks and copy button
    ============================================================================ */
 
-.code-block {
-  background-color: var(--theme-bg-surface-tertiary);
-  border-radius: var(--border-radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--theme-border-primary);
-  margin: 0;
-}
-
-.code-block--multiline {
-  margin: var(--spacing-4) 0;
-}
-
-.code-block__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--spacing-3) var(--spacing-4);
-  background-color: var(--theme-bg-surface-secondary);
-  border-bottom: 1px solid var(--theme-border-primary);
-}
-
-.code-block__language {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  font-family: var(--font-mono);
-  font-size: var(--text-font-size-sm);
-  color: var(--theme-text-secondary);
-}
-
-.code-block__language-indicator {
-  width: 10px;
-  height: 10px;
-  border-radius: var(--border-radius-full);
-  background-color: var(--theme-color-success);
-}
-
-.code-block__actions {
-  display: flex;
-  gap: var(--spacing-2);
-}
-
-.code-block__button,
-.code-block__copy {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--spacing-2);
-  border-radius: var(--border-radius-md);
-  color: var(--theme-text-secondary);
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  transition: var(--transition-duration-normal);
-}
-
-.code-block__button:hover,
-.code-block__copy:hover {
-  color: var(--theme-text-primary);
-  background-color: var(--theme-bg-surface-tertiary);
-}
-
-.code-block__button[data-state="copied"],
-.code-block__copy[data-state="copied"] {
-  color: var(--theme-color-success);
-
-  .code-block__icon--default {
-    display: none;
-  }
-
-  .code-block__icon--success {
-    display: block;
-  }
-}
-
-.code-block__icon--success {
-  display: none;
-}
-
-.code-block__content {
-  padding: var(--spacing-4);
-  overflow-x: auto;
-  margin: 0;
-}
-
-.code-block__content pre {
-  margin: 0;
-  padding: 0;
-  background: none;
-  border: none;
-  border-radius: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  line-height: var(--text-line-height-relaxed);
-  color: var(--theme-text-primary);
-}
-
-.code-block__content code {
-  background: none;
-  padding: 0;
-  font-size: inherit;
-  color: inherit;
-}
-
-/* ============================================================================
-   Markdown Code Blocks (Shiki-rendered)
-   Styles for <pre> elements with inline copy buttons
-
-   Light themes: light background with github-light syntax colors
-   Dark themes: dark background with github-dark syntax colors
-   ============================================================================ */
+/* --------------------------------------------------------------------------
+   1. Markdown Code Blocks (Shiki-rendered)
+   Uses Shiki dual-theme: github-light for light, github-dark for dark
+   -------------------------------------------------------------------------- */
 
 .co-prose pre,
 pre.astro-code {
@@ -197,9 +90,10 @@ pre.astro-code .line {
   margin: 0;
 }
 
-/* ============================================================================
-   Inline Code in Prose
-   ============================================================================ */
+/* --------------------------------------------------------------------------
+   2. Inline Code in Prose
+   `code` within paragraphs
+   -------------------------------------------------------------------------- */
 
 .co-prose code:not([class]),
 .co-prose code:not(pre code) {
@@ -212,9 +106,9 @@ pre.astro-code .line {
   border: 1px solid var(--theme-border-primary);
 }
 
-/* ============================================================================
-   Code Copy Button
-   ============================================================================ */
+/* --------------------------------------------------------------------------
+   3. Code Copy Button
+   -------------------------------------------------------------------------- */
 
 .code-copy-btn {
   position: absolute;
@@ -265,21 +159,27 @@ pre.has-code-copy {
   padding-top: var(--space-10);
 }
 
-/* ============================================================================
-   Theme Support - Pure CSS approach using Shiki's dual-theme CSS variables
-   Light themes: use Shiki's inline light colors (default)
-   Dark mode: activate --shiki-dark variables via data-theme or prefers-color-scheme
-   ============================================================================ */
+/* --------------------------------------------------------------------------
+   4. Theme Support
+   Shiki dual-theme: light colors as inline styles, dark as CSS variables
 
-// Light themes - use Shiki's inline light colors from theme files
-// data-theme is on <html> element, so we check html:not([data-theme="dark"])
+   CSS variables used from themes/_theme-*.scss:
+   - --theme-code-bg: Background color for code blocks
+   - --theme-code-border: Border color for code blocks
+
+   Shiki CSS variables (inline):
+   - --shiki-dark-bg: Background for dark mode
+   - --shiki-dark: Text color for dark mode
+   -------------------------------------------------------------------------- */
+
+// Light themes - use Shiki's inline light colors (default behavior)
+// No override needed - Shiki's inline styles take precedence
 html:not([data-theme="dark"]):not([data-theme="dracula"]) .co-prose pre,
 html:not([data-theme="dark"]):not([data-theme="dracula"]) pre.astro-code {
   background-color: var(--theme-code-bg) !important;
-  // Don't override color - let Shiki's inline light colors work
 }
 
-// Dark/Dracula themes - use Shiki's --shiki-dark variables
+// Dark/Dracula themes - activate Shiki's --shiki-dark CSS variables
 html[data-theme="dark"],
 html[data-theme="dracula"],
 html.theme-dark,
@@ -296,14 +196,13 @@ html.theme-dracula {
   }
 }
 
-// Default fallback for code blocks (when no html[data-theme] is set)
+// Default fallback (when no html[data-theme] is set)
 .co-prose pre,
 pre.astro-code {
   background-color: var(--theme-code-bg) !important;
 }
 
-// Pure CSS fallback for systems WITHOUT data-theme on html (uses prefers-color-scheme)
-// Only apply when <html> has NO data-theme attribute
+// Pure CSS fallback: OS dark mode without JavaScript
 @media (prefers-color-scheme: dark) {
   html:not([data-theme]) .co-prose pre,
   html:not([data-theme]) pre.astro-code {
