@@ -3,6 +3,7 @@
 import { Image } from "astro:assets";
 import { slugify, formatDate, getStarRating } from "../js/utils";
 import ReadingProgress from "./ReadingProgress.astro";
+import Figure from "./markdown/Figure.astro";
 
 interface Props {
   category: string;
@@ -69,26 +70,22 @@ const starDisplay = Array.from({ length: 5 }, (_, index) => ({
 
 <header class="post-header">
   <!-- Hero Image Section -->
-  <div class="post-header__image-container">
+  <div class="post-header__image-container" data-lightbox-trigger="true">
     {isLocalImage ? (
-      <img
+      <Figure
         src={imageSrc}
         alt={image?.alt || title}
-        width="1400"
-        height="700"
-        loading="eager"
-        class="post-header__image"
+        fullSrc={imageSrc}
+        priority={true}
+        align="center"
       />
     ) : (
-      <Image
+      <Figure
         src={image.src}
         alt={image.alt || title}
-        width={1400}
-        height={700}
-        format="webp"
-        quality={85}
-        loading="eager"
-        class="post-header__image"
+        fullSrc={image.src}
+        priority={true}
+        align="center"
       />
     )}
     <!-- Gradient Overlay -->

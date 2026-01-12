@@ -5,7 +5,8 @@ import MainLayout from "../layouts/MainLayout.astro";
 import SubscriptionForm from '../components/SubscriptionForm.astro';
 import MessageForm from '../components/MessageForm.astro';
 import LetsConnect from '../components/LetsConnect.astro';
-
+import EnhancedImage from '../components/markdown/EnhancedImage.astro';
+import VideoEmbed from '../components/markdown/VideoEmbed.astro';
 ---
 
 <MainLayout title="About Rafi" description="Learn about Rafi, an IT student and open source enthusiast passionate about Linux and FOSS development">
@@ -15,11 +16,12 @@ import LetsConnect from '../components/LetsConnect.astro';
       <!-- Profile Image -->
       <div class="flex justify-end">
         <div class="profile-image-wrapper">
-          <div class="profile-image-container">
-            <img
+          <div class="profile-image-container" data-lightbox-trigger="true">
+            <EnhancedImage
               src="/images/default-avatar.svg"
               alt="Rafi - IT Student and Open Source Enthusiast"
-              class="profile-image"
+              fullSrc="/images/default-avatar.svg"
+              priority={true}
             />
           </div>
           <!-- Decorative elements -->
@@ -61,6 +63,23 @@ import LetsConnect from '../components/LetsConnect.astro';
             </svg>
           </Link>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Introduction Section -->
+  <section class="wrapper wrapper--alt">
+    <div class="container container--narrow margin-inline-auto">
+      <h2 class="heading heading--xl center margin-block-8 text--primary">My Introduction</h2>
+      <p class="text text--lg text--secondary margin-block-8 max-w-2xl margin-inline-auto">
+        Watch this video to learn more about me and my journey in technology.
+      </p>
+      <div class="video-wrapper">
+        <VideoEmbed
+          src="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+          title="About Rafi - My Journey in Tech"
+          ratio="16:9"
+        />
       </div>
     </div>
   </section>

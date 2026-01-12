@@ -13,6 +13,7 @@ import AnchorLinks from "../components/markdown/AnchorLinks.astro";
 import MarkdownProcessor from "../components/markdown/MarkdownProcessor.astro";
 import KaTeXStyles from "../components/markdown/KaTeXStyles.astro";
 import CodeCopy from "../components/markdown/CodeCopy.astro";
+import Figure from "../components/markdown/Figure.astro";
 import { formatDate, slugify } from "../js/utils";
 
 interface Props {
@@ -120,7 +121,14 @@ breadcrumbs.push({ label: title, href: '#', isCurrent: true });
             <div class="featured-image-container">
               <span class="hero-badge left">Article</span>
               {category && <span class="hero-badge right">{category}</span>}
-              <img src={image.src} alt={image.alt || title} loading="eager" />
+              <Figure
+                src={image.src}
+                alt={image.alt || title}
+                caption={image.caption}
+                fullSrc={image.src}
+                priority={true}
+                align="center"
+              />
             </div>
           )}
 

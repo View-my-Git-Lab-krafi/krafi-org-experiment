@@ -157,7 +157,7 @@ const estimatedHeight = 300;
 
   <!-- Optimized Blog Post Image with 16:9 Aspect Ratio -->
   {hasValidImage && (
-    <div class="blk-card__media">
+    <div class="blk-card__media" data-lightbox-trigger="true">
       <a href={url} class="blk-card__image-link">
         {isLocalImage ? (
           // Local images in public/ directory - use responsive img with srcset/sizes
@@ -180,6 +180,7 @@ const estimatedHeight = 300;
             loading="lazy"
             decoding="async"
             class="blk-card__img"
+            data-full-src={safeImage.src}
             onerror="this.onerror=null;this.src='/images/404/404.webp'"
           />
         ) : (
@@ -196,6 +197,7 @@ const estimatedHeight = 300;
             width={600}
             height={338}
             class="blk-card__img"
+            data-full-src={safeImage.src}
             onerror="this.onerror=null;this.src='/images/404/404.webp'"
           />
         )}

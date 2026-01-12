@@ -479,18 +479,16 @@ import { postsData, generateHue, formatDate, getRating, superCategories, categor
                                         <span>{post.superCategoryIcon}</span><span>{post.superCategory}</span>
                                     </a>
 
-                                    <div class="blk-card__media">
-                                        <a href="#" aria-hidden="true" tabindex="-1">
-                                            <img src={post.image} alt="" class="blk-card__img" loading="lazy" onerror="this.onerror=null;this.src='/images/404/404.webp'" />
-                                        </a>
+                                    <div class="blk-card__media" data-lightbox-trigger="true">
+                                        <img src={post.image} alt="" class="blk-card__img" loading="lazy" data-full-src={post.image} onerror="this.onerror=null;this.src='/images/404/404.webp'" />
                                     </div>
 
                                     <div class="blk-card__body">
                                         <h3 class="blk-card__title"><a href="#">{post.title}</a></h3>
 
                                         <div class="blk-card__meta">
-                                            <div class="blk-card__author">
-                                                <img src={post.authorAvatar} alt={post.author} class="blk-card__avatar" loading="lazy" />
+                                            <div class="blk-card__author" data-lightbox-trigger="true">
+                                                <img src={post.authorAvatar} alt={post.author} class="blk-card__avatar" loading="lazy" data-full-src={post.authorAvatar} />
                                                 <div>
                                                     <a href="#" class="blk-card__author-name">{post.author}</a>
                                                     <div class="u-text-sm u-text-muted">{formatDate(post.date)}</div>

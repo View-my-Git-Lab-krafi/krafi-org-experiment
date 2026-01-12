@@ -25,9 +25,9 @@ const relatedArticles = [
   </h4>
   <div class="related-cards">
     {relatedArticles.slice(0, limit).map((article) => (
-      <a href={`/blog/${article.slug}`} class="related-card">
+      <a href={`/blog/${article.slug}`} class="related-card" data-lightbox-trigger="true">
         <div class="related-thumb">
-          <img src={`https://picsum.photos/seed/${article.image}/100/100`} alt={article.title} loading="lazy" />
+          <img src={`https://picsum.photos/seed/${article.image}/100/100`} alt={article.title} loading="lazy" data-full-src={`https://picsum.photos/seed/${article.image}/400/400`} />
         </div>
         <div class="related-info">
           <h4 class="related-title">{article.title}</h4>

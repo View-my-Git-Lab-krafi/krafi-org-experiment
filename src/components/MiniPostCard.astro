@@ -67,7 +67,7 @@ const tagUrls = tags
 
   <!-- Image Section -->
   {hasValidImage && (
-    <div class="mini-post-image-container relative overflow-hidden border-radius-lg flex--shrink-0">
+    <div class="mini-post-image-container relative overflow-hidden border-radius-lg flex--shrink-0" data-lightbox-trigger="true">
       <a href={url} class="block group/image">
         {isLocalImage ? (
           <img
@@ -77,6 +77,7 @@ const tagUrls = tags
             height={80}
             loading="lazy"
             class="width-24 height-16 object-cover border-radius-lg transition-all duration-300 group-hover/image:scale-105"
+            data-full-src={safeImage.src}
           />
         ) : (
           <Image
@@ -90,6 +91,7 @@ const tagUrls = tags
             width={160}
             height={107}
             class="width-24 height-16 object-cover border-radius-lg transition-all duration-300 group-hover/image:scale-105"
+            data-full-src={safeImage.src}
           />
         )}
       </a>

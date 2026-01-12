@@ -1,5 +1,6 @@
 ---
 // SearchResults Component - Displays search results with highlighting
+import EnhancedImage from '../markdown/EnhancedImage.astro';
 
 interface Props {
   query?: string;
@@ -24,7 +25,13 @@ const { query = "", results = [], loading = false } = Astro.props;
       {results.map((result) => (
         <div class="search-result">
           {result.image && (
-            <img src={result.image} alt="" class="search-result__image" />
+            <div class="search-result__image-wrapper" data-lightbox-trigger="true">
+              <EnhancedImage
+                src={result.image}
+                alt=""
+                fullSrc={result.image}
+              />
+            </div>
           )}
           <div class="search-result__content">
             <a href={result.url} class="search-result__title">

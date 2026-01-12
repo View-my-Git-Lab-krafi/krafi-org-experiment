@@ -5,6 +5,7 @@
 
 import { getIcon } from '../scripts/utils/icons';
 import { SOCIAL_LINKS } from '../config/site';
+import EnhancedImage from '../components/markdown/EnhancedImage.astro';
 
 interface Props {
   name?: string;
@@ -32,14 +33,13 @@ const {
       <div class="surface surface--lg">
         <div class="hero-media-wrapper">
           <div class="hero-image-container">
-            <img
+            <EnhancedImage
               src={profileImage}
               alt={`${name} - ${tagline}`}
-              class="hero-image"
-              width="400"
-              height="400"
-              loading="eager"
-              fetchpriority="high"
+              width={400}
+              height={400}
+              priority={true}
+              fullSrc={profileImage}
             />
           </div>
         </div>

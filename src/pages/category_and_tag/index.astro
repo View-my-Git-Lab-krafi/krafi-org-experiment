@@ -298,12 +298,13 @@ const { superCategoryCounts, categories, tags, stats } = processedData;
                   tabindex="0"
                 >
                   <!-- Image Header -->
-                  <div class="relative width-full h-48 margin-block-6 radius-xl overflow-hidden bg-gradient-to-br from-primary/10 to-secondary/10">
+                  <div class="relative width-full h-48 margin-block-6 radius-xl overflow-hidden bg-gradient-to-br from-primary/10 to-secondary/10" data-lightbox-trigger="true">
                     <img
                       src={`/images/super-categories/light/${superCategory.id}.webp`}
                       alt={`${superCategory.name} technology stack`}
                       class="width-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       loading="lazy"
+                      data-full-src={`/images/super-categories/light/${superCategory.id}.webp`}
                       onerror="this.src='/images/super-categories/light/default.webp'"
                     />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
@@ -440,12 +441,13 @@ const { superCategoryCounts, categories, tags, stats } = processedData;
                 tabindex="0"
               >
                 <!-- Image Header -->
-                <div class="relative width-full h-40 margin-block-4 radius-lg overflow-hidden bg-gradient-to-br from-secondary/10 to-accent/10">
+                <div class="relative width-full h-40 margin-block-4 radius-lg overflow-hidden bg-gradient-to-br from-secondary/10 to-accent/10" data-lightbox-trigger="true">
                   <img
                     src={`/images/categories/light/${category.id}.webp`}
                     alt={`${category.name} category`}
                     class="width-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                     loading="lazy"
+                    data-full-src={`/images/categories/light/${category.id}.webp`}
                     onerror="this.src='/images/categories/light/default.webp'"
                   />
                   <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
