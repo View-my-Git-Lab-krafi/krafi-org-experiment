@@ -1,7 +1,7 @@
 ---
 // Categories & Tags Page - Unified View
 // Displays all categories, tags, and super-categories in a beautiful grid layout
-// Optimized for performance, accessibility, and maintainability
+// Design matches Topics.html with theme system integration
 
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getAllBlogPosts } from "../../js/blogData";
@@ -11,79 +11,89 @@ import { PAGE_CONFIG } from "../../lib/category_and_tag/constants";
 // Process all blog data
 const processedData = await processBlogPosts(getAllBlogPosts());
 const { superCategoryCounts, categories, tags, stats } = processedData;
+
+// Helper function to convert hex color to RGB values for CSS custom properties
+function hexToRgb(hex: string): string {
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  if (!result) return "0, 0, 0";
+  return `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`;
+}
 ---
 
 <MainLayout title={PAGE_CONFIG.title}>
-  <!-- Main Content Section -->
-  <section class="min-h-screen bg-gradient-to-br from-surface via-surface to-background" aria-label="Categories and Tags">
-
-    <!-- Header Section -->
+  <section class="min-h-screen theme-bg-surface" aria-label="Categories and Tags">
+    <!-- Hero Section -->
     <div class="container margin-inline-auto py-20">
       <div class="text-center margin-block-20">
         <!-- Icon and Title -->
-        <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-primary/30 via-secondary/20 to-accent/30 radius-[2rem] margin-block-8 backdrop-blur-xl border border-primary/20 shadow-2xl">
-          <svg class="w-10 h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="inline-flex items-center justify-center w-20 h-20 theme-bg-primary radius-[2rem] margin-block-8 border theme-border-primary shadow-xl">
+          <svg class="w-10 h-10 theme-color-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
           </svg>
         </div>
 
-        <h1 class="text-5xl md:text-7xl font-bold bg-gradient-to-r from-foreground via-primary to-secondary bg-clip-text text-transparent margin-block-8 tracking-tight">
+        <h1 class="text-5xl md:text-7xl font-bold theme-text-primary margin-block-8 tracking-tight">
           Categories & Tags
         </h1>
 
-        <p class="text-2xl text-muted-foreground max-width-3xl margin-inline-auto leading-relaxed font-light margin-block-8">
+        <p class="text-2xl theme-text-muted max-width-3xl margin-inline-auto leading-relaxed font-light margin-block-8">
           {PAGE_CONFIG.description}
         </p>
 
         <!-- Statistics Display -->
-        <div class="flex justify-center gap-8 margin-block-12 text-sm text-tertiary">
+        <div class="flex justify-center gap-8 margin-block-12 text-sm theme-text-muted">
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 bg-primary radius-full"></span>
+            <span class="w-2 h-2 theme-color-primary radius-full"></span>
             <span>{stats.totalSuperCategories} Technology Stacks</span>
           </div>
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 bg-secondary radius-full"></span>
+            <span class="w-2 h-2 theme-color-secondary radius-full"></span>
             <span>{stats.totalCategories} Categories</span>
           </div>
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 bg-success radius-full"></span>
+            <span class="w-2 h-2 theme-color-success radius-full"></span>
             <span>{stats.totalTags} Tags</span>
           </div>
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 bg-accent radius-full"></span>
+            <span class="w-2 h-2 theme-color-accent radius-full"></span>
             <span>{stats.totalPosts} Articles</span>
           </div>
         </div>
 
-        <!-- Enhanced Search Input -->
+        <!-- Search Input -->
         <div class="max-width-xl margin-inline-auto">
-          <div class="relative group">
-            <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
-              <svg class="h-6 w-6 text-muted-foreground/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-              </svg>
-            </div>
+          <div class="topic-search">
             <input
               type="text"
               id="searchInput"
+              class="topic-search__input"
               placeholder="Search categories, tags, and technology stacks..."
-              class="width-full pl-14 pr-14 py-4 bg-white/10 backdrop-blur-xl border border-white/20 radius-[1.5rem] text-foreground placeholder-muted-foreground/70 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 focus:bg-white/15 transition-all duration-300 shadow-xl"
               autocomplete="off"
               aria-describedby="search-help"
-              role="searchbox"
             />
+            <svg class="topic-search__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
             <button
-              id="clearSearch"
-              class="absolute inset-y-0 right-0 pr-5 flex items-center text-muted-foreground/50 hover:text-foreground transition-colors duration-200 opacity-0 group-focus-within:opacity-100"
-              style="display: none;"
-              aria-label="Clear search"
+              id="viewToggle"
+              class="topic-search__toggle"
+              aria-label="Toggle View Mode"
+              type="button"
             >
-              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              <svg class="view-icon-grid" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
               </svg>
             </button>
-            <!-- Glow effect -->
-            <div class="absolute inset-0 bg-gradient-to-r from-primary/20 via-secondary/20 to-accent/20 radius-[1.5rem] opacity-0 group-focus-within:opacity-100 transition-opacity duration-300 blur-xl -z-10"></div>
+            <button
+              id="clearSearch"
+              class="topic-search__clear"
+              aria-label="Clear search"
+              type="button"
+            >
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
           </div>
           <p id="search-help" class="sr-only">Search through all categories, tags, and technology stacks. Press slash to focus the search input.</p>
         </div>
@@ -92,167 +102,11 @@ const { superCategoryCounts, categories, tags, stats } = processedData;
       </div>
     </div>
 
-    <!-- Client-side JavaScript for "More" Button Functionality -->
-    <script type="module" is:inline>
-      // Enhanced implementation with proper card selection
-      function initializeMoreButtons() {
-        // Technology Stacks
-        const techStacksButton = document.getElementById('toggleTechStacks');
-        const techStacksGrid = document.getElementById('techStacksGrid');
-
-        if (techStacksButton && techStacksGrid) {
-          const allTechStackCards = techStacksGrid.querySelectorAll('.tech-stack-card');
-          const techStackLimit = 6;
-
-          // Find initially hidden cards (those with tech-stack-hidden class or beyond limit)
-          const hiddenCards = Array.from(allTechStackCards).filter((card, index) => {
-            return card.classList.contains('tech-stack-hidden') || index >= techStackLimit;
-          });
-
-          console.log('Total tech stack cards:', allTechStackCards.length);
-          console.log('Hidden tech stack cards:', hiddenCards.length);
-
-          // Toggle functionality
-          techStacksButton.addEventListener('click', () => {
-            const isExpanded = techStacksButton.getAttribute('aria-expanded') === 'true';
-            console.log('Tech Stacks button clicked, current state:', isExpanded);
-
-            if (!isExpanded) {
-              // Show hidden tech stacks
-              hiddenCards.forEach((card, index) => {
-                console.log('Showing tech stack card:', card);
-                card.style.transition = 'all 0.3s ease';
-                card.style.visibility = 'visible';
-                card.style.height = '';
-                card.style.margin = '';
-                card.style.padding = '';
-                card.style.overflow = '';
-                card.style.opacity = '0';
-                card.classList.remove('tech-stack-hidden');
-
-                setTimeout(() => {
-                  card.style.opacity = '1';
-                }, index * 100);
-              });
-              techStacksButton.setAttribute('aria-expanded', 'true');
-              techStacksButton.innerHTML = `
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
-                </svg>
-                Show Less
-              `;
-            } else {
-              // Hide excess tech stacks
-              hiddenCards.forEach((card, index) => {
-                console.log('Hiding tech stack card:', card);
-                card.style.transition = 'all 0.3s ease';
-                card.style.opacity = '0';
-                setTimeout(() => {
-                  card.style.visibility = 'hidden';
-                  card.style.height = '0';
-                  card.style.margin = '0';
-                  card.style.padding = '0';
-                  card.style.overflow = 'hidden';
-                  card.classList.add('tech-stack-hidden');
-                }, 300);
-              });
-              techStacksButton.setAttribute('aria-expanded', 'false');
-              techStacksButton.innerHTML = `
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
-                Show More
-              `;
-            }
-          });
-        }
-
-        // Categories
-        const categoriesButton = document.getElementById('toggleCategories');
-        const categoriesGrid = document.getElementById('categoriesGrid');
-
-        if (categoriesButton && categoriesGrid) {
-          const allCategoryCards = categoriesGrid.querySelectorAll('.category-card');
-          const categoryLimit = 8;
-
-          // Find initially hidden cards (those with category-hidden class or beyond limit)
-          const hiddenCards = Array.from(allCategoryCards).filter((card, index) => {
-            return card.classList.contains('category-hidden') || index >= categoryLimit;
-          });
-
-          console.log('Total category cards:', allCategoryCards.length);
-          console.log('Hidden category cards:', hiddenCards.length);
-
-          // Toggle functionality
-          categoriesButton.addEventListener('click', () => {
-            const isExpanded = categoriesButton.getAttribute('aria-expanded') === 'true';
-            console.log('Categories button clicked, current state:', isExpanded);
-
-            if (!isExpanded) {
-              // Show hidden categories
-              hiddenCards.forEach((card, index) => {
-                console.log('Showing category card:', card);
-                card.style.transition = 'all 0.3s ease';
-                card.style.visibility = 'visible';
-                card.style.height = '';
-                card.style.margin = '';
-                card.style.padding = '';
-                card.style.overflow = '';
-                card.style.opacity = '0';
-                card.classList.remove('category-hidden');
-
-                setTimeout(() => {
-                  card.style.opacity = '1';
-                }, index * 100);
-              });
-              categoriesButton.setAttribute('aria-expanded', 'true');
-              categoriesButton.innerHTML = `
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
-                </svg>
-                Show Less
-              `;
-            } else {
-              // Hide excess categories
-              hiddenCards.forEach((card, index) => {
-                console.log('Hiding category card:', card);
-                card.style.transition = 'all 0.3s ease';
-                card.style.opacity = '0';
-                setTimeout(() => {
-                  card.style.visibility = 'hidden';
-                  card.style.height = '0';
-                  card.style.margin = '0';
-                  card.style.padding = '0';
-                  card.style.overflow = 'hidden';
-                  card.classList.add('category-hidden');
-                }, 300);
-              });
-              categoriesButton.setAttribute('aria-expanded', 'false');
-              categoriesButton.innerHTML = `
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
-                Show More
-              `;
-            }
-          });
-        }
-      }
-
-      // Initialize when DOM is ready
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initializeMoreButtons);
-      } else {
-        initializeMoreButtons();
-      }
-    </script>
-
     <!-- Content Sections -->
     <div class="container margin-inline-auto pb-16">
-
       <!-- Search Results Info -->
-      <div id="searchResults" class="margin-block-8 text-center" style="display: none;">
-        <div class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary radius-full border border-primary/20">
+      <div id="searchResults" class="margin-block-8 text-center topic-hidden">
+        <div class="inline-flex items-center gap-2 px-4 py-2 theme-bg-primary theme-color-primary-bg radius-full border theme-border-primary">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
           </svg>
@@ -263,142 +117,85 @@ const { superCategoryCounts, categories, tags, stats } = processedData;
       <!-- Technology Stacks Section -->
       {PAGE_CONFIG.ui.superCategory.enabled && (
         <section class="margin-block-24" aria-labelledby="super-categories-heading">
-          <div class="flex items-center justify-between margin-block-16">
-            <div class="flex items-center gap-6">
-              <div class="w-16 h-16 bg-gradient-to-br from-primary/30 via-secondary/20 to-accent/30 rounded-[1.5rem] flex items-center justify-center backdrop-blur-xl border border-primary/30 shadow-xl">
-                <span class="text-3xl" aria-hidden="true">{PAGE_CONFIG.ui.superCategory.icon}</span>
-              </div>
-              <div>
-                <h2 id="super-categories-heading" class="text-4xl font-bold text-primary tracking-tight">{PAGE_CONFIG.ui.superCategory.title}</h2>
-                <p class="text-tertiary mt-2 text-lg font-medium">{superCategoryCounts.length} technology stacks • Large format display</p>
-              </div>
+          <div class="topic-section-header">
+            <div class="topic-section-icon" style="background: linear-gradient(135deg, var(--theme-color-primary), var(--theme-color-secondary));">
+              <span aria-hidden="true">{PAGE_CONFIG.ui.superCategory.icon}</span>
+            </div>
+            <div class="stack">
+              <h2 id="super-categories-heading" class="text-4xl font-bold theme-text-primary">{PAGE_CONFIG.ui.superCategory.title}</h2>
+              <p class="theme-text-muted mt-2 text-lg font-medium">{superCategoryCounts.length} technology stacks</p>
             </div>
           </div>
 
           <!-- Technology Stacks Grid -->
-          <div id="techStacksGrid" class={PAGE_CONFIG.gridBreakpoints.technologyStacks + ' gap-6'}>
-            {superCategoryCounts.map((superCategory: any, _index: number) => {
+          <div id="techStacksGrid" class="topic-grid" data-section="super">
+            {superCategoryCounts.map((superCategory: any, index: number) => {
               const bgColor = superCategory.color || '#3B82F6';
-              // Convert hex to RGB for HSLA conversion
-              const hex = bgColor.replace('#', '');
-              const r = parseInt(hex.substr(0, 2), 16);
-              const g = parseInt(hex.substr(2, 2), 16);
-              const b = parseInt(hex.substr(4, 2), 16);
-              const uniqueId = `tech-${superCategory.id}-${_index}`;
-              const isHidden = _index >= PAGE_CONFIG.initialDisplayLimits.technologyStacks;
-              const displayClass = isHidden ? 'tech-stack-hidden' : '';
+              const colorRgb = hexToRgb(bgColor);
+              const visible = index < PAGE_CONFIG.initialDisplayLimits.technologyStacks;
+              const searchText = `${superCategory.name} ${superCategory.subcategories?.join(' ') || ''}`.toLowerCase();
 
               return (
-                <a
-                  href={`/super-category/${superCategory.id}/`}
-                  class={`tech-stack-card group relative bg-gradient-to-br backdrop-blur-xl border border-border radius-2xl p-6 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 overflow-hidden ${displayClass}`}
-                  style={`animation-delay: ${_index * 150}ms; background: linear-gradient(135deg, hsla(${Math.round((r/255) * 360)}, ${Math.round((g/255) * 100)}%, ${Math.round((b/255) * 100)}%, 0.15), hsla(${Math.round((r/255) * 360)}, ${Math.round((g/255) * 100)}%, ${Math.round((b/255) * 100)}%, 0.25))`}
-                  aria-label={`${superCategory.name} technology stack with ${superCategory.count} articles`}
-                  role="button"
-                  tabindex="0"
+                <article
+                  class={`cat-tag-card cat-tag-card--lg ${visible ? '' : 'topic-hidden'}`}
+                  data-search={searchText}
+                  data-id={superCategory.id}
+                  style={`--theme-color: ${bgColor}; --theme-rgb: ${colorRgb};`}
+                  role="article"
                 >
-                  <!-- Image Header -->
-                  <div class="relative width-full h-48 margin-block-6 radius-xl overflow-hidden bg-gradient-to-br from-primary/10 to-secondary/10" data-lightbox-trigger="true">
+                  <div class="cat-tag-card__media">
                     <img
+                      class="cat-tag-card__img"
                       src={`/images/super-categories/light/${superCategory.id}.webp`}
                       alt={`${superCategory.name} technology stack`}
-                      class="width-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      loading="lazy"
-                      data-full-src={`/images/super-categories/light/${superCategory.id}.webp`}
+                      loading={index < 6 ? "eager" : "lazy"}
                       onerror="this.src='/images/super-categories/light/default.webp'"
                     />
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-
-                    <!-- Icon Overlay -->
-                    <div class="absolute top-3 left-3 w-12 h-12 radius-xl bg-white/90 dark:bg-gray-900/90 flex items-center justify-center border border-white/30 dark:border-gray-700/50 backdrop-blur-sm">
-                      <span class="text-2xl">{superCategory.icon}</span>
-                    </div>
-
-                    <!-- Count Badge -->
-                    <div class="absolute top-3 right-3 flex items-center gap-1 px-3 py-1.5 bg-primary/90 text-white text-sm font-semibold radius-lg border border-primary/50 backdrop-blur-sm">
-                      <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                      </svg>
-                      <span>{superCategory.count}</span>
+                    <div class="cat-tag-badge">
+                      <span class="cat-tag-badge__dot"></span>
+                      <span>{superCategory.count} Articles</span>
                     </div>
                   </div>
-
-                  <!-- Content -->
-                  <div class="stack gap-4">
-                    <h3 class="text-xl font-bold text-foreground group-hover:text-primary transition-colors duration-300 line-clamp-2">
-                      {superCategory.name}
-                    </h3>
-
-                    <p class="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
-                      {superCategory.description}
-                    </p>
-
-                    <!-- Subcategories -->
-                    {superCategory.subcategories && superCategory.subcategories.length > 0 ? (
-                      <div class="flex flex-wrap gap-2" data-super-category-id={uniqueId}>
-                        {superCategory.subcategories.slice(0, 4).map((category: string) => (
-                          <span
-                            class={`cat-subcategory-item cat-subcategory-${uniqueId} px-3 py-1.5 text-xs font-medium radius-full border transition-all duration-200 relative z-10 pointer-events-auto`}
-                            style={`background-color: hsla(${Math.round((r/255) * 360)}, ${Math.round((g/255) * 100)}%, ${Math.round((b/255) * 100)}%, 0.15); border-color: hsla(${Math.round((r/255) * 360)}, ${Math.round((g/255) * 100)}%, ${Math.round((b/255) * 100)}%, 0.30); color: ${bgColor};`}
-                            onmouseover={`this.style.backgroundColor='hsla(${Math.round((r/255) * 360)}, ${Math.round((g/255) * 100)}%, ${Math.round((b/255) * 100)}%, 0.25)'; this.style.borderColor='hsla(${Math.round((r/255) * 360)}, ${Math.round((g/255) * 100)}%, ${Math.round((b/255) * 100)}%, 0.50)'; this.style.transform='translateY(-2px)';`}
-                            onmouseout={`this.style.backgroundColor='hsla(${Math.round((r/255) * 360)}, ${Math.round((g/255) * 100)}%, ${Math.round((b/255) * 100)}%, 0.15)'; this.style.borderColor='hsla(${Math.round((r/255) * 360)}, ${Math.round((g/255) * 100)}%, ${Math.round((b/255) * 100)}%, 0.30)'; this.style.transform='translateY(0)';`}
-                          >
-                            {category}
-                          </span>
-                        ))}
-                        {superCategory.subcategories.length > 4 && (
-                          <button
-                            class={`cat-expand-subcategories-btn cat-expand-subcategories-${uniqueId} px-3 py-1.5 text-xs font-medium radius-full border transition-all duration-200 relative z-10 pointer-events-auto`}
-                            style={`background-color: hsla(${Math.round((r/255) * 360)}, ${Math.round((g/255) * 100)}%, ${Math.round((b/255) * 100)}%, 0.10); border-color: hsla(${Math.round((r/255) * 360)}, ${Math.round((g/255) * 100)}%, ${Math.round((b/255) * 100)}%, 0.25); color: ${bgColor};`}
-                            data-super-category-id={uniqueId}
-                            data-total-count={superCategory.subcategories.length}
-                            data-visible-count="4"
-                            aria-expanded="false"
-                            aria-label={`Show all ${superCategory.subcategories.length} subcategories for ${superCategory.name}`}
-                            onmouseover={`this.style.backgroundColor='hsla(${Math.round((r/255) * 360)}, ${Math.round((g/255) * 100)}%, ${Math.round((b/255) * 100)}%, 0.20)'; this.style.borderColor='hsla(${Math.round((r/255) * 360)}, ${Math.round((g/255) * 100)}%, ${Math.round((b/255) * 100)}%, 0.45)'; this.style.transform='translateY(-2px)';`}
-                            onmouseout={`this.style.backgroundColor='hsla(${Math.round((r/255) * 360)}, ${Math.round((g/255) * 100)}%, ${Math.round((b/255) * 100)}%, 0.10)'; this.style.borderColor='hsla(${Math.round((r/255) * 360)}, ${Math.round((g/255) * 100)}%, ${Math.round((b/255) * 100)}%, 0.25)'; this.style.transform='translateY(0)';`}
-                          >
-                            +{superCategory.subcategories.length - 4} more
-                          </button>
-                        )}
+                  <div class="cat-tag-card__content">
+                    <div class="cat-tag-card__title-row">
+                      <span class="cat-tag-card__icon">{superCategory.icon}</span>
+                      <h3 class="cat-tag-card__title">{superCategory.name}</h3>
+                    </div>
+                    <p class="cat-tag-card__desc">{superCategory.description}</p>
+                    <div class="cat-tag-area">
+                      <div class="cat-tag-wrapper">
+                        <div class="cat-tags">
+                          {superCategory.subcategories?.map((sub: string) => (
+                            <span class="cat-tag">{sub}</span>
+                          ))}
+                        </div>
                       </div>
-                    ) : superCategory.tags && superCategory.tags.length > 0 ? (
-                      <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 text-xs font-medium text-muted-foreground">
-                          Categories: {superCategory.tags.join(', ')}
-                        </span>
-                      </div>
-                    ) : null}
-                  </div>
-
-                  <!-- Footer -->
-                  <div class="flex items-center justify-between mt-6 pt-4 border-t border-border">
-                    <span class="text-sm text-tertiary font-medium">
-                      {superCategory.count} article{superCategory.count !== 1 ? 's' : ''}
-                    </span>
-                    <div class="w-8 h-8 radius-lg bg-primary/10 dark:bg-primary/20 flex items-center justify-center group-hover:bg-primary/20 dark:group-hover:bg-primary/30 transition-all duration-300">
-                      <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                      </svg>
+                      {superCategory.subcategories && superCategory.subcategories.length > 5 && (
+                        <button
+                          class="cat-tags-expand-btn"
+                          data-visible="5"
+                          data-total={superCategory.subcategories.length}
+                          aria-expanded="false"
+                        >
+                          +{superCategory.subcategories.length - 5} more
+                        </button>
+                      )}
                     </div>
                   </div>
-                </a>
+                </article>
               );
             })}
           </div>
 
-          <!-- Show More Button for Technology Stacks -->
+          <!-- Show More Button -->
           {superCategoryCounts.length > PAGE_CONFIG.initialDisplayLimits.technologyStacks && (
-            <div class="flex justify-center mt-12">
+            <div class="topic-cluster margin-block-12">
               <button
-                id="toggleTechStacks"
-                class="group inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-primary/10 to-secondary/10 hover:from-primary/20 hover:to-secondary/20 border border-primary/30 hover:border-primary/50 radius-2xl text-foreground font-semibold transition-all duration-300 hover:shadow-xl hover:shadow-primary/20 backdrop-blur-xl"
-                style="transform-origin: center;"
-                aria-label="Show more technology stacks"
+                id="loadMoreSuper"
+                class="topic-btn"
+                type="button"
+                aria-label="Load more technology stacks"
               >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
                 Show More
               </button>
             </div>
@@ -408,129 +205,86 @@ const { superCategoryCounts, categories, tags, stats } = processedData;
 
       <!-- Categories Section -->
       <section class="margin-block-24" aria-labelledby="categories-heading">
-        <div class="flex items-center justify-between margin-block-16">
-          <div class="flex items-center gap-6">
-            <div class="w-16 h-16 bg-gradient-to-br from-secondary/30 via-accent/20 to-primary/30 rounded-[1.5rem] flex items-center justify-center backdrop-blur-xl border border-secondary/30 shadow-xl">
-              <svg class="w-8 h-8 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-              </svg>
-            </div>
-            <div>
-              <h2 id="categories-heading" class="text-4xl font-bold text-foreground tracking-tight">{PAGE_CONFIG.ui.category.title}</h2>
-              <p class="text-muted-foreground mt-2 text-lg font-medium">{categories.length} categories • Medium format display</p>
-            </div>
+        <div class="topic-section-header">
+          <div class="topic-section-icon" style="background: linear-gradient(135deg, var(--theme-color-secondary), var(--theme-color-accent));">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+            </svg>
+          </div>
+          <div class="stack">
+            <h2 id="categories-heading" class="text-4xl font-bold theme-text-primary">{PAGE_CONFIG.ui.category.title}</h2>
+            <p class="theme-text-muted mt-2 text-lg font-medium">{categories.length} categories</p>
           </div>
         </div>
 
         <!-- Categories Grid -->
-        <div id="categoriesGrid" class={PAGE_CONFIG.gridBreakpoints.categories + ' gap-6'}>
-          {categories.map((category: any, _index: number) => {
+        <div id="categoriesGrid" class="topic-grid" data-section="category">
+          {categories.map((category: any, index: number) => {
             const hue = (hashString(category.id) % 360);
             const bgColor = `hsl(${hue}, 70%, 65%)`;
-            const isHidden = _index >= PAGE_CONFIG.initialDisplayLimits.categories;
-            const displayClass = isHidden ? 'category-hidden' : '';
-            const categoryUniqueId = `cat-${category.id}-${_index}`;
+            const colorRgb = hexToRgb(bgColor);
+            const visible = index < PAGE_CONFIG.initialDisplayLimits.categories;
+            const searchText = `${category.name} ${category.tags?.join(' ') || ''}`.toLowerCase();
 
             return (
-              <a
-                href={category.url}
-                class={`category-card group relative bg-gradient-to-br backdrop-blur-xl border border-border radius-xl p-5 hover:border-secondary/50 transition-all duration-300 hover:shadow-lg hover:shadow-secondary/10 hover:-translate-y-1 overflow-hidden ${displayClass}`}
-                style={`animation-delay: ${_index * 50}ms; background: linear-gradient(135deg, hsla(${hue}, 70%, 65%, 0.15), hsla(${hue}, 70%, 65%, 0.30))`}
-                aria-label={`${category.name} category with ${category.count} articles`}
-                role="button"
-                tabindex="0"
+              <article
+                class={`cat-tag-card cat-tag-card--md ${visible ? '' : 'topic-hidden'}`}
+                data-search={searchText}
+                data-id={category.id}
+                style={`--theme-color: ${bgColor}; --theme-rgb: ${colorRgb};`}
+                role="article"
               >
-                <!-- Image Header -->
-                <div class="relative width-full h-40 margin-block-4 radius-lg overflow-hidden bg-gradient-to-br from-secondary/10 to-accent/10" data-lightbox-trigger="true">
+                <a href={category.url} class="cat-tag-card__media" style="text-decoration: none;">
                   <img
+                    class="cat-tag-card__img"
                     src={`/images/categories/light/${category.id}.webp`}
                     alt={`${category.name} category`}
-                    class="width-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    loading="lazy"
-                    data-full-src={`/images/categories/light/${category.id}.webp`}
+                    loading={index < 6 ? "eager" : "lazy"}
                     onerror="this.src='/images/categories/light/default.webp'"
                   />
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-
-                  <!-- Icon Overlay -->
-                  <div class="absolute top-2 left-2 w-8 h-8 radius-lg bg-white/90 dark:bg-gray-900/90 flex items-center justify-center border border-white/30 dark:border-gray-700/50 backdrop-blur-sm">
-                    <svg class="w-4 h-4 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-                    </svg>
-                  </div>
-
-                  <!-- Count Badge -->
-                  <div class="absolute top-2 right-2 flex items-center gap-1 px-2 py-1 bg-secondary/90 text-white text-xs font-semibold radius-md border border-secondary/50 backdrop-blur-sm">
+                  <div class="cat-tag-badge">
+                    <span class="cat-tag-badge__dot"></span>
                     <span>{category.count}</span>
                   </div>
-                </div>
-
-                <!-- Content -->
-                <div class="stack gap-3">
-                  <h3 class="text-base font-bold text-primary group-hover:text-secondary transition-colors duration-300 line-clamp-2 leading-tight">
-                    {category.name}
+                </a>
+                <div class="cat-tag-card__content">
+                  <h3 class="cat-tag-card__title">
+                    <a href={category.url} style="text-decoration: none; color: inherit;">{category.name}</a>
                   </h3>
-
-                  <!-- Tags -->
-                  {category.tags && category.tags.length > 0 && (
-                    <div class="flex flex-wrap gap-2" data-category-id={categoryUniqueId}>
-                      {category.tags.slice(0, 3).map((tag: string) => (
-                        <span
-                          class={`cat-tag-item cat-tag-${categoryUniqueId} px-2 py-1 text-xs font-medium radius-full border transition-all duration-200 relative z-10 pointer-events-auto`}
-                          style={`background-color: hsla(${hue}, 70%, 65%, 0.15); border-color: hsla(${hue}, 70%, 65%, 0.30); color: ${bgColor};`}
-                          onmouseover={`this.style.backgroundColor='hsla(${hue}, 70%, 65%, 0.25)'; this.style.borderColor='hsla(${hue}, 70%, 65%, 0.50)'; this.style.transform='translateY(-2px)';`}
-                          onmouseout={`this.style.backgroundColor='hsla(${hue}, 70%, 65%, 0.15)'; this.style.borderColor='hsla(${hue}, 70%, 65%, 0.30)'; this.style.transform='translateY(0)';`}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                      {category.tags.length > 3 && (
-                        <button
-                          class={`cat-expand-tags-btn cat-expand-tags-${categoryUniqueId} px-2 py-1 text-xs font-medium radius-full border transition-all duration-200 relative z-10 pointer-events-auto`}
-                          style={`background-color: hsla(${hue}, 70%, 65%, 0.10); border-color: hsla(${hue}, 70%, 65%, 0.25); color: ${bgColor};`}
-                          data-category-id={categoryUniqueId}
-                          data-total-count={category.tags.length}
-                          data-visible-count="3"
-                          aria-expanded="false"
-                          aria-label={`Show all ${category.tags.length} tags for ${category.name}`}
-                          onmouseover={`this.style.backgroundColor='hsla(${hue}, 70%, 65%, 0.20)'; this.style.borderColor='hsla(${hue}, 70%, 65%, 0.45)'; this.style.transform='translateY(-2px)';`}
-                          onmouseout={`this.style.backgroundColor='hsla(${hue}, 70%, 65%, 0.10)'; this.style.borderColor='hsla(${hue}, 70%, 65%, 0.25)'; this.style.transform='translateY(0)';`}
-                        >
-                          +{category.tags.length - 3} more
-                        </button>
-                      )}
+                  <div class="cat-tag-area">
+                    <div class="cat-tag-wrapper">
+                      <div class="cat-tags">
+                        {category.tags?.map((tag: string) => (
+                          <a href={`/tag/${tag.toLowerCase().replace(/\s+/g, '-')}/`} class="cat-tag">{tag}</a>
+                        ))}
+                      </div>
                     </div>
-                  )}
-                </div>
-
-                <!-- Footer -->
-                <div class="flex items-center justify-between mt-4 pt-3 border-t border-border">
-                  <span class="text-sm text-tertiary font-medium">
-                    {category.count} article{category.count !== 1 ? 's' : ''}
-                  </span>
-                  <div class="w-6 h-6 radius-md bg-secondary/10 dark:bg-secondary/20 flex items-center justify-center group-hover:bg-secondary/20 dark:group-hover:bg-secondary/30 transition-all duration-300">
-                    <svg class="w-3 h-3 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                    </svg>
+                    {category.tags && category.tags.length > 3 && (
+                      <button
+                        class="cat-tags-expand-btn"
+                        data-visible="3"
+                        data-total={category.tags.length}
+                        aria-expanded="false"
+                      >
+                        +{category.tags.length - 3} more
+                      </button>
+                    )}
                   </div>
                 </div>
-              </a>
+              </article>
             );
           })}
         </div>
 
-        <!-- Show More Button for Categories -->
+        <!-- Show More Button -->
         {categories.length > PAGE_CONFIG.initialDisplayLimits.categories && (
-          <div class="flex justify-center mt-12">
+          <div class="topic-cluster margin-block-12">
             <button
-              id="toggleCategories"
-              class="group inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-secondary/10 to-accent/10 hover:from-secondary/20 hover:to-accent/20 border border-secondary/30 hover:border-secondary/50 radius-2xl text-foreground font-semibold transition-all duration-300 hover:shadow-xl hover:shadow-secondary/20 backdrop-blur-xl"
-              style="transform-origin: center;"
-              aria-label="Show more categories"
+              id="loadMoreCat"
+              class="topic-btn"
+              type="button"
+              aria-label="Load more categories"
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-              </svg>
               Show More
             </button>
           </div>
@@ -539,41 +293,27 @@ const { superCategoryCounts, categories, tags, stats } = processedData;
 
       <!-- Tags Section -->
       <section aria-labelledby="tags-heading">
-        <div class="flex items-center justify-between margin-block-16">
-          <div class="flex items-center gap-6">
-            <div class="w-16 h-16 bg-gradient-to-br from-success/30 via-warning/20 to-primary/30 rounded-[1.5rem] flex items-center justify-center backdrop-blur-xl border border-success/30 shadow-xl">
-              <svg class="w-8 h-8 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
-              </svg>
-            </div>
-            <div>
-              <h2 id="tags-heading" class="text-4xl font-bold text-primary tracking-tight">{PAGE_CONFIG.ui.tag.title}</h2>
-              <p class="text-tertiary mt-2 text-lg font-medium">{tags.length} popular tags • Interactive display</p>
-            </div>
-          </div>
+        <div class="topic-section-header topic-cluster" style="justify-content: center;">
+          <h2 id="tags-heading" class="text-4xl font-bold theme-text-primary">Tags</h2>
         </div>
 
         <!-- Tags Cloud -->
-        <div class="tags-cloud-container flex flex-wrap gap-3 justify-center">
-          {tags.map((tag: any) => {
+        <div id="tagsCloud" class="topic-tags-cloud">
+          {tags.map((tag: any, index: number) => {
             const hue = (hashString(tag.id) % 360);
+            const bgColor = `hsl(${hue}, 70%, 65%)`;
+            const colorRgb = hexToRgb(bgColor);
+            const searchText = tag.name.toLowerCase();
 
             return (
               <a
                 href={tag.url}
-                class="cat-tag-cloud-item group inline-flex items-center gap-2 px-4 py-2 backdrop-blur-xl border radius-full text-sm font-medium"
-                style={`
-                  --hue: ${hue};
-                  background: linear-gradient(135deg, hsla(${hue}, 70%, 60%, 0.2), hsla(${hue}, 70%, 60%, 0.4));
-                  animation-delay: ${Math.random() * 200}ms
-                `}
-                aria-label={`${tag.name} tag with ${tag.count} articles`}
+                class="cat-tag"
+                data-search={searchText}
+                style={`--theme-color: ${bgColor}; --theme-rgb: ${colorRgb};`}
               >
-                <svg class="w-3 h-3 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
-                </svg>
-                <span class="text-current">{tag.name}</span>
-                <span class="text-xs px-1.5 py-0.5 radius-full count-badge">
+                {tag.name}
+                <span class="cat-tag-badge" style="--theme-color: ${bgColor}; margin-left: 0.25rem; padding: 0.1rem 0.4rem; font-size: 0.65rem;">
                   {tag.count}
                 </span>
               </a>
@@ -585,219 +325,228 @@ const { superCategoryCounts, categories, tags, stats } = processedData;
   </section>
 </MainLayout>
 
-<!-- Client-side Search and Animation Script -->
+<!-- JavaScript Functionality -->
 <script type="module" is:inline>
-  // Search functionality
-  const searchInput = document.getElementById('searchInput');
-  const clearButton = document.getElementById('clearSearch');
-  const searchResults = document.getElementById('searchResults');
-  const searchResultsText = document.getElementById('searchResultsText');
+  const App = {
+    init() {
+      this.cacheDOM();
+      this.restoreState();
+      this.bindEvents();
+    },
 
-  // Add keyboard shortcut to focus search (press '/')
-  document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && !e.target.matches('input, textarea')) {
-      e.preventDefault();
-      searchInput?.focus();
-    }
-  });
+    cacheDOM() {
+      this.dom = {
+        searchInput: document.getElementById('searchInput'),
+        clearSearch: document.getElementById('clearSearch'),
+        viewToggle: document.getElementById('viewToggle'),
+        techStacksGrid: document.getElementById('techStacksGrid'),
+        categoriesGrid: document.getElementById('categoriesGrid'),
+        tagsCloud: document.getElementById('tagsCloud'),
+        loadMoreSuper: document.getElementById('loadMoreSuper'),
+        loadMoreCat: document.getElementById('loadMoreCat'),
+        searchResults: document.getElementById('searchResults'),
+        searchResultsText: document.getElementById('searchResultsText'),
+      };
+    },
 
-  // Search functionality implementation
-  if (searchInput && clearButton && searchResults && searchResultsText) {
-    let searchTimeout;
+    restoreState() {
+      const viewMode = localStorage.getItem('viewMode') || 'grid';
+      this.setViewMode(viewMode);
+    },
 
-    searchInput.addEventListener('input', (e) => {
-      clearTimeout(searchTimeout);
-      const query = e.target.value.trim();
-
-      if (query.length === 0) {
-        clearSearchResults();
-        return;
-      }
-
-      searchTimeout = setTimeout(() => {
-        performSearch(query);
-      }, 300);
-    });
-
-    clearButton.addEventListener('click', () => {
-      searchInput.value = '';
-      clearSearchResults();
-      searchInput.focus();
-    });
-
-    function performSearch(query) {
-      // This is a simplified search - in a real implementation, you'd want to index the content
-      const cards = document.querySelectorAll('.tech-stack-card, .category-card, .cat-tag-cloud-item');
-      let visibleCount = 0;
-
-      cards.forEach(card => {
-        const text = card.textContent?.toLowerCase() || '';
-        const matches = text.includes(query.toLowerCase());
-
-        if (matches) {
-          card.style.display = 'block';
-          visibleCount++;
-        } else {
-          card.style.display = 'none';
+    bindEvents() {
+      // Keyboard shortcut to focus search
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && !e.target.matches('input, textarea')) {
+          e.preventDefault();
+          this.dom.searchInput?.focus();
         }
       });
 
-      // Update search results display
-      searchResults.style.display = 'block';
-      searchResultsText.textContent = `Found ${visibleCount} result${visibleCount !== 1 ? 's' : ''} for "${query}"`;
-      clearButton.style.display = query ? 'block' : 'none';
-    }
-
-    function clearSearchResults() {
-      const cards = document.querySelectorAll('.tech-stack-card, .category-card, .cat-tag-cloud-item');
-      cards.forEach(card => {
-        card.style.display = '';
+      // Search input
+      this.dom.searchInput?.addEventListener('input', (e) => this.handleSearch(e.target.value));
+      this.dom.clearSearch?.addEventListener('click', () => {
+        this.dom.searchInput.value = '';
+        this.handleSearch('');
+        this.dom.searchInput.focus();
       });
-      searchResults.style.display = 'none';
-      clearButton.style.display = 'none';
-    }
-  }
 
-  // Enhanced functionality for expandable subcategories and tags within cards
-  function initializeCardExpandables() {
-    // Handle subcategory expansion in tech stack cards
-    document.addEventListener('click', (e) => {
-      const target = e.target;
+      // View toggle
+      this.dom.viewToggle?.addEventListener('click', () => {
+        const current = localStorage.getItem('viewMode') || 'grid';
+        this.setViewMode(current === 'grid' ? 'list' : 'grid');
+      });
 
-      // Handle subcategory expansion
-      if (target.classList.contains('cat-expand-subcategories-btn')) {
-        e.preventDefault();
-        const button = target;
-        const superCategoryId = button.getAttribute('data-super-category-id');
-        const totalCount = parseInt(button.getAttribute('data-total-count') || '0');
-        const visibleCount = parseInt(button.getAttribute('data-visible-count') || '0');
-        const isExpanded = button.getAttribute('aria-expanded') === 'true';
+      // Load more buttons
+      this.dom.loadMoreSuper?.addEventListener('click', () => this.loadMore('super'));
+      this.dom.loadMoreCat?.addEventListener('click', () => this.loadMore('cat'));
 
-        const container = button.closest('[data-super-category-id]');
-        if (!container) return;
-
-        const allSubcategories = container.querySelectorAll('.cat-subcategory-item');
-
-        if (!isExpanded) {
-          // Expand: show hidden subcategories
-          const hiddenCount = totalCount - visibleCount;
-
-          // Update button state
-          button.setAttribute('aria-expanded', 'true');
-          button.textContent = 'Show Less';
-          button.setAttribute('aria-label', `Show fewer subcategories for this technology stack`);
-
-          // Add hidden subcategories with animation
-          for (let i = visibleCount; i < totalCount; i++) {
-            const subcategoryData = allSubcategories[i];
-            if (subcategoryData && !subcategoryData.classList.contains('cat-subcategory-expanded')) {
-              const newElement = subcategoryData.cloneNode(true);
-              newElement.classList.add('cat-subcategory-expanded');
-              newElement.style.opacity = '0';
-              newElement.style.transform = 'translateY(-10px)';
-              newElement.style.transition = 'all 0.3s ease';
-
-              container.insertBefore(newElement, button);
-
-              // Animate in
-              setTimeout(() => {
-                newElement.style.opacity = '1';
-                newElement.style.transform = 'translateY(0)';
-              }, 50);
-            }
-          }
-        } else {
-          // Collapse: hide extra subcategories
-          const expandedItems = container.querySelectorAll('.cat-subcategory-expanded');
-
-          // Update button state
-          button.setAttribute('aria-expanded', 'false');
-          button.textContent = `+${totalCount - visibleCount} more`;
-          button.setAttribute('aria-label', `Show all ${totalCount} subcategories for this technology stack`);
-
-          // Animate out and remove
-          expandedItems.forEach((item, index) => {
-            const element = item;
-            element.style.opacity = '0';
-            element.style.transform = 'translateY(-10px)';
-
-            setTimeout(() => {
-              element.remove();
-            }, 300);
-          });
+      // Tag expand buttons - event delegation
+      document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('cat-tags-expand-btn')) {
+          this.handleTagExpand(e.target);
         }
+      });
+    },
+
+    handleTagExpand(btn) {
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      const visibleCount = parseInt(btn.getAttribute('data-visible') || '3');
+      const totalCount = parseInt(btn.getAttribute('data-total') || '0');
+      const card = btn.closest('.cat-tag-card');
+
+      if (!card) return;
+
+      const grid = card.closest('.topic-grid');
+
+      // Get cards in the same visual row
+      const cardTop = card.offsetTop;
+      const cardsInRow = Array.from(grid?.querySelectorAll('.cat-tag-card:not(.topic-hidden)') || [])
+        .filter(c => Math.abs(c.offsetTop - cardTop) < 10);
+
+      if (!isExpanded) {
+        // Expand
+        cardsInRow.forEach(c => {
+          const wrapper = c.querySelector('.cat-tag-wrapper');
+          const b = c.querySelector('.cat-tags-expand-btn');
+          if (wrapper && b) {
+            wrapper.classList.add('is-expanded');
+            b.setAttribute('aria-expanded', 'true');
+            const bVisible = parseInt(b.getAttribute('data-visible') || '3');
+            const bTotal = parseInt(b.getAttribute('data-total') || '0');
+            b.textContent = 'Show less';
+          }
+        });
+      } else {
+        // Collapse
+        cardsInRow.forEach(c => {
+          const wrapper = c.querySelector('.cat-tag-wrapper');
+          const b = c.querySelector('.cat-tags-expand-btn');
+          if (wrapper && b) {
+            wrapper.classList.remove('is-expanded');
+            b.setAttribute('aria-expanded', 'false');
+            const bVisible = parseInt(b.getAttribute('data-visible') || '3');
+            const bTotal = parseInt(b.getAttribute('data-total') || '0');
+            b.textContent = `+${bTotal - bVisible} more`;
+          }
+        });
+      }
+    },
+
+    handleSearch(query) {
+      const q = query.toLowerCase();
+      const hasQuery = q.length > 0;
+      this.dom.clearSearch?.classList.toggle('visible', hasQuery);
+
+      // Search in cards
+      [this.dom.techStacksGrid, this.dom.categoriesGrid].forEach(grid => {
+        if (!grid) return;
+        const cards = grid.querySelectorAll('.cat-tag-card');
+        let visibleCount = 0;
+        cards.forEach(card => {
+          const searchText = card.getAttribute('data-search') || '';
+          if (hasQuery && !searchText.includes(q)) {
+            card.classList.add('topic-hidden');
+          } else {
+            card.classList.remove('topic-hidden');
+            visibleCount++;
+          }
+        });
+      });
+
+      // Search in tags
+      if (this.dom.tagsCloud) {
+        const tags = this.dom.tagsCloud.querySelectorAll('.cat-tag');
+        let visibleTags = 0;
+        tags.forEach(tag => {
+          const searchText = tag.getAttribute('data-search') || '';
+          if (hasQuery && !searchText.includes(q)) {
+            tag.style.display = 'none';
+          } else {
+            tag.style.display = '';
+            visibleTags++;
+          }
+        });
       }
 
-      // Handle tag expansion in category cards
-      if (target.classList.contains('cat-expand-tags-btn')) {
-        e.preventDefault();
-        const button = target;
-        const categoryId = button.getAttribute('data-category-id');
-        const totalCount = parseInt(button.getAttribute('data-total-count') || '0');
-        const visibleCount = parseInt(button.getAttribute('data-visible-count') || '0');
-        const isExpanded = button.getAttribute('aria-expanded') === 'true';
-
-        const container = button.closest('[data-category-id]');
-        if (!container) return;
-
-        const allTags = container.querySelectorAll('.cat-tag-item');
-
-        if (!isExpanded) {
-          // Expand: show hidden tags
-          const hiddenCount = totalCount - visibleCount;
-
-          // Update button state
-          button.setAttribute('aria-expanded', 'true');
-          button.textContent = 'Show Less';
-          button.setAttribute('aria-label', `Show fewer tags for this category`);
-
-          // Add hidden tags with animation
-          for (let i = visibleCount; i < totalCount; i++) {
-            const tagData = allTags[i];
-            if (tagData && !tagData.classList.contains('cat-tag-expanded')) {
-              const newElement = tagData.cloneNode(true);
-              newElement.classList.add('cat-tag-expanded');
-              newElement.style.opacity = '0';
-              newElement.style.transform = 'translateY(-10px)';
-              newElement.style.transition = 'all 0.3s ease';
-
-              container.insertBefore(newElement, button);
-
-              // Animate in
-              setTimeout(() => {
-                newElement.style.opacity = '1';
-                newElement.style.transform = 'translateY(0)';
-              }, 50);
-            }
-          }
-        } else {
-          // Collapse: hide extra tags
-          const expandedItems = container.querySelectorAll('.cat-tag-expanded');
-
-          // Update button state
-          button.setAttribute('aria-expanded', 'false');
-          button.textContent = `+${totalCount - visibleCount} more`;
-          button.setAttribute('aria-label', `Show all ${totalCount} tags for this category`);
-
-          // Animate out and remove
-          expandedItems.forEach((item, index) => {
-            const element = item;
-            element.style.opacity = '0';
-            element.style.transform = 'translateY(-10px)';
-
-            setTimeout(() => {
-              element.remove();
-            }, 300);
-          });
-        }
+      // Update results info
+      if (hasQuery) {
+        this.dom.searchResults?.classList.remove('topic-hidden');
+        const totalVisible = (this.dom.techStacksGrid?.querySelectorAll('.cat-tag-card:not(.topic-hidden)').length || 0) +
+                            (this.dom.categoriesGrid?.querySelectorAll('.cat-tag-card:not(.topic-hidden)').length || 0);
+        this.dom.searchResultsText.textContent = `Found ${totalVisible} result${totalVisible !== 1 ? 's' : ''} for "${query}"`;
+      } else {
+        this.dom.searchResults?.classList.add('topic-hidden');
       }
-    });
-  }
 
-  // Initialize expandable functionality
+      // Hide load more buttons during search
+      if (this.dom.loadMoreSuper) {
+        this.dom.loadMoreSuper.style.display = hasQuery ? 'none' : '';
+      }
+      if (this.dom.loadMoreCat) {
+        this.dom.loadMoreCat.style.display = hasQuery ? 'none' : '';
+      }
+    },
+
+    loadMore(type) {
+      const grid = type === 'super' ? this.dom.techStacksGrid : this.dom.categoriesGrid;
+      const btn = type === 'super' ? this.dom.loadMoreSuper : this.dom.loadMoreCat;
+      if (!grid || !btn) return;
+
+      const hiddenCards = grid.querySelectorAll('.cat-tag-card.topic-hidden');
+      const batchSize = 6;
+      let loaded = 0;
+
+      hiddenCards.forEach(card => {
+        if (loaded < batchSize) {
+          card.classList.remove('topic-hidden');
+          card.style.animation = 'none';
+          card.offsetHeight; // Trigger reflow
+          card.style.animation = '';
+          loaded++;
+        }
+      });
+
+      // Hide button if no more hidden cards
+      const remaining = grid.querySelectorAll('.cat-tag-card.topic-hidden').length;
+      if (remaining === 0) {
+        btn.style.display = 'none';
+      }
+    },
+
+    setViewMode(mode) {
+      const isList = mode === 'list';
+
+      // Update toggle icon
+      if (this.dom.viewToggle) {
+        this.dom.viewToggle.innerHTML = isList
+          ? `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+             </svg>`
+          : `<svg class="view-icon-grid" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+             </svg>`;
+      }
+
+      // Update grid class
+      [this.dom.techStacksGrid, this.dom.categoriesGrid].forEach(grid => {
+        if (grid) {
+          if (isList) {
+            grid.classList.add('cat-tag-grid--compact');
+          } else {
+            grid.classList.remove('cat-tag-grid--compact');
+          }
+        }
+      });
+
+      localStorage.setItem('viewMode', mode);
+    },
+  };
+
+  // Initialize when DOM is ready
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeCardExpandables);
+    document.addEventListener('DOMContentLoaded', () => App.init());
   } else {
-    initializeCardExpandables();
+    App.init();
   }
 </script>

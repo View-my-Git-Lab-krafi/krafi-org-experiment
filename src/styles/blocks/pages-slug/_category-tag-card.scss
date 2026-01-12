@@ -1,0 +1,427 @@
+/* ============================================================================
+   Category & Tag Card Block - CUBE CSS Block Layer
+   Card components for category_and_tag page
+   Matches Topics.html design with theme system integration
+   ============================================================================ */
+
+/* --- Block: Card --- */
+.cat-tag-card {
+  /* Uses --theme-color and --theme-rgb custom properties for dynamic coloring */
+  position: relative;
+  background-color: var(--theme-bg-primary);
+  border: 1px solid var(--theme-border-primary);
+  border-radius: var(--radius-lg, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  height: 100%;
+  overflow: hidden;
+  animation: catTagFadeUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  opacity: 0;
+
+  &:hover {
+    transform: translateY(-8px) scale(1.01);
+    border-color: var(--theme-color);
+    box-shadow: var(--shadow-lg);
+    z-index: 10;
+  }
+}
+
+@keyframes catTagFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card Media - Image Header */
+.cat-tag-card__media {
+  position: relative;
+  height: 180px;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--theme-text-muted);
+  flex-shrink: 0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .cat-tag-card:hover &::after {
+    opacity: 0.3;
+  }
+}
+
+.cat-tag-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+
+  .cat-tag-card:hover & {
+    transform: scale(1.08);
+  }
+}
+
+/* Card Content */
+.cat-tag-card__content {
+  padding: var(--spacing-lg, 1.5rem);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(var(--theme-rgb), 0.04)
+  );
+}
+
+/* Title Row with Icon */
+.cat-tag-card__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm, 0.5rem);
+  margin-bottom: var(--spacing-sm, 0.5rem);
+}
+
+.cat-tag-card__icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.cat-tag-card__title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--theme-text-primary);
+  transition: color 0.3s ease;
+  margin: 0;
+
+  .cat-tag-card:hover & {
+    color: var(--theme-color);
+  }
+}
+
+/* Description */
+.cat-tag-card__desc {
+  font-size: 0.9rem;
+  color: var(--theme-text-muted);
+  margin-bottom: var(--spacing-md, 1rem);
+  line-height: 1.7;
+  flex-grow: 1;
+  margin-top: 0;
+}
+
+/* --- Block: Badge (Count Badge) --- */
+.cat-tag-badge {
+  position: absolute;
+  top: var(--spacing-md, 1rem);
+  right: var(--spacing-md, 1rem);
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--theme-text-primary);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-full, 9999px);
+  font-weight: 700;
+  font-size: 0.75rem;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm, 0.5rem);
+  z-index: 2;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.cat-tag-badge__dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--theme-color);
+}
+
+/* --- Block: Tag Area --- */
+.cat-tag-area {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Expandable Tag Wrapper */
+.cat-tag-wrapper {
+  max-height: 3.4em;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  position: relative;
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+
+  &.is-expanded {
+    overflow: visible !important;
+    mask-image: none;
+    -webkit-mask-image: none;
+    max-height: none !important;
+    height: auto !important;
+  }
+}
+
+/* Tags Container */
+.cat-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm, 0.5rem);
+  justify-content: flex-start;
+}
+
+/* Individual Tag */
+.cat-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full, 9999px);
+  background-color: rgba(var(--theme-rgb), 0.1);
+  color: var(--theme-color);
+  border: 1px solid rgba(var(--theme-rgb), 0.2);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+
+  /* Hashtag icon */
+  &::before {
+    content: "#";
+    opacity: 0.6;
+    font-size: 0.9em;
+  }
+
+  &:hover {
+    background-color: var(--theme-color);
+    color: white;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 4px 12px rgba(var(--theme-rgb), 0.25);
+    border-color: transparent;
+
+    &::before {
+      opacity: 0.8;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-color);
+    outline-offset: 2px;
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+/* Expand Button */
+.cat-tags-expand-btn {
+  font-size: 0.75rem;
+  color: var(--theme-text-muted);
+  margin-top: var(--spacing-xs, 0.25rem);
+  text-align: right;
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-block;
+  transition: all 0.2s ease;
+  user-select: none;
+  background: none;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-full, 9999px);
+
+  &:hover {
+    color: var(--theme-color);
+    background-color: rgba(var(--theme-rgb), 0.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-color);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================================
+   COMPACT/LIST VIEW MODIFIER
+   Applies to cards within .cat-tag-grid--compact
+   ============================================================================ */
+.cat-tag-grid--compact {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-sm, 0.5rem);
+
+  .cat-tag-card {
+    flex-direction: row;
+    height: auto;
+    min-height: auto;
+    align-items: center;
+    padding: 0;
+    border-radius: var(--radius-md, 0.75rem);
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+
+  .cat-tag-card__media {
+    width: 100px;
+    height: 80px;
+    border-radius: var(--radius-md, 0.75rem) 0 0 var(--radius-md, 0.75rem);
+  }
+
+  .cat-tag-badge {
+    top: var(--spacing-xs, 0.25rem);
+    right: var(--spacing-xs, 0.25rem);
+    padding: 0.1rem 0.4rem;
+    font-size: 0.6rem;
+    border-radius: 4px;
+  }
+
+  .cat-tag-card__content {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 var(--spacing-sm, 0.5rem);
+    width: 100%;
+    background: transparent;
+  }
+
+  .cat-tag-card__title-row {
+    margin-bottom: 0;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .cat-tag-card__icon {
+    font-size: 1.1rem;
+  }
+
+  .cat-tag-card__title {
+    font-size: 0.95rem;
+    margin: 0 var(--spacing-sm, 0.5rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cat-tag-card__desc {
+    display: none;
+  }
+
+  .cat-tag-area {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   CARD SIZES - Super Category (Large) vs Category (Medium)
+   ============================================================================ */
+
+/* Large Card - Super Categories */
+.cat-tag-card--lg {
+  .cat-tag-card__media {
+    height: 200px;
+  }
+
+  .cat-tag-card__title {
+    font-size: 1.35rem;
+  }
+
+  .cat-tag-card__desc {
+    font-size: 1rem;
+  }
+}
+
+/* Medium Card - Categories */
+.cat-tag-card--md {
+  .cat-tag-card__media {
+    height: 160px;
+  }
+
+  .cat-tag-card__title {
+    font-size: 1.1rem;
+    text-align: center;
+  }
+
+  .cat-tags {
+    justify-content: center;
+  }
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+@media (max-width: 768px) {
+  .cat-tag-card {
+    animation: none;
+    opacity: 1;
+    transform: none !important;
+
+    &:hover {
+      transform: translateY(-4px) !important;
+    }
+  }
+
+  .cat-tag-card__media {
+    height: 160px !important;
+  }
+
+  .cat-tag-card__title {
+    font-size: 1.1rem !important;
+  }
+
+  .cat-tag-grid--compact {
+    grid-template-columns: 1fr;
+
+    .cat-tag-card__media {
+      width: 80px;
+      height: 60px;
+    }
+
+    .cat-tag-card__title {
+      font-size: 0.9rem !important;
+    }
+  }
+}
+
+/* ============================================================================
+   REDUCED MOTION
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .cat-tag-card {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .cat-tag-card__img {
+    transition: none !important;
+  }
+
+  .cat-tag-wrapper {
+    transition: none !important;
+  }
+
+  .cat-tag {
+    transition: none !important;
+  }
+}
