@@ -266,26 +266,27 @@ pre.has-code-copy {
 }
 
 /* ============================================================================
-   Theme Support
-   Code blocks use --theme-code-bg and --theme-code-border defined in each theme file
-   Shiki dual themes: light colors as inline styles, dark colors as --shiki-dark variables
+   Theme Support - Pure CSS approach using Shiki's dual-theme CSS variables
+   Light themes: use Shiki's inline light colors (default)
+   Dark mode: activate --shiki-dark variables via data-theme or prefers-color-scheme
    ============================================================================ */
 
-// Light themes - use Shiki's inline light colors
-[data-theme]:not([data-theme="dark"]):not([data-theme="dracula"]),
-:root:not([data-theme="dark"]):not([data-theme="dracula"]) {
-  .co-prose pre,
-  pre.astro-code {
-    background-color: var(--theme-code-bg) !important;
-  }
+// Light themes - use Shiki's inline light colors from theme files
+// data-theme is on <html> element, so we check html:not([data-theme="dark"])
+html:not([data-theme="dark"]):not([data-theme="dracula"]) .co-prose pre,
+html:not([data-theme="dark"]):not([data-theme="dracula"]) pre.astro-code {
+  background-color: var(--theme-code-bg) !important;
+  // Don't override color - let Shiki's inline light colors work
 }
 
-// Dark theme - activate --shiki-dark variables
-[data-theme="dark"],
-.theme-dark {
+// Dark/Dracula themes - use Shiki's --shiki-dark variables
+html[data-theme="dark"],
+html[data-theme="dracula"],
+html.theme-dark,
+html.theme-dracula {
   .co-prose pre,
   pre.astro-code {
-    background-color: var(--shiki-dark-bg, #0d1117) !important;
+    background-color: var(--shiki-dark-bg, var(--theme-code-bg)) !important;
     border-color: var(--theme-code-border);
 
     code,
@@ -295,13 +296,18 @@ pre.has-code-copy {
   }
 }
 
-// Dracula theme - activate --shiki-dark variables
-[data-theme="dracula"],
-.theme-dracula {
-  .co-prose pre,
-  pre.astro-code {
-    background-color: var(--shiki-dark-bg, #282a36) !important;
-    border-color: var(--theme-code-border);
+// Default fallback for code blocks (when no html[data-theme] is set)
+.co-prose pre,
+pre.astro-code {
+  background-color: var(--theme-code-bg) !important;
+}
+
+// Pure CSS fallback for systems WITHOUT data-theme on html (uses prefers-color-scheme)
+// Only apply when <html> has NO data-theme attribute
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .co-prose pre,
+  html:not([data-theme]) pre.astro-code {
+    background-color: var(--shiki-dark-bg, #0d1117) !important;
 
     code,
     .line span {
