@@ -1,7 +1,7 @@
 ---
 // Figure - Image with caption, optional aspect ratio and sizing
 import type { ImageAlign, AspectRatio, ImageFit } from './types';
-import { generateId, aspectRatioToCSS } from './types';
+import { generateId, aspectRatioToCSS, generateCaptionFromFilename } from './types';
 import Skeleton from './_Skeleton.astro';
 
 interface Props {
@@ -42,6 +42,9 @@ const isOpen = isCollapsible && (defaultCollapsed === false || defaultCollapsed 
 // Auto-generate alt from caption if missing
 const effectiveAlt = alt || caption || 'Image';
 
+// Auto-generate caption from filename if not provided
+const effectiveCaption = caption || generateCaptionFromFilename(src);
+
 // Build aspect ratio style
 const aspectStyle = ratio !== 'auto' ? `--aspect-ratio: ${aspectRatioToCSS[ratio]}` : '';
 const sizeStyle = [width ? `width: ${width}` : '', height ? `height: ${height}` : ''].filter(Boolean).join('; ');
@@ -67,7 +70,7 @@ const sizeStyle = [width ? `width: ${width}` : '', height ? `height: ${height}` 
           <circle cx="8.5" cy="8.5" r="1.5"/>
           <polyline points="21 15 16 10 5 21"/>
         </svg>
-        <span class="cmp-figure__title">{caption || 'Image'}</span>
+        <span class="cmp-figure__title">{effectiveCaption}</span>
         <span class="cmp-figure__chevron">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="6 9 12 15 18 9"/>

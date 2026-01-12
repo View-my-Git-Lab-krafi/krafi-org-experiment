@@ -1,7 +1,7 @@
 ---
 // Enhanced Inline Image component for blog posts
 import { Image } from "astro:assets";
-import { generateId } from './types';
+import { generateId, generateCaptionFromFilename } from './types';
 import Skeleton from './_Skeleton.astro';
 
 interface EnhancedImageProps {
@@ -37,6 +37,9 @@ const effectiveDecoding = priority ? "auto" : "async";
 
 // Generate deterministic ID
 const imageId = `img-${generateId('img', src + alt)}`;
+
+// Auto-generate caption from filename if not provided
+const effectiveCaption = caption || generateCaptionFromFilename(src);
 ---
 
 <!-- Enhanced Inline Image -->
@@ -95,9 +98,9 @@ const imageId = `img-${generateId('img', src + alt)}`;
   </div>
 
   <!-- Caption -->
-  {caption && (
+  {effectiveCaption && (
     <figcaption class="cmp-enhanced-image__caption">
-      {caption}
+      {effectiveCaption}
     </figcaption>
   )}
 </figure>

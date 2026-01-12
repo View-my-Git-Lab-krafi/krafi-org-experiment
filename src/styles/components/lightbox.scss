@@ -7,6 +7,7 @@
   inset: 0;
   z-index: 9999;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   opacity: 0;
@@ -31,10 +32,11 @@
 .cmp-lightbox__content {
   position: relative;
   max-width: 90vw;
-  max-height: 90vh;
+  max-height: calc(90vh - 80px);
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   transform: scale(0.9);
   transition: transform var(--lightbox-transition);
 }
@@ -45,24 +47,48 @@
 
 .cmp-lightbox__image {
   max-width: 100%;
-  max-height: 85vh;
+  max-height: calc(90vh - 120px);
   object-fit: contain;
   border-radius: var(--radius-md);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s ease-out;
+  cursor: zoom-in;
+}
+
+.cmp-lightbox__image.cmp-lightbox__image--dragging {
+  cursor: grabbing !important;
 }
 
 .cmp-lightbox__caption {
-  margin-top: var(--space-4);
+  margin: var(--space-3) 0;
   color: var(--theme-text-secondary);
   font-size: var(--text-sm);
   text-align: center;
   max-width: 80vw;
 }
 
-.cmp-lightbox__close {
+/* Bottom controls bar */
+.cmp-lightbox__controls {
   position: absolute;
-  top: calc(-48px - var(--space-4));
-  right: 0;
+  bottom: var(--space-4);
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 90vw;
+  padding: var(--space-3) var(--space-4);
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(8px);
+}
+
+.cmp-lightbox__close,
+.cmp-lightbox__copy,
+.cmp-lightbox__download,
+.cmp-lightbox__zoom-in,
+.cmp-lightbox__zoom-out,
+.cmp-lightbox__zoom-reset {
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -76,8 +102,23 @@
   transition: background 0.2s ease;
 }
 
-.cmp-lightbox__close:hover {
+.cmp-lightbox__close:hover,
+.cmp-lightbox__copy:hover,
+.cmp-lightbox__download:hover,
+.cmp-lightbox__zoom-in:hover,
+.cmp-lightbox__zoom-out:hover,
+.cmp-lightbox__zoom-reset:hover {
   background: rgba(255, 255, 255, 0.2);
+}
+
+.cmp-lightbox__close:focus-visible,
+.cmp-lightbox__copy:focus-visible,
+.cmp-lightbox__download:focus-visible,
+.cmp-lightbox__zoom-in:focus-visible,
+.cmp-lightbox__zoom-out:focus-visible,
+.cmp-lightbox__zoom-reset:focus-visible {
+  outline: 2px solid var(--theme-primary);
+  outline-offset: 2px;
 }
 
 .cmp-lightbox__close svg {
@@ -85,10 +126,17 @@
   height: 24px;
 }
 
-/* Keyboard navigation focus */
-.cmp-lightbox__close:focus-visible {
-  outline: 2px solid var(--theme-primary);
-  outline-offset: 2px;
+.cmp-lightbox__copy svg,
+.cmp-lightbox__download svg,
+.cmp-lightbox__zoom-in svg,
+.cmp-lightbox__zoom-out svg,
+.cmp-lightbox__zoom-reset svg {
+  width: 20px;
+  height: 20px;
+}
+
+.cmp-lightbox__copy--copied {
+  color: #22c55e;
 }
 
 /* Navigation buttons */
@@ -138,40 +186,12 @@
   height: 24px;
 }
 
-/* Copy button */
-.cmp-lightbox__copy {
-  position: absolute;
-  top: calc(-48px - var(--space-4));
-  right: calc(56px + var(--space-4));
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  transition: background 0.2s ease;
-}
-
-.cmp-lightbox__copy:hover {
+/* Divider in controls */
+.cmp-lightbox__divider {
+  width: 1px;
+  height: 32px;
   background: rgba(255, 255, 255, 0.2);
-}
-
-.cmp-lightbox__copy:focus-visible {
-  outline: 2px solid var(--theme-primary);
-  outline-offset: 2px;
-}
-
-.cmp-lightbox__copy svg {
-  width: 20px;
-  height: 20px;
-}
-
-.cmp-lightbox__copy--copied {
-  color: #22c55e;
+  margin: 0 var(--space-2);
 }
 
 /* Closing animation */
@@ -187,13 +207,39 @@
   transform: scale(0.9);
 }
 
-/* Responsive */
+/* Responsive - Mobile */
 @media (max-width: 768px) {
   .cmp-lightbox__nav {
     display: none;
   }
 
-  .cmp-lightbox__copy {
-    right: calc(48px + var(--space-4));
+  .cmp-lightbox__content {
+    max-height: calc(85vh - 70px);
+  }
+
+  .cmp-lightbox__image {
+    max-height: calc(85vh - 100px);
+  }
+
+  /* Smaller controls on mobile */
+  .cmp-lightbox__controls {
+    bottom: var(--space-3);
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .cmp-lightbox__close,
+  .cmp-lightbox__copy,
+  .cmp-lightbox__download,
+  .cmp-lightbox__zoom-in,
+  .cmp-lightbox__zoom-out,
+  .cmp-lightbox__zoom-reset {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cmp-lightbox__divider {
+    height: 28px;
+    margin: 0 var(--space-1);
   }
 }

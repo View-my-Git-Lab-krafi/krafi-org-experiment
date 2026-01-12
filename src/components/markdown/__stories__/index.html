@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown Components Stories</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: #f5f5f5;
+      color: #333;
+    }
+    h1 { border-bottom: 2px solid #ddd; padding-bottom: 0.5rem; }
+    h2 { margin-top: 2rem; color: #666; }
+    section { background: white; padding: 1.5rem; border-radius: 8px; margin: 1rem 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .story-item { background: #fafafa; padding: 1rem; border-radius: 4px; }
+    code { background: #e0e0e0; padding: 0.2rem 0.4rem; border-radius: 3px; font-size: 0.9em; }
+    pre { background: #1e1e1e; color: #d4d4d4; padding: 1rem; border-radius: 4px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>📚 Markdown Components Stories</h1>
+  <p>Visual testing page for all markdown components. Open in browser to verify styling.</p>
+
+  <!-- Figure Component Stories -->
+  <section>
+    <h2>1. Figure Component - Aspect Ratios</h2>
+    <div class="story-grid">
+      <div class="story-item">
+        <h3>16:9 (Landscape)</h3>
+        <code>&lt;Figure src="..." ratio="16:9" /&gt;</code>
+        <p><em>Standard landscape format for videos and wide images</em></p>
+      </div>
+      <div class="story-item">
+        <h3>4:3 (Standard)</h3>
+        <code>&lt;Figure src="..." ratio="4:3" /&gt;</code>
+        <p><em>Traditional photo format</em></p>
+      </div>
+      <div class="story-item">
+        <h3>1:1 (Square)</h3>
+        <code>&lt;Figure src="..." ratio="1:1" /&gt;</code>
+        <p><em>Social media friendly</em></p>
+      </div>
+      <div class="story-item">
+        <h3>9:16 (Portrait)</h3>
+        <code>&lt;Figure src="..." ratio="9:16" /&gt;</code>
+        <p><em>Mobile-friendly vertical format</em></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Figure Component - Alignment</h2>
+    <div class="story-grid">
+      <div class="story-item">
+        <h3>Center (Default)</h3>
+        <code>align="center"</code>
+        <p><em>Centered with max-width constraint</em></p>
+      </div>
+      <div class="story-item">
+        <h3>Left Float</h3>
+        <code>align="left"</code>
+        <p><em>Floats left, text wraps around</em></p>
+      </div>
+      <div class="story-item">
+        <h3>Right Float</h3>
+        <code>align="right"</code>
+        <p><em>Floats right, text wraps around</em></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Figure Component - Features</h2>
+    <div class="story-grid">
+      <div class="story-item">
+        <h3>With Caption</h3>
+        <code>caption="Your caption here"</code>
+        <p><em>Displays caption below image</em></p>
+      </div>
+      <div class="story-item">
+        <h3>Collapsible</h3>
+        <code>collapsible={true}</code>
+        <p><em>Expandable/collapsible section</em></p>
+      </div>
+      <div class="story-item">
+        <h3>Priority Loading</h3>
+        <code>priority={true}</code>
+        <p><em>Loads eagerly (LCP optimization)</em></p>
+      </div>
+      <div class="story-item">
+        <h3>With Lightbox</h3>
+        <p><em>Click image to open full-size view</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VideoEmbed Component Stories -->
+  <section>
+    <h2>4. VideoEmbed Component</h2>
+    <div class="story-grid">
+      <div class="story-item">
+        <h3>YouTube</h3>
+        <code>src="https://youtube.com/watch?v=..."</code>
+      </div>
+      <div class="story-item">
+        <h3>Vimeo</h3>
+        <code>src="https://vimeo.com/..."</code>
+      </div>
+      <div class="story-item">
+        <h3>With Poster</h3>
+        <code>poster="/path/to/thumbnail.jpg"</code>
+        <p><em>Facade mode - loads on click</em></p>
+      </div>
+      <div class="story-item">
+        <h3>Collapsible</h3>
+        <code>collapsible={true}</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading Skeleton Stories -->
+  <section>
+    <h2>5. Loading Skeleton</h2>
+    <div class="story-grid">
+      <div class="story-item">
+        <h3>Image Skeleton</h3>
+        <div style="background: #e2e8f0; height: 200px; border-radius: 8px; position: relative; overflow: hidden;">
+          <div style="position: absolute; inset: 0; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.2) 50%, transparent 100%); animation: shimmer 1.5s infinite;"></div>
+        </div>
+        <p><em>Shimmer effect while loading</em></p>
+      </div>
+      <div class="story-item">
+        <h3>Video Skeleton</h3>
+        <div style="background: #e2e8f0; aspect-ratio: 16/9; border-radius: 8px; position: relative; overflow: hidden;">
+          <div style="position: absolute; inset: 0; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.2) 50%, transparent 100%); animation: shimmer 1.5s infinite;"></div>
+          <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center;">
+            <div style="width: 0; height: 0; border-left: 20px solid #64748b; border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 4px;"></div>
+          </div>
+        </div>
+        <p><em>With play icon for videos</em></p>
+      </div>
+    </div>
+    <style>
+      @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+      }
+    </style>
+  </section>
+
+  <!-- Lightbox Stories -->
+  <section>
+    <h2>6. Lightbox Features</h2>
+    <div class="story-grid">
+      <div class="story-item">
+        <h3>Keyboard Navigation</h3>
+        <ul>
+          <li><code>Escape</code> - Close</li>
+          <li><code>← / →</code> - Navigate images</li>
+          <li><code>Tab</code> - Focus trap</li>
+        </ul>
+      </div>
+      <div class="story-item">
+        <h3>Mobile Gestures</h3>
+        <ul>
+          <li>Swipe left - Next image</li>
+          <li>Swipe right - Previous image</li>
+        </ul>
+      </div>
+      <div class="story-item">
+        <h3>Copy URL</h3>
+        <p>Click copy button to copy image URL to clipboard</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Auto-Caption Stories -->
+  <section>
+    <h2>7. Auto-Caption from Filename</h2>
+    <div class="story-grid">
+      <div class="story-item">
+        <h3>Kebab-case</h3>
+        <code>sunset-over-ocean.jpg</code>
+        <p>→ "Sunset Over Ocean"</p>
+      </div>
+      <div class="story-item">
+        <h3>Simple name</h3>
+        <code>my-dog-photo.png</code>
+        <p>→ "My Dog Photo"</p>
+      </div>
+      <div class="story-item">
+        <h3>With numbers</h3>
+        <code>image-2024-01-15.jpg</code>
+        <p>→ "Image 2024 01 15"</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Native Markdown Stories -->
+  <section>
+    <h2>8. Native Markdown Support</h2>
+    <div class="story-grid">
+      <div class="story-item">
+        <h3>Standard Markdown</h3>
+        <pre>![Alt text](image.jpg)</pre>
+        <p>Auto-wraps in Figure component</p>
+      </div>
+      <div class="story-item">
+        <h3>With Title</h3>
+        <pre>![Alt](image.jpg "Title")</pre>
+        <p>Title becomes caption</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collapsible Stories -->
+  <section>
+    <h2>9. Collapsible Component</h2>
+    <div class="story-grid">
+      <div class="story-item">
+        <h3>Default Collapsed</h3>
+        <code>defaultCollapsed={true}</code>
+        <p>Starts collapsed, click to expand</p>
+      </div>
+      <div class="story-item">
+        <h3>Default Expanded</h3>
+        <code>defaultCollapsed={false}</code>
+        <p>Starts expanded</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alert Stories -->
+  <section>
+    <h2>10. Alert Component</h2>
+    <div class="story-grid">
+      <div class="story-item">
+        <h3>Note</h3>
+        <code>type="note"</code>
+        <p>General information</p>
+      </div>
+      <div class="story-item">
+        <h3>Tip</h3>
+        <code>type="tip"</code>
+        <p>Best practices</p>
+      </div>
+      <div class="story-item">
+        <h3>Warning</h3>
+        <code>type="warning"</code>
+        <p>Caution warnings</p>
+      </div>
+      <div class="story-item">
+        <h3>Important</h3>
+        <code>type="important"</code>
+        <p>Critical info</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>📝 Stories page for visual testing. Compare against these examples to verify styling.</p>
+    <p>Last updated: 2024</p>
+  </footer>
+</body>
+</html>
