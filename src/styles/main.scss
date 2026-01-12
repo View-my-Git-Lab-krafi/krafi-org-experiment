@@ -76,6 +76,9 @@
 /* Markdown extensions */
 @use "blocks/markdown/index" as markdown-extensions;
 
+/* Component styles */
+@use "components/lightbox" as *;
+
 /* 9. Exceptions - Override rules that apply conditionally */
 @use "exceptions/overrides";
 @use "exceptions/print";

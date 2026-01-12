@@ -5,6 +5,7 @@ import purgecss from "astro-purgecss";
 import cloudflare from "@astrojs/cloudflare";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import { remarkAutoFigure } from "./src/components/markdown/remark-auto-figure.mjs";
 
 export default defineConfig({
   srcDir: "./src",
@@ -60,8 +61,10 @@ export default defineConfig({
   // Integrations
   integrations: [
     mdx({
-      remarkPlugins: [remarkMath],
+      remarkPlugins: [remarkMath, remarkAutoFigure],
       rehypePlugins: [rehypeKatex],
+      // Enable auto-imports for common components
+      syntaxHighlight: false,
     }),
     purgecss({
       safelist: {

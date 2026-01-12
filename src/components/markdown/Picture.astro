@@ -1,0 +1,197 @@
+---
+// Enhanced Picture component with responsive optimization and WCAG AAA
+import Skeleton from './_Skeleton.astro';
+
+interface Props {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  class?: string;
+  loading?: "lazy" | "eager";
+  quality?: number;
+  maxWidth?: string;
+  responsive?: boolean;
+  sizes?: string;
+  widths?: number[];
+  formats?: string[];
+  priority?: boolean;
+  fullSrc?: string;
+}
+
+const {
+  src,
+  alt,
+  width = 800,
+  height,
+  class: className = "",
+  loading = "lazy",
+  maxWidth = "100%",
+  responsive = true,
+  sizes,
+  widths = [320, 640, 800, 1200, 1600],
+  formats = ["webp", "avif", "jpg"],
+  priority = false,
+  fullSrc
+}: Props = Astro.props;
+
+// Remove file extension and generate optimized versions
+const getOptimizedSrc = (srcPath: string, format: string): string => {
+  const pathParts = srcPath.split('/');
+  const filename = pathParts[pathParts.length - 1];
+  const nameWithoutExt = filename.split('.')[0];
+
+  if (format === 'jpg') {
+    const originalExt = filename.split('.').pop()?.toLowerCase();
+    if (originalExt === 'jpg' || originalExt === 'jpeg') {
+      return srcPath;
+    }
+    pathParts[pathParts.length - 1] = `${nameWithoutExt}.jpg`;
+    return pathParts.join('/');
+  }
+
+  pathParts[pathParts.length - 1] = `${nameWithoutExt}.${format}`;
+  return pathParts.join('/');
+};
+
+// Generate srcset for each format
+const srcsets = formats.map(format => ({
+  format,
+  srcset: widths.map(w => `${getOptimizedSrc(src, format)} ${w}w`).join(', '),
+  type: format === 'jpg' ? 'image/jpeg' : `image/${format}`
+}));
+
+// Default sizes if not provided
+const defaultSizes = sizes || "(max-width: 640px) 320px, (max-width: 768px) 640px, (max-width: 1024px) 800px, 1200px";
+
+// Responsive image classes
+const responsiveClasses = responsive
+  ? `cmp-picture__image max-w-full h-auto object-contain ${className}`
+  : className;
+
+// Calculate aspect ratio
+const aspectRatio = height ? `${width}/${height}` : "auto";
+
+// Preload for priority images
+const shouldPreload = priority && typeof document !== 'undefined';
+---
+
+{shouldPreload && (
+  <link rel="preload" as="image" href={src} />
+)}
+
+<picture
+  class="cmp-picture"
+  role="img"
+  data-src={src}
+  data-lightbox-trigger="true"
+>
+  {srcsets.map(({ srcset, type }) => (
+    <source
+      srcset={srcset}
+      sizes={defaultSizes}
+      type={type}
+      onerror="this.style.display='none'; this.parentElement.querySelector('img').style.display='block';"
+    />
+  ))}
+
+  <div class="cmp-picture__image-wrapper" data-loading="true">
+    <img
+      src={getOptimizedSrc(src, 'jpg')}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={priority ? "eager" : loading}
+      class={responsiveClasses}
+      style={`max-width: ${maxWidth}; width: 100%; height: auto; aspect-ratio: ${aspectRatio}; object-fit: cover;`}
+      decoding="async"
+      data-full-src={fullSrc || src}
+      onerror="this.src='${src}'; this.classList.add('cmp-picture__image--error');"
+    />
+    <Skeleton type="image" />
+  </div>
+
+  <!-- Error fallback -->
+  <div class="cmp-picture__fallback" aria-hidden="true">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+      <circle cx="8.5" cy="8.5" r="1.5"/>
+      <polyline points="21 15 16 10 5 21"/>
+    </svg>
+  </div>
+
+  <!-- Screen reader description for decorative images -->
+  {!alt && (
+    <span class="sr-only">Decorative image element</span>
+  )}
+</picture>
+
+<script>
+  import './scripts.ts';
+</script>
+
+<style>
+  .cmp-picture {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    content-visibility: auto;
+    contain-intrinsic-size: 0 300px;
+  }
+
+  .cmp-picture__image-wrapper {
+    position: relative;
+  }
+
+  .cmp-picture__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .cmp-picture:hover .cmp-picture__image {
+    transform: scale(1.02);
+  }
+
+  .cmp-picture__image--error {
+    display: none;
+  }
+
+  .cmp-picture__fallback {
+    display: none;
+    padding: var(--space-8);
+    background: var(--theme-bg-surface-secondary);
+    text-align: center;
+    color: var(--theme-text-muted);
+  }
+
+  .cmp-picture:has(.cmp-picture__image--error) .cmp-picture__fallback {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Responsive sizing */
+  @media (max-width: 640px) {
+    .cmp-picture__image {
+      object-position: center;
+    }
+  }
+
+  /* High DPI display */
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .cmp-picture__image {
+      image-rendering: -webkit-optimize-contrast;
+    }
+  }
+
+  /* Performance */
+  .cmp-picture {
+    contain: layout style paint;
+  }
+
+  .cmp-picture__image {
+    backface-visibility: hidden;
+  }
+</style>

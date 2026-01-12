@@ -1,0 +1,179 @@
+// Shared media component styles
+// Used across Figure, EnhancedImage, Picture components
+
+@use '../abstracts/variables' as *;
+
+// ============================================================================
+// Aspect Ratio
+// ============================================================================
+
+@mixin aspect-ratio($ratio) {
+  aspect-ratio: $ratio;
+}
+
+// Aspect ratio maps for common ratios
+$aspect-ratios: (
+  '16:9': 16 / 9,
+  '4:3': 4 / 3,
+  '3:2': 3 / 2,
+  '1:1': 1 / 1,
+  '9:16': 9 / 16,
+  '21:9': 21 / 9,
+);
+
+// ============================================================================
+// Media Container
+// ============================================================================
+
+@mixin media-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg, 0.5rem);
+}
+
+@mixin media-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+// ============================================================================
+// Error Fallback
+// ============================================================================
+
+@mixin error-fallback {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2, 0.5rem);
+  padding: var(--space-8, 2rem);
+  background: var(--theme-bg-surface-secondary, #f1f5f9);
+  color: var(--theme-text-muted, #64748b);
+  text-align: center;
+
+  svg {
+    opacity: 0.5;
+  }
+}
+
+// Show fallback when image has error
+@mixin error-fallback-visible {
+  display: flex;
+}
+
+// ============================================================================
+// Loading Skeleton
+// ============================================================================
+
+@mixin skeleton-base {
+  position: relative;
+  background: var(--theme-bg-surface-secondary, #e2e8f0);
+  overflow: hidden;
+}
+
+@mixin skeleton-shimmer {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.15) 50%,
+      transparent 100%
+    );
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+    transform: translateX(-100%);
+  }
+}
+
+@mixin skeleton {
+  @include skeleton-base;
+  @include skeleton-shimmer;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+// ============================================================================
+// Hover Effects
+// ============================================================================
+
+@mixin hover-zoom($scale: 1.02) {
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale($scale);
+  }
+}
+
+@mixin hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+  pointer-events: none;
+}
+
+// ============================================================================
+// Lightbox Trigger
+// ============================================================================
+
+@mixin lightbox-trigger {
+  cursor: zoom-in;
+}
+
+// ============================================================================
+// Content Visibility (Performance)
+// ============================================================================
+
+@mixin content-visibility-auto($min-height: 200px) {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 #{$min-height};
+}
+
+// ============================================================================
+// Export as CSS Variables
+// ============================================================================
+
+// These can be used in plain CSS without Sass
+:root {
+  --aspect-ratio-16-9: 16 / 9;
+  --aspect-ratio-4-3: 4 / 3;
+  --aspect-ratio-3-2: 3 / 2;
+  --aspect-ratio-1-1: 1 / 1;
+  --aspect-ratio-9-16: 9 / 16;
+  --aspect-ratio-21-9: 21 / 9;
+}
+
+// Utility classes
+.cmp-media-container {
+  @include media-container;
+}
+
+.cmp-media-image {
+  @include media-image;
+}
+
+.cmp-error-fallback {
+  @include error-fallback;
+}
+
+.cmp-skeleton {
+  @include skeleton;
+}
+
+.cmp-hover-zoom {
+  @include hover-zoom;
+}

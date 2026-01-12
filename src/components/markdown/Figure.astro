@@ -1,16 +1,22 @@
 ---
 // Figure - Image with caption, optional aspect ratio and sizing
+import type { ImageAlign, AspectRatio, ImageFit } from './types';
+import { generateId, aspectRatioToCSS } from './types';
+import Skeleton from './_Skeleton.astro';
+
 interface Props {
   src: string;
   alt: string;
   caption?: string;
-  align?: 'left' | 'center' | 'right';
+  align?: ImageAlign;
   width?: string;
   height?: string;
-  ratio?: '16:9' | '4:3' | '3:2' | '1:1' | '9:16' | 'auto';
-  fit?: 'cover' | 'contain' | 'fill';
+  ratio?: AspectRatio;
+  fit?: ImageFit;
   collapsible?: boolean;
   defaultCollapsed?: boolean;
+  priority?: boolean;
+  fullSrc?: string; // Higher-res version for lightbox
 }
 
 const {
@@ -23,70 +29,133 @@ const {
   ratio = 'auto',
   fit = 'cover',
   collapsible = false,
-  defaultCollapsed = false
-} = Astro.props;
+  defaultCollapsed = false,
+  priority = false,
+  fullSrc
+}: Props = Astro.props;
 
-const figureId = `figure-${Math.random().toString(36).substr(2, 9)}`;
-
-// Build style for aspect ratio and sizing
-const aspectRatio = ratio !== 'auto' ? ratio.replace(':', '/') : undefined;
-const wrapperStyle: string[] = [];
-
-if (aspectRatio) wrapperStyle.push(`aspect-ratio: ${aspectRatio}`);
-if (width) wrapperStyle.push(`width: ${width}`);
-if (height) wrapperStyle.push(`height: ${height}`);
-if (ratio !== 'auto') wrapperStyle.push('max-width: 100%');
-
+// Generate deterministic ID
+const figureId = `figure-${generateId('fig', src + alt)}`;
 const isCollapsible = collapsible === true || collapsible === 'true';
 const isOpen = isCollapsible && (defaultCollapsed === false || defaultCollapsed === 'false');
+
+// Auto-generate alt from caption if missing
+const effectiveAlt = alt || caption || 'Image';
+
+// Build aspect ratio style
+const aspectStyle = ratio !== 'auto' ? `--aspect-ratio: ${aspectRatioToCSS[ratio]}` : '';
+const sizeStyle = [width ? `width: ${width}` : '', height ? `height: ${height}` : ''].filter(Boolean).join('; ');
 ---
 
-<figure class="figure" data-figure-id={figureId} data-align={align}>
-  <details class="figure-details" data-collapsible={isCollapsible.toString()} open={isOpen || !isCollapsible ? '' : undefined}>
-    <summary class="figure-summary">
-      <span class="figure-icon">🖼️</span>
-      <span class="figure-title">{caption || 'Image'}</span>
-      {isCollapsible && <span class="figure-chevron">▼</span>}
-    </summary>
-    <div class="figure-wrapper" style={wrapperStyle.join('; ')}>
-      <img {src} {alt} loading="lazy" style={`object-fit: ${fit};`} />
+<figure
+  class:list={[
+    'cmp-figure',
+    `cmp-figure--align-${align}`,
+    { 'cmp-figure--collapsible': isCollapsible }
+  ]}
+  data-figure-id={figureId}
+  data-lightbox-trigger="true"
+>
+  {isCollapsible ? (
+    <details
+      class="cmp-figure__details"
+      open={isOpen ? '' : undefined}
+    >
+      <summary class="cmp-figure__summary">
+        <svg class="cmp-figure__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <span class="cmp-figure__title">{caption || 'Image'}</span>
+        <span class="cmp-figure__chevron">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </span>
+      </summary>
+
+      <div class="cmp-figure__wrapper" style={`${aspectStyle}; ${sizeStyle}`}>
+        <div class="cmp-figure__image-container" data-loading="true">
+          <img
+            {src}
+            alt={effectiveAlt}
+            loading={priority ? 'eager' : 'lazy'}
+            decoding={priority ? 'auto' : 'async'}
+            data-full-src={fullSrc || src}
+            onerror="this.style.display='none'; this.parentElement.classList.add('cmp-figure__image--error');"
+            class="cmp-figure__image"
+            style={`object-fit: ${fit};`}
+          />
+          <Skeleton type="image" />
+          <div class="cmp-figure__image-fallback" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>Image unavailable</span>
+          </div>
+        </div>
+      </div>
+    </details>
+  ) : (
+    <div class="cmp-figure__wrapper" style={`${aspectStyle}; ${sizeStyle}`}>
+      <div class="cmp-figure__image-container" data-loading="true">
+        <img
+          {src}
+          alt={effectiveAlt}
+          loading={priority ? 'eager' : 'lazy'}
+          decoding={priority ? 'auto' : 'async'}
+          data-full-src={fullSrc || src}
+          onerror="this.style.display='none'; this.parentElement.classList.add('cmp-figure__image--error');"
+          class="cmp-figure__image"
+          style={`object-fit: ${fit};`}
+        />
+        <Skeleton type="image" />
+        <div class="cmp-figure__image-fallback" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <span>Image unavailable</span>
+        </div>
+      </div>
     </div>
-  </details>
+  )}
+
+  {caption && !isCollapsible && (
+    <figcaption class="cmp-figure__caption">
+      {caption}
+    </figcaption>
+  )}
 </figure>
 
-<script is:inline define:vars={{ figureId }}>
-  (function() {
-    const container = document.querySelector(`[data-figure-id="${figureId}"]`);
-    if (!container) return;
-
-    const details = container.querySelector('.figure-details');
-    const isCollapsible = details?.dataset.collapsible === 'true';
-
-    if (!isCollapsible && details) {
-      details.addEventListener('toggle', () => {
-        if (!details.hasAttribute('open')) details.setAttribute('open', '');
-      });
-    }
-  })();
+<script>
+  import './scripts.ts';
 </script>
 
 <style>
-  .figure {
+  .cmp-figure {
     margin: var(--space-8) 0;
+    content-visibility: auto;
+    contain-intrinsic-size: 0 200px;
   }
 
-  .figure-details {
+  /* Collapsible styles */
+  .cmp-figure--collapsible .cmp-figure__details {
     display: block;
     border-radius: var(--radius-lg);
     overflow: hidden;
     border: 1px solid var(--theme-border-primary);
   }
 
-  .figure-details:not([open]) .figure-wrapper {
+  .cmp-figure--collapsible .cmp-figure__details:not([open]) .cmp-figure__wrapper {
     display: none;
   }
 
-  .figure-summary {
+  .cmp-figure--collapsible .cmp-figure__summary {
     display: flex;
     align-items: center;
     gap: var(--space-3);
@@ -97,70 +166,110 @@ const isOpen = isCollapsible && (defaultCollapsed === false || defaultCollapsed 
     list-style: none;
   }
 
-  .figure-summary::-webkit-details-marker {
+  .cmp-figure--collapsible .cmp-figure__summary::-webkit-details-marker {
     display: none;
   }
 
-  .figure-details:not([data-collapsible='true']) .figure-summary {
-    cursor: default;
+  .cmp-figure__icon {
+    flex-shrink: 0;
+    color: var(--theme-text-muted);
   }
 
-  .figure-icon {
-    font-size: 1.1em;
-  }
-
-  .figure-title {
+  .cmp-figure__title {
     font-weight: 500;
     font-size: var(--text-sm);
     color: var(--theme-text-primary);
   }
 
-  .figure-chevron {
-    font-size: 10px;
+  .cmp-figure__chevron svg {
     margin-left: auto;
     color: var(--theme-text-muted);
     transition: transform var(--transition-fast) ease;
   }
 
-  .figure-details[open] .figure-chevron {
+  .cmp-figure--collapsible .cmp-figure__details[open] .cmp-figure__chevron svg {
     transform: rotate(180deg);
   }
 
-  .figure-wrapper {
-    display: inline-block;
+  .cmp-figure__wrapper {
     background: var(--theme-bg-surface-secondary);
     padding: var(--space-2);
     width: 100%;
     max-width: 100%;
   }
 
-  .figure-wrapper img {
+  .cmp-figure__image-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+  }
+
+  .cmp-figure__image {
     max-width: 100%;
     height: auto;
     border-radius: var(--radius-md);
     display: block;
-    margin: 0 auto;
+    transition: opacity 0.3s ease;
+  }
+
+  .cmp-figure__image--error {
+    display: none;
+  }
+
+  .cmp-figure__image-fallback {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    color: var(--theme-text-muted);
+    text-align: center;
+  }
+
+  .cmp-figure__image-container:has(.cmp-figure__image--error) .cmp-figure__image-fallback {
+    display: flex;
+  }
+
+  .cmp-figure__image-fallback svg {
+    opacity: 0.5;
+  }
+
+  .cmp-figure__caption {
+    padding: var(--space-3) var(--space-4);
+    background: var(--theme-bg-surface-secondary);
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--theme-text-muted);
+    font-style: italic;
+    border-top: 1px solid var(--theme-border-primary);
   }
 
   /* Alignment */
-  .figure[data-align='left'] {
+  .cmp-figure--align-left {
     float: left;
     margin-right: var(--space-6);
     max-width: 45%;
   }
 
-  .figure[data-align='right'] {
+  .cmp-figure--align-right {
     float: right;
     margin-left: var(--space-6);
     max-width: 45%;
   }
 
-  .figure[data-align='center'] {
+  .cmp-figure--align-center {
     text-align: center;
   }
 
-  .figure[data-align='center'] .figure-wrapper {
+  .cmp-figure--align-center .cmp-figure__wrapper {
     margin-left: auto;
     margin-right: auto;
+  }
+
+  /* Cursor pointer on image for lightbox */
+  .cmp-figure__image-container {
+    cursor: zoom-in;
   }
 </style>

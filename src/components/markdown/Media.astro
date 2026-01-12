@@ -1,0 +1,90 @@
+---
+// Unified Media component for images and videos
+// Auto-detects type based on src extension
+import type { AspectRatio } from './types';
+import Figure from './Figure.astro';
+import VideoEmbed from './VideoEmbed.astro';
+
+interface Props {
+  src: string;
+  alt?: string;
+  caption?: string;
+  type?: 'image' | 'video' | 'auto';
+  ratio?: AspectRatio;
+  widths?: number[];
+  priority?: boolean;
+  lightbox?: boolean;
+  poster?: string;
+  autoplay?: boolean;
+  loop?: boolean;
+  muted?: boolean;
+  controls?: boolean;
+  collapsible?: boolean;
+  defaultCollapsed?: boolean;
+  align?: 'left' | 'center' | 'right';
+  width?: string;
+  height?: string;
+  fit?: 'cover' | 'contain' | 'fill';
+}
+
+const {
+  src,
+  alt,
+  caption,
+  type = 'auto',
+  ratio = '16:9',
+  widths = [320, 640, 800, 1200],
+  priority = false,
+  lightbox = true,
+  poster,
+  autoplay = false,
+  loop = false,
+  muted = false,
+  controls = true,
+  collapsible = false,
+  defaultCollapsed = false,
+  align = 'center',
+  width,
+  height,
+  fit = 'cover'
+}: Props = Astro.props;
+
+// Auto-detect type from file extension
+const isVideoType = type === 'video' ||
+  src.match(/\.(mp4|webm|mov|ogg|youtube\.com|youtu\.be|vimeo\.com)$/i) !== null;
+const isImageType = !isVideoType || type === 'image';
+
+// Resolve fullSrc for lightbox
+const fullSrc = lightbox && isImageType ? src : undefined;
+---
+
+{isImageType ? (
+  <Figure
+    src={src}
+    alt={alt || caption || ''}
+    caption={caption}
+    ratio={ratio}
+    priority={priority}
+    fullSrc={fullSrc}
+    align={align}
+    width={width}
+    height={height}
+    fit={fit}
+    collapsible={collapsible}
+    defaultCollapsed={defaultCollapsed}
+  />
+) : (
+  <VideoEmbed
+    src={src}
+    title={caption}
+    ratio={ratio}
+    poster={poster}
+    autoplay={autoplay}
+    loop={loop}
+    muted={muted}
+    controls={controls}
+    collapsible={collapsible}
+    defaultCollapsed={defaultCollapsed}
+    width={width}
+  />
+)}

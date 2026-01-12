@@ -1,7 +1,10 @@
 ---
 // Alert - GitHub-style callout boxes
+import type { AlertType } from './types';
+import { generateId } from './types';
+
 interface Props {
-  type?: 'note' | 'tip' | 'warning' | 'important' | 'caution' | 'info';
+  type?: AlertType;
   title?: string;
   collapsible?: boolean;
   defaultCollapsed?: boolean;
@@ -25,7 +28,7 @@ const alertConfig = {
 };
 
 const config = alertConfig[type];
-const alertId = `alert-${Math.random().toString(36).substr(2, 9)}`;
+const alertId = `alert-${generateId('alert', type + title)}`;
 
 const isCollapsible = collapsible === true || collapsible === 'true';
 const isOpen = isCollapsible && (defaultCollapsed === false || defaultCollapsed === 'false');

@@ -1,5 +1,7 @@
 ---
 // Collapsible - Collapsible content sections
+import { generateId } from './types';
+
 interface Props {
   title?: string;
   defaultCollapsed?: boolean;
@@ -9,7 +11,7 @@ interface Props {
 const { title = "Click to expand", defaultCollapsed = false, icon = "📖" } = Astro.props;
 // defaultCollapsed=true means collapsed by default
 const shouldBeOpen = defaultCollapsed === false || defaultCollapsed === "false" ? true : false;
-const detailsId = `collapsible-${Math.random().toString(36).substr(2, 9)}`;
+const detailsId = `collapsible-${generateId('coll', title)}`;
 
 // Extract emoji from title if it starts with one
 const emojiMatch = title.match(/^(\p{Emoji_Presentation})/u);
@@ -20,27 +22,35 @@ const titleText = titleEmoji ? title.slice(titleEmoji.length) : title;
 const showIcon = !titleEmoji && icon;
 ---
 
-<details class="collapsible" data-collapsible-id={detailsId} {...shouldBeOpen ? { open: true } : {}}>
-  <summary class="collapsible-trigger">
-    {showIcon && <span class="collapsible-icon">{icon}</span>}
-    {titleEmoji && <span class="collapsible-emoji">{titleEmoji}</span>}
-    <span class="collapsible-title">{titleText}</span>
-    <span class="collapsible-icon-chevron">▶</span>
+<details class="cmp-collapsible" data-collapsible-id={detailsId} {...shouldBeOpen ? { open: true } : {}}>
+  <summary class="cmp-collapsible__trigger">
+    {showIcon && <span class="cmp-collapsible__icon">{icon}</span>}
+    {titleEmoji && <span class="cmp-collapsible__emoji">{titleEmoji}</span>}
+    <span class="cmp-collapsible__title">{titleText}</span>
+    <span class="cmp-collapsible__chevron">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </span>
   </summary>
-  <div class="collapsible-content">
+  <div class="cmp-collapsible__content">
     <slot />
   </div>
 </details>
 
+<script>
+  import './scripts.ts';
+</script>
+
 <style>
-  .collapsible {
+  .cmp-collapsible {
     margin: var(--space-6) 0;
     border: 1px solid var(--theme-border-primary);
     border-radius: var(--radius-lg);
     overflow: hidden;
   }
 
-  .collapsible-trigger {
+  .cmp-collapsible__trigger {
     display: flex;
     align-items: center;
     gap: var(--space-3);
@@ -54,49 +64,54 @@ const showIcon = !titleEmoji && icon;
     list-style: none;
   }
 
-  .collapsible-trigger:hover {
+  .cmp-collapsible__trigger:hover {
     background: var(--theme-bg-surface-tertiary);
   }
 
-  .collapsible-trigger::-webkit-details-marker {
+  .cmp-collapsible__trigger::-webkit-details-marker {
     display: none;
   }
 
-  .collapsible-icon {
+  .cmp-collapsible__icon {
     font-size: 1.1em;
+    flex-shrink: 0;
   }
 
-  .collapsible-emoji {
+  .cmp-collapsible__emoji {
     font-size: 1.2em;
     line-height: 1;
+    flex-shrink: 0;
   }
 
-  .collapsible-title {
+  .cmp-collapsible__title {
     flex: 1;
     font-size: var(--text-sm);
   }
 
-  .collapsible-icon-chevron {
+  .cmp-collapsible__chevron svg {
+    display: block;
+    margin-left: auto;
     font-size: 10px;
     color: var(--theme-text-muted);
     transition: transform var(--transition-fast) ease;
+    flex-shrink: 0;
   }
 
-  .collapsible[open] .collapsible-icon-chevron {
-    transform: rotate(90deg);
+  .cmp-collapsible[open] .cmp-collapsible__chevron svg {
+    transform: rotate(180deg);
   }
 
-  .collapsible-content {
+  .cmp-collapsible__content {
     padding: var(--space-4);
     background: var(--theme-bg-primary);
     border-top: 1px solid var(--theme-border-primary);
   }
 
-  .collapsible-content > :first-child {
+  .cmp-collapsible__content > :first-child {
     margin-top: 0;
   }
 
-  .collapsible-content > :last-child {
+  .cmp-collapsible__content > :last-child {
     margin-bottom: 0;
   }
 </style>

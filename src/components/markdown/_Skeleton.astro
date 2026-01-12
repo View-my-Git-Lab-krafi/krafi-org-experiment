@@ -1,0 +1,175 @@
+---
+// Loading skeleton component for media
+// Shows shimmer effect while images load
+
+interface Props {
+  type?: 'image' | 'video';
+  aspectRatio?: string;
+  class?: string;
+}
+
+const {
+  type = 'image',
+  aspectRatio = '16/9',
+  class: className = ''
+}: Props = Astro.props;
+---
+
+<div
+  class:list={['cmp-skeleton', `cmp-skeleton--${type}`, className]}
+  data-skeleton="true"
+  style={type === 'video' ? `aspect-ratio: ${aspectRatio}` : ''}
+  aria-hidden="true"
+>
+  <div class="cmp-skeleton__shimmer"></div>
+  {type === 'video' && (
+    <div class="cmp-skeleton__play-icon">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+  )}
+</div>
+
+<style>
+  .cmp-skeleton {
+    position: relative;
+    background: var(--theme-bg-surface-secondary, #e2e8f0);
+    overflow: hidden;
+    border-radius: var(--radius-lg, 0.5rem);
+  }
+
+  .cmp-skeleton__shimmer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.2) 50%,
+      transparent 100%
+    );
+    animation: shimmer 1.5s ease-in-out infinite;
+    transform: translateX(-100%);
+  }
+
+  .cmp-skeleton--video .cmp-skeleton__shimmer {
+    animation-duration: 2s;
+  }
+
+  .cmp-skeleton__play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--theme-text-muted, #64748b);
+    z-index: 1;
+  }
+
+  .cmp-skeleton__play-icon svg {
+    margin-left: 4px;
+    width: 32px;
+    height: 32px;
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Dark mode support */
+  @media (prefers-color-scheme: dark) {
+    .cmp-skeleton {
+      background: var(--theme-bg-surface-tertiary, #1e293b);
+    }
+
+    .cmp-skeleton__shimmer {
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.05) 50%,
+        transparent 100%
+      );
+    }
+
+    .cmp-skeleton__play-icon {
+      background: rgba(255, 255, 255, 0.15);
+    }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .cmp-skeleton__shimmer {
+      animation: none;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 100%
+      );
+    }
+  }
+</style>
+
+<script>
+  // Remove skeleton when images load
+  function initSkeletonLoader() {
+    const skeletons = document.querySelectorAll('[data-skeleton="true"]');
+
+    // Check all images in the document
+    const images = document.querySelectorAll('img');
+    images.forEach(img => {
+      if (img.complete) {
+        hideRelatedSkeleton(img);
+      } else {
+        img.addEventListener('load', () => hideRelatedSkeleton(img));
+        img.addEventListener('error', () => hideRelatedSkeleton(img));
+      }
+    });
+
+    // Also handle dynamically added images
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+          if (node instanceof HTMLImageElement) {
+            if (node.complete) {
+              hideRelatedSkeleton(node);
+            } else {
+              node.addEventListener('load', () => hideRelatedSkeleton(node));
+              node.addEventListener('error', () => hideRelatedSkeleton(node));
+            }
+          }
+        });
+      });
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+
+  function hideRelatedSkeleton(img: HTMLImageElement) {
+    // Find skeleton in parent container
+    const container = img.closest('[data-loading="true"]');
+    const skeleton = container?.querySelector('[data-skeleton="true"]');
+    if (skeleton) {
+      skeleton.remove();
+      container?.removeAttribute('data-loading');
+    }
+  }
+
+  // Initialize
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSkeletonLoader);
+  } else {
+    initSkeletonLoader();
+  }
+</script>

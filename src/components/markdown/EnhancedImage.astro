@@ -1,0 +1,198 @@
+---
+// Enhanced Inline Image component for blog posts
+import { Image } from "astro:assets";
+import { generateId } from './types';
+import Skeleton from './_Skeleton.astro';
+
+interface EnhancedImageProps {
+  src: string;
+  alt: string;
+  caption?: string;
+  loading?: "lazy" | "eager";
+  class?: string;
+  width?: number;
+  height?: number;
+  sizes?: string;
+  priority?: boolean;
+  fullSrc?: string;
+}
+
+const {
+  src,
+  alt,
+  caption,
+  loading = "lazy",
+  class: className = "",
+  width = 800,
+  height = 600,
+  sizes = "(max-width: 768px) 100vw, (max-width: 1024px) 800px, 1200px",
+  priority = false,
+  fullSrc
+}: EnhancedImageProps = Astro.props as EnhancedImageProps;
+
+// Check if image is local or external
+const isLocalImage = src.startsWith('/images/') || src.startsWith('./images/') || src.startsWith('../images/');
+const effectiveLoading = priority ? "eager" : loading;
+const effectiveDecoding = priority ? "auto" : "async";
+
+// Generate deterministic ID
+const imageId = `img-${generateId('img', src + alt)}`;
+---
+
+<!-- Enhanced Inline Image -->
+<figure class="cmp-enhanced-image" data-lightbox-trigger="true">
+  <div class="cmp-enhanced-image__container" data-loading="true">
+    {isLocalImage ? (
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={effectiveLoading}
+        decoding={effectiveDecoding}
+        sizes={sizes}
+        data-full-src={fullSrc || src}
+        onerror="this.style.display='none'; this.parentElement.classList.add('cmp-enhanced-image__image--error');"
+        class="cmp-enhanced-image__image"
+      />
+    ) : (
+      <Image
+        src={src}
+        alt={alt}
+        widths={[320, 640, 800, 1024, 1200]}
+        sizes={sizes}
+        format="webp"
+        quality={85}
+        loading={effectiveLoading}
+        decoding={effectiveDecoding}
+        width={width}
+        height={height}
+        data-full-src={fullSrc || src}
+        class="cmp-enhanced-image__image"
+      />
+    )}
+
+    <Skeleton type="image" />
+
+    <!-- Error fallback -->
+    <div class="cmp-enhanced-image__fallback" aria-hidden="true">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21 15 16 10 5 21"/>
+      </svg>
+      <span>Image unavailable</span>
+    </div>
+
+    <!-- Hover overlay with zoom icon -->
+    <div class="cmp-enhanced-image__overlay">
+      <div class="cmp-enhanced-image__zoom-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Caption -->
+  {caption && (
+    <figcaption class="cmp-enhanced-image__caption">
+      {caption}
+    </figcaption>
+  )}
+</figure>
+
+<script>
+  import './scripts.ts';
+</script>
+
+<style>
+  .cmp-enhanced-image {
+    margin: var(--space-8) 0;
+    content-visibility: auto;
+    contain-intrinsic-size: 0 200px;
+  }
+
+  .cmp-enhanced-image__container {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    cursor: zoom-in;
+  }
+
+  .cmp-enhanced-image__image {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .cmp-enhanced-image__container:hover .cmp-enhanced-image__image {
+    transform: scale(1.02);
+  }
+
+  .cmp-enhanced-image__image--error {
+    display: none;
+  }
+
+  .cmp-enhanced-image__fallback {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-8);
+    background: var(--theme-bg-surface-secondary);
+    color: var(--theme-text-muted);
+  }
+
+  .cmp-enhanced-image__container:has(.cmp-enhanced-image__image--error) .cmp-enhanced-image__fallback {
+    display: flex;
+  }
+
+  .cmp-enhanced-image__fallback svg {
+    opacity: 0.5;
+  }
+
+  .cmp-enhanced-image__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+    pointer-events: none;
+  }
+
+  .cmp-enhanced-image__container:hover .cmp-enhanced-image__overlay {
+    background: rgba(0, 0, 0, 0.1);
+  }
+
+  .cmp-enhanced-image__zoom-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--theme-text-primary);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .cmp-enhanced-image__container:hover .cmp-enhanced-image__zoom-icon {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .cmp-enhanced-image__caption {
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--theme-text-muted);
+    text-align: center;
+    font-style: italic;
+  }
+</style>
