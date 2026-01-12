@@ -240,26 +240,8 @@
 }
 
 /**
- * Exception: Background pattern for body
- */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image: radial-gradient(
-    var(--color-border-primary) 1px,
-    transparent 1px
-  );
-  background-size: 20px 20px;
-  pointer-events: none;
-  z-index: -1;
-  opacity: 0.5;
-}
-
-/**
  * Exception: Card base styles
  */
-.card,
 .card * {
   --local-color-surface: var(--theme-bg-surface-secondary);
   --local-color-border: var(--theme-border-primary);

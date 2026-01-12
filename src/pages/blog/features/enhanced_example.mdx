@@ -13,40 +13,38 @@ layout: ../../../layouts/BlogPostLayout.astro
 prerequisites:
     - Basic understanding of markdown syntax
     - Familiarity with writing blog posts
-quiz:
-    description: Test your knowledge of markdown features
-    questions:
-        - o:
-            - "Use the <Alert> component"
-            - "Use the info callout type*"
-            - "Use the warning callout type"
-            - "Use the tip callout type"
-          q: "Which callout type should you use for important notes that users should pay attention to?"
-        - o:
-            - "Add collapsible={false}"
-            - "Omit the collapsible attribute"
-            - "Add collapsible={true}*"
-            - "Use defaultCollapsed={true}"
-          q: "How do you make a section expandable/collapsible?"
-        - o:
-            - "Use the ratio parameter*"
-            - "Use the width parameter"
-            - "Use the size parameter"
-            - "Use the aspect parameter"
-          q: "How do you set the aspect ratio for images and videos?"
-        - o:
-            - "Put code fences inside <CodeCopy>"
-            - "Use ``` language at the start*"
-            - "Use <code> tags"
-            - "Use the code() function"
-          q: "How do you create a code block with syntax highlighting?"
-        - o:
-            - "In the frontmatter quiz section*"
-            - "In the main content"
-            - "In the footer"
-            - "In a separate file"
-          q: "Where do you define quiz questions for a blog post?"
-    title: Markdown Features Quiz
+qtitle: Markdown Features Quiz
+qdesc: Test your knowledge of markdown features
+quiz: |
+  ? Which callout type should you use for important notes that users should pay attention to?
+  + Use the info callout type
+  - Use the <Alert> component
+  - Use the warning callout type
+  - Use the tip callout type
+  
+  ? How do you make a section expandable/collapsible?
+  + Add collapsible={true}
+  - Add collapsible={false}
+  - Omit the collapsible attribute
+  - Use defaultCollapsed={true}
+  
+  ? How do you set the aspect ratio for images and videos?
+  + Use the ratio parameter
+  - Use the width parameter
+  - Use the size parameter
+  - Use the aspect parameter
+  
+  ? How do you create a code block with syntax highlighting?
+  + Use ``` language at the start
+  - Put code fences inside <CodeCopy>
+  - Use <code> tags
+  - Use the code() function
+  
+  ? Where do you define quiz questions for a blog post?
+  + In the frontmatter quiz section
+  - In the main content
+  - In the footer
+  - In a separate file
 tags:
     - Documentation
     - Markdown

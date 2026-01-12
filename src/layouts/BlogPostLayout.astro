@@ -38,6 +38,52 @@ interface Props {
 const { frontmatter } = Astro.props;
 const { title, description = "", date, author = "Rafi", category, tags = [], image, superCategory, quiz } = frontmatter;
 
+// Parse quiz from new format
+let quizData = null;
+if (quiz && typeof quiz === 'string') {
+  // New format: multi-line string with ? for questions, + for correct, - for wrong
+  const lines = quiz.trim().split('\n');
+  const questions = [];
+  let currentQuestion = null;
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('?')) {
+      // New question
+      if (currentQuestion) {
+        questions.push(currentQuestion);
+      }
+      currentQuestion = {
+        q: trimmed.slice(1).trim(),
+        o: []
+      };
+    } else if (trimmed.startsWith('+') && currentQuestion) {
+      // Correct answer
+      currentQuestion.o.push(trimmed.slice(1).trim() + '*');
+    } else if (trimmed.startsWith('-') && currentQuestion) {
+      // Wrong answer
+      currentQuestion.o.push(trimmed.slice(1).trim());
+    }
+  }
+  // Push last question
+  if (currentQuestion) {
+    questions.push(currentQuestion);
+  }
+
+  quizData = {
+    title: frontmatter.qtitle || 'Knowledge Check',
+    description: frontmatter.qdesc || 'Test your knowledge',
+    questions: questions
+  };
+} else if (quiz && typeof quiz === 'object') {
+  // Old format still supported
+  quizData = {
+    title: quiz.title || 'Knowledge Check',
+    description: quiz.description || 'Test your knowledge',
+    questions: quiz.questions || []
+  };
+}
+
 // Generate slug for quiz component
 const postSlug = slugify(title);
 
@@ -128,8 +174,8 @@ breadcrumbs.push({ label: title, href: '#', isCurrent: true });
         </article>
 
         <!-- Quiz Section (if quiz exists in frontmatter) -->
-        {quiz && (
-          <Quiz quiz={quiz} postSlug={postSlug} />
+        {quizData && (
+          <Quiz quiz={quizData} postSlug={postSlug} />
         )}
 
         <!-- Share Buttons -->
