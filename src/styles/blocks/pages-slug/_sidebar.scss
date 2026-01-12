@@ -4,6 +4,15 @@
    Following CUBE CSS Block layer principles.
    ============================================================================ */
 
+.sidebar,
+.sidebar * {
+  --local-color-primary: var(--theme-color-primary);
+  --local-color-text-main: var(--theme-text-primary);
+  --local-color-text-muted: var(--theme-text-muted);
+  --local-color-border: var(--theme-border-primary);
+  --local-color-surface: var(--theme-bg-surface-secondary);
+}
+
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -15,7 +24,7 @@
   overflow-y: auto;
   overflow-x: visible;
   scrollbar-width: thin;
-  scrollbar-color: var(--color-border-primary) transparent;
+  scrollbar-color: var(--local-color-border) transparent;
   contain: layout style;
 
   &::-webkit-scrollbar {
@@ -27,14 +36,14 @@
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: var(--color-border-primary);
+    background-color: var(--local-color-border);
     border-radius: 20px;
     border: 2px solid transparent;
     background-clip: content-box;
   }
 
   &:hover::-webkit-scrollbar-thumb {
-    background-color: var(--color-text-tertiary);
+    background-color: var(--local-color-text-muted);
     background-clip: content-box;
   }
 
@@ -63,7 +72,7 @@
   gap: var(--space-2);
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--color-text-primary);
+  color: var(--local-color-text-main);
   margin-bottom: var(--space-4);
   text-transform: none;
   letter-spacing: 0;
@@ -72,7 +81,7 @@
     width: 16px;
     height: 16px;
     flex-shrink: 0;
-    color: var(--color-primary);
+    color: var(--local-color-primary);
   }
 }
 

@@ -259,9 +259,17 @@ body::before {
 /**
  * Exception: Card base styles
  */
+.card,
+.card * {
+  --local-color-surface: var(--theme-bg-surface-secondary);
+  --local-color-border: var(--theme-border-primary);
+  --local-color-text-main: var(--theme-text-primary);
+  --local-color-text-muted: var(--theme-text-muted);
+}
+
 .card {
-  background: var(--color-surface-secondary);
-  border: 1px solid var(--color-border-primary);
+  background: var(--local-color-surface);
+  border: 1px solid var(--local-color-border);
   border-radius: var(--radius-xl);
 }
 

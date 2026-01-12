@@ -372,17 +372,17 @@
   // Inserted text
   ins {
     text-decoration: none;
-    background: var(--color-success-soft-bg);
-    color: var(--color-success-soft-text);
+    background: var(--theme-color-success-soft-bg);
+    color: var(--theme-color-success-soft-text);
     padding: 0.1em 0.4em;
     border-radius: var(--radius-sm);
-    border-bottom: 2px solid var(--color-success-soft-border);
+    border-bottom: 2px solid var(--theme-color-success-soft-border);
   }
 
   // Highlight
   mark {
-    background: var(--color-warning-soft-bg);
-    color: var(--color-warning-soft-text);
+    background: var(--theme-color-warning-soft-bg);
+    color: var(--theme-color-warning-soft-text);
     padding: 0.1em 0.4em;
     border-radius: var(--radius-sm);
   }
@@ -483,8 +483,8 @@
     }
 
     &.note {
-      background: var(--color-info-soft-bg);
-      border-color: var(--color-info-soft-border);
+      background: var(--theme-color-info-soft-bg);
+      border-color: var(--theme-color-info-soft-border);
 
       &::before {
         background: var(--theme-color-info);
@@ -496,8 +496,8 @@
     }
 
     &.tip {
-      background: var(--color-success-soft-bg);
-      border-color: var(--color-success-soft-border);
+      background: var(--theme-color-success-soft-bg);
+      border-color: var(--theme-color-success-soft-border);
 
       &::before {
         background: var(--theme-color-success);
@@ -509,8 +509,8 @@
     }
 
     &.warning {
-      background: var(--color-warning-soft-bg);
-      border-color: var(--color-warning-soft-border);
+      background: var(--theme-color-warning-soft-bg);
+      border-color: var(--theme-color-warning-soft-border);
 
       &::before {
         background: var(--theme-color-warning);
@@ -522,8 +522,8 @@
     }
 
     &.important {
-      background: var(--color-error-soft-bg);
-      border-color: var(--color-error-soft-border);
+      background: var(--theme-color-error-soft-bg);
+      border-color: var(--theme-color-error-soft-border);
 
       &::before {
         background: var(--theme-color-error);

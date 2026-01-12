@@ -10,7 +10,7 @@
   padding: var(--space-6);
   border-radius: var(--radius-lg);
   border-left: 4px solid;
-  background: var(--color-surface-secondary);
+  background: var(--theme-bg-surface-secondary);
   margin: var(--space-8) 0;
 
   svg {
@@ -31,45 +31,45 @@
 
   // Variant: info
   &.callout-info {
-    border-color: var(--color-info);
-    background: var(--color-info-light);
+    border-color: var(--theme-color-info);
+    background: var(--theme-color-info-soft-bg);
 
     svg,
     .callout-title {
-      color: var(--color-info);
+      color: var(--theme-color-info);
     }
   }
 
   // Variant: warning
   &.callout-warning {
-    border-color: var(--color-warning);
-    background: var(--color-warning-light);
+    border-color: var(--theme-color-warning);
+    background: var(--theme-color-warning-soft-bg);
 
     svg,
     .callout-title {
-      color: var(--color-warning);
+      color: var(--theme-color-warning);
     }
   }
 
   // Variant: success
   &.callout-success {
-    border-color: var(--color-success);
-    background: var(--color-success-light);
+    border-color: var(--theme-color-success);
+    background: var(--theme-color-success-soft-bg);
 
     svg,
     .callout-title {
-      color: var(--color-success);
+      color: var(--theme-color-success);
     }
   }
 
   // Variant: error
   &.callout-error {
-    border-color: var(--color-error);
-    background: var(--color-error-light);
+    border-color: var(--theme-color-error);
+    background: var(--theme-color-error-soft-bg);
 
     svg,
     .callout-title {
-      color: var(--color-error);
+      color: var(--theme-color-error);
     }
   }
 }

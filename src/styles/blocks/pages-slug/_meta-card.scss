@@ -4,9 +4,25 @@
    Following CUBE CSS Block layer principles.
    ============================================================================ */
 
+.meta-card,
+.meta-card * {
+  --local-color-primary: var(--theme-color-primary);
+  --local-color-text-main: var(--theme-text-primary);
+  --local-color-text-muted: var(--theme-text-muted);
+  --local-color-text-secondary: var(--theme-text-secondary);
+  --local-color-border: var(--theme-border-primary);
+  --local-color-surface: var(--theme-bg-surface-secondary);
+  --local-color-surface-tertiary: var(--theme-bg-surface-tertiary);
+  --local-color-success: var(--theme-color-success);
+  --local-color-warning: var(--theme-color-warning);
+  --local-color-error: var(--theme-color-error);
+  --local-color-star-empty: var(--theme-stars-empty);
+  --local-color-star-filled: var(--theme-stars-fill);
+}
+
 .meta-card {
-  background: var(--color-surface-secondary);
-  border: 1px solid var(--color-border-primary);
+  background: var(--local-color-surface);
+  border: 1px solid var(--local-color-border);
   border-radius: var(--radius-xl);
 }
 
@@ -26,7 +42,7 @@
   background-size: cover;
   background-position: center;
   flex-shrink: 0;
-  border: 2px solid var(--color-border-primary);
+  border: 2px solid var(--local-color-border);
 
   &.size-sm {
     width: 40px;
@@ -50,13 +66,13 @@
 .star-icon {
   width: 16px;
   height: 16px;
-  fill: var(--color-star-empty);
+  fill: var(--local-color-star-empty);
   transition:
     fill var(--transition-fast),
     transform var(--transition-fast);
 
   &.filled {
-    fill: var(--color-star-filled);
+    fill: var(--local-color-star-filled);
   }
 
   &:hover {
@@ -67,7 +83,7 @@
 .rating-score {
   font-size: var(--text-sm);
   font-weight: 700;
-  color: var(--color-text-primary);
+  color: var(--local-color-text-main);
   margin-left: var(--space-2);
 }
 
@@ -78,25 +94,25 @@
   border-radius: var(--radius-full);
   font-weight: 700;
   display: inline-block;
-  background: var(--color-surface-tertiary);
-  color: var(--color-text-secondary);
-  border: 1px solid var(--color-border-primary);
+  background: var(--local-color-surface-tertiary);
+  color: var(--local-color-text-secondary);
+  border: 1px solid var(--local-color-border);
 
   &.diff-easy {
-    background: var(--color-success-light);
-    color: var(--color-success);
+    background: var(--local-color-success-light);
+    color: var(--local-color-success);
     border-color: transparent;
   }
 
   &.diff-intermediate {
-    background: var(--color-warning-light);
-    color: var(--color-warning);
+    background: var(--local-color-warning-light);
+    color: var(--local-color-warning);
     border-color: transparent;
   }
 
   &.diff-hard {
-    background: var(--color-error-light);
-    color: var(--color-error);
+    background: var(--local-color-error-light);
+    color: var(--local-color-error);
     border-color: transparent;
   }
 }
@@ -122,7 +138,7 @@
 
 .meta-label {
   font-size: var(--text-xs);
-  color: var(--color-text-tertiary);
+  color: var(--local-color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-weight: 600;
@@ -130,7 +146,7 @@
 
 .meta-value {
   font-size: var(--text-base);
-  color: var(--color-text-primary);
+  color: var(--local-color-text-main);
   font-weight: 500;
 }
 
@@ -143,5 +159,5 @@
 
 .meta-value-sm {
   font-size: var(--text-sm);
-  color: var(--color-text-secondary);
+  color: var(--local-color-text-secondary);
 }

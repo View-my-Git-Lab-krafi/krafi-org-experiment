@@ -14,18 +14,18 @@
 .co-prose ins,
 .markdown-extensions ins {
   text-decoration: none;
-  background: var(--color-success-soft-bg);
-  color: var(--color-success-soft-text);
+  background: var(--theme-color-success-soft-bg);
+  color: var(--theme-color-success-soft-text);
   padding: 0.1em 0.4em;
   border-radius: var(--radius-sm);
-  border-bottom: 2px solid var(--color-success-soft-border);
+  border-bottom: 2px solid var(--theme-color-success-soft-border);
 }
 
 // Highlighted text (mark) - yellow background
 .co-prose mark,
 .markdown-extensions mark {
-  background: var(--color-warning-soft-bg);
-  color: var(--color-warning-soft-text);
+  background: var(--theme-color-warning-soft-bg);
+  color: var(--theme-color-warning-soft-text);
   padding: 0.1em 0.4em;
   border-radius: var(--radius-sm);
 }
