@@ -170,14 +170,14 @@ function hexToRgb(hex: string): string {
                           ))}
                         </div>
                       </div>
-                      {superCategory.subcategories && superCategory.subcategories.length > 5 && (
+                      {superCategory.subcategories && superCategory.subcategories.length > 3 && (
                         <button
                           class="cat-tags-expand-btn"
-                          data-visible="5"
+                          data-visible="3"
                           data-total={superCategory.subcategories.length}
                           aria-expanded="false"
                         >
-                          +{superCategory.subcategories.length - 5} more
+                          +{superCategory.subcategories.length - 3} more
                         </button>
                       )}
                     </div>
