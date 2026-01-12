@@ -84,6 +84,7 @@ const sizeStyle = [width ? `width: ${width}` : '', height ? `height: ${height}` 
             {src}
             alt={effectiveAlt}
             loading={priority ? 'eager' : 'lazy'}
+            fetchpriority={priority ? 'high' : undefined}
             decoding={priority ? 'auto' : 'async'}
             data-full-src={fullSrc || src}
             onerror="this.style.display='none'; this.parentElement.classList.add('cmp-figure__image--error');"
@@ -109,6 +110,7 @@ const sizeStyle = [width ? `width: ${width}` : '', height ? `height: ${height}` 
           {src}
           alt={effectiveAlt}
           loading={priority ? 'eager' : 'lazy'}
+          fetchpriority={priority ? 'high' : undefined}
           decoding={priority ? 'auto' : 'async'}
           data-full-src={fullSrc || src}
           onerror="this.style.display='none'; this.parentElement.classList.add('cmp-figure__image--error');"

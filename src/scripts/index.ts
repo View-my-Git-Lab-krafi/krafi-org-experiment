@@ -33,15 +33,6 @@ import { ThemeManager } from "./modules/theme-manager.js";
 import { AccessibilityManager } from "./modules/accessibility.js";
 import { MobileNavigation } from "./modules/mobile-nav.js";
 import { ScrollUtilities } from "./modules/scroll-utils.js";
-import {
-  CodeBlockCopy,
-  FormHandler,
-  ButtonSystem,
-  DescriptionToggle,
-  TagsToggle,
-} from "./modules/ui-components.js";
-import { initCookieConsent } from "./modules/cookie-consent.js";
-import { initAccessibilityFonts } from "./modules/accessibility-fonts.js";
 import { getSavedFontFamily, getSavedFontStyle } from "./config/fonts.js";
 
 /**
@@ -72,84 +63,86 @@ function loadSavedFontSettings(): void {
 }
 
 /**
- * Initializes all application modules in the correct order.
- * This function coordinates the setup of all client-side functionality.
- *
- * The initialization order is important:
- * 1. Font settings (no dependencies)
- * 2. ThemeManager (depends on DOM ready)
- * 3. AccessibilityManager (depends on DOM ready)
- * 4. MobileNavigation (depends on DOM ready)
- * 5. ScrollUtilities (depends on DOM ready)
- * 6. UI Components (depend on DOM ready)
- *
- * @returns {void}
- * @private
+ * Initialize critical modules that must load immediately for LCP and interactivity.
  */
-function initializeApp(): void {
+function initializeCriticalModules(): void {
   loadSavedFontSettings();
 
-  // Initialize modules
-  const themeManager = new ThemeManager();
-  const accessibilityManager = new AccessibilityManager();
-  const mobileNav = new MobileNavigation();
-  const scrollUtils = new ScrollUtilities();
-  const codeBlockCopy = new CodeBlockCopy();
-  const formHandler = new FormHandler();
-  const buttonSystem = new ButtonSystem();
-  const descriptionToggle = new DescriptionToggle();
-  const tagsToggle = new TagsToggle();
-
-  // Initialize with error handling for each module
   try {
+    const themeManager = new ThemeManager();
     themeManager.init();
   } catch (error) {
     console.error("ThemeManager initialization failed:", error);
   }
 
   try {
+    const accessibilityManager = new AccessibilityManager();
     accessibilityManager.init();
   } catch (error) {
     console.error("AccessibilityManager initialization failed:", error);
   }
 
   try {
+    const mobileNav = new MobileNavigation();
     mobileNav.init();
   } catch (error) {
     console.error("MobileNavigation initialization failed:", error);
   }
 
   try {
+    const scrollUtils = new ScrollUtilities();
     scrollUtils.init();
   } catch (error) {
     console.error("ScrollUtilities initialization failed:", error);
   }
+}
+
+/**
+ * Initialize non-critical modules that can be deferred.
+ * These modules enhance UX but aren't required for initial render.
+ */
+async function initializeNonCriticalModules(): Promise<void> {
+  // Dynamic imports for non-critical modules
+  const [
+    { CodeBlockCopy, FormHandler, ButtonSystem, DescriptionToggle, TagsToggle },
+    { initCookieConsent },
+    { initAccessibilityFonts },
+  ] = await Promise.all([
+    import("./modules/ui-components.js"),
+    import("./modules/cookie-consent.js"),
+    import("./modules/accessibility-fonts.js"),
+  ]);
 
   try {
+    const codeBlockCopy = new CodeBlockCopy();
     codeBlockCopy.init();
   } catch (error) {
     console.error("CodeBlockCopy initialization failed:", error);
   }
 
   try {
+    const formHandler = new FormHandler();
     formHandler.init();
   } catch (error) {
     console.error("FormHandler initialization failed:", error);
   }
 
   try {
+    const buttonSystem = new ButtonSystem();
     buttonSystem.init();
   } catch (error) {
     console.error("ButtonSystem initialization failed:", error);
   }
 
   try {
+    const descriptionToggle = new DescriptionToggle();
     descriptionToggle.init();
   } catch (error) {
     console.error("DescriptionToggle initialization failed:", error);
   }
 
   try {
+    const tagsToggle = new TagsToggle();
     tagsToggle.init();
   } catch (error) {
     console.error("TagsToggle initialization failed:", error);
@@ -170,6 +163,34 @@ function initializeApp(): void {
   }
 }
 
+/**
+ * Initialize application with critical modules immediately,
+ * defer non-critical modules to reduce initial main thread work.
+ */
+function initializeApp(): void {
+  // Initialize critical modules immediately
+  initializeCriticalModules();
+
+  // Defer non-critical modules
+  if (typeof window !== "undefined") {
+    if ("requestIdleCallback" in window) {
+      requestIdleCallback(() => {
+        initializeNonCriticalModules().catch(() => {
+          // Fallback to setTimeout if Promise fails
+          setTimeout(initializeNonCriticalModules, 100);
+        });
+      });
+    } else {
+      // Fallback for browsers without requestIdleCallback
+      setTimeout(() => {
+        initializeNonCriticalModules().catch(() => {
+          setTimeout(initializeNonCriticalModules, 500);
+        });
+      }, 100);
+    }
+  }
+}
+
 // Initialize when DOM is ready
 // Handles both cases: DOM already loaded or loading
 if (document.readyState === "loading") {
@@ -184,9 +205,4 @@ export {
   AccessibilityManager,
   MobileNavigation,
   ScrollUtilities,
-  CodeBlockCopy,
-  FormHandler,
-  ButtonSystem,
-  DescriptionToggle,
-  TagsToggle,
 };

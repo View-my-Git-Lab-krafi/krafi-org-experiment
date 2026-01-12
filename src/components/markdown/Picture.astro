@@ -102,9 +102,10 @@ const shouldPreload = priority && typeof document !== 'undefined';
       width={width}
       height={height}
       loading={priority ? "eager" : loading}
+      fetchpriority={priority ? "high" : undefined}
       class={responsiveClasses}
       style={`max-width: ${maxWidth}; width: 100%; height: auto; aspect-ratio: ${aspectRatio}; object-fit: cover;`}
-      decoding="async"
+      decoding={priority ? "auto" : "async"}
       data-full-src={fullSrc || src}
       onerror="this.src='${src}'; this.classList.add('cmp-picture__image--error');"
     />

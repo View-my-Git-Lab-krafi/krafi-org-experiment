@@ -206,64 +206,52 @@ const initialProgress = 0;
       const article = document.querySelector('.article-content-main');
       if (!article) return;
 
+      // BATCH READ: Get all layout properties first
       const rect = article.getBoundingClientRect();
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const scrollTop = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const scrollTopCompat = window.pageYOffset || document.documentElement.scrollTop;
+
       const articleTop = rect.top + scrollTop;
       const articleHeight = rect.height;
-      const windowHeight = window.innerHeight;
 
-      // Calculate progress
+      // Calculate all values
+      let progress, percentage;
+
       if (articleHeight <= windowHeight) {
-         // Short article: 100% if bottom is visible
-         const rect = article.getBoundingClientRect();
-         if (rect.bottom <= windowHeight) {
-            progressBar.style.width = '100%';
-            progressBar.setAttribute('aria-valuenow', '100');
-            if (percentageText) percentageText.textContent = '100%';
-            return;
-         }
-      }
-
-      // Start when top enters viewport (or slightly after)
-      const startProgress = Math.max(0, scrollTop - articleTop + windowHeight * 0.1);
-      // End when bottom enters viewport (roughly)
-      const maxProgress = Math.max(1, articleHeight - windowHeight * 0.8);
-      const progress = Math.min(100, Math.max(0, (startProgress / maxProgress) * 100));
-
-      // Update progress bar
-      progressBar.style.width = progress + '%';
-      progressBar.setAttribute('aria-valuenow', Math.round(progress));
-
-      // Update percentage text
-      if (percentageText) {
-        percentageText.textContent = Math.round(progress) + '%';
-      }
-
-      // Add subtle animation to progress bar
-      if (progressBar) {
-        if (progress > 0 && progress < 100) {
-          progressBar.style.boxShadow = '0 0 20px rgba(var(--color-primary-rgb, 59, 130, 246), 0.4)';
+        // Short article: 100% if bottom is visible
+        if (rect.bottom <= windowHeight) {
+          progress = 100;
+          percentage = 100;
         } else {
-          progressBar.style.boxShadow = '0 0 10px rgba(var(--color-primary-rgb, 59, 130, 246), 0.3)';
+          progress = 0;
+          percentage = 0;
         }
+      } else {
+        // Start when top enters viewport (or slightly after)
+        const startProgress = Math.max(0, scrollTopCompat - articleTop + windowHeight * 0.1);
+        // End when bottom enters viewport (roughly)
+        const maxProgress = Math.max(1, articleHeight - windowHeight * 0.8);
+        percentage = Math.min(100, Math.max(0, (startProgress / maxProgress) * 100));
+        progress = percentage;
+      }
+
+      // BATCH WRITE: Update all DOM at once
+      progressBar.style.width = progress + '%';
+      progressBar.setAttribute('aria-valuenow', Math.round(percentage));
+      if (percentageText) percentageText.textContent = Math.round(percentage) + '%';
+
+      // Update progress bar shadow
+      if (progress > 0 && progress < 100) {
+        progressBar.style.boxShadow = '0 0 20px rgba(var(--color-primary-rgb, 59, 130, 246), 0.4)';
+      } else {
+        progressBar.style.boxShadow = '0 0 10px rgba(var(--color-primary-rgb, 59, 130, 246), 0.3)';
       }
 
       // Show/hide reading info
-      // Show when we have scrolled past a bit of the article or header
-      if (progress > 1) { 
-        readingInfo.classList.remove('hidden');
-        progressContainer.classList.add('visible');
-      } else {
-        readingInfo.classList.add('hidden');
-        progressContainer.classList.remove('visible');
-      }
-
-      // Show/hide progress bar
-      if (scrollTop > 50) {
-        progressContainer.classList.add('visible');
-      } else {
-        progressContainer.classList.remove('visible');
-      }
+      const showUI = progress > 1 || scrollTop > 50;
+      readingInfo.classList.toggle('hidden', !showUI);
+      progressContainer.classList.toggle('visible', showUI);
 
       ticking = false;
     }
@@ -309,7 +297,7 @@ const initialProgress = 0;
         // Simplified: map percentage to position within "readable" area
         const maxScrollable = articleHeight - windowHeight * 0.8;
         const targetScrollRelative = (percentage / 100) * maxScrollable;
-        const targetScroll = articleTop + targetScrollRelative - (windowHeight * 0.1); 
+        const targetScroll = articleTop + targetScrollRelative - (windowHeight * 0.1);
 
         // Smooth scroll to target position
         window.scrollTo({

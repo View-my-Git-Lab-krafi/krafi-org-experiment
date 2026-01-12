@@ -22,7 +22,8 @@
     line-height: 1.3;
     scroll-margin-top: 80px;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
   }
 
   h1 {
@@ -32,6 +33,10 @@
 
     @media (max-width: 768px) {
       font-size: var(--text-3xl);
+    }
+
+    @media (max-width: 400px) {
+      font-size: var(--text-2xl);
     }
   }
 
@@ -60,6 +65,11 @@
     @media (max-width: 768px) {
       font-size: var(--text-xl);
     }
+
+    @media (max-width: 400px) {
+      font-size: var(--text-lg);
+      gap: var(--space-2);
+    }
   }
 
   h3 {
@@ -68,6 +78,10 @@
 
     @media (max-width: 768px) {
       font-size: var(--text-lg);
+    }
+
+    @media (max-width: 400px) {
+      font-size: var(--text-base);
     }
   }
 
@@ -99,6 +113,12 @@
     margin: 0 0 var(--space-6) 0;
     color: var(--theme-text-secondary);
     max-width: 70ch;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+
+    @media (max-width: 400px) {
+      max-width: 100%;
+    }
   }
 
   // Links with subtle underline
@@ -108,6 +128,8 @@
     border-bottom: 1px solid transparent;
     transition: all var(--transition-fast) ease;
     position: relative;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 
     &::after {
       content: "";
@@ -138,6 +160,7 @@
     border-radius: var(--radius-md);
     color: var(--theme-color-primary);
     border: 1px solid var(--theme-border-primary);
+    word-break: break-all;
   }
 
   // Code blocks - now handled by blocks/content/_code-block.scss
@@ -165,6 +188,11 @@
       font-style: normal;
       font-weight: 500;
     }
+
+    @media (max-width: 400px) {
+      padding: var(--space-4);
+      margin: var(--space-6) 0;
+    }
   }
 
   // Lists
@@ -172,6 +200,10 @@
   ol {
     margin: 0 0 var(--space-6) 0;
     padding-left: var(--space-6);
+
+    @media (max-width: 400px) {
+      padding-left: var(--space-5);
+    }
 
     li {
       position: relative;
@@ -196,6 +228,12 @@
       height: 6px;
       background: var(--theme-color-primary);
       border-radius: 50%;
+
+      @media (max-width: 400px) {
+        left: calc(var(--space-5) * -1);
+        width: 5px;
+        height: 5px;
+      }
     }
   }
 
@@ -215,6 +253,11 @@
         font-weight: 600;
         font-size: var(--text-sm);
         color: var(--theme-color-primary);
+
+        @media (max-width: 400px) {
+          left: calc(var(--space-5) * -1);
+          font-size: var(--text-xs);
+        }
       }
     }
   }
@@ -234,6 +277,11 @@
       transform: translateY(-2px);
       box-shadow: var(--shadow-xl);
     }
+
+    @media (max-width: 400px) {
+      margin: var(--space-6) 0;
+      border-radius: var(--radius-lg);
+    }
   }
 
   // Horizontal rule
@@ -247,6 +295,10 @@
       var(--theme-border-primary) 50%,
       transparent 100%
     );
+
+    @media (max-width: 400px) {
+      margin: var(--space-8) 0;
+    }
   }
 
   // Tables
@@ -259,6 +311,19 @@
     border-radius: var(--radius-lg);
     overflow: hidden;
     border: 1px solid var(--theme-border-primary);
+    display: table;
+    table-layout: auto;
+    min-width: 100%;
+
+    @media (max-width: 400px) {
+      font-size: var(--text-xs);
+      margin: var(--space-6) calc(var(--space-4) * -1);
+      width: calc(100% + var(--space-8));
+      border-radius: 0;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
   }
 
   th,
@@ -267,10 +332,27 @@
     text-align: left;
     border-bottom: 1px solid var(--theme-border-primary);
     border-right: 1px solid var(--theme-border-primary);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 
     &:last-child {
       border-right: none;
     }
+
+    @media (max-width: 400px) {
+      padding: var(--space-2) var(--space-3);
+      white-space: nowrap;
+    }
+  }
+
+  // Code inside table cells
+  td code,
+  th code {
+    white-space: nowrap;
+    max-width: 100%;
+    display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   th {

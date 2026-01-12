@@ -10,6 +10,10 @@
   margin-inline: auto;
   padding-inline: var(--space-6);
   width: 100%;
+
+  @media (max-width: 400px) {
+    padding-inline: var(--space-4);
+  }
 }
 
 // Main wrapper with sidebar
@@ -54,6 +58,14 @@
   .article-content-main {
     grid-column: 1;
     min-width: 0; // Prevent overflow
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto; // Allow horizontal scroll for tables
+
+    // Tables within article content
+    table {
+      min-width: 100%;
+    }
   }
 
   .sidebar {
