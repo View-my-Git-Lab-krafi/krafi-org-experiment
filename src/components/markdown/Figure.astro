@@ -4,11 +4,11 @@ interface Props {
   src: string;
   alt: string;
   caption?: string;
-  align?: "left" | "center" | "right";
+  align?: 'left' | 'center' | 'right';
   width?: string;
   height?: string;
-  ratio?: "16:9" | "4:3" | "3:2" | "1:1" | "9:16" | "auto";
-  fit?: "cover" | "contain" | "fill";
+  ratio?: '16:9' | '4:3' | '3:2' | '1:1' | '9:16' | 'auto';
+  fit?: 'cover' | 'contain' | 'fill';
   collapsible?: boolean;
   defaultCollapsed?: boolean;
 }
@@ -17,11 +17,11 @@ const {
   src,
   alt,
   caption,
-  align = "center",
+  align = 'center',
   width,
   height,
-  ratio = "auto",
-  fit = "cover",
+  ratio = 'auto',
+  fit = 'cover',
   collapsible = false,
   defaultCollapsed = false
 } = Astro.props;
@@ -29,33 +29,34 @@ const {
 const figureId = `figure-${Math.random().toString(36).substr(2, 9)}`;
 
 // Build style for aspect ratio and sizing
-const aspectRatio = ratio !== "auto" ? ratio.replace(":", "/") : undefined;
-const wrapperStyle: Record<string, string> = {};
-if (aspectRatio) wrapperStyle.aspectRatio = aspectRatio;
-if (width) wrapperStyle.width = width;
-if (height) wrapperStyle.height = height;
-if (ratio !== "auto") wrapperStyle.maxWidth = "100%";
+const aspectRatio = ratio !== 'auto' ? ratio.replace(':', '/') : undefined;
+const wrapperStyle: string[] = [];
+
+if (aspectRatio) wrapperStyle.push(`aspect-ratio: ${aspectRatio}`);
+if (width) wrapperStyle.push(`width: ${width}`);
+if (height) wrapperStyle.push(`height: ${height}`);
+if (ratio !== 'auto') wrapperStyle.push('max-width: 100%');
+
+const isCollapsible = collapsible === true || collapsible === 'true';
+const isOpen = isCollapsible && (defaultCollapsed === false || defaultCollapsed === 'false');
 ---
 
 <figure class="figure" data-figure-id={figureId} data-align={align}>
-  <details class="figure-details" data-collapsible={collapsible.toString()} open={collapsible ? !defaultCollapsed : true}>
+  <details class="figure-details" data-collapsible={isCollapsible.toString()} open={isOpen || !isCollapsible ? '' : undefined}>
     <summary class="figure-summary">
       <span class="figure-icon">🖼️</span>
-      <span class="figure-title">{caption || "Image"}</span>
-      {collapsible && <span class="figure-chevron">▼</span>}
+      <span class="figure-title">{caption || 'Image'}</span>
+      {isCollapsible && <span class="figure-chevron">▼</span>}
     </summary>
-    <div class="figure-wrapper" style={Object.entries(wrapperStyle).map(([k, v]) => `${k}: ${v}`).join("; ")}>
+    <div class="figure-wrapper" style={wrapperStyle.join('; ')}>
       <img {src} {alt} loading="lazy" style={`object-fit: ${fit};`} />
     </div>
   </details>
 </figure>
 
 <script is:inline define:vars={{ figureId }}>
-  document.addEventListener('DOMContentLoaded', () => initFigure(figureId));
-  document.addEventListener('astro:page-load', () => initFigure(figureId));
-
-  function initFigure(id) {
-    const container = document.querySelector(`[data-figure-id="${id}"]`);
+  (function() {
+    const container = document.querySelector(`[data-figure-id="${figureId}"]`);
     if (!container) return;
 
     const details = container.querySelector('.figure-details');
@@ -66,7 +67,7 @@ if (ratio !== "auto") wrapperStyle.maxWidth = "100%";
         if (!details.hasAttribute('open')) details.setAttribute('open', '');
       });
     }
-  }
+  })();
 </script>
 
 <style>
@@ -100,7 +101,7 @@ if (ratio !== "auto") wrapperStyle.maxWidth = "100%";
     display: none;
   }
 
-  .figure-details:not([data-collapsible="true"]) .figure-summary {
+  .figure-details:not([data-collapsible='true']) .figure-summary {
     cursor: default;
   }
 
@@ -142,23 +143,23 @@ if (ratio !== "auto") wrapperStyle.maxWidth = "100%";
   }
 
   /* Alignment */
-  .figure[data-align="left"] {
+  .figure[data-align='left'] {
     float: left;
     margin-right: var(--space-6);
     max-width: 45%;
   }
 
-  .figure[data-align="right"] {
+  .figure[data-align='right'] {
     float: right;
     margin-left: var(--space-6);
     max-width: 45%;
   }
 
-  .figure[data-align="center"] {
+  .figure[data-align='center'] {
     text-align: center;
   }
 
-  .figure[data-align="center"] .figure-wrapper {
+  .figure[data-align='center'] .figure-wrapper {
     margin-left: auto;
     margin-right: auto;
   }

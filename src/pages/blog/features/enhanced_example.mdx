@@ -1,8 +1,8 @@
 ---
-author: Rafia
+author: Rafi
 category: Documentation
 date: 2024-01-11T00:00:00Z
-description: Complete guide to using all markdown features available in this blog.
+description: Complete guide to using all markdown features available in this blog. Learn how to use alerts, collapsible sections, code blocks, video embeds, quizzes, and more.
 priority: 99
 difficulty: Beginner
 draft: false
@@ -13,6 +13,40 @@ layout: ../../../layouts/BlogPostLayout.astro
 prerequisites:
     - Basic understanding of markdown syntax
     - Familiarity with writing blog posts
+quiz:
+    description: Test your knowledge of markdown features
+    questions:
+        - o:
+            - "Use the <Alert> component"
+            - "Use the info callout type*"
+            - "Use the warning callout type"
+            - "Use the tip callout type"
+          q: "Which callout type should you use for important notes that users should pay attention to?"
+        - o:
+            - "Add collapsible={false}"
+            - "Omit the collapsible attribute"
+            - "Add collapsible={true}*"
+            - "Use defaultCollapsed={true}"
+          q: "How do you make a section expandable/collapsible?"
+        - o:
+            - "Use the ratio parameter*"
+            - "Use the width parameter"
+            - "Use the size parameter"
+            - "Use the aspect parameter"
+          q: "How do you set the aspect ratio for images and videos?"
+        - o:
+            - "Put code fences inside <CodeCopy>"
+            - "Use ``` language at the start*"
+            - "Use <code> tags"
+            - "Use the code() function"
+          q: "How do you create a code block with syntax highlighting?"
+        - o:
+            - "In the frontmatter quiz section*"
+            - "In the main content"
+            - "In the footer"
+            - "In a separate file"
+          q: "Where do you define quiz questions for a blog post?"
+    title: Markdown Features Quiz
 tags:
     - Documentation
     - Markdown
@@ -41,8 +75,10 @@ Welcome to the complete documentation for all markdown features available in thi
 - [Tabbed Code Examples](#tabbed-code-examples)
 - [Images and Figures](#images-and-figures)
 - [Video Embeds](#video-embeds)
+- [Quiz System](#quiz-system)
 - [Smart Typography](#smart-typography)
 - [Emoji Shortcodes](#emoji-shortcodes)
+- [Anchor Links](#anchor-links)
 
 ---
 
@@ -50,16 +86,16 @@ Welcome to the complete documentation for all markdown features available in thi
 
 Every blog post starts with YAML frontmatter:
 
-<Collapsible title="Frontmatter Template" defaultCollapsed={true}>
+<Collapsible title="📖 Frontmatter Template" defaultCollapsed={false}>
 
 ```yaml
 ---
 author: Your Name
 category: Category Name
 date: 2024-01-11T00:00:00Z
-description: A brief description
+description: A brief description of your post
 priority: 10
-difficulty: Beginner
+difficulty: Beginner | Intermediate | Advanced
 draft: false
 image:
     alt: "Image description"
@@ -68,6 +104,16 @@ layout: ../../../layouts/BlogPostLayout.astro
 prerequisites:
     - Prerequisite 1
     - Prerequisite 2
+quiz:
+    description: "Test your knowledge"
+    questions:
+        - o:
+            - "Option A"
+            - "Correct Answer*"
+            - "Option C"
+            - "Option D"
+          q: "Your question here?"
+    title: "Quiz Title"
 tags:
     - Tag1
     - Tag2
@@ -76,6 +122,22 @@ title: 'Your Post Title'
 ```
 
 </Collapsible>
+
+### Frontmatter Fields
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| `author` | Yes | Author name |
+| `category` | Yes | Category (e.g., AI & Machine Learning) |
+| `date` | Yes | Publication date (ISO format) |
+| `description` | Yes | Brief description for SEO |
+| `priority` | Yes | Sort order (lower = shown first) |
+| `difficulty` | No | Beginner/Intermediate/Advanced |
+| `draft` | No | Set true to hide from published posts |
+| `image` | No | Hero image configuration |
+| `prerequisites` | No | List of prerequisites |
+| `quiz` | No | Interactive quiz configuration |
+| `tags` | No | Array of tags |
 
 ---
 
@@ -114,6 +176,19 @@ Callout boxes for highlighting important information.
   <p>Provides additional context or details.</p>
 </Alert>
 
+### Alert Usage
+
+```mdx
+<Alert type="note" title="Optional Title">
+  Your content here...
+</Alert>
+
+<Alert type="tip">
+  <h4>Custom Title</h4>
+  <p>You can customize the title.</p>
+</Alert>
+```
+
 ---
 
 ## Collapsible Sections
@@ -129,9 +204,21 @@ Hide/show content on demand.
   - Step-by-step instructions
 </Collapsible>
 
-<Collapsible title="Expanded by Default" defaultCollapsed={false}>
+<Collapsible title="Expanded by Default" defaultCollapsed={true}>
   This section is **open by default**.
 </Collapsible>
+
+### Collapsible Usage
+
+```mdx
+<Collapsible title="Section Title">
+  Hidden content goes here...
+</Collapsible>
+
+<Collapsible title="Expanded" defaultCollapsed={false}>
+  Open by default...
+</Collapsible>
+```
 
 ---
 
@@ -155,6 +242,16 @@ npm install package-name
 npm run dev
 ```
 
+```rust
+fn main() {
+    println!("Hello, World!");
+}
+```
+
+### Inline Code
+
+Use backticks for inline code: `const variable = value;`
+
 ---
 
 ## Tabbed Code Examples
@@ -170,6 +267,10 @@ async def fetch_data(url: str) -> dict:
     async with httpx.AsyncClient() as client:
         response = await client.get(url)
         return response.json()
+
+# Usage
+import asyncio
+data = asyncio.run(fetch_data("https://api.example.com/data"))
 ```
 ```javascript
 // API Request Example
@@ -177,19 +278,38 @@ async function fetchData(url) {
   const response = await fetch(url);
   return response.json();
 }
-fetchData('https://api.example.com/data');
+
+// Usage
+fetchData('https://api.example.com/data')
+  .then(data => console.log(data));
 ```
 ```bash
 # cURL Example
-curl -X GET https://api.example.com/data
+curl -X GET https://api.example.com/data \
+  -H "Accept: application/json"
 ```
 </TabbedCode>
 
----
+### Compare code in multiple languages:
+
+
+<TabbedCode tabs={["Python", "JavaScript"]} placeholder={true}>
+```python
+# First tab - click to reveal
+def hello():
+    return "Hello, World!"
+```
+```javascript
+// Click another tab to switch
+function hello() {
+    return "Hello, World!";
+}
+```
+</TabbedCode>
 
 ## Images and Figures
 
-Display images with captions and aspect ratios:
+Display images with captions and aspect ratios.
 
 ```mdx
 <Figure
@@ -204,26 +324,85 @@ Display images with captions and aspect ratios:
 />
 ```
 
+### Parameter Reference
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `src` | string | Required | Image URL or path |
+| `alt` | string | Required | Alt text for accessibility |
+| `caption` | string | "Image" | Caption text |
+| `width` | string | - | Fixed width (e.g., "500px") |
+| `height` | string | - | Fixed height (e.g., "300px") |
+| `ratio` | string | "auto" | Aspect ratio |
+| `fit` | string | "cover" | Object-fit: cover, contain, fill |
+| `align` | string | "center" | Alignment: left, center, right |
+| `collapsible` | boolean | false | Make expandable |
+
+### Aspect Ratio Examples
+
 <div class="callout info">
   <h4>📸 Supported Ratios</h4>
-  <p>16:9, 4:3, 3:2, 1:1, 9:16, auto</p>
+  <p>16:9 (landscape), 4:3 (standard), 3:2 (photo), 1:1 (square), 9:16 (portrait), auto</p>
 </div>
 
-### Examples
+#### 16:9 (Landscape)
 
 <Figure
-  src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600"
-  alt="AI Technology Illustration"
-  caption="AI and Machine Learning"
+  src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800"
+  alt="AI Technology Landscape"
+  caption="16:9 - Standard landscape format"
   ratio="16:9"
   align="center"
 />
+
+#### 4:3 (Standard)
+
+<Figure
+  src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600"
+  alt="Code on screen"
+  caption="4:3 - Standard photo format"
+  ratio="4:3"
+  align="center"
+/>
+
+#### 1:1 (Square)
+
+<Figure
+  src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=500"
+  alt="Technology square"
+  caption="1:1 - Square format for social media"
+  ratio="1:1"
+  align="center"
+/>
+
+#### 9:16 (Portrait)
+
+<div style="max-width: 300px; margin: 0 auto;">
+<Figure
+  src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=400"
+  alt="Coding portrait"
+  caption="9:16 - Portrait format"
+  ratio="9:16"
+  align="center"
+/>
+</div>
+
+### Alignment Examples
+
+<Collapsible title="Left/Center/Right Alignment" defaultCollapsed={true}>
+  <div class="callout tip">
+    <h4>💡 Alignment Tip</h4>
+    <p>Left and right aligned images float beside the text, perfect for inline illustrations.</p>
+  </div>
+</Collapsible>
 
 ---
 
 ## Video Embeds
 
-Embed YouTube and Vimeo videos:
+Embed YouTube and Vimeo videos.
+
+### Usage
 
 ```mdx
 <VideoEmbed
@@ -238,53 +417,226 @@ Embed YouTube and Vimeo videos:
 />
 ```
 
-<div class="callout info">
-  <h4>🎬 Supported Ratios</h4>
-  <p>16:9, 4:3, 3:2, 1:1, 9:16, 21:9</p>
-</div>
+### Parameter Reference
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `src` | string | Required | YouTube or Vimeo URL |
+| `title` | string | "Video" | Video title |
+| `width` | string | - | Maximum width |
+| `ratio` | string | "16:9" | Aspect ratio |
+| `autoplay` | boolean | false | Auto-play on load |
+| `loop` | boolean | false | Loop playback |
+| `muted` | boolean | false | Start muted |
+| `controls` | boolean | true | Show controls |
+
+### Video Ratio Examples
+
+#### 16:9 (Standard)
 
 <VideoEmbed
   src="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-  title="Introduction Video"
+  title="16:9 Standard Video"
   ratio="16:9"
 />
+
+#### 21:9 (Ultrawide)
+
+<VideoEmbed
+  src="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+  title="21:9 Ultrawide Video"
+  ratio="21:9"
+/>
+
+#### 4:3 (Standard)
+
+<VideoEmbed
+  src="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+  title="4:3 Video"
+  ratio="4:3"
+/>
+
+---
+
+## Quiz System
+
+Add interactive quizzes to test reader knowledge. Configure in frontmatter:
+
+### Quiz Structure
+
+```yaml
+quiz:
+  description: "Test your knowledge"
+  questions:
+    - o:
+        - "Option A"
+        - "Correct Answer*"  # Asterisk marks correct answer
+        - "Option C"
+        - "Option D"
+      q: "Question text here?"
+    - o:
+        - "A"
+        - "B*"
+        - "C"
+        - "D"
+      q: "Another question?"
+  title: "Quiz Title"
+```
+
+### Quiz Question Format
+
+```yaml
+- o:
+    - "First option"
+    - "Correct answer*"
+    - "Third option"
+    - "Fourth option"
+  q: "Your question goes here?"
+```
+
+<div class="callout success">
+  <h4>✅ Quiz Features</h4>
+  <ul>
+    <li>Multiple choice questions</li>
+    <li>Auto-grading with correct answers</li>
+    <li>Results displayed to readers</li>
+    <li>Supports any number of questions</li>
+  </ul>
+</div>
+
+<Collapsible title="Quiz Example Frontmatter" defaultCollapsed={true}>
+
+```yaml
+quiz:
+  description: "Test your understanding of the topic"
+  questions:
+    - o:
+        - "Basic programming"
+        - "Advanced AI systems*"
+        - "Database management"
+        - "Network security"
+      q: "What is the primary focus of this guide?"
+    - o:
+        - "Use alerts sparingly"
+        - "Use them for all content"
+        - "Highlight important information*"
+        - "Replace all headings"
+      q: "When should you use alerts?"
+  title: "Section Quiz"
+```
+
+</Collapsible>
 
 ---
 
 ## Smart Typography
 
-Automatic transformations:
+Automatic transformations applied to text:
 
-| Input | Output |
-|-------|--------|
-| `...` | … (ellipsis) |
-| `--` | – (en dash) |
-| `---` | — (em dash) |
+| Input | Output | Description |
+|-------|--------|-------------|
+| `...` | … | Ellipsis |
+| `--` | – | En dash |
+| `---` | — | Em dash |
+| `''` | "curly quotes" | Smart quotes |
 
-Examples: Three dots... become an ellipsis.
+### Examples
+
+- Three dots... become an ellipsis…
+- Double dashes--create proper en dashes---
+- Triple dashes---render as em dashes
+- Smart quotes'' for proper typography
+
+<div class="callout info">
+  <h4>✒️ Smart Typography</h4>
+  <p>Transformations happen automatically in paragraph text, list items, and content areas.</p>
+</div>
 
 ---
 
 ## Emoji Shortcodes
 
-Use `:emoji:` for consistent display:
+Use `:emoji:` for consistent emoji display across devices.
+
+### Faces & Emotions
 
 | Shortcode | Output |
 |-----------|--------|
 | `:smile:` | 😊 |
+| `:smiley:` | 😃 |
+| `:grin:` | 😄 |
+| `:laughing:` | 😆 |
+| `:joy:` | 😂 |
+| `:wink:` | 😉 |
+| `:heart_eyes:` | 😍 |
+| `:thumbsup:` | 👍 |
+| `:thumbsdown:` | 👎 |
+
+### Objects & Symbols
+
+| Shortcode | Output |
+|-----------|--------|
 | `:rocket:` | 🚀 |
 | `:fire:` | 🔥 |
+| `:star:` | ⭐ |
+| `:books:` | 📚 |
+| `:computer:` | 💻 |
+| `:gear:` | ⚙️ |
+| `:wrench:` | 🔧 |
+| `:bell:` | 🔔 |
+| `:link:` | 🔗 |
+
+### Indicators
+
+| Shortcode | Output |
+|-----------|--------|
 | `:check:` | ✅ |
 | `:x:` | ❌ |
 | `:warning:` | ⚠️ |
+| `:question:` | ❓ |
 | `:idea:` | 💡 |
-| `:book:` | 📖 |
-| `:computer:` | 💻 |
-| `:gear:` | ⚙️ |
+| `:flag:` | 🚩 |
 | `:trophy:` | 🏆 |
+| `:medal:` | 🏅 |
 | `:party:` | 🎉 |
 
-Example: Welcome to the guide :rocket:
+### Usage Example
+
+```markdown
+Welcome to the guide :rocket: Check your configuration :warning:
+
+Use the check mark :check: when done, or the X :x: to cancel.
+```
+
+<div class="callout tip">
+  <h4>💡 Emoji Tip</h4>
+  <p>Emoji shortcodes ensure consistent rendering across different devices and platforms.</p>
+</div>
+
+---
+
+## Anchor Links
+
+Heading links are automatically generated.
+
+### Usage
+
+Simply use standard markdown headings:
+
+```markdown
+## Section Title
+
+### Subsection
+
+#### Deep Dive
+```
+
+Hover over any heading to see a link icon. Click to copy the anchor link.
+
+<div class="callout info">
+  <h4>🔗 Auto-Generated</h4>
+  <p>Anchor links work for all headings (h1-h6) automatically.</p>
+</div>
 
 ---
 
@@ -299,6 +651,7 @@ Example: Welcome to the guide :rocket:
     <li>**Tabs**: <code>&lt;TabbedCode tabs={["A","B"]}&gt;...&lt;/TabbedCode&gt;</code></li>
     <li>**Images**: <code>&lt;Figure src="..." ratio="16:9" /&gt;</code></li>
     <li>**Videos**: <code>&lt;VideoEmbed src="..." ratio="16:9" /&gt;</code></li>
+    <li>**Quiz**: Configure in frontmatter</li>
   </ul>
 </div>
 
@@ -311,5 +664,41 @@ Example: Welcome to the guide :rocket:
     <li>Test locally before publishing</li>
   </ol>
 </div>
+
+---
+
+## All Supported Features Checklist
+
+<div class="callout info">
+  <h4>📋 Feature Checklist</h4>
+</div>
+
+<Collapsible title="Core Features" defaultCollapsed={false}>
+  - [x] YAML Frontmatter
+  - [x] Markdown headings (h1-h6)
+  - [x] Paragraphs and text formatting
+  - [x] Lists (ordered and unordered)
+  - [x] Links and images
+  - [x] Code blocks with syntax highlighting
+  - [x] Tables
+  - [x] Blockquotes
+</Collapsible>
+
+<Collapsible title="Custom Components" defaultCollapsed={false}>
+  - [x] Alert callouts (6 types)
+  - [x] Collapsible sections
+  - [x] Tabbed code examples
+  - [x] Figure images with ratios
+  - [x] Video embeds
+  - [x] Interactive quizzes
+  - [x] Copy-to-clipboard buttons
+</Collapsible>
+
+<Collapsible title="Text Enhancements" defaultCollapsed={false}>
+  - [x] Smart typography (... → …)
+  - [x] Emoji shortcodes
+  - [x] Auto-generated anchor links
+  - [x] Syntax highlighting (Shiki)
+</Collapsible>
 
 Happy writing! ✍️

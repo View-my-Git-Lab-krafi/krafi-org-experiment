@@ -6,6 +6,7 @@ declare global {
   interface Window {
     loadAccessibilityFonts?: () => void;
     __fontsLoaded?: boolean;
+    __loadAccessibilityFonts?: () => void;
   }
 }
 

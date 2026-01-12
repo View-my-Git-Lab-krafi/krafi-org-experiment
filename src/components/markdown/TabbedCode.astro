@@ -1,49 +1,36 @@
 ---
-// TabbedCode - Collapsible tabbed code examples
-// Usage: <TabbedCode tabs={["Python", "JavaScript"]} collapsible={true}>
-//        ```python
-//        code here
-//        ```
-//        </TabbedCode>
-
+// TabbedCode - Tabbed code examples with accessibility support
 interface Props {
   tabs: string[];
   activeTab?: number;
-  collapsible?: boolean;
-  defaultCollapsed?: boolean;
+  placeholder?: boolean;
 }
 
-const { tabs = [], activeTab = 0, collapsible = false, defaultCollapsed = false } = Astro.props;
+const { tabs = [], activeTab = 0, placeholder = false } = Astro.props;
 const tabId = `tabbed-${Math.random().toString(36).substr(2, 9)}`;
 ---
 
 <div class="tabbed-code" data-tab-id={tabId}>
-  <details class="tabbed-details" data-collapsible={collapsible.toString()} open={collapsible ? !defaultCollapsed : true}>
-    <summary class="tabbed-summary">
-      <span class="tabbed-summary-text">Code</span>
-      <span class="tabbed-chevron">▼</span>
-    </summary>
+  <div class="tabbed-tabs" role="tablist" aria-label="Code examples">
+    {tabs.map((tab, index) => (
+      <button
+        type="button"
+        class="tabbed-tab"
+        role="tab"
+        aria-selected={index === activeTab ? "true" : "false"}
+        aria-controls={`${tabId}-panel-${index}`}
+        id={`${tabId}-tab-${index}`}
+        data-index={index}
+      >
+        {tab}
+      </button>
+    ))}
+  </div>
 
-    <div class="tabbed-tabs" role="tablist" aria-label="Code examples">
-      {tabs.map((tab, index) => (
-        <button
-          type="button"
-          class="tabbed-tab"
-          role="tab"
-          aria-selected={index === 0 ? "true" : "false"}
-          aria-controls={`${tabId}-panel-${index}`}
-          id={`${tabId}-tab-${index}`}
-          data-index={index}
-        >
-          {tab}
-        </button>
-      ))}
-    </div>
-
-    <div class="tabbed-panels">
-      <slot />
-    </div>
-  </details>
+  <div class="tabbed-panels">
+    <div class="tabbed-placeholder" data-visible={placeholder.toString()}>Press on a tab to see code</div>
+    <slot />
+  </div>
 </div>
 
 <script is:inline define:vars={{ tabId }}>
@@ -54,39 +41,30 @@ const tabId = `tabbed-${Math.random().toString(36).substr(2, 9)}`;
     const container = document.querySelector(`[data-tab-id="${id}"]`);
     if (!container) return;
 
-    const details = container.querySelector('.tabbed-details');
-    const isCollapsible = details?.dataset.collapsible === 'true';
+    const placeholder = container.querySelector('.tabbed-placeholder');
+    const showPlaceholder = placeholder?.dataset.visible === 'true';
+    const tabs = container.querySelectorAll('.tabbed-tab');
 
-    // If not collapsible, keep details open and disable toggle
-    if (!isCollapsible && details) {
-      details.removeAttribute('open');
-      // Prevent closing
-      details.addEventListener('toggle', (e) => {
-        if (!details.hasAttribute('open')) {
-          details.setAttribute('open', '');
-        }
-      });
-    }
+    // Hide all panels initially
+    const panels = container.querySelectorAll('.tabbed-panels > *:not(.tabbed-placeholder)');
+    panels.forEach(panel => panel.style.display = 'none');
 
-    // Wrap children in panels
-    const panelContainer = container.querySelector('.tabbed-panels');
-    if (panelContainer) {
-      const children = Array.from(panelContainer.children);
-      children.forEach((child, i) => {
-        if (!child.classList.contains('tabbed-panel')) {
-          const panel = document.createElement('div');
-          panel.className = 'tabbed-panel';
-          panel.hidden = i !== 0;
-          panel.appendChild(child);
-          panelContainer.appendChild(panel);
-        }
+    if (showPlaceholder && placeholder) {
+      // Show placeholder, hide all tabs styling
+      placeholder.style.display = 'block';
+      tabs.forEach(tab => {
+        tab.classList.remove('active');
+        tab.setAttribute('aria-selected', 'false');
       });
+    } else {
+      // Show first tab's content immediately
+      placeholder.style.display = 'none';
+      tabs[0]?.classList.add('active');
+      tabs[0]?.setAttribute('aria-selected', 'true');
+      panels[0] && (panels[0].style.display = 'block');
     }
 
     // Tab switching
-    const tabs = container.querySelectorAll('.tabbed-tab');
-    const panels = container.querySelectorAll('.tabbed-panel');
-
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => {
         tabs.forEach(t => {
@@ -96,8 +74,9 @@ const tabId = `tabbed-${Math.random().toString(36).substr(2, 9)}`;
         tab.classList.add('active');
         tab.setAttribute('aria-selected', 'true');
 
+        placeholder.style.display = 'none';
         panels.forEach((panel, i) => {
-          panel.hidden = i !== index;
+          panel.style.display = i === index ? 'block' : 'none';
         });
       });
     });
@@ -110,52 +89,6 @@ const tabId = `tabbed-${Math.random().toString(36).substr(2, 9)}`;
     border-radius: var(--radius-lg);
     overflow: hidden;
     border: 1px solid var(--theme-border-primary);
-  }
-
-  .tabbed-details {
-    display: block;
-  }
-
-  .tabbed-details:not([open]) .tabbed-tabs,
-  .tabbed-details:not([open]) .tabbed-panels {
-    display: none;
-  }
-
-  .tabbed-summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-3) var(--space-4);
-    background: var(--theme-bg-surface-secondary);
-    cursor: pointer;
-    user-select: none;
-    list-style: none;
-    border-bottom: 1px solid var(--theme-border-primary);
-
-    &::-webkit-details-marker {
-      display: none;
-    }
-  }
-
-  .tabbed-summary-text {
-    font-size: var(--text-sm);
-    font-weight: 500;
-    color: var(--theme-text-secondary);
-  }
-
-  .tabbed-chevron {
-    font-size: 10px;
-    color: var(--theme-text-muted);
-    transition: transform var(--transition-fast) ease;
-  }
-
-  details[open] .tabbed-chevron {
-    transform: rotate(180deg);
-  }
-
-  /* When not collapsible, hide the summary */
-  .tabbed-details[data-collapsible="false"] .tabbed-summary {
-    display: none;
   }
 
   .tabbed-tabs {
@@ -192,13 +125,24 @@ const tabId = `tabbed-${Math.random().toString(36).substr(2, 9)}`;
 
   .tabbed-panels {
     background: var(--theme-bg-surface-secondary);
+    padding: var(--space-2);
+
+    & > * {
+      margin: 0 !important;
+    }
+
+    :global(pre) {
+      margin: 0 !important;
+    }
   }
 
-  .tabbed-panel {
+  .tabbed-placeholder {
     display: none;
+    color: var(--theme-text-muted);
+    font-size: var(--text-sm);
+    font-style: italic;
 
-    &[hidden="false"],
-    &:not([hidden]) {
+    &[data-visible="true"] {
       display: block;
     }
   }

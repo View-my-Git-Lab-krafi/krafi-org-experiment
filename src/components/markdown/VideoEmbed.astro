@@ -4,7 +4,7 @@ interface Props {
   src: string;
   title?: string;
   width?: string;
-  ratio?: "16:9" | "4:3" | "3:2" | "1:1" | "9:16" | "21:9";
+  ratio?: '16:9' | '4:3' | '3:2' | '1:1' | '9:16' | '21:9';
   autoplay?: boolean;
   loop?: boolean;
   muted?: boolean;
@@ -15,9 +15,9 @@ interface Props {
 
 const {
   src,
-  title = "Video",
+  title = 'Video',
   width,
-  ratio = "16:9",
+  ratio = '16:9',
   autoplay = false,
   loop = false,
   muted = false,
@@ -26,50 +26,58 @@ const {
   defaultCollapsed = false
 } = Astro.props;
 
+// Video platform detection
 const isYouTube = src.includes('youtube.com') || src.includes('youtu.be');
 const isVimeo = src.includes('vimeo.com');
 
+// Aspect ratio to padding mapping
+const ratioPadding: Record<string, string> = {
+  '16:9': '56.25%',
+  '4:3': '75%',
+  '3:2': '66.67%',
+  '1:1': '100%',
+  '9:16': '177.78%',
+  '21:9': '42.86%'
+};
+
+// Build embed URL
 let embedSrc = src;
+const params = new URLSearchParams();
 
 if (isYouTube) {
   const videoId = src.includes('youtu.be')
     ? src.split('/').pop()
     : new URL(src).searchParams.get('v');
-  const params = new URLSearchParams();
   if (autoplay) params.set('autoplay', '1');
   if (muted) params.set('mute', '1');
   if (!controls) params.set('controls', '0');
   embedSrc = `https://www.youtube.com/embed/${videoId}${params.toString() ? '?' + params.toString() : ''}`;
 } else if (isVimeo) {
   const videoId = src.split('/').pop();
-  const params = new URLSearchParams();
   if (autoplay) params.set('autoplay', '1');
   if (loop) params.set('loop', '1');
   if (muted) params.set('muted', '1');
   embedSrc = `https://player.vimeo.com/video/${videoId}${params.toString() ? '?' + params.toString() : ''}`;
 }
 
-// Convert ratio to padding-bottom percentage
-const ratioPadding: Record<string, string> = {
-  "16:9": "56.25%",
-  "4:3": "75%",
-  "3:2": "66.67%",
-  "1:1": "100%",
-  "9:16": "177.78%",
-  "21:9": "42.86%"
-};
-
-const videoPaddingBottom = ratioPadding[ratio] || ratioPadding["16:9"];
-
+const videoPaddingBottom = ratioPadding[ratio] || ratioPadding['16:9'];
 const videoId = `video-${Math.random().toString(36).substr(2, 9)}`;
+
+const isCollapsible = collapsible === true || collapsible === 'true';
+const isOpen = isCollapsible && (defaultCollapsed === false || defaultCollapsed === 'false');
+
+// Allow attributes for iframe
+const allowAttr = autoplay || loop
+  ? 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
+  : 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
 ---
 
 <div class="video-embed" data-video-id={videoId}>
-  <details class="video-details" data-collapsible={collapsible.toString()} open={collapsible ? !defaultCollapsed : true}>
+  <details class="video-details" data-collapsible={isCollapsible.toString()} open={isOpen || !isCollapsible ? '' : undefined}>
     <summary class="video-summary">
       <span class="video-icon">🎬</span>
       <span class="video-title">{title}</span>
-      {collapsible && <span class="video-chevron">▼</span>}
+      {isCollapsible && <span class="video-chevron">▼</span>}
     </summary>
     <div class="video-wrapper" style={width ? `max-width: ${width};` : ''}>
       <div class="video-aspect-ratio" style={`padding-bottom: ${videoPaddingBottom};`}>
@@ -77,22 +85,19 @@ const videoId = `video-${Math.random().toString(36).substr(2, 9)}`;
           src={embedSrc}
           {title}
           frameborder="0"
-          allow={autoplay || loop ? "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" : "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"}
+          allow={allowAttr}
           allowfullscreen={controls}
           loading="lazy"
         ></iframe>
       </div>
     </div>
-    {collapsible && <div class="video-caption">{title}</div>}
+    {isCollapsible && <div class="video-caption">{title}</div>}
   </details>
 </div>
 
 <script is:inline define:vars={{ videoId }}>
-  document.addEventListener('DOMContentLoaded', () => initVideo(videoId));
-  document.addEventListener('astro:page-load', () => initVideo(videoId));
-
-  function initVideo(id) {
-    const container = document.querySelector(`[data-video-id="${id}"]`);
+  (function() {
+    const container = document.querySelector(`[data-video-id="${videoId}"]`);
     if (!container) return;
 
     const details = container.querySelector('.video-details');
@@ -103,7 +108,7 @@ const videoId = `video-${Math.random().toString(36).substr(2, 9)}`;
         if (!details.hasAttribute('open')) details.setAttribute('open', '');
       });
     }
-  }
+  })();
 </script>
 
 <style>
@@ -137,7 +142,7 @@ const videoId = `video-${Math.random().toString(36).substr(2, 9)}`;
     display: none;
   }
 
-  .video-details:not([data-collapsible="true"]) .video-summary {
+  .video-details:not([data-collapsible='true']) .video-summary {
     cursor: default;
   }
 

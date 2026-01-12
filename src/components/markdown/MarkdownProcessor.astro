@@ -1,84 +1,94 @@
 ---
 // MarkdownProcessor - Client-side markdown enhancements
-// Handles emoji shortcodes, smart typography, and other text processing
+// Handles emoji shortcodes, smart typography, and text processing
 ---
 
 <script is:inline>
-// Emoji mapping
-const emojiMap = {
-  ':smile': '😊', ':smiley': '😃', ':grin': '😄', ':laughing': '😆',
-  ':sweat_smile': '😅', ':joy': '😂', ':wink': '😉', ':blush': '😊',
-  ':heart_eyes': '😍', ':thumbsup': '👍', ':thumbsdown': '👎',
-  ':rocket': '🚀', ':fire': '🔥', ':star': '⭐', ':stars': '🌟',
-  ':warning': '⚠️', ':check': '✅', ':x': '❌', ':question': '❓',
-  ':idea': '💡', ':bulb': '💡', ':book': '📖', ':books': '📚',
-  ':computer': '💻', ':mobile': '📱', ':gear': '⚙️', ':wrench': '🔧',
-  ':bell': '🔔', ':link': '🔗', ':email': '📧', ':phone': '📞',
-  ':calendar': '📅', ':clock': '🕐', ':money': '💰', ':gift': '🎁',
-  ':party': '🎉', ':trophy': '🏆', ':medal': '🏅', ':flag': '🚩',
-  ':world': '🌍', ':location': '📍', ':sun': '☀️', ':moon': '🌙',
-  ':heart': '❤️', ':blue_heart': '💙', ':green_heart': '💚',
-  ':cry': '😢', ':sob': '😭', ':scream': '😱', ':fearful': '😨',
-  ':angry': '😡', ':confused': '😕', ':disappointed': '😞',
-  ':worried': '😟', ':sleepy': '😪', ':dizzy_face': '😵',
-};
+  (function() {
+    'use strict';
 
-// Smart typography replacements
-const smartTypographyRules = [
-  [/\.\.\./g, '…'],
-  [/(?<!\s)--(?!\s)/g, '–'],
-  [/(?<!\s)---(?!\s)/g, '—'],
-  [/^---\s*$/gm, '—'],
-  [/''/g, '”'],
-  [/`([^`]+)`'/g, '»$1«'],
-];
+    // Emoji shortcode mapping
+    const emojiMap = {
+      ':smile': '😊', ':smiley': '😃', ':grin': '😄', ':laughing': '😆',
+      ':sweat_smile': '😅', ':joy': '😂', ':wink': '😉', ':blush': '😊',
+      ':heart_eyes': '😍', ':thumbsup': '👍', ':thumbsdown': '👎',
+      ':rocket': '🚀', ':fire': '🔥', ':star': '⭐', ':stars': '🌟',
+      ':warning': '⚠️', ':check': '✅', ':x': '❌', ':question': '❓',
+      ':idea': '💡', ':bulb': '💡', ':book': '📖', ':books': '📚',
+      ':computer': '💻', ':mobile': '📱', ':gear': '⚙️', ':wrench': '🔧',
+      ':bell': '🔔', ':link': '🔗', ':email': '📧', ':phone': '📞',
+      ':calendar': '📅', ':clock': '🕐', ':money': '💰', ':gift': '🎁',
+      ':party': '🎉', ':trophy': '🏆', ':medal': '🏅', ':flag': '🚩',
+      ':world': '🌍', ':location': '📍', ':sun': '☀️', ':moon': '🌙',
+      ':heart': '❤️', ':blue_heart': '💙', ':green_heart': '💚',
+      ':cry': '😢', ':sob': '😭', ':scream': '😱', ':fearful': '😨',
+      ':angry': '😡', ':confused': '😕', ':disappointed': '😞',
+      ':worried': '😟', ':sleepy': '😪', ':dizzy_face': '😵',
+    };
 
-function processMarkdownText(container) {
-  // Process emoji shortcodes
-  const textNodes = container.querySelectorAll('p, li, td, th, dd, blockquote');
+    // Smart typography replacement rules [pattern, replacement]
+    const smartTypographyRules = [
+      [/\.\.\./g, '…'],
+      [/(?<!\s)--(?!\s)/g, '–'],
+      [/(?<!\s)---(?!\s)/g, '—'],
+      [/^---\s*$/gm, '—'],
+      [/''/g, '”'],
+    ];
 
-  textNodes.forEach((node) => {
-    const walker = document.createTreeWalker(
-      node,
-      NodeFilter.SHOW_TEXT,
-      null
-    );
+    /**
+     * Process text nodes to replace emoji shortcodes and apply smart typography
+     * @param {Element} container - Parent element to process
+     */
+    function processMarkdownText(container) {
+      const textNodes = container.querySelectorAll('p, li, td, th, dd, blockquote');
 
-    const textNodes = [];
-    let node_;
+      textNodes.forEach((node) => {
+        const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
 
-    while ((node_ = walker.nextNode())) {
-      textNodes.push(node_);
+        let node_;
+        while ((node_ = walker.nextNode())) {
+          nodes.push(node_);
+        }
+
+        nodes.forEach((textNode) => {
+          let text = textNode.textContent || '';
+
+          // Replace emoji shortcodes
+          text = text.replace(/:([a-z_]+):/g, (_, name) => {
+            return emojiMap[`:${name}:`] || `:${name}:`;
+          });
+
+          // Apply smart typography
+          for (const [pattern, replacement] of smartTypographyRules) {
+            text = text.replace(pattern, replacement);
+          }
+
+          if (text !== textNode.textContent) {
+            textNode.textContent = text;
+          }
+        });
+      });
     }
 
-    textNodes.forEach((textNode) => {
-      let text = textNode.textContent || '';
+    /**
+     * Initialize markdown processor
+     */
+    function initMarkdownProcessor() {
+      const prose = document.querySelector('.co-prose');
+      if (!prose) return;
 
-      // Process emoji
-      text = text.replace(/:([a-z_]+):/g, (_, emoji) => {
-        return emojiMap[`:${emoji}:`] || `:${emoji}:`;
-      });
+      processMarkdownText(prose);
+    }
 
-      // Process smart typography
-      for (const [pattern, replacement] of smartTypographyRules) {
-        text = text.replace(pattern, replacement);
-      }
+    // Initialize on load
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initMarkdownProcessor);
+    } else {
+      initMarkdownProcessor();
+    }
 
-      if (text !== textNode.textContent) {
-        textNode.textContent = text;
-      }
-    });
-  });
-}
-
-function initMarkdownProcessor() {
-  const prose = document.querySelector('.co-prose');
-  if (!prose) return;
-
-  processMarkdownText(prose);
-}
-
-// Initialize
-document.addEventListener('DOMContentLoaded', initMarkdownProcessor);
-document.addEventListener('astro:page-load', initMarkdownProcessor);
+    // Handle view transitions
+    document.addEventListener('astro:page-load', initMarkdownProcessor);
+  })();
 </script>

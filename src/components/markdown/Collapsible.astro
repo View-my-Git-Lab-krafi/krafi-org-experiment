@@ -6,14 +6,25 @@ interface Props {
   icon?: string;
 }
 
-const { title = "Click to expand", defaultCollapsed = true, icon = "📖" } = Astro.props;
+const { title = "Click to expand", defaultCollapsed = false, icon = "📖" } = Astro.props;
+// defaultCollapsed=true means collapsed by default
+const shouldBeOpen = defaultCollapsed === false || defaultCollapsed === "false" ? true : false;
 const detailsId = `collapsible-${Math.random().toString(36).substr(2, 9)}`;
+
+// Extract emoji from title if it starts with one
+const emojiMatch = title.match(/^(\p{Emoji_Presentation})/u);
+const titleEmoji = emojiMatch ? emojiMatch[1] : null;
+const titleText = titleEmoji ? title.slice(titleEmoji.length) : title;
+
+// Only show icon from props if title doesn't have an emoji
+const showIcon = !titleEmoji && icon;
 ---
 
-<details class="collapsible" data-collapsible-id={detailsId} open={!defaultCollapsed}>
+<details class="collapsible" data-collapsible-id={detailsId} {...shouldBeOpen ? { open: true } : {}}>
   <summary class="collapsible-trigger">
-    <span class="collapsible-icon">{icon}</span>
-    <span class="collapsible-title">{title}</span>
+    {showIcon && <span class="collapsible-icon">{icon}</span>}
+    {titleEmoji && <span class="collapsible-emoji">{titleEmoji}</span>}
+    <span class="collapsible-title">{titleText}</span>
     <span class="collapsible-icon-chevron">▶</span>
   </summary>
   <div class="collapsible-content">
@@ -53,6 +64,11 @@ const detailsId = `collapsible-${Math.random().toString(36).substr(2, 9)}`;
 
   .collapsible-icon {
     font-size: 1.1em;
+  }
+
+  .collapsible-emoji {
+    font-size: 1.2em;
+    line-height: 1;
   }
 
   .collapsible-title {

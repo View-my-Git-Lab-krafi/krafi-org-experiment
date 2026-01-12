@@ -1,9 +1,14 @@
-/* Code Block Component */
+/* ============================================================================
+   Code Block Component
+   Unified code block styling for markdown and components
+   ============================================================================ */
+
 .code-block {
   background-color: var(--theme-bg-surface-tertiary);
   border-radius: var(--border-radius-lg);
   overflow: hidden;
   border: 1px solid var(--theme-border-primary);
+  margin: 0;
 }
 
 .code-block--multiline {
@@ -23,7 +28,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-2);
-  font-family: var(--font-jetbrains-mono);
+  font-family: var(--font-mono);
   font-size: var(--text-font-size-sm);
   color: var(--theme-text-secondary);
 }
@@ -80,25 +85,235 @@
 .code-block__content {
   padding: var(--spacing-4);
   overflow-x: auto;
+  margin: 0;
 }
 
 .code-block__content pre {
   margin: 0;
-}
-
-.code-block__content code {
-  font-family: var(--font-jetbrains-mono);
-  font-size: var(--text-font-size-sm);
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
   line-height: var(--text-line-height-relaxed);
   color: var(--theme-text-primary);
 }
 
-/* Inline code */
-code:not([class]) {
-  font-family: var(--font-jetbrains-mono);
+.code-block__content code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* ============================================================================
+   Markdown Code Blocks (Shiki-rendered)
+   Styles for <pre> elements with inline copy buttons
+
+   Light themes: light background with github-light syntax colors
+   Dark themes: dark background with github-dark syntax colors
+   ============================================================================ */
+
+.co-prose pre,
+pre.astro-code {
+  position: relative;
+  padding: var(--space-6);
+  margin: 0;
+  background-color: var(--shiki-dark-bg, var(--theme-code-bg)) !important;
+  background-image: none !important;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--theme-code-border);
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  outline: none !important;
+  box-shadow: none !important;
+
+  &:focus {
+    outline: none !important;
+  }
+
+  // Top gradient bar decoration
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      var(--theme-color-primary) 0%,
+      var(--theme-color-primary-light) 50%,
+      var(--theme-color-primary) 100%
+    );
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    pointer-events: none;
+  }
+
+  code {
+    display: block;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-family: var(--font-mono) !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+
+    // Syntax highlighted spans
+    .line,
+    span {
+      display: inline !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      font-family: inherit !important;
+      font-size: inherit !important;
+      font-weight: inherit !important;
+      line-height: inherit !important;
+      vertical-align: baseline !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      outline: none !important;
+      text-shadow: none !important;
+    }
+  }
+}
+
+// Line wrapper
+.co-prose pre .line,
+pre.astro-code .line {
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+
+/* ============================================================================
+   Inline Code in Prose
+   ============================================================================ */
+
+.co-prose code:not([class]),
+.co-prose code:not(pre code) {
+  font-family: var(--font-mono);
   font-size: 0.875em;
   padding: 0.125em 0.375em;
   border-radius: var(--border-radius-sm);
   background-color: var(--theme-bg-surface-secondary);
   color: var(--theme-color-primary);
+  border: 1px solid var(--theme-border-primary);
+}
+
+/* ============================================================================
+   Code Copy Button
+   ============================================================================ */
+
+.code-copy-btn {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  background: var(--theme-bg-surface-primary);
+  border: 1px solid var(--theme-code-border);
+  border-radius: var(--radius-md);
+  font-size: 11px;
+  cursor: pointer;
+  color: var(--theme-text-secondary);
+  font-family: var(--font-mono);
+  transition: all var(--transition-fast) ease;
+  z-index: 10;
+  margin: 0;
+  line-height: 1;
+  box-shadow: none !important;
+  text-shadow: none !important;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    border-color: var(--theme-color-primary);
+    color: var(--theme-color-primary);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  &.copied {
+    color: var(--theme-color-success-soft-text);
+    background: var(--theme-color-success-soft-bg);
+    border-color: var(--theme-color-success-soft-border);
+  }
+}
+
+// Adjust padding for code blocks with copy button
+pre.has-code-copy {
+  padding-top: var(--space-10);
+}
+
+/* ============================================================================
+   Theme Support
+   Code blocks use --theme-code-bg and --theme-code-border defined in each theme file
+   Shiki dual themes: light colors as inline styles, dark colors as --shiki-dark variables
+   ============================================================================ */
+
+// Light themes - use Shiki's inline light colors
+[data-theme]:not([data-theme="dark"]):not([data-theme="dracula"]),
+:root:not([data-theme="dark"]):not([data-theme="dracula"]) {
+  .co-prose pre,
+  pre.astro-code {
+    background-color: var(--theme-code-bg) !important;
+  }
+}
+
+// Dark theme - activate --shiki-dark variables
+[data-theme="dark"],
+.theme-dark {
+  .co-prose pre,
+  pre.astro-code {
+    background-color: var(--shiki-dark-bg, #0d1117) !important;
+    border-color: var(--theme-code-border);
+
+    code,
+    .line span {
+      color: var(--shiki-dark) !important;
+    }
+  }
+}
+
+// Dracula theme - activate --shiki-dark variables
+[data-theme="dracula"],
+.theme-dracula {
+  .co-prose pre,
+  pre.astro-code {
+    background-color: var(--shiki-dark-bg, #282a36) !important;
+    border-color: var(--theme-code-border);
+
+    code,
+    .line span {
+      color: var(--shiki-dark) !important;
+    }
+  }
+}
+
+// Ensure text shadows don't affect readability
+.co-prose pre,
+pre.astro-code,
+.co-prose pre code,
+pre.astro-code code {
+  text-shadow: none !important;
 }

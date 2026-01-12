@@ -88,6 +88,13 @@ export default defineConfig({
           /blk-/,
           /cmp-/,
           /u-/,
+          /astro-code/,
+          /shiki-/,
+          /code-block/,
+          /co-prose/,
+          /code-copy/,
+          /code__/,
+          /line$/,
         ],
         deep: [
           /accessibility/,
@@ -100,6 +107,10 @@ export default defineConfig({
           /feature-card/,
           /blk-card/,
           /cmp-grid/,
+          /code-block/,
+          /co-prose/,
+          /code-copy/,
+          /pre\[/,
         ],
       },
     }),
@@ -112,7 +123,7 @@ export default defineConfig({
     // }),
   ],
 
-  // Markdown configuration
+  // Markdown configuration - github-light for light themes, github-dark for dark themes
   markdown: {
     syntaxHighlight: "shiki",
     shikiConfig: {
