@@ -7,9 +7,10 @@ import { getAllBlogPosts } from "../../js/blogData";
 import { processBlogPosts, getTagHue } from "../../lib/category_and_tag/utils";
 import { PAGE_CONFIG, TAG_EXPAND_THRESHOLD } from "../../lib/category_and_tag/constants";
 import CategoryTagCard from "../../components/CategoryTagCard.astro";
+import Pagination from "../../components/Pagination.astro";
 
 // Page configuration
-const LOAD_MORE_BATCH_SIZE = 6;
+const ITEMS_PER_PAGE = 6;
 
 // Process blog data
 const processedData = await processBlogPosts(getAllBlogPosts());
@@ -190,9 +191,9 @@ function getExpandButton(total: number, threshold: number): string {
             </div>
           </div>
 
-          <div id="techStacksGrid" class="topic-grid" data-section="super">
+          <div id="techStacksGrid" class="topic-grid" data-section="super" data-total-items={superCategoryCounts.length}>
             {superCategoryCounts.map((item: any, index: number) => {
-              const visible = index < PAGE_CONFIG.initialDisplayLimits.technologyStacks;
+              const visible = index < ITEMS_PER_PAGE;
               const searchText = getSearchText(item.name, item.subcategories);
               const themeColor = item.color || '#3B82F6';
               const themeRgb = hexToRgb(themeColor);
@@ -219,10 +220,13 @@ function getExpandButton(total: number, threshold: number): string {
             })}
           </div>
 
-          {superCategoryCounts.length > PAGE_CONFIG.initialDisplayLimits.technologyStacks && (
-            <div class="topic-cluster margin-block-12">
-              <button id="loadMoreSuper" class="topic-btn" type="button" aria-label="Load more technology stacks">Show More</button>
-            </div>
+          {superCategoryCounts.length > ITEMS_PER_PAGE && (
+            <Pagination
+              id="techStacks"
+              totalItems={superCategoryCounts.length}
+              itemsPerPage={ITEMS_PER_PAGE}
+              currentPage={1}
+            />
           )}
         </section>
       )}
@@ -241,9 +245,9 @@ function getExpandButton(total: number, threshold: number): string {
           </div>
         </div>
 
-        <div id="categoriesGrid" class="topic-grid" data-section="category">
+        <div id="categoriesGrid" class="topic-grid" data-section="category" data-total-items={categories.length}>
           {categories.map((item: any, index: number) => {
-            const visible = index < PAGE_CONFIG.initialDisplayLimits.categories;
+            const visible = index < ITEMS_PER_PAGE;
             const searchText = getSearchText(item.name, item.tags);
             const { color: themeColor, rgb: themeRgb } = generateThemeColor(item.id);
 
@@ -266,10 +270,13 @@ function getExpandButton(total: number, threshold: number): string {
           })}
         </div>
 
-        {categories.length > PAGE_CONFIG.initialDisplayLimits.categories && (
-          <div class="topic-cluster margin-block-12">
-            <button id="loadMoreCat" class="topic-btn" type="button" aria-label="Load more categories">Show More</button>
-          </div>
+        {categories.length > ITEMS_PER_PAGE && (
+          <Pagination
+            id="categories"
+            totalItems={categories.length}
+            itemsPerPage={ITEMS_PER_PAGE}
+            currentPage={1}
+          />
         )}
       </section>
 
@@ -299,198 +306,218 @@ function getExpandButton(total: number, threshold: number): string {
   </section>
 </MainLayout>
 
-<script type="module" is:inline>
-(() => {
-  // ---------------------------------------------------------------------------
-  // Configuration
-  // ---------------------------------------------------------------------------
-  const CONFIG = {
-    batchSize: 6,
-    visibleThreshold: 4
-  };
+<script>
+  import { createPagination } from "../../js/pagination.ts";
 
-  // View mode icons (reusable)
-  const VIEW_ICONS = {
-    grid: `<svg class="view-icon-grid" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>`,
-    list: `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>`
-  };
+  (() => {
+    // ---------------------------------------------------------------------------
+    // Configuration
+    // ---------------------------------------------------------------------------
+    const CONFIG = {
+      visibleThreshold: 4,
+      itemsPerPage: 6
+    };
 
-  let $ = {};
+    // View mode icons (reusable)
+    const VIEW_ICONS = {
+      grid: `<svg class="view-icon-grid" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>`,
+      list: `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>`
+    };
 
-  // ---------------------------------------------------------------------------
-  // Core Functions
-  // ---------------------------------------------------------------------------
+    let $ = {};
+    const paginations = {};
 
-  // Toggle between grid/list view
-  const setViewMode = (mode) => {
-    if (!$.viewToggle) return;
-    const isList = mode === 'list';
-    $.viewToggle.innerHTML = VIEW_ICONS[isList ? 'list' : 'grid'];
-    $.grids.forEach(g => g?.classList.toggle('cat-tag-grid--compact', isList));
-    localStorage.setItem('viewMode', mode);
-  };
+    // ---------------------------------------------------------------------------
+    // Core Functions
+    // ---------------------------------------------------------------------------
 
-  // Filter cards and tags by search query
-  const handleSearch = (query) => {
-    const q = query.toLowerCase();
-    const hasQuery = q.length > 0;
-    $.clearSearch?.classList.toggle('visible', hasQuery);
+    // Toggle between grid/list view
+    const setViewMode = (mode) => {
+      if (!$.viewToggle) return;
+      const isList = mode === 'list';
+      $.viewToggle.innerHTML = VIEW_ICONS[isList ? 'list' : 'grid'];
+      $.grids.forEach(g => g?.classList.toggle('cat-tag-grid--compact', isList));
+      localStorage.setItem('viewMode', mode);
+    };
 
-    // Search in grids
-    $.grids.forEach(grid => {
-      grid?.querySelectorAll('.cat-tag-card').forEach(card => {
-        card.classList.toggle('topic-hidden', hasQuery && !(card.dataset.search || '').includes(q));
+    // Update visible cards based on pagination
+    const updateVisibleCards = (grid, page, itemsPerPage) => {
+      const cards = grid.querySelectorAll('.cat-tag-card');
+      const start = (page - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+
+      cards.forEach((card, index) => {
+        if (index >= start && index < end) {
+          card.classList.remove('topic-hidden');
+          card.style.animation = 'none';
+          card.offsetHeight;
+          card.style.animation = '';
+        } else {
+          card.classList.add('topic-hidden');
+        }
       });
-    });
+    };
 
-    // Search in tags cloud
-    $.tagsCloud = $.tagsCloud || document.getElementById('tagsCloud');
-    if ($.tagsCloud) {
-      $.tagsCloud.querySelectorAll('.cat-tag').forEach(tag => {
-        tag.style.display = hasQuery && !(tag.dataset.search || '').includes(q) ? 'none' : '';
+    // Initialize pagination for a grid
+    const initPagination = (gridId, sectionType) => {
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+
+      const totalItems = parseInt(grid.dataset.totalItems, 10) || 0;
+      if (totalItems <= CONFIG.itemsPerPage) return;
+
+      paginations[sectionType] = createPagination({
+        id: gridId,
+        totalItems,
+        itemsPerPage: CONFIG.itemsPerPage,
+        currentPage: 1,
+        maxPageNumbers: 5,
+        onPageChange: ({ currentPage }) => {
+          updateVisibleCards(grid, currentPage, CONFIG.itemsPerPage);
+        }
+      }).init(gridId);
+    };
+
+    // Filter cards and tags by search query
+    const handleSearch = (query) => {
+      const q = query.toLowerCase();
+      const hasQuery = q.length > 0;
+      $.clearSearch?.classList.toggle('visible', hasQuery);
+
+      // Search in grids
+      $.grids.forEach(grid => {
+        grid?.querySelectorAll('.cat-tag-card').forEach(card => {
+          card.classList.toggle('topic-hidden', hasQuery && !(card.dataset.search || '').includes(q));
+        });
       });
-    }
 
-    // Update results info
-    if (hasQuery) {
-      $.searchResults?.classList.remove('topic-hidden');
-      const total = $.grids.reduce((sum, g) => sum + (g?.querySelectorAll('.cat-tag-card:not(.topic-hidden)').length || 0), 0);
-      if ($.searchResultsText) {
-        $.searchResultsText.textContent = `Found ${total} result${total !== 1 ? 's' : ''} for "${query}"`;
+      // Search in tags cloud
+      $.tagsCloud = $.tagsCloud || document.getElementById('tagsCloud');
+      if ($.tagsCloud) {
+        $.tagsCloud.querySelectorAll('.cat-tag').forEach(tag => {
+          tag.style.display = hasQuery && !(tag.dataset.search || '').includes(q) ? 'none' : '';
+        });
       }
-    } else {
-      $.searchResults?.classList.add('topic-hidden');
-    }
 
-    // Hide load more buttons during search
-    Object.values($.loadBtns).forEach(btn => btn && (btn.style.display = hasQuery ? 'none' : ''));
-  };
-
-  // Load more hidden cards
-  const loadMore = (type) => {
-    const grid = $.grids[type === 'super' ? 0 : 1];
-    const btn = $.loadBtns[type];
-    if (!grid || !btn) return;
-
-    const hidden = grid.querySelectorAll('.cat-tag-card.topic-hidden');
-    let loaded = 0;
-    hidden.forEach(card => {
-      if (loaded < CONFIG.batchSize) {
-        card.classList.remove('topic-hidden');
-        card.style.animation = 'none';
-        card.offsetHeight;
-        card.style.animation = '';
-        loaded++;
+      // Update results info
+      if (hasQuery) {
+        $.searchResults?.classList.remove('topic-hidden');
+        const total = $.grids.reduce((sum, g) => sum + (g?.querySelectorAll('.cat-tag-card:not(.topic-hidden)').length || 0), 0);
+        if ($.searchResultsText) {
+          $.searchResultsText.textContent = `Found ${total} result${total !== 1 ? 's' : ''} for "${query}"`;
+        }
+      } else {
+        $.searchResults?.classList.add('topic-hidden');
       }
-    });
 
-    if (grid.querySelectorAll('.cat-tag-card.topic-hidden').length === 0) btn.style.display = 'none';
-  };
+      // Hide pagination during search
+      Object.values(paginations).forEach(p => {
+        const container = document.getElementById(`pagination-${p.id}`);
+        if (container) container.style.display = hasQuery ? 'none' : '';
+      });
+    };
 
-  // Expand/collapse tags for all cards in the same row
-  const handleTagExpand = (btn) => {
-    const card = btn.closest('.cat-tag-card');
-    if (!card) return;
+    // Expand/collapse tags for all cards in the same row
+    const handleTagExpand = (btn) => {
+      const card = btn.closest('.cat-tag-card');
+      if (!card) return;
 
-    const grid = card.closest('.topic-grid');
-    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-    const visible = parseInt(btn.dataset.visible) || CONFIG.visibleThreshold;
-    const total = parseInt(btn.dataset.total) || 0;
+      const grid = card.closest('.topic-grid');
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      const visible = parseInt(btn.dataset.visible) || CONFIG.visibleThreshold;
+      const total = parseInt(btn.dataset.total) || 0;
 
-    // Find all cards in the same visual row
-    const cardTop = card.offsetTop;
-    const rowCards = Array.from(grid?.querySelectorAll('.cat-tag-card:not(.topic-hidden)') || [])
-      .filter((c) => Math.abs(c.offsetTop - cardTop) < 10);
+      // Find all cards in the same visual row
+      const cardTop = card.offsetTop;
+      const rowCards = Array.from(grid?.querySelectorAll('.cat-tag-card:not(.topic-hidden)') || [])
+        .filter((c) => Math.abs(c.offsetTop - cardTop) < 10);
 
-    // Toggle state for all cards in row
-    rowCards.forEach((c) => {
-      const wrapper = c.querySelector('.cat-tag-wrapper');
-      const btnEl = c.querySelector('.cat-tags-expand-btn');
-      if (wrapper && btnEl) {
-        const expand = !isExpanded;
-        wrapper.classList.toggle('is-expanded', expand);
-        btnEl.setAttribute('aria-expanded', String(expand));
-        btnEl.textContent = expand ? 'Show less' : `+${total - visible} more`;
+      // Toggle state for all cards in row
+      rowCards.forEach((c) => {
+        const wrapper = c.querySelector('.cat-tag-wrapper');
+        const btnEl = c.querySelector('.cat-tags-expand-btn');
+        if (wrapper && btnEl) {
+          const expand = !isExpanded;
+          wrapper.classList.toggle('is-expanded', expand);
+          btnEl.setAttribute('aria-expanded', String(expand));
+          btnEl.textContent = expand ? 'Show less' : `+${total - visible} more`;
+        }
+      });
+    };
+
+    // ---------------------------------------------------------------------------
+    // Event Handlers
+    // ---------------------------------------------------------------------------
+
+    // Keyboard shortcut for search
+    const handleKeydown = (e) => {
+      if (e.key === '/' && !e.target.matches('input, textarea')) {
+        e.preventDefault();
+        $.searchInput?.focus();
       }
-    });
-  };
+    };
 
-  // ---------------------------------------------------------------------------
-  // Event Handlers
-  // ---------------------------------------------------------------------------
+    // Clear search
+    const clearSearch = () => {
+      if (!$.searchInput) return;
+      $.searchInput.value = '';
+      handleSearch('');
+      $.searchInput.focus();
+    };
 
-  // Keyboard shortcut for search
-  const handleKeydown = (e) => {
-    if (e.key === '/' && !e.target.matches('input, textarea')) {
-      e.preventDefault();
-      $.searchInput?.focus();
-    }
-  };
+    // Toggle view mode
+    const toggleViewMode = () => {
+      const current = localStorage.getItem('viewMode') || 'grid';
+      setViewMode(current === 'grid' ? 'list' : 'grid');
+    };
 
-  // Clear search
-  const clearSearch = () => {
-    if (!$.searchInput) return;
-    $.searchInput.value = '';
-    handleSearch('');
-    $.searchInput.focus();
-  };
+    // Handle card expand clicks (event delegation)
+    const handleCardClick = (e) => {
+      if (!e.target) return;
+      const btn = e.target.closest('.cat-tags-expand-btn');
+      if (btn) handleTagExpand(btn);
+    };
 
-  // Toggle view mode
-  const toggleViewMode = () => {
-    const current = localStorage.getItem('viewMode') || 'grid';
-    setViewMode(current === 'grid' ? 'list' : 'grid');
-  };
-
-  // Handle card expand clicks (event delegation)
-  const handleCardClick = (e) => {
-    if (!e.target) return;
-    const btn = e.target.closest('.cat-tags-expand-btn');
-    if (btn) handleTagExpand(btn);
-  };
-
-  // ---------------------------------------------------------------------------
-  // Initialization
-  // ---------------------------------------------------------------------------
-  const init = () => {
-    try {
-        // DOM references initialized here to ensure availability
+    // ---------------------------------------------------------------------------
+    // Initialization
+    // ---------------------------------------------------------------------------
+    const init = () => {
+      try {
+        // DOM references
         $ = {
-            searchInput: document.getElementById('searchInput'),
-            clearSearch: document.getElementById('clearSearch'),
-            viewToggle: document.getElementById('viewToggle'),
-            grids: ['techStacksGrid', 'categoriesGrid'].map(id => document.getElementById(id)),
-            loadBtns: {
-            super: document.getElementById('loadMoreSuper'),
-            cat: document.getElementById('loadMoreCat'),
-            },
-            searchResults: document.getElementById('searchResults'),
-            searchResultsText: document.getElementById('searchResultsText'),
-            tagsCloud: document.getElementById('tagsCloud'),
+          searchInput: document.getElementById('searchInput'),
+          clearSearch: document.getElementById('clearSearch'),
+          viewToggle: document.getElementById('viewToggle'),
+          grids: ['techStacksGrid', 'categoriesGrid'].map(id => document.getElementById(id)),
+          searchResults: document.getElementById('searchResults'),
+          searchResultsText: document.getElementById('searchResultsText'),
+          tagsCloud: document.getElementById('tagsCloud'),
         };
 
         // Restore saved preferences
         setViewMode(localStorage.getItem('viewMode') || 'grid');
+
+        // Initialize pagination for each grid
+        initPagination('techStacksGrid', 'super');
+        initPagination('categoriesGrid', 'category');
 
         // Bind events
         document.addEventListener('keydown', handleKeydown);
         $.searchInput?.addEventListener('input', (e) => handleSearch(e.target.value));
         $.clearSearch?.addEventListener('click', clearSearch);
         $.viewToggle?.addEventListener('click', toggleViewMode);
-        Object.keys($.loadBtns).forEach(key => {
-            $.loadBtns[key]?.addEventListener('click', () => loadMore(key));
-        });
         document.body.addEventListener('click', handleCardClick);
 
         console.log('Category/Tag page initialized successfully');
-    } catch (error) {
+      } catch (error) {
         console.error('Error initializing Category/Tag page:', error);
-    }
-  };
+      }
+    };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-})();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
 </script>
