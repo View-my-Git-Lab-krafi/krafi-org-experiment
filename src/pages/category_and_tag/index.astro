@@ -6,6 +6,7 @@ import MainLayout from "../../layouts/MainLayout.astro";
 import { getAllBlogPosts } from "../../js/blogData";
 import { processBlogPosts, getTagHue } from "../../lib/category_and_tag/utils";
 import { PAGE_CONFIG, TAG_EXPAND_THRESHOLD } from "../../lib/category_and_tag/constants";
+import CategoryTagCard from "../../components/CategoryTagCard.astro";
 
 // Page configuration
 const LOAD_MORE_BATCH_SIZE = 6;
@@ -18,6 +19,11 @@ const { superCategoryCounts, categories, tags, stats } = processedData;
 // Template Helpers
 // -----------------------------------------------------------------------------
 
+// Generate search-friendly text from card data
+function getSearchText(name: string, items: string[]): string {
+  return `${name} ${items?.join(' ') || ''}`.toLowerCase();
+}
+
 // Convert hex color to RGB for CSS custom properties
 function hexToRgb(hex: string): string {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
@@ -27,9 +33,47 @@ function hexToRgb(hex: string): string {
   return "0, 0, 0";
 }
 
-// Generate search-friendly text from card data
-function getSearchText(name: string, items: string[]): string {
-  return `${name} ${items?.join(' ') || ''}`.toLowerCase();
+// Convert HSL to RGB
+function hslToRgb(h: number, s: number, l: number): string {
+  let r = 0, g = 0, b = 0;
+  if (s === 0) {
+    r = g = b = l;
+  } else {
+    const hue2rgb = (p: number, q: number, t: number) => {
+      if (t < 0) t += 1;
+      if (t > 1) t -= 1;
+      if (t < 1/6) return p + (q - p) * 6 * t;
+      if (t < 1/2) return q;
+      if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+      return p;
+    };
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    r = hue2rgb(p, q, h / 360 + 1/3);
+    g = hue2rgb(p, q, h / 360);
+    b = hue2rgb(p, q, h / 360 - 1/3);
+  }
+  return `${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)}`;
+}
+
+// Generate theme color from ID (for cards)
+function generateThemeColor(id: string): { color: string; rgb: string } {
+  const hue = getTagHue(id);
+  const color = `hsl(${hue}, 70%, 65%)`;
+  return { color, rgb: hslToRgb(hue, 0.7, 0.65) };
+}
+
+// Generate tag object with name and hue
+interface TagItem {
+  name: string;
+  hue: number;
+}
+
+function createTagItems(names: string[]): TagItem[] {
+  return names.map(name => ({
+    name,
+    hue: getTagHue(name.toLowerCase().replace(/\s+/g, '-'))
+  }));
 }
 
 // Generate expandable button HTML (reusable component)
@@ -47,16 +91,6 @@ function getExpandButton(total: number, threshold: number): string {
       +${moreCount} more
     </button>
   `;
-}
-
-// Generate tag HTML (reusable helper)
-function getTagHtml(tag: string, href?: string): string {
-  const slug = tag.toLowerCase().replace(/\s+/g, '-');
-  const hue = getTagHue(slug);
-  if (href) {
-    return `<a href="${href}" class="cat-tag" style="--tag-hue: ${hue}">${tag}</a>`;
-  }
-  return `<span class="cat-tag" style="--tag-hue: ${hue}">${tag}</span>`;
 }
 ---
 
@@ -158,49 +192,29 @@ function getTagHtml(tag: string, href?: string): string {
 
           <div id="techStacksGrid" class="topic-grid" data-section="super">
             {superCategoryCounts.map((item: any, index: number) => {
-              const bgColor = item.color || '#3B82F6';
               const visible = index < PAGE_CONFIG.initialDisplayLimits.technologyStacks;
               const searchText = getSearchText(item.name, item.subcategories);
+              const themeColor = item.color || '#3B82F6';
+              const themeRgb = hexToRgb(themeColor);
+              const href = `/super-category/${item.id}/`;
 
               return (
-                <article
-                  class={`cat-tag-card cat-tag-card--lg ${visible ? '' : 'topic-hidden'}`}
-                  data-search={searchText}
-                  data-id={item.id}
-                  style={`--theme-color: ${bgColor}; --theme-rgb: ${hexToRgb(bgColor)};`}
-                  role="article"
-                >
-                  <div class="cat-tag-card__media">
-                    <img
-                      class="cat-tag-card__img"
-                      src={`/images/super-categories/light/${item.id}.webp`}
-                      alt={`${item.name} technology stack`}
-                      loading={index < 6 ? "eager" : "lazy"}
-                      onerror="this.src='/images/super-categories/light/default.webp'"
-                    />
-                    <div class="cat-tag-badge">
-                      <span class="cat-tag-badge__dot"></span>
-                      <span>{item.count} Articles</span>
-                    </div>
-                  </div>
-                  <div class="cat-tag-card__content">
-                    <div class="cat-tag-card__title-row">
-                      <span class="cat-tag-card__icon">{item.icon}</span>
-                      <h3 class="cat-tag-card__title">{item.name}</h3>
-                    </div>
-                    <p class="cat-tag-card__desc">{item.description}</p>
-                    <div class="cat-tag-area">
-                      <div class="cat-tag-wrapper">
-                        <div class="cat-tags">
-                          {item.subcategories?.map((sub: string) => (
-                            <Fragment set:html={getTagHtml(sub)} />
-                          ))}
-                        </div>
-                      </div>
-                      <Fragment set:html={getExpandButton(item.subcategories?.length || 0, TAG_EXPAND_THRESHOLD)} />
-                    </div>
-                  </div>
-                </article>
+                <CategoryTagCard
+                  variant="technology"
+                  id={item.id}
+                  name={item.name}
+                  icon={item.icon}
+                  description={item.description}
+                  imageSrc={`/images/super-categories/light/${item.id}.webp`}
+                  imageAlt={`${item.name} technology stack`}
+                  count={item.count}
+                  items={createTagItems(item.subcategories || [])}
+                  href={href}
+                  themeColor={themeColor}
+                  themeRgb={themeRgb}
+                  searchText={searchText}
+                  class={visible ? '' : 'topic-hidden'}
+                />
               );
             })}
           </div>
@@ -231,43 +245,23 @@ function getTagHtml(tag: string, href?: string): string {
           {categories.map((item: any, index: number) => {
             const visible = index < PAGE_CONFIG.initialDisplayLimits.categories;
             const searchText = getSearchText(item.name, item.tags);
+            const { color: themeColor, rgb: themeRgb } = generateThemeColor(item.id);
 
             return (
-              <article
-                class={`cat-tag-card cat-tag-card--md ${visible ? '' : 'topic-hidden'}`}
-                data-search={searchText}
-                data-id={item.id}
-                role="article"
-              >
-                <a href={item.url} class="cat-tag-card__media" style="text-decoration: none;">
-                  <img
-                    class="cat-tag-card__img"
-                    src={`/images/categories/light/${item.id}.webp`}
-                    alt={`${item.name} category`}
-                    loading={index < 6 ? "eager" : "lazy"}
-                    onerror="this.src='/images/categories/light/default.webp'"
-                  />
-                  <div class="cat-tag-badge">
-                    <span class="cat-tag-badge__dot"></span>
-                    <span>{item.count}</span>
-                  </div>
-                </a>
-                <div class="cat-tag-card__content">
-                  <h3 class="cat-tag-card__title">
-                    <a href={item.url} style="text-decoration: none; color: inherit;">{item.name}</a>
-                  </h3>
-                  <div class="cat-tag-area">
-                    <div class="cat-tag-wrapper">
-                      <div class="cat-tags">
-                        {item.tags?.map((tag: string) => (
-                          <Fragment set:html={getTagHtml(tag, `/tag/${tag.toLowerCase().replace(/\s+/g, '-')}/`)} />
-                        ))}
-                      </div>
-                    </div>
-                    <Fragment set:html={getExpandButton(item.tags?.length || 0, TAG_EXPAND_THRESHOLD)} />
-                  </div>
-                </div>
-              </article>
+              <CategoryTagCard
+                variant="category"
+                id={item.id}
+                name={item.name}
+                imageSrc={`/images/categories/light/${item.id}.webp`}
+                imageAlt={`${item.name} category`}
+                count={item.count}
+                items={createTagItems(item.tags || [])}
+                href={item.url}
+                themeColor={themeColor}
+                themeRgb={themeRgb}
+                searchText={searchText}
+                class={visible ? '' : 'topic-hidden'}
+              />
             );
           })}
         </div>
@@ -303,7 +297,7 @@ function getTagHtml(tag: string, href?: string): string {
   // Configuration
   // ---------------------------------------------------------------------------
   const CONFIG = {
-    batchSize: LOAD_MORE_BATCH_SIZE,
+    batchSize: 6,
     visibleThreshold: 4
   };
 
@@ -313,20 +307,7 @@ function getTagHtml(tag: string, href?: string): string {
     list: `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>`
   };
 
-  // DOM references
-  const $ = {
-    searchInput: document.getElementById('searchInput'),
-    clearSearch: document.getElementById('clearSearch'),
-    viewToggle: document.getElementById('viewToggle'),
-    grids: ['techStacksGrid', 'categoriesGrid'].map(id => document.getElementById(id)),
-    loadBtns: {
-      super: document.getElementById('loadMoreSuper'),
-      cat: document.getElementById('loadMoreCat'),
-    },
-    searchResults: document.getElementById('searchResults'),
-    searchResultsText: document.getElementById('searchResultsText'),
-    tagsCloud: null,
-  };
+  let $ = {};
 
   // ---------------------------------------------------------------------------
   // Core Functions
@@ -334,6 +315,7 @@ function getTagHtml(tag: string, href?: string): string {
 
   // Toggle between grid/list view
   const setViewMode = (mode) => {
+    if (!$.viewToggle) return;
     const isList = mode === 'list';
     $.viewToggle.innerHTML = VIEW_ICONS[isList ? 'list' : 'grid'];
     $.grids.forEach(g => g?.classList.toggle('cat-tag-grid--compact', isList));
@@ -365,7 +347,9 @@ function getTagHtml(tag: string, href?: string): string {
     if (hasQuery) {
       $.searchResults?.classList.remove('topic-hidden');
       const total = $.grids.reduce((sum, g) => sum + (g?.querySelectorAll('.cat-tag-card:not(.topic-hidden)').length || 0), 0);
-      $.searchResultsText.textContent = `Found ${total} result${total !== 1 ? 's' : ''} for "${query}"`;
+      if ($.searchResultsText) {
+        $.searchResultsText.textContent = `Found ${total} result${total !== 1 ? 's' : ''} for "${query}"`;
+      }
     } else {
       $.searchResults?.classList.add('topic-hidden');
     }
@@ -408,7 +392,7 @@ function getTagHtml(tag: string, href?: string): string {
     // Find all cards in the same visual row
     const cardTop = card.offsetTop;
     const rowCards = Array.from(grid?.querySelectorAll('.cat-tag-card:not(.topic-hidden)') || [])
-      .filter((c) => Math.abs((c as HTMLElement).offsetTop - cardTop) < 10);
+      .filter((c) => Math.abs(c.offsetTop - cardTop) < 10);
 
     // Toggle state for all cards in row
     rowCards.forEach((c) => {
@@ -417,8 +401,8 @@ function getTagHtml(tag: string, href?: string): string {
       if (wrapper && btnEl) {
         const expand = !isExpanded;
         wrapper.classList.toggle('is-expanded', expand);
-        (btnEl as HTMLElement).setAttribute('aria-expanded', String(expand));
-        (btnEl as HTMLElement).textContent = expand ? 'Show less' : `+${total - visible} more`;
+        btnEl.setAttribute('aria-expanded', String(expand));
+        btnEl.textContent = expand ? 'Show less' : `+${total - visible} more`;
       }
     });
   };
@@ -437,6 +421,7 @@ function getTagHtml(tag: string, href?: string): string {
 
   // Clear search
   const clearSearch = () => {
+    if (!$.searchInput) return;
     $.searchInput.value = '';
     handleSearch('');
     $.searchInput.focus();
@@ -450,7 +435,8 @@ function getTagHtml(tag: string, href?: string): string {
 
   // Handle card expand clicks (event delegation)
   const handleCardClick = (e) => {
-    const btn = (e.target as HTMLElement).closest('.cat-tags-expand-btn');
+    if (!e.target) return;
+    const btn = e.target.closest('.cat-tags-expand-btn');
     if (btn) handleTagExpand(btn);
   };
 
@@ -458,20 +444,45 @@ function getTagHtml(tag: string, href?: string): string {
   // Initialization
   // ---------------------------------------------------------------------------
   const init = () => {
-    // Restore saved preferences
-    setViewMode(localStorage.getItem('viewMode') || 'grid');
+    try {
+        // DOM references initialized here to ensure availability
+        $ = {
+            searchInput: document.getElementById('searchInput'),
+            clearSearch: document.getElementById('clearSearch'),
+            viewToggle: document.getElementById('viewToggle'),
+            grids: ['techStacksGrid', 'categoriesGrid'].map(id => document.getElementById(id)),
+            loadBtns: {
+            super: document.getElementById('loadMoreSuper'),
+            cat: document.getElementById('loadMoreCat'),
+            },
+            searchResults: document.getElementById('searchResults'),
+            searchResultsText: document.getElementById('searchResultsText'),
+            tagsCloud: document.getElementById('tagsCloud'),
+        };
 
-    // Bind events
-    document.addEventListener('keydown', handleKeydown);
-    $.searchInput?.addEventListener('input', (e) => handleSearch(e.target.value));
-    $.clearSearch?.addEventListener('click', clearSearch);
-    $.viewToggle?.addEventListener('click', toggleViewMode);
-    Object.keys($.loadBtns).forEach(key => {
-      $.loadBtns[key]?.addEventListener('click', () => loadMore(key));
-    });
-    document.body.addEventListener('click', handleCardClick);
+        // Restore saved preferences
+        setViewMode(localStorage.getItem('viewMode') || 'grid');
+
+        // Bind events
+        document.addEventListener('keydown', handleKeydown);
+        $.searchInput?.addEventListener('input', (e) => handleSearch(e.target.value));
+        $.clearSearch?.addEventListener('click', clearSearch);
+        $.viewToggle?.addEventListener('click', toggleViewMode);
+        Object.keys($.loadBtns).forEach(key => {
+            $.loadBtns[key]?.addEventListener('click', () => loadMore(key));
+        });
+        document.body.addEventListener('click', handleCardClick);
+        
+        console.log('Category/Tag page initialized successfully');
+    } catch (error) {
+        console.error('Error initializing Category/Tag page:', error);
+    }
   };
 
-  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
 </script>

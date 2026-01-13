@@ -1,0 +1,156 @@
+---
+// Reusable Category/Tag Card Component
+// Supports both Technology Stacks (--lg) and Categories (--md) variants
+// Handles tag display with expand/collapse functionality
+
+interface TagItem {
+  name: string;
+  hue?: number;
+}
+
+interface Props {
+  variant: 'technology' | 'category';
+  id: string;
+  name: string;
+  icon?: string;
+  description?: string;
+  imageSrc: string;
+  imageAlt: string;
+  count: number;
+  items: TagItem[] | string[];
+  href?: string;
+  themeColor: string;  // CSS color value
+  themeRgb: string;    // "R, G, B" format for rgba()
+  searchText: string;
+}
+
+const {
+  variant,
+  id,
+  name,
+  icon,
+  description,
+  imageSrc,
+  imageAlt,
+  count,
+  items,
+  href,
+  themeColor,
+  themeRgb,
+  searchText,
+} = Astro.props;
+
+const isTechStack = variant === 'technology';
+const cardClass = isTechStack
+  ? 'cat-tag-card cat-tag-card--lg'
+  : 'cat-tag-card cat-tag-card--md';
+
+const cardStyle = `--theme-color: ${themeColor}; --theme-rgb: ${themeRgb};`;
+
+// Resolve tag items to ensure they have hue values
+const resolvedItems = items.map((item) => {
+  if (typeof item === 'string') {
+    const slug = item.toLowerCase().replace(/\s+/g, '-');
+    const hash = [...slug].reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    return { name: item, hue: hash % 360 };
+  }
+  return { name: item.name, hue: item.hue ?? (() => {
+    const slug = item.name.toLowerCase().replace(/\s+/g, '-');
+    const hash = [...slug].reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    return hash % 360;
+  })() };
+});
+
+// Expand configuration - show ~4 tags by default
+const TAG_EXPAND_THRESHOLD = 4;
+const showExpandButton = resolvedItems.length > TAG_EXPAND_THRESHOLD;
+const hiddenCount = resolvedItems.length - TAG_EXPAND_THRESHOLD;
+
+// Get fallback image path based on variant
+const fallbackImage = isTechStack
+  ? '/images/super-categories/light/default.webp'
+  : '/images/categories/light/default.webp';
+---
+
+<article
+  class={cardClass}
+  style={cardStyle}
+  data-search={searchText}
+  data-id={id}
+  role="article"
+>
+  {href ? (
+    <a href={href} class="cat-tag-card__media" style="text-decoration: none;">
+      <img
+        class="cat-tag-card__img"
+        src={imageSrc}
+        alt={imageAlt}
+        loading="lazy"
+        onerror={`this.src='${fallbackImage}'`}
+      />
+      <div class="cat-tag-badge">
+        <span class="cat-tag-badge__dot"></span>
+        <span>{count}{isTechStack ? ' Articles' : ''}</span>
+      </div>
+    </a>
+  ) : (
+    <div class="cat-tag-card__media">
+      <img
+        class="cat-tag-card__img"
+        src={imageSrc}
+        alt={imageAlt}
+        loading="lazy"
+        onerror={`this.src='${fallbackImage}'`}
+      />
+      <div class="cat-tag-badge">
+        <span class="cat-tag-badge__dot"></span>
+        <span>{count}{isTechStack ? ' Articles' : ''}</span>
+      </div>
+    </div>
+  )}
+
+  <div class="cat-tag-card__content">
+    {isTechStack ? (
+      <>
+        <div class="cat-tag-card__title-row">
+          {icon && <span class="cat-tag-card__icon">{icon}</span>}
+          <h3 class="cat-tag-card__title">
+            {href ? (
+              <a href={href} style="text-decoration: none; color: inherit;">{name}</a>
+            ) : (
+              name
+            )}
+          </h3>
+        </div>
+        {description && <p class="cat-tag-card__desc">{description}</p>}
+      </>
+    ) : (
+      <h3 class="cat-tag-card__title">
+        <a href={href} style="text-decoration: none; color: inherit;">{name}</a>
+      </h3>
+    )}
+
+    <div class="cat-tag-area">
+      <div class="cat-tag-wrapper">
+        <div class="cat-tags">
+          {resolvedItems.map((item) => (
+            <span class="cat-tag" style={`--tag-hue: ${item.hue}`}>
+              {item.name}
+            </span>
+          ))}
+        </div>
+      </div>
+      {showExpandButton && (
+        <button
+          type="button"
+          class="cat-tags-expand-btn"
+          data-visible={TAG_EXPAND_THRESHOLD}
+          data-total={resolvedItems.length}
+          aria-expanded="false"
+        >
+          +{hiddenCount} more
+        </button>
+      )}
+    </div>
+  </div>
+</article>
