@@ -118,7 +118,7 @@ function getExpandButton(total: number, threshold: number): string {
         <div class="flex justify-center gap-6 margin-block-8 text-sm theme-text-muted">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 radius-full" style="background-color: var(--theme-color-primary);"></span>
-            <span>{stats.totalSuperCategories} Technology Stacks</span>
+            <span>{stats.totalSuperCategories} Super-Categories</span>
           </div>
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 radius-full" style="background-color: var(--theme-color-secondary);"></span>
@@ -178,7 +178,7 @@ function getExpandButton(total: number, threshold: number): string {
         </div>
       </div>
 
-      <!-- Technology Stacks Section -->
+      <!-- Super-Categories Section -->
       {PAGE_CONFIG.ui.superCategory.enabled && (
         <section class="margin-block-16" aria-labelledby="super-categories-heading">
           <div class="topic-section-header">
@@ -186,8 +186,8 @@ function getExpandButton(total: number, threshold: number): string {
               <span aria-hidden="true">{PAGE_CONFIG.ui.superCategory.icon}</span>
             </div>
             <div class="stack">
-              <h2 id="super-categories-heading" class="text-4xl font-bold theme-text-primary">{PAGE_CONFIG.ui.superCategory.title}</h2>
-              <p class="theme-text-muted mt-2 text-lg font-medium">{superCategoryCounts.length} technology stacks</p>
+              <h2 id="super-categories-heading" class="text-4xl font-bold theme-text-primary">🪐 Super-Categories</h2>
+              <p class="theme-text-muted mt-2 text-lg font-medium">{superCategoryCounts.length} Technology Stacks</p>
             </div>
           </div>
 
@@ -240,8 +240,8 @@ function getExpandButton(total: number, threshold: number): string {
             </svg>
           </div>
           <div class="stack">
-            <h2 id="categories-heading" class="text-4xl font-bold theme-text-primary">{PAGE_CONFIG.ui.category.title}</h2>
-            <p class="theme-text-muted mt-2 text-lg font-medium">{categories.length} categories</p>
+            <h2 id="categories-heading" class="text-4xl font-bold theme-text-primary">📚 Categories</h2>
+            <p class="theme-text-muted mt-2 text-lg font-medium">{categories.length} Categories</p>
           </div>
         </div>
 
@@ -289,8 +289,8 @@ function getExpandButton(total: number, threshold: number): string {
             </svg>
           </div>
           <div class="stack">
-            <h2 id="tags-heading" class="text-4xl font-bold theme-text-primary">Tags</h2>
-            <p class="theme-text-muted mt-2 text-lg font-medium">{tags.length} tags</p>
+            <h2 id="tags-heading" class="text-4xl font-bold theme-text-primary">🏷️ Tags</h2>
+            <p class="theme-text-muted mt-2 text-lg font-medium">{tags.length} Tags</p>
           </div>
         </div>
 
