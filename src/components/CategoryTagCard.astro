@@ -3,8 +3,10 @@
 // Supports both Technology Stacks (--lg) and Categories (--md) variants
 // Handles tag display with expand/collapse functionality
 
+import Skeleton from "./markdown/_Skeleton.astro";
+
 /** Tag item for card display (includes hue for styling) */
-interface CardTagItem {
+export interface CardTagItem {
   name: string;
   hue?: number;
 }
@@ -82,13 +84,27 @@ const fallbackImage = isTechStack
 >
   {href ? (
     <a href={href} class="cat-tag-card__media" style="text-decoration: none;">
-      <img
-        class="cat-tag-card__img"
-        src={imageSrc}
-        alt={imageAlt}
-        loading="lazy"
-        onerror={`this.src='${fallbackImage}'`}
-      />
+      <div class="cat-tag-card__img-container" data-loading="true">
+        <img
+          class="cat-tag-card__img"
+          src={imageSrc}
+          alt={imageAlt}
+          loading="lazy"
+          decoding="async"
+          width="400"
+          height="225"
+          onerror={`this.style.display='none'; this.nextElementSibling.style.display='flex'; this.closest('[data-loading]').dataset.loading='false';`}
+          onload="this.closest('[data-loading]').dataset.loading='false';"
+        />
+        <div class="cat-tag-card__fallback" style="display: none;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </div>
+        <Skeleton type="image" />
+      </div>
       <div class="cat-tag-badge">
         <span class="cat-tag-badge__dot"></span>
         <span>{count}{isTechStack ? ' Articles' : ''}</span>
@@ -96,13 +112,27 @@ const fallbackImage = isTechStack
     </a>
   ) : (
     <div class="cat-tag-card__media">
-      <img
-        class="cat-tag-card__img"
-        src={imageSrc}
-        alt={imageAlt}
-        loading="lazy"
-        onerror={`this.src='${fallbackImage}'`}
-      />
+      <div class="cat-tag-card__img-container" data-loading="true">
+        <img
+          class="cat-tag-card__img"
+          src={imageSrc}
+          alt={imageAlt}
+          loading="lazy"
+          decoding="async"
+          width="400"
+          height="225"
+          onerror={`this.style.display='none'; this.nextElementSibling.style.display='flex'; this.closest('[data-loading]').dataset.loading='false';`}
+          onload="this.closest('[data-loading]').dataset.loading='false';"
+        />
+        <div class="cat-tag-card__fallback" style="display: none;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </div>
+        <Skeleton type="image" />
+      </div>
       <div class="cat-tag-badge">
         <span class="cat-tag-badge__dot"></span>
         <span>{count}{isTechStack ? ' Articles' : ''}</span>
