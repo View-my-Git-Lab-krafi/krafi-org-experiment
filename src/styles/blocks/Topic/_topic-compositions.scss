@@ -47,7 +47,7 @@
 /* --- Composition: Topic Grid --- */
 .topic-grid {
   display: grid;
-  gap: var(--spacing-lg, 1.5rem);
+  gap: var(--grid-gap, var(--spacing-xs));
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   align-items: stretch;
 }
@@ -55,7 +55,7 @@
 /* --- Composition: Topic Grid (Compact/List View) --- */
 .topic-grid--compact {
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--spacing-sm, 0.5rem);
+  gap: var(--grid-gap-sm, var(--spacing-3xs));
 
   .topic-card {
     flex-direction: row;
