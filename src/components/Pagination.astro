@@ -106,10 +106,12 @@ const showPagination = totalPages > 1;
   .pagination-container {
     background: var(--theme-bg-surface-secondary);
     border-radius: var(--radius-lg);
-    padding: 1.5rem;
-    margin-top: 2rem;
+    padding: 1.25rem;
+    margin-top: 1.5rem;
     border: 1px solid var(--theme-border-primary);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    max-width: 600px;
+    margin-inline: auto;
   }
 
   .pagination-hidden {
@@ -117,27 +119,27 @@ const showPagination = totalPages > 1;
   }
 
   .pagination-top-controls {
-    margin-bottom: 1.5rem;
-    padding-bottom: 1.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
     border-bottom: 1px solid var(--theme-border-primary);
   }
 
   .pagination-controls-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
+    gap: 1rem;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
   }
 
   .control-group {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
   }
 
   .control-label {
-    font-size: 0.875rem;
+    font-size: 0.8rem;
     font-weight: 600;
     color: var(--theme-text-primary);
     white-space: nowrap;
@@ -145,8 +147,8 @@ const showPagination = totalPages > 1;
   }
 
   .control-select {
-    padding: 0.5rem 0.75rem;
-    font-size: 0.875rem;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8rem;
     background: var(--theme-bg-surface);
     color: var(--theme-text-primary);
     border: 1px solid var(--theme-border-primary);
@@ -154,7 +156,7 @@ const showPagination = totalPages > 1;
     outline: none;
     transition: all 0.2s ease;
     cursor: pointer;
-    min-width: 120px;
+    min-width: 100px;
   }
 
   .control-select:focus {
@@ -165,19 +167,19 @@ const showPagination = totalPages > 1;
   .jump-controls {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.375rem;
   }
 
   .jump-input {
-    padding: 0.5rem 0.75rem;
-    font-size: 0.875rem;
+    padding: 0.4rem 0.5rem;
+    font-size: 0.8rem;
     background: var(--theme-bg-surface);
     color: var(--theme-text-primary);
     border: 1px solid var(--theme-border-primary);
     border-radius: var(--radius-md);
     outline: none;
     transition: all 0.2s ease;
-    width: 80px;
+    width: 60px;
     text-align: center;
   }
 
@@ -187,8 +189,8 @@ const showPagination = totalPages > 1;
   }
 
   .jump-btn {
-    padding: 0.5rem 1rem;
-    font-size: 0.875rem;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
     font-weight: 600;
     background: var(--theme-color-primary);
     color: var(--theme-text-inverse);
@@ -196,7 +198,7 @@ const showPagination = totalPages > 1;
     border-radius: var(--radius-md);
     cursor: pointer;
     transition: all 0.2s ease;
-    min-width: 60px;
+    min-width: 50px;
   }
 
   .jump-btn:hover {
@@ -209,38 +211,32 @@ const showPagination = totalPages > 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1rem;
   }
 
   .page-numbers-container {
     display: flex;
     justify-content: center;
-    width: 100%;
   }
 
   .page-numbers {
     display: flex;
     align-items: center;
-    gap: 0.375rem;
-    flex-wrap: wrap;
-    justify-content: center;
-    max-width: 100%;
+    gap: 0.25rem;
   }
 
   .nav-controls {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    width: 100%;
-    justify-content: space-between;
+    gap: 0.75rem;
   }
 
   .nav-btn {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1rem;
-    font-size: 0.875rem;
+    gap: 0.375rem;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.8rem;
     font-weight: 600;
     border: 1px solid var(--theme-border-primary);
     border-radius: var(--radius-md);
@@ -249,8 +245,7 @@ const showPagination = totalPages > 1;
     outline: none;
     background: var(--theme-bg-surface);
     color: var(--theme-text-primary);
-    min-width: 120px;
-    justify-content: center;
+    white-space: nowrap;
   }
 
   .nav-btn:hover:not(:disabled) {
