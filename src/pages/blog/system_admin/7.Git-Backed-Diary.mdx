@@ -1,70 +1,155 @@
 ---
 author: Rafi
-category: Software
+category: System Admin
 date: 2024-08-21T00:00:00Z
-description: Git Backed Diary is a secure, encrypted digital journal powered by Git, offering version control and easy synchronization. Perfect for anyone who values privacy, it combines flexibility with full control over your content. Start secure journaling today!
-priority: 10
+description: Git Backed Diary is a secure, encrypted digital journal powered by Git, offering version control and easy synchronization. Perfect for privacy-conscious users.
+priority: 7
+difficulty: Intermediate
 draft: false
 image:
-    alt: "Blog post hero image"
-    src: "/images/blog/system_admin/7.Git-Backed-Diary/7.Git-Backed-Diary.webp"
+    alt: "Git Backed Diary Interface"
+    src: "/images/blog/system_admin/7.Git-Backed-Diary/7.git-backed-diary.png"
 layout: ../../../layouts/BlogPostLayout.astro
+prerequisites:
+    - Git knowledge
+    - Basic command line skills
 tags:
     - Python
     - Linux
-    - Git
-    - Digital Journal
-    - Privacy
     - Encryption
-    - Version Control
-    - Personal Data
-title: Git Backed Diary, The Best Secure Digital Journal Powered by Git
+    - Git
+    - Diary
+    - Privacy
+title: "Git Backed Diary: The Best Secure Digital Journal Powered by Git"
+quiz:
+    description: "Test your knowledge about Git Backed Diary encrypted journal"
+    questions:
+        - o:
+            - "Stores entries in plain text"
+            - "Encrypts every diary entry*"
+            - "Uses password protection only"
+            - "No security features"
+          q: "What security feature protects entries in Git Backed Diary?"
+        - o:
+            - "For automatic backups"
+            - "For version control and easy synchronization*"
+            - "For social sharing"
+            - "For advertising revenue"
+          q: "What is the main purpose of integrating Git into the diary?"
+        - o:
+            - "Magic Memory Mark*"
+            - "Simple Text Editor"
+            - "Rich Text Editor"
+            - "Markdown Pad"
+          q: "What is the name of the text editor in Git Backed Diary?"
+        - o:
+            - "Only plain text"
+            - "Headers, lists, links, photos, and audio*"
+            - "Video files only"
+            - "PDF documents only"
+          q: "What content types does the editor support with Markdown formatting?"
+        - o:
+            - "Fork the repository and clone locally*"
+            - "Download from app store"
+            - "Purchase from website"
+            - "Request invitation from developer"
+          q: "How do you get started with Git Backed Diary?"
 ---
 
-🌟 In today's digital age, protecting your personal thoughts and memories is more important than ever. Git Backed Diary offers a powerful solution—a secure digital journal that combines Git's capabilities with the privacy of encrypted entries. with notes, you can also encrypt 📸 photos and 🎧 audio files, and easily sync everything with GitLab or GitHub. Whether you’re a developer, writer, or anyone who values privacy, this app is designed to safeguard your memories while giving you full control over your content. 🛡️
+import Alert from '../../../components/markdown/Alert.astro';
+import Collapsible from '../../../components/markdown/Collapsible.astro';
 
-### 🎯 Why Would You Choose Git Backed Diary?
+In today's digital age, protecting your personal thoughts and memories is more important than ever. Git Backed Diary offers a powerful solution—a secure digital journal that combines Git's capabilities with the privacy of encrypted entries.
 
-Git Backed Diary isn't just another diary app—it's a comprehensive, feature-rich platform designed to ensure your private thoughts remain secure while offering the flexibility and power of Git for version control. With added features like 📅 calendar auto-highlight, multiple themes, and support for emojis, photos, and audio, it’s more than just a diary—it’s a personalized, secure journal.
+<Alert type="info">
+  With notes, you can also encrypt 📸 photos and 🎧 audio files, and easily sync everything with GitLab or GitHub.
+</Alert>
 
-### 🔑 Features:
+## Why Choose Git Backed Diary?
 
-- 🔒 Secure Encryption: Every diary entry is encrypted, ensuring your thoughts are protected from unauthorized access.
+Git Backed Diary isn't just another diary app—it's a comprehensive, feature-rich platform designed to ensure your private thoughts remain secure while offering the flexibility and power of Git for version control.
 
-- 🔄 Version Control: As you know , Git allows you to track changes, undo edits, and revisit past versions of your entries with ease.
+<Collapsible title="Key Features">
 
-- 🌐 Easy Synchronization: Sync your diary with GitHub or GitLab in one click, keeping your memories backed up and accessible.
+- 🔒 **Secure Encryption**: Every diary entry is encrypted, ensuring your thoughts are protected from unauthorized access.
+- 🔄 **Version Control**: Track changes, undo edits, and revisit past versions of your entries with ease.
+- 🌐 **Easy Synchronization**: Sync your diary with GitHub or GitLab in one click, keeping your memories backed up and accessible.
+- 📂 **Organized Entries**: Entries are neatly arranged by year and month, making it easy to reflect on past experiences.
 
-- 📂 Organized Entries: Your entries are neatly arranged by year and month, making it easy to reflect on past experiences.
+</Collapsible>
 
-### 🚀 Getting Started with Git Backed Diary
+## Getting Started
 
-visit now [Git Backed Diary on GitLab](https://gitlab.com/krafi/git-backed-diary) if you want to start journey.
+<Alert type="tip">
+  Project Repository: [Git Backed Diary](https://gitlab.com/krafi/git-backed-diary)
+</Alert>
 
-1. 🍴 Fork the Project: Start by forking the repository to your GitHub or GitLab account to keep your entries under your control.
+<Collapsible title="Step 1: Fork the Project">
 
-2. 💻 Download the App: Clone the forked repository to your local machine and install the app. Note that it's currently available for Windows and Linux only.
+Start by forking the repository to your GitHub or GitLab account to keep your entries under your control.
 
-3. ✍️ Start Writing: Use the user-friendly interface to begin journaling. Git Backed Diary supports both plain text and Markdown.
+</Collapsible>
 
-4. 🔧 Sync with Git: Click the “Git Sync” button It will add ,commit and push.
+<Collapsible title="Step 2: Download the App">
 
-### 🛠️ Advanced Features: Markdown and Magic Memory Mark
+Clone the forked repository to your local machine and install the app.
 
-The heart par of our Git Backed Diary is its text editor called Magic Memory Mark, offering very powerful features for your journaling experience:
+<Alert type="note">
+  Currently available for Windows and Linux only.
+</Alert>
 
-- 🧠 We created this text editor because it stores your text in memory. When you press save, it encrypts the content and then securely saves it to your hard disk.
+</Collapsible>
 
-- 📝 Markdown Support: Format your text with headers, lists, links, photos, audio, and more, making your entries visually appealing.
+<Collapsible title="Step 3: Start Writing">
 
-- 🎨 Custom Fonts and Emojis: Improve your diary/note with a various kindof fonts , emojis,. make your content to next level.
+Use the user-friendly interface to begin journaling. Git Backed Diary supports both plain text and Markdown.
 
-### 🤝 Development and Contributions
+</Collapsible>
 
-Git Backed Diary is an open-source project that thrives on community contributions. If you’re familiar with the stable version and want to explore new features, consider contributing to the development branch. Your interest, motivation,uses could help shape the future of secure digital journaling. 🌱
+<Collapsible title="Step 4: Sync with Git">
 
-### 🌍 Join the Git Backed Diary Community
+Click the "Git Sync" button. It will add, commit, and push your entries automatically.
 
-Ready to take control of your digital journaling? Git Backed Diary offers a new blend mix of security, flexibility, and ease of use all in one! Start today by forking the repository, downloading the app, and securing your memories. 🔐
+</Collapsible>
 
-[📥 Download Git Backed Diary](https://gitlab.com/krafi/git-backed-diary) now and begin your journey to secure, version-controlled journaling.
+## Advanced Features: Magic Memory Mark
+
+The heart of our Git Backed Diary is its text editor called Magic Memory Mark, offering powerful features for your journaling experience:
+
+<Collapsible title="How It Works">
+
+- 🧠 The text editor stores your text in memory
+- When you press save, it encrypts the content
+- Securely saves to your hard disk
+
+</Collapsible>
+
+<Collapsible title="Editor Features">
+
+- 📝 **Markdown Support**: Format your text with headers, lists, links, photos, audio, and more
+- 🎨 **Custom Fonts**: Improve your diary with various fonts
+- 😊 **Emojis**: Add emojis to make your content more expressive
+
+</Collapsible>
+
+## Additional Features
+
+- 📅 Calendar auto-highlight
+- Multiple themes
+- Support for emojis, photos, and audio
+
+## Contributing
+
+<Alert type="tip">
+  Git Backed Diary is an open-source project that thrives on community contributions. If you're familiar with the stable version and want to explore new features, consider contributing to the development branch.
+</Alert>
+
+## Join the Community
+
+Ready to take control of your digital journaling? Git Backed Diary offers a new blend of security, flexibility, and ease of use all in one!
+
+<Alert type="tip">
+  Start today by forking the repository, downloading the app, and securing your memories.
+</Alert>
+
+Download Git Backed Diary now and begin your journey to secure, version-controlled journaling!

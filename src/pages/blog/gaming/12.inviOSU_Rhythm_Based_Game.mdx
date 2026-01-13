@@ -2,89 +2,166 @@
 author: Rafi
 category: Gaming
 date: 2023-10-07T00:00:00Z
-description: Discover inviOSU, a unique aiming practice game inspired by OSU!, featuring transparent backgrounds, real-time accuracy tracking, and customizable gameplay. Perfect for improving your precision in a fun and challenging way.
-priority: 10
+description: Discover inviOSU, a unique aiming practice game inspired by OSU!, featuring transparent backgrounds, real-time accuracy tracking, and customizable gameplay.
+priority: 12
+difficulty: Beginner
 draft: false
 image:
-    alt: "Blog post hero image"
-    src: "/images/blog/gaming/12.inviOSU_Rhythm_Based_Game/12.inviOSU_Rhythm_Based_Game.webp"
+    alt: "inviOSU Game Interface"
+    src: "/images/blog/gaming/12.inviOSU_Rhythm_Based_Game/12.inviosu-thumbnail.png"
 layout: ../../../layouts/BlogPostLayout.astro
+prerequisites:
+    - Basic gaming skills
+    - Python 3.11 (for running from source)
 tags:
     - Python
     - Gaming
-title: 'Enhance Your Aiming Skills with inviOSU: A Unique Rhythm-Based Practice Game'
+    - Aiming Practice
+    - OSU
+title: "Enhance Your Aiming Skills with inviOSU: A Unique Rhythm-Based Practice Game"
+quiz:
+    description: "Test your knowledge about inviOSU aiming practice game"
+    questions:
+        - o:
+            - "OSU! rhythm game*"
+            - "Counter-Strike"
+            - "Aim Lab"
+            - "Overwatch"
+          q: "Which game is inviOSU inspired by?"
+        - o:
+            - "Opaque backgrounds"
+            - "Transparent backgrounds*"
+            - "Blurry backgrounds"
+            - "Colored backgrounds"
+          q: "What makes inviOSU's visual presentation unique compared to traditional aiming games?"
+        - o:
+            - "First-Person Shooter inviOSU mode*"
+            - "Battle Royale mode"
+            - "Time Attack mode"
+            - "Multiplayer mode"
+          q: "What additional mode does inviOSU offer for FPS practice?"
+        - o:
+            - "Real-time accuracy tracking*"
+            - "Cloud saves"
+            - "Achievement system"
+            - "Leaderboards"
+          q: "Which feature helps players monitor their progress during practice?"
+        - o:
+            - "16GB RAM, 8-core CPU"
+            - "8GB RAM, 4-core CPU"
+            - "512 MB RAM, 2-core CPU*"
+            - "32GB RAM, 16-core CPU"
+          q: "What are the minimal system requirements for inviOSU?"
 ---
 
-Are you an avid gamer looking to enhance your aiming skills? Whether you're into first-person shooters or rhythm games, honing your accuracy is crucial for success. Introducing **inviOSU**, a distinctive aiming practice game inspired by the popular rhythm game **OSU!**. But inviOSU takes a unique approach, focusing on transparent backgrounds and precision aiming exercises that are sure to challenge even the most seasoned players.
+import Alert from '../../../components/markdown/Alert.astro';
+import Collapsible from '../../../components/markdown/Collapsible.astro';
+import TabbedCode from '../../../components/markdown/TabbedCode.astro';
+
+Are you an avid gamer looking to enhance your aiming skills? Whether you're into first-person shooters or rhythm games, honing your accuracy is crucial for success. Introducing **inviOSU**, a distinctive aiming practice game inspired by the popular rhythm game **OSU!**
+
+<Alert type="info">
+  inviOSU takes a unique approach, focusing on transparent backgrounds and precision aiming exercises that are sure to challenge even the most seasoned players.
+</Alert>
 
 ## What is inviOSU?
 
-**inviOSU** is more than just another aiming game; it's a tool designed to improve your accuracy and concentration through innovative gameplay mechanics. Unlike traditional aiming games, inviOSU presents targets against transparent backgrounds, making the exercise more challenging and immersive. The game is inspired by **OSU!**, but it carves out its own niche with features that cater to players looking to fine-tune their aiming abilities.
+**inviOSU** is more than just another aiming game; it's a tool designed to improve your accuracy and concentration through innovative gameplay mechanics.
 
 ### Features of inviOSU
 
-1. **Transparent Backgrounds:** Aim at targets that appear against transparent backgrounds, enhancing your focus and precision.
-2. **FPSinviOSU Mode:** Experience a first-person shooter perspective, adding a layer of realism to your aiming practice. It's like combining OSU! with your favorite FPS game.
+<Collapsible title="Transparent Backgrounds">
 
-3. **Customizable Settings:** Tailor the game to your preferences. Adjust target appearance, speed, approach rate, and size to match your skill level.
+Aim at targets that appear against transparent backgrounds, enhancing your focus and precision.
 
-4. **Real-Time Accuracy Tracking:** Keep track of your progress with live statistics, including hit percentage, points earned, and individual hit counts.
+</Collapsible>
 
-5. **Stable Performance:** Extensive testing ensures a smooth and enjoyable gaming experience, so you can focus on improving your skills without technical hiccups.
+<Collapsible title="FPSinviOSU Mode">
 
-6. **System Requirements:** The game runs smoothly even on low-end systems, with just 512 MB RAM and a 2-core CPU. It's accessible to almost everyone.
+Experience a first-person shooter perspective, adding a layer of realism to your aiming practice.
+
+</Collapsible>
+
+<Collapsible title="Customizable Settings">
+
+Tailor the game to your preferences. Adjust target appearance, speed, approach rate, and size to match your skill level.
+
+</Collapsible>
+
+<Collapsible title="Real-Time Accuracy Tracking">
+
+Keep track of your progress with live statistics, including hit percentage, points earned, and individual hit counts.
+
+</Collapsible>
+
+<Collapsible title="System Requirements">
+
+- **RAM**: 512 MB
+- **CPU**: 2-core
+- Runs smoothly even on low-end systems
+
+</Collapsible>
 
 ## Installation Guide
 
-https://gitlab.com/krafi/inviOSU
+<Alert type="tip">
+  Project Repository: [inviOSU](https://gitlab.com/krafi/inviOSU)
+</Alert>
 
-Getting started with inviOSU is simple, whether you're using Linux or Windows. Here’s a quick guide:
+### For Linux Users
 
-### For Linux Users:
+<TabbedCode tabs={["Setup", "Run Standard", "Run FPS Mode"]}>
+```bash
+# Clone the repository
+git clone https://gitlab.com/krafi/inviOSU.git
+cd inviOSU
 
-1. **Clone the Repository:** Download the game files to your local machine.
-2. **Virtual Environment Setup:**
-   - Activate the virtual environment:  
-     `source linux/inviOSU_env/bin/activate`
-   - Run the game:  
-     `python3 run-inviOSU.py`
-   - To run FPSinviOSU:  
-     `python3 FpsInviOSU_beta.py`
-3. **Running Both Simultaneously:**  
-   `python3 zx_key_osu.py & (sleep 5 && python3 run-inviOSU.py)`
-4. **Exit:**  
-   `deactivate`
+# Activate virtual environment
+source linux/inviOSU_env/bin/activate
+```
+```bash
+python3 run-inviOSU.py
+```
+```bash
+python3 FpsInviOSU_beta.py
+```
+</TabbedCode>
 
-### For Windows Users:
+### For Windows Users
 
-1. **Download Python 3.11:**  
-   [Python 3.11.4](https://www.python.org/downloads/release/python-3114/)
-2. **Activate Virtual Environment:**
-   - `windows\windows_venv\Scripts\activate`
-3. **Run the Game:**
-   - `py run-inviOSU.py`
-   - For FPSinviOSU:  
-     `py FpsInviOSU_beta.py`
-4. **Additional Setup:** If you don't have ffmpeg installed, follow the instructions on the [ffmpeg website](https://ffmpeg.org/download.html).
+<Collapsible title="Windows Setup">
 
-### Running Executables (Windows Only):
+1. **Download Python 3.11**: [Python 3.11.4](https://www.python.org/downloads/release/python-3114/)
+2. **Activate Virtual Environment**:
+   ```bash
+   windows\windows_venv\Scripts\activate
+   ```
+3. **Run the Game**:
+   - Standard: `py run-inviOSU.py`
+   - FPS Mode: `py FpsInviOSU_beta.py`
 
-While it's recommended to use the Python version for the best experience, you can also run the executable files found in the Windows folder. However, transparency issues might occur, so the Python version is preferable.
+</Collapsible>
+
+<Alert type="warning">
+  If you don't have ffmpeg installed, follow the instructions on the [ffmpeg website](https://ffmpeg.org/download.html).
+</Alert>
+
+### Running Both Simultaneously
+
+```bash
+python3 zx_key_osu.py & (sleep 5 && python3 run-inviOSU.py)
+```
 
 ## How to Play
 
-1. **Launch the Game:** Start inviOSU and customize your gameplay settings.
-2. **Aim and Shoot:** Focus on the targets as they appear, and aim with precision.
-3. **Track Progress:** Monitor your accuracy with real-time statistics and refine your skills with each session.
-
-## Contributing and Troubleshooting
-
-Contributions to inviOSU are welcome! If you encounter issues or have suggestions, feel free to open an issue on the GitLab repository. Please note that transparency may not work correctly on Windows, but fixes are in progress to enhance compatibility.
+1. **Launch the Game**: Start inviOSU and customize your gameplay settings.
+2. **Aim and Shoot**: Focus on the targets as they appear, and aim with precision.
+3. **Track Progress**: Monitor your accuracy with real-time statistics and refine your skills with each session.
 
 ## Start Your Aiming Practice Today!
 
-Whether you're a competitive gamer or just looking to improve your accuracy, **inviOSU** offers a fun and challenging way to practice. Download the game today and start your journey to becoming a better aim with inviOSU!
+<Alert type="tip">
+  Whether you're a competitive gamer or just looking to improve your accuracy, **inviOSU** offers a fun and challenging way to practice.
+</Alert>
 
-**Start improving your aiming skills with inviOSU today! Happy aiming!**
-
-https://gitlab.com/krafi/inviOSU
+Happy aiming!

@@ -1,218 +1,160 @@
 ---
 author: Rafi
-category: Python
-date: "2023-04-22"
-description: Play Type Tiles, a fun typing game inspired by Piano Tiles! Practice typing skills while listening to YouTube music or motivational speeches. Features real-time WPM tracking, multiple difficulty levels, and English subtitle typing. Perfect for improving typing speed and accuracy.
-priority: 10
-difficulty: Intermediate
+category: Gaming
+date: 2023-04-22T00:00:00Z
+description: It's a typing game inspired by Piano Tiles. You can set a YouTube link to play music, a song, or a motivational speech while improving your typing skills.
+priority: 1
+difficulty: Beginner
 draft: false
 image:
-    alt: "Blog post hero image"
-    src: "/images/blog/gaming/1.Type_Tiles/1.Type_Tiles.webp"
+    alt: "Type Tiles Game Interface"
+    src: "/images/blog/gaming/1.Type_Tiles/1.Type_Tiles.png"
 layout: ../../../layouts/BlogPostLayout.astro
 prerequisites:
-    - Basic knowledge of Python programming
-    - Understanding of PySide6 GUI framework
-    - Familiarity with event handling and game loops
+    - Basic computer skills
+    - An external keyboard (for mobile users)
 tags:
     - Python
     - Game Development
-    - Pyside
-title: I Made a Typing Game Inspired by Piano Tiles
+    - PySide
+    - Typing
+    - Gaming
+title: "I Made a Typing Game Inspired by Piano Tiles"
+quiz:
+    description: "Test your knowledge about Type Tiles typing game"
+    questions:
+        - o:
+            - "Piano Tiles*"
+            - "Guitar Hero"
+            - "Dance Dance Revolution"
+            - "Beat Saber"
+          q: "What game is Type Tiles inspired by?"
+        - o:
+            - "Words per minute (WPM)*"
+            - "Characters per minute (CPM)"
+            - "Accuracy percentage"
+            - "Score multiplier"
+          q: "What metric does Type Tiles use to measure typing speed?"
+        - o:
+            - "5 WPM"
+            - "10 WPM*"
+            - "20 WPM"
+            - "40 WPM"
+          q: "What is the minimum WPM requirement for Level 1?"
+        - o:
+            - "YouTube Integration*"
+            - "Bluetooth support"
+            - "Voice commands"
+            - "Motion control"
+          q: "Which unique feature allows Type Tiles to sync with YouTube videos?"
+        - o:
+            - "pygame, pytube, pydub, youtube-transcript-api*"
+            - "pygame, tkinter, requests, json"
+            - "pygame, opencv, numpy, scipy"
+            - "pygame, flask, sqlalchemy, redis"
+          q: "What Python packages are required to run Type Tiles?"
 ---
 
-## Introduction to Type Tiles Game
+import Alert from '../../../components/markdown/Alert.astro';
+import Collapsible from '../../../components/markdown/Collapsible.astro';
+import TabbedCode from '../../../components/markdown/TabbedCode.astro';
 
-I created a typing game inspired by the popular Piano Tiles game, but instead of tapping tiles, players type letters as they appear. This game helps improve typing speed and accuracy while providing an entertaining experience.
+This is a typing game inspired by Piano Tiles. You can set a YouTube link to play music, a song, or a motivational speech.
 
-<div class="callout info">
-  <h4>🎮 Game Features</h4>
-  <p>Type Tiles includes several exciting features:</p>
-  <ul>
-    <li>Real-time WPM (Words Per Minute) tracking</li>
-    <li>Multiple difficulty levels</li>
-    <li>English subtitle typing support</li>
-    <li>Music and speech integration</li>
-    <li>High score system</li>
-  </ul>
-</div>
+**Type Tiles** is a typing game that takes inspiration from Piano Tiles. Besides seeing a motivating lecture or listening to your favorite music, it also enhances your typing skills.
 
-## Getting Started with the Game
+<Alert type="tip">
+  **Recommended for** PC, Mac, Linux, Windows, Chromebook. If you want to play on mobile, connect an external keyboard.
+</Alert>
 
-### Installation Requirements
+### On Windows
 
-Before you start playing, make sure you have the following installed:
+Here is the Bin format: [Click here]
 
+**Recommended:** Run as administrator.
+
+### Looking for a web version?
+
+Here is the web version of my game: [Click Here](https://replit.com/@krafi-info/Type-Tiles-Game-1?v=1)
+
+<Alert type="warning">
+  Please note that you may experience lag due to your internet connection.
+</Alert>
+
+<Alert type="important">
+  To play this game, you must turn on the sound. Check the bottom-right corner of the game window.
+</Alert>
+
+**Source Code (GitLab):** [Click Here](https://gitlab.com/krafi/type-tiles)
+
+## Features
+
+**Type Tiles** comes with the following features:
+
+<Collapsible title="YouTube Integration">
+
+Set a YouTube link to play music or any other video content. You can adjust the speed of the tiles to match the beat of the music, creating a fun and challenging experience.
+
+</Collapsible>
+
+<Collapsible title="Real-Time Feedback">
+
+Displays your typing speed in words per minute (WPM) in real-time. This feature helps you monitor your progress and improve your typing skills.
+
+</Collapsible>
+
+<Collapsible title="Pause and Play">
+
+Pause and play the music by simply typing or stopping. If you stop typing, the music stops too, making it an excellent tool for developing concentration and focus.
+
+</Collapsible>
+
+<Collapsible title="English Subtitle Typing">
+
+Improve your typing speed and accuracy by typing English subtitles of any YouTube video. This is an engaging and interactive way to practice typing.
+
+</Collapsible>
+
+<Collapsible title="Multiple Levels">
+
+The game has multiple levels that gradually increase in difficulty:
+
+| Level | Minimum WPM Required |
+|-------|---------------------|
+| 1     | 10 WPM              |
+| 2     | 20 WPM              |
+| 3     | 40 WPM              |
+| ...   | ...                 |
+
+</Collapsible>
+
+## Want to Build It?
+
+<TabbedCode tabs={["pip", "Run"]}>
 ```bash
-# Install PySide6 for GUI framework
-pip install PySide6
-
-# Install pygame for audio support
-pip install pygame
-
-# Install requests for YouTube integration
-pip install requests
+pip3 install youtube-transcript-api pygame pytube pydub tkinter
 ```
-
-<div class="callout warning">
-  <h4>⚠️ System Requirements</h4>
-  <p>This game requires Python 3.8+ and works best on Windows, macOS, and Linux systems with at least 4GB of RAM.</p>
-</div>
-
-## Core Game Mechanics
-
-### Basic Game Loop
-
-The game operates on a simple but effective game loop:
-
-```python
-import sys
-from PySide6.QtWidgets import QApplication, QMainWindow
-from PySide6.QtCore import QTimer, Qt
-from PySide6.QtGui import QPainter, QColor
-
-class TypeTilesGame(QMainWindow):
-    def __init__(self):
-        super().__init__()
-        self.init_ui()
-        self.game_timer = QTimer()
-        self.game_timer.timeout.connect(self.update_game)
-        self.game_timer.start(16)  # ~60 FPS
-        
-    def init_ui(self):
-        self.setWindowTitle("Type Tiles")
-        self.setGeometry(100, 100, 800, 600)
-        self.show()
-        
-    def update_game(self):
-        self.update()  # Trigger paint event
+```bash
+python3 Run-Type-Tiles.py
 ```
+</TabbedCode>
 
-### Typing Detection System
+<Alert type="note">
+  On Windows, you may also need to install FFmpeg.
+</Alert>
 
-The core typing mechanism uses PySide6's key press events:
+### License
 
-```python
-def keyPressEvent(self, event):
-    key = event.key()
-    
-    # Check if pressed key matches expected tile
-    if key == Qt.Key_A:
-        self.handle_tile_press('a')
-    elif key == Qt.Key_S:
-        self.handle_tile_press('s')
-    elif key == Qt.Key_D:
-        self.handle_tile_press('d')
-    elif key == Qt.Key_F:
-        self.handle_tile_press('f')
-        
-    self.update()
-```
+The GNU General Public License v3.0 applies to this project.
 
-<div class="callout success">
-  <h4>✅ Performance Tip</h4>
-  <p>For optimal performance, use a timer with 16ms intervals (60 FPS) to ensure smooth gameplay without overwhelming the system.</p>
-</div>
+<Alert type="warning">
+  **Disclaimer**: While we consider the code in this repository to be generally safe, it is supplied with no express or implied warranties. By using this code, users are responsible for ensuring they comply with all relevant laws, rules, or policies.
+</Alert>
 
-## Game Features Implementation
+### Thank You
 
-### WPM Calculator
+Thank you for trying this code! We hope it is valuable to you and that you use it in your own projects.
 
-Real-time words per minute calculation:
+Please email me if you have any thoughts, problems, or recommendations for improvement.
 
-```python
-def calculate_wpm(self):
-    if self.start_time:
-        elapsed_time = (time.time() - self.start_time) / 60  # Convert to minutes
-        if elapsed_time > 0:
-            words_typed = len(self.typed_letters) / 5  # Standard: 5 chars = 1 word
-            self.wpm = int(words_typed / elapsed_time)
-            return self.wpm
-    return 0
-```
-
-### Difficulty Levels
-
-The game includes multiple difficulty settings:
-
-```python
-DIFFICULTY_SETTINGS = {
-    'easy': {
-        'tile_speed': 2,
-        'spawn_rate': 1500,  # ms
-        'tile_colors': ['green', 'blue']
-    },
-    'medium': {
-        'tile_speed': 3,
-        'spawn_rate': 1200,
-        'tile_colors': ['yellow', 'orange']
-    },
-    'hard': {
-        'tile_speed': 4,
-        'spawn_rate': 900,
-        'tile_colors': ['red', 'purple']
-    }
-}
-```
-
-<div class="callout tip">
-  <h4>💡 Enhancement Ideas</h4>
-  <p>Consider adding these features to enhance the game:</p>
-  <ul>
-    <li>Custom themes and color schemes</li>
-    <li>Online leaderboards</li>
-    <li>Practice mode with specific word lists</li>
-    <li>Sound effects and background music</li>
-    <li>Achievement system</li>
-  </ul>
-</div>
-
-## Audio Integration
-
-### YouTube Video Support
-
-The game can integrate with YouTube videos for subtitles:
-
-```python
-import youtube_dl
-
-class AudioManager:
-    def __init__(self):
-        self.ydl_opts = {
-            'format': 'bestaudio/best',
-            'extractaudio': True,
-            'audioformat': 'mp3',
-            'audioquality': 192,
-        }
-        
-    def download_audio(self, video_url):
-        with youtube_dl.YoutubeDL(self.ydl_opts) as ydl:
-            info = ydl.extract_info(video_url, download=False)
-            return info.get('title', 'Unknown Title')
-```
-
-## Troubleshooting Common Issues
-
-<div class="callout error">
-  <h4>❌ Common Problems</h4>
-  <p><strong>Game running slowly?</strong> Try reducing the FPS or disabling audio processing.</p>
-  <p><strong>Key presses not detected?</strong> Ensure the game window has focus and you're using the correct key codes.</p>
-  <p><strong>Audio not working?</strong> Check that pygame is properly installed and your system audio drivers are up to date.</p>
-</div>
-
-## Conclusion
-
-Type Tiles is a fun and educational game that combines entertainment with skill development. The game's modular design makes it easy to extend with new features, difficulty levels, and customization options.
-
-Whether you're looking to improve typing speed, create a game for educational purposes, or just have fun with Python game development, Type Tiles provides a solid foundation to build upon.
-
-<div class="callout note">
-  <h4>📝 Next Steps</h4>
-  <p>Ready to dive deeper? Try implementing these enhancements:</p>
-  <ul>
-    <li>Add multiplayer functionality</li>
-    <li>Create a web-based version using JavaScript</li>
-    <li>Implement machine learning for adaptive difficulty</li>
-    <li>Add support for multiple languages</li>
-  </ul>
-</div>
+If you could give us credit by mentioning or referring to our project in your own work, it would be greatly appreciated.

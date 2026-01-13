@@ -1,231 +1,131 @@
 ---
 author: Rafi
-category: JavaScript
-date: "2023-04-21"
-description: Track your daily prayers with Open Islam, a free open-source web application. Log namaz history, monitor prayer times, and improve your spiritual practice. Perfect for Muslims worldwide seeking digital prayer tracking solutions.
-difficulty: Intermediate
+category: Web
+date: 2023-04-21T00:00:00Z
+description: Open Islam is an open-source prayer diary application designed for Muslims to keep track of their daily prayers. Log prayers, track progress, and view statistics.
+priority: 2
+difficulty: Beginner
 draft: false
 image:
-    alt: "Blog post hero image"
-    src: "/images/blog/web/2.Prayer_tracker/2.Prayer_tracker.webp"
+    alt: "Prayer Tracker Application"
+    src: "/images/blog/web/2.Prayer_tracker/2.prayer tracker.png"
 layout: ../../../layouts/BlogPostLayout.astro
 prerequisites:
-    - Basic JavaScript knowledge
-    - Understanding of Node.js
-    - HTML/CSS fundamentals
-    - Database concepts (optional)
-priority: 1
+    - Basic web browsing skills
+    - Internet connection
 tags:
-    - JavaScript
+    - Web
     - Node.js
-    - Web Development
     - Prayer Tracking
-    - Muslim Apps
     - Open Source
-title: 'Open Islam Prayer Tracker: Free Open Source Namaz Tracking Web App'
+title: "Prayer Tracker Web Application for Tracking Namaz"
+quiz:
+    description: "Test your knowledge about the Prayer Tracker web application"
+    questions:
+        - o:
+            - "For logging daily prayers*"
+            - "For tracking calories"
+            - "For managing finances"
+            - "For scheduling meetings"
+          q: "What is the primary purpose of Open Islam?"
+        - o:
+            - "On time, late, or missed*"
+            - "Only on time or late"
+            - "Morning or evening only"
+            - "Weekend prayers only"
+          q: "What prayer status options can users mark in the tracker?"
+        - o:
+            - "From user's IP address and system time*"
+            - "Manual entry only"
+            - "GPS coordinates"
+            - "Calendar integration"
+          q: "How does the application determine the date and time?"
+        - o:
+            - "HTML, CSS, JavaScript, and Node.js*"
+            - "Python and Django"
+            - "Ruby on Rails"
+            - "PHP and Laravel"
+          q: "What technologies were used to develop Open Islam?"
+        - o:
+            - "User data is sold to third parties"
+            - "Data is encrypted and never shared*"
+            - "Data is publicly visible"
+            - "Data is deleted after 24 hours"
+          q: "How does Open Islam handle user privacy and security?"
 ---
 
-# Open Islam Prayer Tracker: Digital Solution for Muslim Prayer Management
+import Alert from '../../../components/markdown/Alert.astro';
+import Collapsible from '../../../components/markdown/Collapsible.astro';
 
-<div class="callout info">
-  <strong>Live Demo:</strong> https://open-islam.krafi.info<br>
-  <strong>Source Code:</strong> https://gitlab.com/krafi/open-islam
-</div>
+**Open Islam** is an open-source prayer diary application designed for Muslims to keep track of their daily prayers.
 
-Open Islam is a comprehensive, open-source prayer diary application designed specifically for Muslims to maintain consistent tracking of their daily prayers. This web-based solution allows users to log their namaz history, monitor prayer timing, and visualize their spiritual progress over time.
+<Alert type="info">
+  **Demo**: [https://open-islam.krafi.info](https://open-islam.krafi.info)
+</Alert>
 
-<div class="callout tip">
-  <strong>Pro Tip:</strong> This application is perfect for Muslims who want to develop consistent prayer habits and track their spiritual journey digitally. It's completely free and respects user privacy.
-</div>
+### Features
 
-## Key Features
+<Collapsible title="Save Your Namaz History">
 
-### 📝 Prayer History Logging
-- **Daily Tracking**: Log all five daily prayers (Fajr, Dhuhr, Asr, Maghrib, Isha)
-- **Status Options**: Mark prayers as:
-  - ✅ **On Time**: Prayed within the recommended time window
-  - ⏰ **Late**: Prayed after the recommended time but before Qaza time
-  - ❌ **Missed**: Completely missed prayer
+Log your prayer history and never miss a prayer again.
 
-### 📊 Progress Monitoring
-- **Visual Dashboards**: Track your prayer consistency with charts and graphs
-- **Weekly/Monthly Reports**: Analyze your prayer patterns over different time periods
-- **Streak Tracking**: Maintain consecutive prayer streaks for motivation
+</Collapsible>
 
-### 🔒 Privacy & Security
-- **Data Encryption**: All user data is encrypted and securely stored
-- **Regular Backups**: Automated data backups to prevent loss
-- **Data Export**: Download your complete prayer history anytime
-- **No External Sharing**: User data never shared with third parties
+<Collapsible title="Track Prayer Status">
 
-### 🌍 Location & Time Management
-- **Automatic Location Detection**: Uses your IP address for accurate prayer times
-- **System Time Integration**: Syncs with your device's local time zone
-- **Manual Override**: Set custom locations for travel or special circumstances
+Mark whether you prayed on time, late, or missed prayers. View your progress over time.
 
-## Technical Architecture
+</Collapsible>
 
-### Frontend Technologies
-```javascript
-// Core web technologies used
-HTML5          // Semantic markup and structure
-CSS3           // Responsive styling and animations
-Vanilla JavaScript // Interactive functionality
-Node.js        // Backend runtime environment
-```
+<Collapsible title="Take and Give Salam">
 
-### Backend Infrastructure
-```javascript
-// Server-side components
-Express.js     // Web application framework
-Database       // User data and prayer records
-Authentication // Secure user account management
-API Endpoints  // RESTful services for data operations
-```
+Connect with the developer community through the salam feature.
 
-### Key Implementation Features
-- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
-- **Offline Support**: Basic functionality available without internet connection
-- **Real-time Updates**: Prayer times update automatically based on location
-- **Progressive Web App**: Installable on mobile devices for app-like experience
+</Collapsible>
 
-## Getting Started
+<Collapsible title="Date and Time Tracking">
 
-### For End Users
-1. **Visit the Application**: Navigate to https://open-islam.krafi.info
-2. **Create Account**: Sign up with email and secure password
-3. **Set Location**: Allow location access or manually enter your city
-4. **Start Tracking**: Begin logging your daily prayers immediately
+Automatically checks date and time from your IP address and system time.
 
-<div class="callout warning">
-  <strong>Important:</strong> Ensure your device's date and time settings are accurate for proper prayer time calculations.
-</div>
+</Collapsible>
 
-### For Developers
+<Collapsible title="Data Management">
 
-#### Prerequisites
-- Node.js (version 14 or higher)
-- npm or yarn package manager
-- Git for version control
+- Completely open-source
+- Download your data whenever you wish
 
-#### Installation Steps
-```bash
-# Clone the repository
-git clone https://gitlab.com/krafi/open-islam.git
-cd open-islam
+</Collapsible>
 
-# Install dependencies
-npm install
+### How to Use
 
-# Start development server
-npm start
+To use Open Islam, simply visit the website and create an account. Once you're logged in, you can start logging your prayer history and tracking your progress.
 
-# Access application at http://localhost:3000
-```
+### Development
 
-#### Development Setup
-```bash
-# For production build
-npm run build
+<Alert type="tip">
+  Source Code: [https://gitlab.com/krafi/open-islam](https://gitlab.com/krafi/open-islam)
+</Alert>
 
-# Run tests
-npm test
+Open Islam was developed using HTML, CSS, JavaScript, and Node.js. It's completely open-source and available on GitLab.
 
-# Code linting
-npm run lint
-```
+<Collapsible title="Future Plans">
 
-## Future Enhancements
+I have a fascinating idea to create an Electron-based app that will function flawlessly on both Android and desktop (Linux and Windows) platforms. This will allow users to have a consistent experience across their devices and enable them to access their prayer diary application whenever and wherever they need it.
 
-### Planned Features
-- **Desktop Application**: Electron-based app for Windows and Linux
-- **Mobile App**: Native Android and iOS applications
-- **Advanced Analytics**: Detailed prayer pattern analysis
-- **Community Features**: Connect with family and friends for accountability
-- **Prayer Notifications**: Reminder system for upcoming prayers
+Also adding different kinds of charts for better visualization.
 
-<div class="callout success">
-  <strong>Contribute:</strong> The project welcomes contributions from developers. Check the GitLab repository for contribution guidelines and open issues.
-</div>
+</Collapsible>
 
-### Technical Roadmap
-- **Database Migration**: Enhanced data structure for better performance
-- **API Improvements**: RESTful API with better documentation
-- **Testing Suite**: Comprehensive unit and integration tests
-- **Performance Optimization**: Faster load times and reduced server load
+### Security
 
-## Security & Privacy
+<Alert type="tip">
+  We take user privacy and security seriously. All user data is encrypted and regularly backed up to prevent data loss. We never share user information to outside parties.
+</Alert>
 
-### Data Protection
-- **Encryption at Rest**: All stored data is encrypted
-- **Secure Transmission**: HTTPS-only communication
-- **Authentication**: Secure user authentication system
-- **Regular Audits**: Security reviews and updates
+### License
 
-<div class="callout error">
-  <strong>Disclaimer:</strong> While the code is generally safe and regularly audited, users are responsible for ensuring compliance with relevant laws and regulations in their jurisdiction.
-</div>
+The GNU General Public License v3.0 applies to this project.
 
-### Privacy Commitment
-- **No Data Selling**: User data never monetized or sold
-- **Minimal Collection**: Only necessary data collected for functionality
-- **User Control**: Complete control over personal data and account deletion
-- **Transparency**: Open-source code allows security review
+### Thank You
 
-## Troubleshooting
-
-### Common Issues
-
-#### Prayer Times Not Accurate
-**Solution**: 
-- Verify your location settings
-- Check internet connection for location services
-- Manually adjust location if automatic detection fails
-
-#### Data Not Syncing
-**Solution**:
-- Clear browser cache and cookies
-- Ensure stable internet connection
-- Try logging out and back in
-
-#### Account Creation Issues
-**Solution**:
-- Use a valid email address
-- Ensure password meets security requirements
-- Check spam folder for verification emails
-
-### Performance Optimization
-- **Browser Compatibility**: Use modern browsers (Chrome 80+, Firefox 75+, Safari 13+)
-- **Internet Speed**: Stable broadband connection recommended
-- **Device Resources**: Minimum 2GB RAM for optimal performance
-
-## Community & Support
-
-### Getting Help
-- **GitLab Issues**: Report bugs and request features
-- **Documentation**: Comprehensive guides in repository wiki
-- **Community Forum**: Connect with other users for tips and support
-
-### Contributing
-- **Code Contributions**: Submit pull requests for improvements
-- **Translation**: Help translate the application to other languages
-- **Documentation**: Improve guides and tutorials
-- **Testing**: Help test new features and report issues
-
-## License & Legal
-
-### GNU General Public License v3.0
-This project is licensed under the GPL v3.0, which means:
-- **Free to Use**: Anyone can use, modify, and distribute the software
-- **Source Code Available**: Complete source code is accessible
-- **Modification Rights**: Users can customize for their needs
-- **Commercial Use**: Permitted under the license terms
-
-### Support & Acknowledgments
-Special thanks to the open-source community and all contributors who help improve this project. The development team appreciates feedback and continuous improvement suggestions.
-
-<div class="callout note">
-  <strong>Note:</strong> This application is designed to support your spiritual journey and should be used as a tool to enhance, not replace, your relationship with Allah (SWT).
-</div>
-
-Start your prayer tracking journey today and take a positive step toward developing consistent prayer habits. May Allah accept all our prayers and grant us the strength to maintain our spiritual commitments. 🤲
+Thank you for considering Open Islam as your prayer diary application. We hope it helps you improve your spiritual practices and deepen your connection with Allah.

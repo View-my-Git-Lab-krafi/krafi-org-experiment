@@ -1,17 +1,127 @@
 ---
+author: Rafi
+category: Web
+date: 2023-02-14T00:00:00Z
+description: My journey hosting Ghost CMS for free using GitLab Pages. Learn how I created a static version of Ghost CMS and hosted it for free.
+priority: 5
+difficulty: Beginner
+draft: false
+image:
+    alt: "Ghost CMS"
+    src: "/images/blog/web/5.Ghost_CMS/5.Ghost_CMS.png"
+layout: ../../../layouts/BlogPostLayout.astro
+prerequisites:
+    - Basic web development knowledge
+    - Git knowledge
+tags:
+    - CMS
+    - Web
+    - Ghost
+    - GitLab Pages
+    - Static Site
+title: "My Free Ghost CMS Hosting Journey"
+quiz:
+    description: "Test your knowledge about hosting Ghost CMS for free"
+    questions:
+        - o:
+            - "Complexity and feature bloat"
+            - "Simplicity and minimalism*"
+            - "Enterprise scalability"
+            - "E-commerce integration"
+          q: "What is Ghost CMS known for in terms of design philosophy?"
+        - o:
+            - "WordPress"
+            - "GitLab Pages*"
+            - "Netlify"
+            - "Vercel"
+          q: "Which platform is used for free Ghost CMS hosting?"
+        - o:
+            - "wget command with specific flags*"
+            - "Ghost export feature"
+            - "FTP upload"
+            - "Git clone"
+          q: "How do you create a static version of a Ghost CMS site?"
+        - o:
+            - "Dynamic database-driven site"
+            - "Static HTML files*"
+            - "Single page application"
+            - "WordPress XML export"
+          q: "What format does the static converter produce?"
+        - o:
+            - "Open source and free to use*"
+            - "Requires paid license"
+            - "Limited to 100 pages"
+            - "Only works with WordPress"
+          q: "What makes Ghost CMS a great platform for representing yourself?"
 ---
 
----
-layout: '../../../layouts/BlogPostLayout.astro'
-title: 'Free Ghost CMS Hosting Guide: Static Site Setup Tutorial'
-date: '2023-02-14'
-author: 'Rafi'
-image:
-  src: "/images/blog/web/5.Ghost_CMS/5.Ghost_CMS.webp"
-  alt: 'A picture of a coder'
-description: 'Learn how to set up Ghost CMS with static site generation for free hosting. Complete tutorial covering installation, configuration, and deployment. Perfect for bloggers and developers wanting a professional content management system.'
-priority: 10
-draft: false
-category: 'Web'
-tags: ['Ghost CMS', 'Content Management', 'Static Site Generation', 'Web Development', 'Free Hosting', 'Blog Setup']
----
+import Alert from '../../../components/markdown/Alert.astro';
+import Collapsible from '../../../components/markdown/Collapsible.astro';
+import VideoEmbed from '../../../components/markdown/VideoEmbed.astro';
+
+I'm excited to discuss Ghost CMS in this blog article.
+
+<Alert type="info">
+  **Ghost CMS** is a simple and effective blogging and website-building tool. Because of its focus on simplicity and minimalism, it's the ideal platform for bloggers, writers, and small businesses who want to create appealing websites quickly and easily.
+</Alert>
+
+## Why Ghost CMS?
+
+Whether you choose to use Ghost(Pro) or self-host Ghost CMS, getting started is easy. Additionally, the multitude of customization options available make it simple to build a website that perfectly reflects your business and style.
+
+<Alert type="tip">
+  Ghost CMS is open source, so it's a great platform to represent yourself.
+</Alert>
+
+## Free Hosting on GitLab
+
+It is entirely free for me because I hosted it on GitLab. And I am running it from GitLab Pages.
+
+<Collapsible title="How to Create Static Version">
+
+I just created a static version of the website by using wget commands:
+
+```bash
+wget -r -nH -P docs -E -T 2 -np -k http://localhost:2368
+```
+
+This command creates an offline version of your Ghost CMS site.
+
+</Collapsible>
+
+<Alert type="warning">
+  I finally understand why index.html is not functioning properly due to the incorrect location given the theme. But don't worry, GitHub will fix the issue after pushing it to GitHub.
+</Alert>
+
+## Deploy to GitLab Pages
+
+<Collapsible title="Deployment Steps">
+
+1. Push your static files to a GitLab repository
+2. Go to Settings → Pages
+3. Select Branch: main, Folder: /docs
+4. Your site will be live at your GitLab Pages URL
+
+</Collapsible>
+
+Example repository: [https://github.com/kazi-ar-rafi/kaziarrafi.github.io](https://github.com/kazi-ar-rafi/kaziarrafi.github.io)
+
+<VideoEmbed
+  src="https://www.youtube.com/watch?v=yLVA0ZQE6yI"
+  title="Backup and Restore Process"
+  ratio="16:9"
+/>
+
+<VideoEmbed
+  src="https://www.youtube.com/watch?v=udlYfqf9_C8"
+  title="Free Ghost Website Hosting on GitLab"
+  ratio="16:9"
+/>
+
+## Conclusion
+
+<Alert type="tip">
+  So why not give Ghost CMS a shot? It can be the best platform for your future blog or website project.
+</Alert>
+
+Good luck with your Ghost CMS setup!

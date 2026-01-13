@@ -1,1675 +1,211 @@
 ---
-
 author: Rafi
-category: Linux
-date: "2023-03-01"
-description: Transform your Linux desktop with automatic wallpapers from Unsplash. This Python script changes wallpapers automatically, supports multiple categories, and includes auto-start functionality. Perfect for customizing your Linux desktop experience.
+category: Automation
+date: 2023-03-01T00:00:00Z
+description: A wallpaper changing software that uses Unsplash API to automatically fetch and set beautiful wallpapers on your Linux desktop with auto-start functionality.
+priority: 4
 difficulty: Intermediate
 draft: false
 image:
-    alt: "Blog post hero image"
-    src: "/images/blog/automation/4.Unsplash_Auto_Wallpaper_Changer_Linux/4.Unsplash_Auto_Wallpaper_Changer_Linux.webp"
+    alt: "Unsplash Auto Wallpaper Changer Linux"
+    src: "/images/blog/automation/4.Unsplash_Auto_Wallpaper_Changer_Linux/4.unsplash_auto_wallpaper_changer_linux.png"
 layout: ../../../layouts/BlogPostLayout.astro
 prerequisites:
-    - Python 3.6+ basics
-    - Unsplash API account
-    - Linux desktop environment
-    - Command line proficiency
-    - JSON handling
-priority: 12
-quiz:
-    description: Test your knowledge about Linux wallpaper automation and Unsplash API integration
-    questions:
-        - o:
-            - Change desktop colors
-            - Automatically change wallpapers from Unsplash*
-            - Edit photos
-            - Create wallpapers
-          q: What is the main purpose of the Unsplash Auto Wallpaper Changer?
-        - o:
-            - JavaScript
-            - Python*
-            - Bash
-            - Java
-          q: What programming language is used for this automation?
-        - o:
-            - Pexels API
-            - Unsplash API*
-            - Pixabay API
-            - Flickr API
-          q: What API is integrated for wallpaper images?
-        - o:
-            - Image filtering only
-            - Multiple categories support*
-            - Color filtering
-            - Size filtering
-          q: What functionality is mentioned for categories?
-        - o:
-            - Start on system boot*
-            - Start applications
-            - Start internet connection
-            - Start file manager
-          q: What is auto-start functionality?
-        - o:
-            - Terminal appearance
-            - Linux desktop with automatic wallpapers*
-            - File system
-            - Network settings
-          q: What does this tool transform?
-        - o:
-            - Python 3.0+
-            - Python 3.6+*
-            - Python 2.7+
-            - Python 4.0+
-          q: What minimum Python version is required?
-        - o:
-            - Database handling
-            - JSON handling*
-            - Image processing
-            - Network protocols
-          q: What type of handling is mentioned as a prerequisite?
-        - o:
-            - Windows desktop
-            - Mac desktop
-            - Linux desktop environment*
-            - Web desktop
-          q: What desktop environment is mentioned?
-        - o:
-            - Save disk space
-            - Customizing Linux desktop experience*
-            - Improve performance
-            - Increase security
-          q: What is the primary benefit of this automation?
-    title: Unsplash Auto Wallpaper Changer Quiz
+    - Linux operating system
+    - Basic command line knowledge
 tags:
     - Python
-    - Unsplash API
+    - API
     - Linux
-    - Desktop Customization
-    - Wallpaper Automation
-    - System Administration
-title: 'Auto Wallpaper Changer for Linux: Unsplash API Integration Guide'
+    - Automation
+    - Unsplash
+    - Wallpaper
+title: "My Unsplash Auto Wallpaper Changer for Linux"
+quiz:
+    description: "Test your knowledge about Unsplash Auto Wallpaper Changer for Linux"
+    questions:
+        - o:
+            - "Downloads wallpapers from Google Images"
+            - "Accesses high-quality photos via Unsplash API*"
+            - "Uses Bing's wallpaper service"
+            - "Generates wallpapers using AI"
+          q: "What is the main data source for the Unsplash Auto Wallpaper Changer?"
+        - o:
+            - "GNOME, KDE, and i3 window manager*"
+            - "Only GNOME"
+            - "Only KDE Plasma"
+            - "Only Cinnamon"
+          q: "Which desktop environments and window managers are supported?"
+        - o:
+            - "1GB"
+            - "5GB"
+            - "9GB (default)*"
+            - "20GB"
+          q: "What is the default maximum storage limit for downloaded wallpapers?"
+        - o:
+            - "pkexec apt install nitrogen wget -y*"
+            - "snap install nitrogen wget"
+            - "brew install nitrogen wget"
+            - "yum install nitrogen wget"
+          q: "What command does the script use to install dependencies on Ubuntu?"
+        - o:
+            - "Set monitor_resolution variable*"
+            - "Edit the wallpaper database"
+            - "Modify Nitrogen settings manually"
+            - "Use System Settings app"
+          q: "How do you configure the monitor resolution in the wallpaper script?"
 ---
 
-# Auto Wallpaper Changer for Linux: Complete Unsplash API Integration Guide
+import Alert from '../../../components/markdown/Alert.astro';
+import Collapsible from '../../../components/markdown/Collapsible.astro';
+import VideoEmbed from '../../../components/markdown/VideoEmbed.astro';
+import TabbedCode from '../../../components/markdown/TabbedCode.astro';
 
-<div class="callout info">
-  <strong>Overview:</strong> Transform your Linux desktop experience with automatically changing wallpapers from Unsplash. This comprehensive guide shows you how to build a Python-powered wallpaper management system with API integration, scheduling, and multi-desktop support.
-</div>
+Welcome to my blog post focusing on my most recent effort—a wallpaper changing software that I spent over 12 hours creating!
 
-Tired of the same old desktop wallpaper? This tutorial will guide you through creating an intelligent wallpaper changer that automatically downloads and sets beautiful wallpapers from Unsplash. Perfect for Linux users who want a fresh, dynamic desktop experience without manual intervention.
+<Alert type="info">
+  This is not your average wallpaper changer program. Instead, it accesses high-quality photographs via the Unsplash API and allows users to define which categories of photos they wish to see.
+</Alert>
 
-<div class="callout tip">
-  <strong>Key Benefits:</strong> Never see the same wallpaper twice, support for multiple categories, automatic scheduling, and seamless integration with any Linux desktop environment.
-</div>
+I've combined the program with wget to get photos from the Internet and Nitrogen to install fresh wallpapers on the user's desktop.
 
-## System Architecture
+<VideoEmbed
+  src="https://www.youtube.com/watch?v=NXjmq5nco8k"
+  title="Unsplash Auto Wallpaper Changer Linux"
+  ratio="16:9"
+/>
 
-Our wallpaper changer consists of several components working together:
+## Compatibility and Auto-Start Function
 
-```
-Unsplash API → Python Script → Image Downloader → Wallpaper Setter → Linux Desktop
-                     ↓
-              Scheduling System → Auto-Execution → Configuration Manager
-```
+<Collapsible title="Supported Distributions">
 
-## Prerequisites & Setup
+Tested and working on:
+- Fedora
+- Ubuntu
+- Arch Linux
 
-### System Requirements
+</Collapsible>
+
+<Collapsible title="Desktop Environments">
+
+- GNOME
+- KDE
+- i3 window manager
+- Other major desktop environments
+
+</Collapsible>
+
+<Alert type="tip">
+  The auto-start feature allows the program to activate automatically upon system launch, so you can enjoy new and gorgeous backgrounds every day without having to open the program each time.
+</Alert>
+
+## Automatic Installation
+
+The wallpaper changing program provides an automated installation function for wget and nitrogen. If these two packages are not currently present on your system, the program will identify and utilize your Linux distribution's package manager to install them.
+
+<TabbedCode tabs={["Ubuntu", "Arch Linux", "Fedora"]}>
 ```bash
-# Update system packages
-sudo apt update && sudo apt upgrade -y
-
-# Install required Python packages
-sudo apt install -y python3 python3-pip python3-venv
-
-# Install desktop environment dependencies
-# For GNOME
-sudo apt install -y gir1.2-gtk-3.0
-
-# For KDE Plasma
-sudo apt install -y kde-cli-tools
-
-# For XFCE
-sudo apt install -y xfce4-settings
+pkexec apt install nitrogen wget -y
 ```
-
-### Python Environment Setup
 ```bash
-# Create virtual environment
-python3 -m venv ~/wallpaper-changer
-source ~/wallpaper-changer/bin/activate
-
-# Install required packages
-pip install requests pillow schedule python-dotenv
+pkexec pacman -Sy nitrogen wget -y
 ```
-
-<div class="callout warning">
-  <strong>Important:</strong> Ensure you have a stable internet connection and sufficient disk space for wallpaper storage.
-</div>
-
-## Step 1: Unsplash API Setup
-
-### 1.1 Create Unsplash Developer Account
-1. Visit [Unsplash Developers](https://unsplash.com/developers)
-2. Create a free account if you don"t have one
-3. Create a new application
-4. Save your **Access Key** and **Secret Key**
-
-<div class="callout note">
-  <strong>API Limits:</strong> Free tier allows 50 requests per hour. For production use, consider upgrading or implementing caching strategies.
-</div>
-
-### 1.2 Environment Configuration
-Create `.env` file in your project directory:
 ```bash
-# Unsplash API Configuration
-UNSPLASH_ACCESS_KEY=your_actual_access_key_here
-UNSPLASH_SECRET_KEY=your_actual_secret_key_here
-
-# Wallpaper Configuration
-WALLPAPER_DIR="$HOME/Pictures/Wallpapers"
-CHANGE_INTERVAL=3600  # Change every hour (in seconds)
-MAX_WALLPAPERS=100    # Maximum wallpapers to store
-RESOLUTION_WIDTH=1920
-RESOLUTION_HEIGHT=1080
-
-# Desktop Environment
-DESKTOP_ENV=gnome  # Options: gnome, kde, xfce, mate
+pkexec dnf update --refresh -y
 ```
+</TabbedCode>
 
-## Step 2: Core Python Script
+<Alert type="warning">
+  The program executes these installation commands via pkexec. If you're using a window manager or similar basic configuration, you may need to make sure polkit is running.
+</Alert>
 
-### 2.1 Main Wallpaper Manager
-Create `wallpaper_manager.py`:
+## Storage Management
 
-```python
-#!/usr/bin/env python3
-"""
-Unsplash Auto Wallpaper Changer for Linux
-Author: Rafi
-Description: Automatically changes desktop wallpaper using Unsplash API
-"""
+<Collapsible title="How Storage Works">
 
-import os
-import sys
-import json
-import time
-import random
-import logging
-import requests
-from datetime import datetime
-from pathlib import Path
-from PIL import Image
-import schedule
-from dotenv import load_dotenv
+One of the app's best features is that it destroys duplicate photographs if Unsplash delivers them. Users can also choose their display resolution and the amount of disk space they wish to set up for photo downloads.
 
-# Load environment variables
-load_dotenv()
+If the provided storage space fills up (default 9GB), the program will automatically erase older photographs to create place for new ones.
 
-class WallpaperManager:
-    def __init__(self):
-        self.access_key = os.getenv("UNSPLASH_ACCESS_KEY")
-        self.wallpaper_dir = Path(os.getenv("WALLPAPER_DIR", "~/Pictures/Wallpapers")).expanduser()
-        self.max_wallpapers = int(os.getenv("MAX_WALLPAPERS", 100))
-        self.resolution = f"{os.getenv("RESOLUTION_WIDTH", 1920)}x{os.getenv("RESOLUTION_HEIGHT", 1080)}"
-        self.desktop_env = os.getenv("DESKTOP_ENV", "gnome")
-        
-        # Setup logging
-        logging.basicConfig(
-            level=logging.INFO,
-            format="%(asctime)s - %(levelname)s - %(message)s",
-            handlers=[
-                logging.FileHandler("wallpaper_manager.log"),
-                logging.StreamHandler()
-            ]
-        )
-        self.logger = logging.getLogger(__name__)
-        
-        # Create wallpaper directory
-        self.wallpaper_dir.mkdir(parents=True, exist_ok=True)
-        
-        # Validate API key
-        if not self.access_key:
-            raise ValueError("Unsplash Access Key not found in environment variables")
-    
-    def search_photos(self, query="wallpaper", per_page=30):
-        """Search for photos on Unsplash"""
-        url = "https://api.unsplash.com/search/photos"
-        params = {
-            "query": query,
-            "per_page": per_page,
-            "orientation": "landscape",
-            "content_filter": "high"
-        }
-        headers = {
-            "Authorization": f"Client-ID {self.access_key}"
-        }
-        
-        try:
-            self.logger.info(f"Searching for photos: {query}")
-            response = requests.get(url, params=params, headers=headers)
-            response.raise_for_status()
-            
-            data = response.json()
-            photos = data.get("results", [])
-            
-            self.logger.info(f"Found {len(photos)} photos")
-            return photos
-            
-        except requests.exceptions.RequestException as e:
-            self.logger.error(f"Error searching photos: {e}")
-            return []
-    
-    def download_photo(self, photo, category="general"):
-        """Download a photo from Unsplash"""
-        try:
-            # Get the full resolution image URL
-            image_url = photo["urls"]["full"]
-            image_id = photo["id"]
-            filename = f"{image_id}_{category}.jpg"
-            filepath = self.wallpaper_dir / filename
-            
-            # Skip if already downloaded
-            if filepath.exists():
-                self.logger.info(f"Photo already exists: {filename}")
-                return filepath
-            
-            # Download image
-            self.logger.info(f"Downloading: {filename}")
-            response = requests.get(image_url)
-            response.raise_for_status()
-            
-            # Save image
-            with open(filepath, "wb") as f:
-                f.write(response.content)
-            
-            # Get image metadata
-            self.save_metadata(photo, filename, category)
-            
-            self.logger.info(f"Successfully downloaded: {filename}")
-            return filepath
-            
-        except Exception as e:
-            self.logger.error(f"Error downloading photo {photo.get("id", "unknown")}: {e}")
-            return None
-    
-    def save_metadata(self, photo, filename, category):
-        """Save photo metadata for reference"""
-        metadata = {
-            "filename": filename,
-            "category": category,
-            "id": photo["id"],
-            "description": photo.get("description", ""),
-            "alt_description": photo.get("alt_description", ""),
-            "width": photo["width"],
-            "height": photo["height"],
-            "color": photo.get("color", ""),
-            "created_at": photo["created_at"],
-            "photographer": photo["user"]["name"],
-            "photographer_url": photo["user"]["links"]["html"],
-            "download_location": photo["links"]["download_location"],
-            "tags": [tag["title"] for tag in photo.get("tags", [])]
-        }
-        
-        metadata_file = self.wallpaper_dir / f"{Path(filename).stem}.json"
-        with open(metadata_file, "w") as f:
-            json.dump(metadata, f, indent=2)
-    
-    def get_random_wallpaper(self, category=None):
-        """Get a random wallpaper from the collection"""
-        wallpapers = list(self.wallpaper_dir.glob("*.jpg"))
-        
-        if not wallpapers:
-            self.logger.warning("No wallpapers found. Please download some first.")
-            return None
-        
-        if category:
-            category_wallpapers = [w for w in wallpapers if category in w.name]
-            if category_wallpapers:
-                wallpapers = category_wallpapers
-        
-        return random.choice(wallpapers)
-    
-    def set_wallpaper(self, image_path):
-        """Set wallpaper based on desktop environment"""
-        try:
-            if self.desktop_env.lower() == "gnome":
-                self.set_gnome_wallpaper(image_path)
-            elif self.desktop_env.lower() == "kde":
-                self.set_kde_wallpaper(image_path)
-            elif self.desktop_env.lower() == "xfce":
-                self.set_xfce_wallpaper(image_path)
-            elif self.desktop_env.lower() == "mate":
-                self.set_mate_wallpaper(image_path)
-            else:
-                self.logger.warning(f"Unsupported desktop environment: {self.desktop_env}")
-                return False
-            
-            self.logger.info(f"Wallpaper set successfully: {image_path}")
-            return True
-            
-        except Exception as e:
-            self.logger.error(f"Error setting wallpaper: {e}")
-            return False
-    
-    def set_gnome_wallpaper(self, image_path):
-        """Set wallpaper for GNOME desktop"""
-        import subprocess
-        
-        # Method 1: Using gsettings
-        try:
-            subprocess.run([
-                "gsettings", "set", "org.gnome.desktop.background",
-                "picture-uri", f"file://{image_path}"
-            ], check=True)
-            return
-        except subprocess.CalledProcessError:
-            pass
-        
-        # Method 2: Using feh (if installed)
-        try:
-            subprocess.run(["feh", "--bg-scale", str(image_path)], check=True)
-            return
-        except subprocess.CalledProcessError:
-            pass
-        
-        # Method 3: Using nitrogen (if installed)
-        try:
-            subprocess.run(["nitrogen", "--set-scaled", str(image_path)], check=True)
-            return
-        except subprocess.CalledProcessError:
-            pass
-        
-        raise Exception("No GNOME wallpaper setter found")
-    
-    def set_kde_wallpaper(self, image_path):
-        """Set wallpaper for KDE Plasma desktop"""
-        import subprocess
-        
-        try:
-            subprocess.run([
-                "qdbus", "org.kde.plasmashell", "/PlasmaShell",
-                "org.kde.PlasmaShell.evaluateScript",
-                f"var allDesktops = desktops();print (allDesktops);for (i=0;i<allDesktops.length;i++) {{d = allDesktops[i];d.wallpaperPlugin = "org.kde.image";d.currentConfigGroup = Array("Wallpaper", "org.kde.image", "General");d.writeConfig("Image", "file://{image_path}")}}"
-            ], check=True)
-            return
-        except subprocess.CalledProcessError:
-            pass
-        
-        # Alternative method using kwriteconfig
-        try:
-            subprocess.run([
-                "kwriteconfig5", "--file", "plasmarc",
-                "--group", "Wallpaper",
-                "--key", "Image", f"file://{image_path}"
-            ], check=True)
-            return
-        except subprocess.CalledProcessError:
-            pass
-        
-        raise Exception("No KDE wallpaper setter found")
-    
-    def set_xfce_wallpaper(self, image_path):
-        """Set wallpaper for XFCE desktop"""
-        import subprocess
-        
-        try:
-            subprocess.run([
-                "xfconf-query", "-c", "xfce4-desktop",
-                "-p", "/backdrop/screen0/monitor0/workspace0/last-image",
-                "-s", str(image_path)
-            ], check=True)
-            return
-        except subprocess.CalledProcessError:
-            pass
-        
-        raise Exception("No XFCE wallpaper setter found")
-    
-    def set_mate_wallpaper(self, image_path):
-        """Set wallpaper for MATE desktop"""
-        import subprocess
-        
-        try:
-            subprocess.run([
-                "gsettings", "set", "org.mate.background",
-                "picture-filename", str(image_path)
-            ], check=True)
-            return
-        except subprocess.CalledProcessError:
-            pass
-        
-        raise Exception("No MATE wallpaper setter found")
-    
-    def download_category_wallpapers(self, category, count=10):
-        """Download wallpapers for a specific category"""
-        self.logger.info(f"Downloading {count} wallpapers for category: {category}")
-        
-        search_terms = {
-            "nature": "landscape nature forest mountain",
-            "city": "cityscape urban skyline night",
-            "space": "space galaxy stars nebula",
-            "minimalist": "minimalist simple clean",
-            "abstract": "abstract geometric colorful",
-            "architecture": "architecture building modern",
-            "ocean": "ocean waves water seascape",
-            "mountains": "mountains peaks landscape",
-            "technology": "technology circuit futuristic",
-            "art": "artistic creative colorful"
-        }
-        
-        query = search_terms.get(category, category)
-        photos = self.search_photos(query, per_page=count)
-        
-        downloaded = 0
-        for photo in photos:
-            filepath = self.download_photo(photo, category)
-            if filepath:
-                downloaded += 1
-                time.sleep(1)  # Rate limiting
-        
-        self.logger.info(f"Downloaded {downloaded} wallpapers for {category}")
-        return downloaded
-    
-    def cleanup_old_wallpapers(self):
-        """Remove old wallpapers to maintain storage limits"""
-        wallpapers = sorted(self.wallpaper_dir.glob("*.jpg"), 
-                          key=os.path.getmtime, reverse=True)
-        
-        if len(wallpapers) > self.max_wallpapers:
-            wallpapers_to_remove = wallpapers[self.max_wallpapers:]
-            
-            for wallpaper in wallpapers_to_remove:
-                try:
-                    wallpaper.unlink()
-                    # Remove corresponding metadata
-                    metadata_file = self.wallpaper_dir / f"{wallpaper.stem}.json"
-                    if metadata_file.exists():
-                        metadata_file.unlink()
-                    
-                    self.logger.info(f"Removed old wallpaper: {wallpaper.name}")
-                except Exception as e:
-                    self.logger.error(f"Error removing {wallpaper.name}: {e}")
-    
-    def change_wallpaper(self, category=None):
-        """Main function to change wallpaper"""
-        self.logger.info("Changing wallpaper...")
-        
-        # Get random wallpaper
-        wallpaper_path = self.get_random_wallpaper(category)
-        if not wallpaper_path:
-            self.logger.error("No wallpapers available")
-            return False
-        
-        # Set wallpaper
-        success = self.set_wallpaper(wallpaper_path)
-        
-        if success:
-            self.logger.info(f"Wallpaper changed to: {wallpaper_path.name}")
-        else:
-            self.logger.error("Failed to set wallpaper")
-        
-        return success
-    
-    def start_scheduler(self):
-        """Start the automatic wallpaper changing scheduler"""
-        interval = int(os.getenv("CHANGE_INTERVAL", 3600))
-        
-        # Schedule wallpaper changes
-        schedule.every(interval).seconds.do(self.change_wallpaper)
-        
-        self.logger.info(f"Starting wallpaper scheduler (interval: {interval} seconds)")
-        
-        try:
-            while True:
-                schedule.run_pending()
-                time.sleep(60)  # Check every minute
-        except KeyboardInterrupt:
-            self.logger.info("Scheduler stopped by user")
-
-def main():
-    """Main function"""
-    try:
-        manager = WallpaperManager()
-        
-        # Check command line arguments
-        if len(sys.argv) > 1:
-            command = sys.argv[1]
-            
-            if command == "download":
-                category = sys.argv[2] if len(sys.argv) > 2 else "nature"
-                count = int(sys.argv[3]) if len(sys.argv) > 3 else 10
-                manager.download_category_wallpapers(category, count)
-            
-            elif command == "change":
-                category = sys.argv[2] if len(sys.argv) > 2 else None
-                manager.change_wallpaper(category)
-            
-            elif command == "cleanup":
-                manager.cleanup_old_wallpapers()
-            
-            elif command == "start":
-                manager.start_scheduler()
-            
-            else:
-                print("Usage:")
-                print("  python3 wallpaper_manager.py download [category] [count]")
-                print("  python3 wallpaper_manager.py change [category]")
-                print("  python3 wallpaper_manager.py cleanup")
-                print("  python3 wallpaper_manager.py start")
-        
-        else:
-            # Default: start the scheduler
-            manager.start_scheduler()
-    
-    except Exception as e:
-        logging.error(f"Application error: {e}")
-        sys.exit(1)
-
-if __name__ == "__main__":
-    main()
-```
-
-### 2.2 Configuration Management
-Create `config.py` for advanced configuration:
-
-```python
-#!/usr/bin/env python3
-"""
-Configuration management for wallpaper changer
-"""
-
-import json
-from pathlib import Path
-from typing import Dict, List, Optional
-
-class ConfigManager:
-    def __init__(self, config_file: str = "wallpaper_config.json"):
-        self.config_file = Path(config_file)
-        self.config = self.load_config()
-    
-    def load_config(self) -> Dict:
-        """Load configuration from file"""
-        default_config = {
-            "categories": {
-                "nature": {"enabled": True, "weight": 1, "tags": ["landscape", "nature"]},
-                "city": {"enabled": True, "weight": 1, "tags": ["cityscape", "urban"]},
-                "space": {"enabled": True, "weight": 1, "tags": ["space", "stars"]},
-                "minimalist": {"enabled": True, "weight": 1, "tags": ["minimalist", "simple"]},
-                "abstract": {"enabled": True, "weight": 1, "tags": ["abstract", "geometric"]}
-            },
-            "schedule": {
-                "enabled": True,
-                "interval_hours": 1,
-                "peak_hours": {"start": 8, "end": 22},  # More frequent changes during these hours
-                "off_peak_interval_hours": 4
-            },
-            "quality": {
-                "min_resolution": {"width": 1920, "height": 1080},
-                "preferred_format": "jpg",
-                "max_file_size_mb": 10
-            },
-            "storage": {
-                "max_wallpapers": 100,
-                "auto_cleanup": True,
-                "backup_metadata": True
-            },
-            "desktop": {
-                "wallpaper_style": "scaled",  # scaled, centered, stretched, filled
-                "show_photos_info": False,
-                "fade_transitions": True
-            }
-        }
-        
-        if self.config_file.exists():
-            try:
-                with open(self.config_file, "r") as f:
-                    loaded_config = json.load(f)
-                
-                # Merge with defaults
-                for key, value in default_config.items():
-                    if key not in loaded_config:
-                        loaded_config[key] = value
-                    elif isinstance(value, dict):
-                        loaded_config[key] = {**value, **loaded_config.get(key, {})}
-                
-                return loaded_config
-            except Exception as e:
-                print(f"Error loading config: {e}")
-                return default_config
-        else:
-            # Create default config file
-            self.save_config(default_config)
-            return default_config
-    
-    def save_config(self, config: Optional[Dict] = None):
-        """Save configuration to file"""
-        if config is None:
-            config = self.config
-        
-        try:
-            with open(self.config_file, "w") as f:
-                json.dump(config, f, indent=2)
-        except Exception as e:
-            print(f"Error saving config: {e}")
-    
-    def get_categories(self) -> Dict:
-        """Get enabled categories with weights"""
-        enabled_categories = {}
-        for name, settings in self.config["categories"].items():
-            if settings.get("enabled", True):
-                enabled_categories[name] = settings.get("weight", 1)
-        return enabled_categories
-    
-    def get_schedule_config(self) -> Dict:
-        """Get scheduling configuration"""
-        return self.config["schedule"]
-    
-    def get_quality_config(self) -> Dict:
-        """Get quality configuration"""
-        return self.config["quality"]
-    
-    def get_storage_config(self) -> Dict:
-        """Get storage configuration"""
-        return self.config["storage"]
-    
-    def get_desktop_config(self) -> Dict:
-        """Get desktop configuration"""
-        return self.config["desktop"]
-    
-    def update_category(self, name: str, settings: Dict):
-        """Update category settings"""
-        self.config["categories"][name] = {
-            **self.config["categories"].get(name, {}),
-            **settings
-        }
-        self.save_config()
-    
-    def add_category(self, name: str, settings: Dict):
-        """Add new category"""
-        self.config["categories"][name] = {
-            "enabled": True,
-            "weight": 1,
-            "tags": [],
-            **settings
-        }
-        self.save_config()
-    
-    def remove_category(self, name: str):
-        """Remove category"""
-        if name in self.config["categories"]:
-            del self.config["categories"][name]
-            self.save_config()
-    
-    def set_schedule(self, enabled: bool, interval_hours: int, peak_hours: Dict = None):
-        """Update schedule settings"""
-        self.config["schedule"]["enabled"] = enabled
-        self.config["schedule"]["interval_hours"] = interval_hours
-        if peak_hours:
-            self.config["schedule"]["peak_hours"] = peak_hours
-        self.save_config()
-```
-
-## Step 3: Advanced Features
-
-### 3.1 Smart Category Manager
-Create `category_manager.py`:
-
-```python
-#!/usr/bin/env python3
-"""
-Advanced category management for wallpapers
-"""
-
-import random
-from typing import Dict, List, Optional
-from wallpaper_manager import WallpaperManager
-from config import ConfigManager
-
-class CategoryManager:
-    def __init__(self):
-        self.wallpaper_manager = WallpaperManager()
-        self.config_manager = ConfigManager()
-    
-    def get_weighted_random_category(self) -> Optional[str]:
-        """Get a random category based on weights"""
-        categories = self.config_manager.get_categories()
-        
-        if not categories:
-            return None
-        
-        # Create weighted list
-        weighted_list = []
-        for category, weight in categories.items():
-            weighted_list.extend([category] * weight)
-        
-        return random.choice(weighted_list) if weighted_list else None
-    
-    def get_time_based_category(self, hour: int = None) -> Optional[str]:
-        """Get category based on time of day"""
-        if hour is None:
-            from datetime import datetime
-            hour = datetime.now().hour
-        
-        schedule_config = self.config_manager.get_schedule_config()
-        peak_hours = schedule_config.get("peak_hours", {"start": 8, "end": 22})
-        
-        # Time-based category preferences
-        time_categories = {
-            # Morning (6-10): Nature, Minimalist
-            range(6, 11): ["nature", "minimalist"],
-            # Day (11-17): Abstract, Technology, Architecture
-            range(11, 18): ["abstract", "technology", "architecture"],
-            # Evening (18-21): City, Space
-            range(18, 22): ["city", "space"],
-            # Night (22-6): Space, Minimalist
-            list(range(22, 24)) + list(range(0, 6)): ["space", "minimalist"]
-        }
-        
-        # Find matching time range
-        for time_range, preferred_categories in time_categories.items():
-            if hour in time_range:
-                available_categories = list(self.config_manager.get_categories().keys())
-                matching_categories = [cat for cat in preferred_categories if cat in available_categories]
-                
-                if matching_categories:
-                    return random.choice(matching_categories)
-        
-        return self.get_weighted_random_category()
-    
-    def download_by_schedule(self):
-        """Download wallpapers according to schedule"""
-        schedule_config = self.config_manager.get_schedule_config()
-        if not schedule_config.get("enabled", True):
-            return
-        
-        categories = self.config_manager.get_categories()
-        total_to_download = 10  # Default download amount
-        
-        for category_name, settings in categories.items():
-            if settings.get("enabled", True):
-                count = max(1, int(total_to_download * settings.get("weight", 1)))
-                self.wallpaper_manager.download_category_wallpapers(category_name, count)
-    
-    def optimize_collection(self):
-        """Optimize wallpaper collection based on usage"""
-        wallpaper_dir = self.wallpaper_manager.wallpaper_dir
-        wallpapers = list(wallpaper_dir.glob("*.jpg"))
-        
-        # Get category statistics
-        category_stats = {}
-        for wallpaper in wallpapers:
-            # Parse category from filename (assumes format: id_category.jpg)
-            category = wallpaper.stem.split("_")[-1]
-            if category not in category_stats:
-                category_stats[category] = {"count": 0, "size": 0}
-            
-            category_stats[category]["count"] += 1
-            category_stats[category]["size"] += wallpaper.stat().st_size
-        
-        # Remove categories with too few wallpapers or excessive size
-        storage_config = self.config_manager.get_storage_config()
-        max_per_category = storage_config.get("max_wallpapers", 100) // len(category_stats)
-        
-        for category, stats in category_stats.items():
-            if stats["count"] < 3:  # Need at least 3 wallpapers
-                self.wallpaper_manager.download_category_wallpapers(category, 5)
-            elif stats["count"] > max_per_category:
-                # Remove excess wallpapers from this category
-                category_wallpapers = [w for w in wallpapers if category in w.name]
-                excess_wallpapers = sorted(category_wallpapers, key=os.path.getmtime)[:-max_per_category]
-                
-                for wallpaper in excess_wallpapers:
-                    try:
-                        wallpaper.unlink()
-                        # Remove metadata
-                        metadata_file = wallpaper_dir / f"{wallpaper.stem}.json"
-                        if metadata_file.exists():
-                            metadata_file.unlink()
-                    except Exception as e:
-                        self.wallpaper_manager.logger.error(f"Error removing {wallpaper.name}: {e}")
-```
-
-### 3.2 Photo Enhancement
-Create `photo_enhancer.py`:
-
-```python
-#!/usr/bin/env python3
-"""
-Photo enhancement and optimization for wallpapers
-"""
-
-import os
-from pathlib import Path
-from PIL import Image, ImageEnhance, ImageFilter
-import logging
-
-class PhotoEnhancer:
-    def __init__(self):
-        self.logger = logging.getLogger(__name__)
-    
-    def optimize_image(self, image_path: Path, target_size: tuple = None, quality: int = 85):
-        """Optimize image for wallpaper use"""
-        try:
-            with Image.open(image_path) as img:
-                # Convert to RGB if necessary
-                if img.mode in ("RGBA", "LA"):
-                    # Create white background
-                    background = Image.new("RGB", img.size, (255, 255, 255))
-                    if img.mode == "RGBA":
-                        background.paste(img, mask=img.split()[-1])
-                    else:
-                        background.paste(img, mask=img.split()[-1])
-                    img = background
-                elif img.mode != "RGB":
-                    img = img.convert("RGB")
-                
-                # Resize if target size specified
-                if target_size:
-                    img = self.smart_resize(img, target_size)
-                
-                # Enhance image slightly
-                img = self.enhance_image(img)
-                
-                # Save optimized version
-                optimized_path = image_path.with_suffix(".optimized.jpg")
-                img.save(optimized_path, "JPEG", quality=quality, optimize=True)
-                
-                self.logger.info(f"Optimized image: {optimized_path}")
-                return optimized_path
-                
-        except Exception as e:
-            self.logger.error(f"Error optimizing image {image_path}: {e}")
-            return None
-    
-    def smart_resize(self, img: Image.Image, target_size: tuple) -> Image.Image:
-        """Intelligently resize image maintaining aspect ratio"""
-        target_width, target_height = target_size
-        img_width, img_height = img.size
-        
-        # Calculate aspect ratios
-        target_ratio = target_width / target_height
-        img_ratio = img_width / img_height
-        
-        if img_ratio > target_ratio:
-            # Image is wider, fit to height
-            new_height = target_height
-            new_width = int(new_height * img_ratio)
-        else:
-            # Image is taller, fit to width
-            new_width = target_width
-            new_height = int(new_width / img_ratio)
-        
-        # Resize with high quality
-        img = img.resize((new_width, new_height), Image.Resampling.LANCZOS)
-        
-        # Crop to target size (center crop)
-        left = (new_width - target_width) // 2
-        top = (new_height - target_height) // 2
-        img = img.crop((left, top, left + target_width, top + target_height))
-        
-        return img
-    
-    def enhance_image(self, img: Image.Image) -> Image.Image:
-        """Apply subtle enhancements to the image"""
-        # Slight contrast enhancement
-        enhancer = ImageEnhance.Contrast(img)
-        img = enhancer.enhance(1.1)
-        
-        # Slight color enhancement
-        enhancer = ImageEnhance.Color(img)
-        img = enhancer.enhance(1.05)
-        
-        # Apply a very subtle unsharp mask
-        img = img.filter(ImageFilter.UnsharpMask(radius=1, percent=120, threshold=2))
-        
-        return img
-    
-    def batch_optimize(self, wallpaper_dir: Path, target_size: tuple = (1920, 1080)):
-        """Optimize all images in directory"""
-        jpg_files = list(wallpaper_dir.glob("*.jpg"))
-        
-        for img_file in jpg_files:
-            if not img_file.stem.endswith("optimized"):  # Skip already optimized
-                self.optimize_image(img_file, target_size)
-        
-        self.logger.info(f"Batch optimized {len(jpg_files)} images")
-```
-
-## Step 4: System Integration
-
-### 4.1 Systemd Service
-Create `/etc/systemd/system/unsplash-wallpaper.service`:
-
-```ini
-[Unit]
-Description=Unsplash Auto Wallpaper Changer
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=simple
-User=YOUR_USERNAME
-Group=YOUR_USERNAME
-WorkingDirectory=/home/YOUR_USERNAME/wallpaper-changer
-Environment=PATH=/home/YOUR_USERNAME/wallpaper-changer/bin
-ExecStart=/home/YOUR_USERNAME/wallpaper-changer/bin/python3 wallpaper_manager.py start
-Restart=always
-RestartSec=30
-
-[Install]
-WantedBy=multi-user.target
-```
-
-### 4.2 Auto-start Desktop Entry
-Create `~/.config/autostart/unsplash-wallpaper.desktop`:
-
-```ini
-[Desktop Entry]
-Type=Application
-Name=Unsplash Wallpaper Changer
-Comment=Automatically changes desktop wallpapers from Unsplash
-Exec=/home/YOUR_USERNAME/wallpaper-changer/bin/python3 /home/YOUR_USERNAME/wallpaper-changer/wallpaper_manager.py start
-Hidden=false
-NoDisplay=false
-X-GNOME-Autostart-enabled=true
-```
-
-### 4.3 Cron-based Alternative
-Add to crontab for users without systemd:
+</Collapsible>
 
 ```bash
-# Add to crontab (run: crontab -e)
-# Check and change wallpaper every hour
-0 * * * * /home/YOUR_USERNAME/wallpaper-changer/bin/python3 /home/YOUR_USERNAME/wallpaper-changer/wallpaper_manager.py change
-
-# Download new wallpapers daily at 3 AM
-0 3 * * * /home/YOUR_USERNAME/wallpaper-changer/bin/python3 /home/YOUR_USERNAME/wallpaper-changer/wallpaper_manager.py download nature 5
+# Set the maximum size of the directory in GB
+max_size_gb=9
 ```
 
-## Step 5: Installation & Setup Script
+## Configuration Options
 
-Create `install.py`:
+<Collapsible title="Monitor Resolution">
 
-```python
-#!/usr/bin/env python3
-"""
-Installation script for Unsplash Auto Wallpaper Changer
-"""
-
-import os
-import sys
-import subprocess
-import shutil
-from pathlib import Path
-
-def install_systemd_service():
-    """Install systemd service"""
-    current_user = os.getenv("USER")
-    home_dir = Path.home()
-    script_dir = Path(__file__).parent
-    
-    # Create service file
-    service_content = f"""[Unit]
-Description=Unsplash Auto Wallpaper Changer
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=simple
-User={current_user}
-Group={current_user}
-WorkingDirectory={home_dir}/wallpaper-changer
-Environment=PATH={home_dir}/wallpaper-changer/bin
-ExecStart={home_dir}/wallpaper-changer/bin/python3 wallpaper_manager.py start
-Restart=always
-RestartSec=30
-
-[Install]
-WantedBy=multi-user.target
-"""
-    
-    service_file = Path("/etc/systemd/system/unsplash-wallpaper.service")
-    
-    try:
-        with open("/tmp/unsplash-wallpaper.service", "w") as f:
-            f.write(service_content)
-        
-        subprocess.run(["sudo", "cp", "/tmp/unsplash-wallpaper.service", str(service_file)], check=True)
-        subprocess.run(["sudo", "systemctl", "daemon-reload"], check=True)
-        subprocess.run(["sudo", "systemctl", "enable", "unsplash-wallpaper.service"], check=True)
-        
-        print("✅ Systemd service installed successfully")
-        
-    except subprocess.CalledProcessError as e:
-        print(f"❌ Failed to install systemd service: {e}")
-        return False
-    
-    return True
-
-def create_desktop_entry():
-    """Create desktop autostart entry"""
-    current_user = os.getenv("USER")
-    home_dir = Path.home()
-    
-    entry_content = f"""[Desktop Entry]
-Type=Application
-Name=Unsplash Wallpaper Changer
-Comment=Automatically changes desktop wallpapers from Unsplash
-Exec={home_dir}/wallpaper-changer/bin/python3 {home_dir}/wallpaper-changer/wallpaper_manager.py start
-Hidden=false
-NoDisplay=false
-X-GNOME-Autostart-enabled=true
-"""
-    
-    autostart_dir = home_dir / ".config" / "autostart"
-    autostart_dir.mkdir(parents=True, exist_ok=True)
-    
-    entry_file = autostart_dir / "unsplash-wallpaper.desktop"
-    
-    try:
-        with open(entry_file, "w") as f:
-            f.write(entry_content)
-        
-        print("✅ Desktop autostart entry created")
-        return True
-        
-    except Exception as e:
-        print(f"❌ Failed to create desktop entry: {e}")
-        return False
-
-def main():
-    """Main installation function"""
-    print("🚀 Installing Unsplash Auto Wallpaper Changer...")
-    
-    # Check if running as root
-    if os.geteuid() == 0:
-        print("❌ Please don"t run this script as root")
-        sys.exit(1)
-    
-    # Install systemd service
-    if not install_systemd_service():
-        print("⚠️  Systemd service installation failed, desktop entry will be used instead")
-    
-    # Create desktop entry
-    create_desktop_entry()
-    
-    print("✅ Installation completed!")
-    print("\n📋 Next steps:")
-    print("1. Configure your .env file with Unsplash API credentials")
-    print("2. Run: python3 wallpaper_manager.py download nature 10")
-    print("3. Run: python3 wallpaper_manager.py change")
-    print("4. Enable service: sudo systemctl start unsplash-wallpaper.service")
-
-if __name__ == "__main__":
-    main()
-```
-
-## Step 6: Usage Examples
-
-### 6.1 Command Line Usage
 ```bash
-# Activate virtual environment
-source ~/wallpaper-changer/bin/activate
-
-# Download wallpapers for specific categories
-python3 wallpaper_manager.py download nature 20
-python3 wallpaper_manager.py download city 10
-python3 wallpaper_manager.py download space 15
-
-# Change wallpaper immediately
-python3 wallpaper_manager.py change
-python3 wallpaper_manager.py change nature  # Specific category
-
-# Clean up old wallpapers
-python3 wallpaper_manager.py cleanup
-
-# Start automatic scheduler
-python3 wallpaper_manager.py start
+# Set the monitor resolution
+monitor_resolution="1920x1080"
 ```
 
-### 6.2 Configuration Examples
+To find your resolution, run:
 ```bash
-# Edit configuration
-nano wallpaper_config.json
-
-# Example configuration updates
-# Enable only specific categories
-# "categories": {
-#     "nature": {"enabled": true, "weight": 2},
-#     "minimalist": {"enabled": true, "weight": 1}
-# }
-
-# Change scheduling
-# "schedule": {
-#     "enabled": true,
-#     "interval_hours": 2,
-#     "peak_hours": {"start": 9, "end": 21}
-# }
+xrand
 ```
 
-## Troubleshooting
+</Collapsible>
 
-### Common Issues & Solutions
+<Collapsible title="Change Timer">
 
-#### API Rate Limiting
-```python
-# Add delay between requests
-import time
-
-for photo in photos:
-    download_photo(photo)
-    time.sleep(1)  # Rate limiting
-```
-
-#### Desktop Environment Detection
 ```bash
-# Check current desktop environment
-echo $DESKTOP_SESSION
-echo $XDG_CURRENT_DESKTOP
-
-# Test wallpaper setters
-gsettings get org.gnome.desktop.background picture-uri
-qdbus org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "desktops()"
+# Wallpaper change interval (default: 30 seconds)
+change_timer="30s"
 ```
 
-#### Permission Issues
+<Alert type="note">
+  1 minute = 60s, 2 minutes = 120s
+</Alert>
+
+</Collapsible>
+
+<Collapsible title="Photo Categories">
+
+You can customize which categories of photos to download:
+
 ```bash
-# Fix permissions
-chmod +x wallpaper_manager.py
-chmod +x install.py
-
-# Check file permissions
-ls -la ~/Pictures/Wallpapers/
+queries=(
+    "quran"
+    "nature"
+    "technology"
+    "travel"
+    "islamic"
+    "mosques"
+    "Linux"
+)
 ```
 
-<div class="callout warning">
-  <strong>Common Pitfalls:</strong> Ensure your Unsplash API key is valid, check internet connectivity, and verify desktop environment compatibility.
-</div>
+</Collapsible>
 
-### Log Analysis
+## Dependencies
+
+1. **polkit** - For authentication (usually pre-installed on GNOME, KDE, XFCE)
+2. **nitrogen** - For setting wallpapers
+3. **wget** - For downloading images
+
+<Alert type="tip">
+  If not installed, the script will auto-install these dependencies.
+</Alert>
+
+## Uninstallation
+
 ```bash
-# Monitor logs
-tail -f wallpaper_manager.log
+# Remove the service
+sudo rm -f ~/.local/bin/unsplash_krafi_wallpaper_generator
+sudo rm -f ~/.config/autostart/unsplash_krafi_wallpaper_generator.desktop
 
-# Check for errors
-grep -i error wallpaper_manager.log
-
-# Monitor network requests
-tcpdump -i any -w traffic.pcap port 443
+# Remove downloaded photos
+sudo rm -rf ~/Pictures/Wallpapers@krafi.info/
 ```
-
-## Advanced Customization
-
-### Custom Wallpaper Sources
-Modify the search function to include other sources:
-
-```python
-def search_multiple_sources(self, query):
-    """Search across multiple image sources"""
-    sources = {
-        "unsplash": self.search_unsplash,
-        "pexels": self.search_pexels,
-        "pixabay": self.search_pixabay
-    }
-    
-    all_photos = []
-    for source_name, search_func in sources.items():
-        try:
-            photos = search_func(query)
-            for photo in photos:
-                photo["source"] = source_name
-            all_photos.extend(photos)
-        except Exception as e:
-            self.logger.error(f"Error searching {source_name}: {e}")
-    
-    return all_photos
-```
-
-### Machine Learning Integration
-Add intelligent wallpaper selection:
-
-```python
-def analyze_user_preferences(self):
-    """Analyze user"s wallpaper preferences using ML"""
-    # This could use computer vision to analyze
-    # color preferences, composition, etc.
-    pass
-
-def get_smart_suggestions(self):
-    """Get smart wallpaper suggestions based on user behavior"""
-    # Analyze usage patterns, time of day, etc.
-    pass
-```
-
-## Security Considerations
-
-### API Key Security
-- Store API keys in environment variables only
-- Never commit keys to version control
-- Use separate keys for development and production
-- Implement key rotation
-
-### File System Security
-```python
-# Validate file paths
-def safe_path_join(base_path, filename):
-    base_path = Path(base_path).resolve()
-    file_path = (base_path / filename).resolve()
-    
-    # Ensure the path is within the base directory
-    if not str(file_path).startswith(str(base_path)):
-        raise ValueError("Invalid path")
-    
-    return file_path
-```
-
-## Performance Optimization
-
-### Caching Strategy
-```python
-import hashlib
-import pickle
-
-class WallpaperCache:
-    def __init__(self, cache_dir):
-        self.cache_dir = Path(cache_dir)
-        self.cache_dir.mkdir(exist_ok=True)
-    
-    def get_cache_key(self, query, page):
-        return hashlib.md5(f"{query}_{page}".encode()).hexdigest()
-    
-    def get_cached_results(self, query, page):
-        cache_key = self.get_cache_key(query, page)
-        cache_file = self.cache_dir / f"{cache_key}.pkl"
-        
-        if cache_file.exists():
-            with open(cache_file, "rb") as f:
-                return pickle.load(f)
-        return None
-    
-    def cache_results(self, query, page, results):
-        cache_key = self.get_cache_key(query, page)
-        cache_file = self.cache_dir / f"{cache_key}.pkl"
-        
-        with open(cache_file, "wb") as f:
-            pickle.dump(results, f)
-```
-
-## Maintenance & Updates
-
-### Regular Maintenance Tasks
-```bash
-# Weekly cleanup
-python3 wallpaper_manager.py cleanup
-
-# Monthly API key rotation
-# Update your .env file
-
-# Quarterly optimization
-python3 photo_enhancer.py batch_optimize
-```
-
-### Update Script
-Create `update.py`:
-
-```python
-#!/usr/bin/env python3
-"""Update wallpaper changer to latest version"""
-
-import subprocess
-import sys
-
-def update_package():
-    """Update Python packages"""
-    subprocess.run([sys.executable, "-m", "pip", "install", "--upgrade", "-r", "requirements.txt"])
-
-def update_scripts():
-    """Update scripts from repository"""
-    # This would pull latest versions from your repository
-    pass
-
-if __name__ == "__main__":
-    print("Updating wallpaper changer...")
-    update_package()
-    update_scripts()
-    print("Update completed!")
-```
-
-## 📸 System Architecture Overview
-
-Before we wrap up, here's how the complete system works together:
-
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-  <div>
-    <img 
-      src="/images/system-workflow.webp" 
-      alt="Auto wallpaper changer system workflow diagram"
-      class="rounded-lg shadow-md"
-    />
-    <p class="text-sm text-center text-gray-600 mt-2">Figure 1: Complete system workflow</p>
-  </div>
-  <div>
-    <img 
-      src="/images/desktop-results.webp" 
-      alt="Linux desktop with auto-changing wallpapers"
-      class="rounded-lg shadow-md"
-    />
-    <p class="text-sm text-center text-gray-600 mt-2">Figure 2: Final result on Linux desktop</p>
-  </div>
-</div>
-
-## 🚀 Advanced Features Showcase
-
-<div class="my-8">
-  <h4 class="text-xl font-semibold mb-4">Configuration Options</h4>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-    <div class="bg-gray-50 p-4 rounded-lg">
-      <h5 class="font-semibold mb-2">🕐 Scheduling</h5>
-      <ul class="text-sm space-y-1">
-        <li>• Every 5 minutes</li>
-        <li>• Hourly changes</li>
-        <li>• Daily rotation</li>
-        <li>• Custom intervals</li>
-      </ul>
-    </div>
-    <div class="bg-gray-50 p-4 rounded-lg">
-      <h5 class="font-semibold mb-2">🎨 Categories</h5>
-      <ul class="text-sm space-y-1">
-        <li>• Nature scenes</li>
-        <li>• Abstract art</li>
-        <li>• Technology</li>
-        <li>• Minimalist</li>
-      </ul>
-    </div>
-    <div class="bg-gray-50 p-4 rounded-lg">
-      <h5 class="font-semibold mb-2">⚙️ Optimization</h5>
-      <ul class="text-sm space-y-1">
-        <li>• Smart resizing</li>
-        <li>• Quality compression</li>
-        <li>• Format conversion</li>
-        <li>• Metadata caching</li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-## 🔗 Continue Your Linux Automation Journey
-
-Here are more guides that complement this wallpaper automation:
-
-<div class="flex flex-col sm:flex-row gap-4 overflow-x-auto my-8">
-  <div class="min-w-[300px] flex-1">
-    <article class="mini-post-card group relative flex gap-4 p-4 bg-surface/50 rounded-xl border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-      <div class="mini-post-image-container relative overflow-hidden rounded-lg flex-shrink-0">
-        <a href="/blog/linux-desktop-notifications-telegram" class="block group/image">
-          <img
-            src="/images/3.Linux_Desktop_Notifications_on_Telegram.webp"
-            alt="Linux desktop notifications tutorial"
-            width={120}
-            height={80}
-            loading="lazy"
-            class="w-24 h-16 sm:w-32 sm:h-20 object-cover rounded-lg transition-all duration-300 group-hover/image:scale-105"
-          />
-        </a>
-      </div>
-      <div class="flex-1 min-w-0">
-        <a 
-          href="/category/linux/"
-          class="inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-medium rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors duration-200 mb-2"
-          aria-label="View articles in Linux category"
-        >
-          <div class="w-1.5 h-1.5 bg-primary rounded-full" aria-hidden="true"></div>
-          Linux
-        </a>
-        <h4 class="text-base sm:text-lg font-semibold leading-tight mb-2 group-hover:text-primary transition-colors duration-300">
-          <a 
-            href="/blog/linux-desktop-notifications-telegram" 
-            class="hover:underline decoration-2 decoration-primary/30 underline-offset-4 transition-all duration-300 hover:decoration-primary"
-          >
-            Linux Desktop Notifications to Telegram
-          </a>
-        </h4>
-        <p class="text-sm text-muted-foreground leading-relaxed mb-3 line-clamp-2">
-          Set up desktop notifications to be sent directly to your Telegram for better system monitoring.
-        </p>
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-muted-foreground">
-          <div class="flex items-center gap-1.5">
-            <a 
-              href="/author/rafi" 
-              class="hover:text-primary transition-colors duration-200 font-medium"
-              aria-label="View more articles by Rafi"
-            >
-              Rafi
-            </a>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <div class="w-1 h-1 bg-muted-foreground rounded-full" aria-hidden="true"></div>
-            <span class="whitespace-nowrap">
-              <time datetime="2023-02-01" aria-label="Published on Feb 1, 2023">
-                Feb 1, 2023
-              </time>
-            </span>
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-1.5 mt-3">
-          <a 
-            href="/tag/telegram"
-            class="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-full bg-accent/20 hover:bg-accent/30 text-accent border border-accent/30 hover:border-accent transition-all duration-200 hover:scale-105"
-            aria-label="View articles tagged with telegram"
-          >
-            <div class="w-0.5 h-0.5 bg-accent rounded-full" aria-hidden="true"></div>
-            #telegram
-          </a>
-          <a 
-            href="/tag/automation"
-            class="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-full bg-accent/20 hover:bg-accent/30 text-accent border border-accent/30 hover:border-accent transition-all duration-200 hover:scale-105"
-            aria-label="View articles tagged with automation"
-          >
-            <div class="w-0.5 h-0.5 bg-accent rounded-full" aria-hidden="true"></div>
-            #automation
-          </a>
-        </div>
-      </div>
-    </article>
-  </div>
-  
-  <div class="min-w-[300px] flex-1">
-    <article class="mini-post-card group relative flex gap-4 p-4 bg-surface/50 rounded-xl border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-      <div class="mini-post-image-container relative overflow-hidden rounded-lg flex-shrink-0">
-        <a href="/blog/chatgpt-linux-terminal" class="block group/image">
-          <img
-            src="/images/6.CHATGPT_On_Linux_Terminal.webp"
-            alt="ChatGPT on Linux terminal tutorial"
-            width={120}
-            height={80}
-            loading="lazy"
-            class="w-24 h-16 sm:w-32 sm:h-20 object-cover rounded-lg transition-all duration-300 group-hover/image:scale-105"
-          />
-        </a>
-      </div>
-      <div class="flex-1 min-w-0">
-        <a 
-          href="/category/automation/"
-          class="inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-medium rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors duration-200 mb-2"
-          aria-label="View articles in Automation category"
-        >
-          <div class="w-1.5 h-1.5 bg-primary rounded-full" aria-hidden="true"></div>
-          Automation
-        </a>
-        <h4 class="text-base sm:text-lg font-semibold leading-tight mb-2 group-hover:text-primary transition-colors duration-300">
-          <a 
-            href="/blog/chatgpt-linux-terminal" 
-            class="hover:underline decoration-2 decoration-primary/30 underline-offset-4 transition-all duration-300 hover:decoration-primary"
-          >
-            CHATGPT on Linux Terminal
-          </a>
-        </h4>
-        <p class="text-sm text-muted-foreground leading-relaxed mb-3 line-clamp-2">
-          Integrate ChatGPT directly into your Linux terminal for AI-powered automation and assistance.
-        </p>
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-muted-foreground">
-          <div class="flex items-center gap-1.5">
-            <a 
-              href="/author/rafi" 
-              class="hover:text-primary transition-colors duration-200 font-medium"
-              aria-label="View more articles by Rafi"
-            >
-              Rafi
-            </a>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <div class="w-1 h-1 bg-muted-foreground rounded-full" aria-hidden="true"></div>
-            <span class="whitespace-nowrap">
-              <time datetime="2023-04-15" aria-label="Published on Apr 15, 2023">
-                Apr 15, 2023
-              </time>
-            </span>
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-1.5 mt-3">
-          <a 
-            href="/tag/chatgpt"
-            class="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-full bg-accent/20 hover:bg-accent/30 text-accent border border-accent/30 hover:border-accent transition-all duration-200 hover:scale-105"
-            aria-label="View articles tagged with chatgpt"
-          >
-            <div class="w-0.5 h-0.5 bg-accent rounded-full" aria-hidden="true"></div>
-            #chatgpt
-          </a>
-          <a 
-            href="/tag/terminal"
-            class="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-full bg-accent/20 hover:bg-accent/30 text-accent border border-accent/30 hover:border-accent transition-all duration-200 hover:scale-105"
-            aria-label="View articles tagged with terminal"
-          >
-            <div class="w-0.5 h-0.5 bg-accent rounded-full" aria-hidden="true"></div>
-            #terminal
-          </a>
-        </div>
-      </div>
-    </article>
-  </div>
-  
-  <div class="min-w-[300px] flex-1">
-    <article class="mini-post-card group relative flex gap-4 p-4 bg-surface/50 rounded-xl border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-      <div class="mini-post-image-container relative overflow-hidden rounded-lg flex-shrink-0">
-        <a href="/blog/screenshot2translate" class="block group/image">
-          <img
-            src="/images/11.screenshot2translate-setup.webp"
-            alt="Screenshot translation tool setup"
-            width={120}
-            height={80}
-            loading="lazy"
-            class="w-24 h-16 sm:w-32 sm:h-20 object-cover rounded-lg transition-all duration-300 group-hover/image:scale-105"
-          />
-        </a>
-      </div>
-      <div class="flex-1 min-w-0">
-        <a 
-          href="/category/automation/"
-          class="inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-medium rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors duration-200 mb-2"
-          aria-label="View articles in Automation category"
-        >
-          <div class="w-1.5 h-1.5 bg-primary rounded-full" aria-hidden="true"></div>
-          Automation
-        </a>
-        <h4 class="text-base sm:text-lg font-semibold leading-tight mb-2 group-hover:text-primary transition-colors duration-300">
-          <a 
-            href="/blog/screenshot2translate" 
-            class="hover:underline decoration-2 decoration-primary/30 underline-offset-4 transition-all duration-300 hover:decoration-primary"
-          >
-            Screenshot to Translation Tool
-          </a>
-        </h4>
-        <p class="text-sm text-muted-foreground leading-relaxed mb-3 line-clamp-2">
-          Create a Python tool that automatically translates text from screenshots using OCR and translation APIs.
-        </p>
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-muted-foreground">
-          <div class="flex items-center gap-1.5">
-            <a 
-              href="/author/rafi" 
-              class="hover:text-primary transition-colors duration-200 font-medium"
-              aria-label="View more articles by Rafi"
-            >
-              Rafi
-            </a>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <div class="w-1 h-1 bg-muted-foreground rounded-full" aria-hidden="true"></div>
-            <span class="whitespace-nowrap">
-              <time datetime="2023-06-10" aria-label="Published on Jun 10, 2023">
-                Jun 10, 2023
-              </time>
-            </span>
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-1.5 mt-3">
-          <a 
-            href="/tag/python"
-            class="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-full bg-accent/20 hover:bg-accent/30 text-accent border border-accent/30 hover:border-accent transition-all duration-200 hover:scale-105"
-            aria-label="View articles tagged with python"
-          >
-            <div class="w-0.5 h-0.5 bg-accent rounded-full" aria-hidden="true"></div>
-            #python
-          </a>
-          <a 
-            href="/tag/ocr"
-            class="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-full bg-accent/20 hover:bg-accent/30 text-accent border border-accent/30 hover:border-accent transition-all duration-200 hover:scale-105"
-            aria-label="View articles tagged with ocr"
-          >
-            <div class="w-0.5 h-0.5 bg-accent rounded-full" aria-hidden="true"></div>
-            #ocr
-          </a>
-        </div>
-      </div>
-    </article>
-  </div>
-</div>
-
-## 🎯 Performance Results
-
-<div class="my-8">
-  <h4 class="text-xl font-semibold mb-4 text-center">System Performance Comparison</h4>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div class="text-center">
-      <img 
-        src="/images/performance-before.webp" 
-        alt="System performance before optimization"
-        class="rounded-lg shadow-md border-2 border-red-200"
-      />
-      <div class="mt-2 px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm font-medium inline-block">
-        ❌ Before Optimization
-      </div>
-      <p class="text-sm text-gray-600 mt-1">Manual wallpaper changes</p>
-    </div>
-    <div class="text-center">
-      <img 
-        src="/images/performance-after.webp" 
-        alt="System performance after automation"
-        class="rounded-lg shadow-md border-2 border-green-200"
-      />
-      <div class="mt-2 px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium inline-block">
-        ✅ After Automation
-      </div>
-      <p class="text-sm text-gray-600 mt-1">Automated wallpaper system</p>
-    </div>
-  </div>
-</div>
 
 ## Conclusion
 
-You now have a complete, production-ready auto wallpaper changer for Linux! This system provides:
+<Alert type="tip">
+  Why not give it a shot? Put it on your computer, then sit back and let the software refresh your desktop every day with gorgeous, high-quality photographs!
+</Alert>
 
-- ✅ Automatic wallpaper changes from Unsplash
-- ✅ Multiple desktop environment support
-- ✅ Configurable categories and scheduling
-- ✅ Smart optimization and caching
-- ✅ System service integration
-- ✅ Comprehensive error handling and logging
-
-<div class="callout success">
-  <strong>Next Steps:</strong> Extend this system to support multiple monitor setups, add wallpaper rotation based on weather/season, or integrate with other image sources.
-</div>
-
-The system is fully customizable and can be adapted to your specific needs. Remember to respect Unsplash's API terms of service and implement proper rate limiting for production use.
-
-Enjoy your fresh, dynamic desktop experience! 🎨🖥️
+Thank you for using!

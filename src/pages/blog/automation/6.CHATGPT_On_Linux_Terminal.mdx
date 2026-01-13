@@ -1,0 +1,136 @@
+---
+author: Rafi
+category: Automation
+date: 2023-03-18T00:00:00Z
+description: Access ChatGPT directly from your Linux terminal using a bash script. Save time, enhance privacy, and customize your AI interactions.
+priority: 6
+difficulty: Intermediate
+draft: false
+image:
+    alt: "ChatGPT on Linux Terminal"
+    src: "/images/blog/automation/6.CHATGPT_On_Linux_Terminal/6.CHATGPT_On_Linux_Terminal.jpg"
+layout: ../../../layouts/BlogPostLayout.astro
+prerequisites:
+    - Linux terminal knowledge
+    - OpenAI API key
+    - Basic Bash scripting knowledge
+tags:
+    - Python
+    - Bash
+    - Linux
+    - ChatGPT
+    - OpenAI
+    - Automation
+title: "ChatGPT is Now on Linux Terminal"
+quiz:
+    description: "Test your knowledge about accessing ChatGPT from Linux terminal"
+    questions:
+        - o:
+            - "Opening a web browser each time"
+            - "Working directly from the terminal*"
+            - "Using a mobile app"
+            - "Installing a desktop GUI"
+          q: "What is the main benefit of having ChatGPT in the terminal?"
+        - o:
+            - "Eliminates need for API key"
+            - "Keeps interactions private and secure locally*"
+            - "Provides free unlimited queries"
+            - "Automatically generates images"
+          q: "How does running ChatGPT locally enhance privacy and security?"
+        - o:
+            - "By installing a browser extension"
+            - "Through Bash scripting with OpenAI API*"
+            - "Using SSH tunneling"
+            - "Via Docker containers"
+          q: "What technology enables creating a terminal-based ChatGPT chatbot?"
+        - o:
+            - "Temperature and maximum tokens*"
+            - "Font size and color theme"
+            - "Screen brightness"
+            - "Keyboard layout"
+          q: "What parameters can you customize for the chatbot behavior?"
+        - o:
+            - "Only for commercial use"
+            - "For any ethical use case*"
+            - "Only for educational purposes"
+            - "For government agencies only"
+          q: "What should you consider when using GPT-3 powered chatbots?"
+---
+
+import Alert from '../../../components/markdown/Alert.astro';
+import Collapsible from '../../../components/markdown/Collapsible.astro';
+import TabbedCode from '../../../components/markdown/TabbedCode.astro';
+
+Maybe you're a Linux user. If so, you're probably familiar with the power, flexibility, and freedom of the command line. From managing files, installing software, and configuring your system as you dream, the command line is a powerful tool for getting things done quickly and efficiently.
+
+<Alert type="info">
+  But did you know that you can access ChatGPT with the command line? Just imagine Bash with a powerful AI—you wouldn't have to open the browser every time!
+</Alert>
+
+## Benefits of Terminal-Based ChatGPT
+
+<Collapsible title="1. Time Saving">
+
+When working on the command line, you don't want to waste time going between your terminal and a web browser. You may save time and optimize your workflow by establishing a chatbot that you can engage with directly from the terminal.
+
+</Collapsible>
+
+<Collapsible title="2. Customization">
+
+With Bash scripting, you can customize the behavior of your chatbot to suit your needs:
+
+- Set the temperature for response creativity
+- Configure maximum number of tokens
+- Add additional functionality using Bash scripts
+
+</Collapsible>
+
+<Collapsible title="3. Privacy and Security">
+
+When you use a chatbot in a web browser, you are frequently exchanging your dialogue and personal data with a third-party provider. You may keep your interactions private and safe by designing a chatbot that runs locally on your Linux system.
+
+</Collapsible>
+
+## Getting Started
+
+<Alert type="tip">
+  Project Repository: [ChatGPT with Terminal](https://gitlab.com/krafi/chatgpt-with-terminal)
+</Alert>
+
+<Collapsible title="Setup Instructions">
+
+1. Get an OpenAI API key from [platform.openai.com](https://platform.openai.com)
+2. Clone the repository
+3. Configure your API key
+4. Start chatting!
+
+</Collapsible>
+
+## Sample Usage
+
+<TabbedCode tabs={["Start Chat", "Set Temperature", "Get Help"]}>
+```bash
+./chatgpt.sh
+```
+```bash
+export TEMPERATURE=0.7
+./chatgpt.sh
+```
+```bash
+./chatgpt.sh --help
+```
+</TabbedCode>
+
+## Ethical Considerations
+
+<Alert type="warning">
+  Like any AI-powered technology, it's important to be aware of the limitations and ethical considerations of using GPT-3. For example, you might want to review if your chatbot replies are suitable.
+</Alert>
+
+## Conclusion
+
+<Alert type="tip">
+  Overall, creating a chatbot with OpenAI GPT-3 and Bash scripting is a great way to experiment with AI-powered technologies on your Linux system.
+</Alert>
+
+With a little imagination and modification, you can create a chatbot that is both entertaining and useful, allowing you to get more done from the command line.

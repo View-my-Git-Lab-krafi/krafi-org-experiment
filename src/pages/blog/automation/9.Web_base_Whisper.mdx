@@ -1,15 +1,18 @@
 ---
-
 author: Rafi
-category: Technology
+category: Automation
 date: 2023-06-15T00:00:00Z
-description: Discover WhisperWeb, a powerful web-based audio recording and transcription service using OpenAI's Whisper model. Learn how to set it up, its features, and how it can transform your transcription workflow.
-priority: 10
+description: Discover WhisperWeb, a powerful web-based audio recording and transcription service using OpenAI's Whisper model for accurate audio transcription.
+priority: 9
+difficulty: Intermediate
 draft: false
 image:
-    alt: "Blog post hero image"
-    src: "/images/blog/automation/9.Web_base_Whisper/9.Web_base_Whisper.webp"
+    alt: "WhisperWeb UI Demo"
+    src: "/images/blog/automation/9.Web_base_Whisper/9.whisperweb-demo.png"
 layout: ../../../layouts/BlogPostLayout.astro
+prerequisites:
+    - Python 3.8+
+    - Basic web development knowledge
 tags:
     - Python
     - Whisper
@@ -18,60 +21,122 @@ tags:
     - Audio Transcription
     - Flask
     - JavaScript
-    - Language Translation
-    - AI Tools
-    - Speech Recognition
-title: 'WhisperWeb: The Ultimate Web-Based Audio Transcription Service Using OpenAI''s Whisper Model'
+    - Translation
+title: "WhisperWeb: The Ultimate Web-Based Audio Transcription Service"
+quiz:
+    description: "Test your knowledge about WhisperWeb and OpenAI Whisper"
+    questions:
+        - o:
+            - "Requires desktop software installation"
+            - "Record audio directly from browser*"
+            - "Only works with pre-recorded files"
+            - "Needs mobile app installation"
+          q: "What makes WhisperWeb accessible without external software?"
+        - o:
+            - "Google Speech-to-Text"
+            - "OpenAI's Whisper model*"
+            - "Microsoft Azure Speech"
+            - "IBM Watson Speech"
+          q: "Which AI model powers WhisperWeb's transcription accuracy?"
+        - o:
+            - "tiny, base, small, medium*"
+            - "nano, micro, macro, mega"
+            - "v1, v2, v3, v4"
+            - "draft, standard, pro, ultra"
+          q: "What Whisper model sizes are available for transcription?"
+        - o:
+            - "Google Chrome"
+            - "Mozilla Firefox"
+            - "Soul Browser*"
+            - "Opera"
+          q: "Which browser provides a workaround for Android microphone access with local HTML files?"
+        - o:
+            - "Content creators, students, journalists, developers*"
+            - "Only professional transcribers"
+            - "Only medical professionals"
+            - "Only government agencies"
+          q: "Who can benefit from using WhisperWeb?"
 ---
 
-## WhisperWeb: The Ultimate Web-Based Audio Transcription Service Using OpenAI's Whisper Model
+import Alert from '../../../components/markdown/Alert.astro';
+import Collapsible from '../../../components/markdown/Collapsible.astro';
 
-In today's digital age, efficient audio transcription is more crucial than ever. **WhisperWeb** is a cutting-edge solution designed to make transcribing audio easier and more accessible. Leveraging OpenAI's Whisper model, this web-based service allows users to record audio directly from their browser and receive accurate transcriptions quickly.
+In today's digital age, efficient audio transcription is more crucial than ever. **WhisperWeb** is a cutting-edge solution designed to make transcribing audio easier and more accessible.
 
-### Why Choose WhisperWeb?
+<Alert type="info">
+  Leveraging OpenAI's Whisper model, this web-based service allows users to record audio directly from their browser and receive accurate transcriptions quickly.
+</Alert>
 
-https://gitlab.com/krafi/whisperweb
+## Why Choose WhisperWeb?
 
-I was using google transelator for long time. But i feels like its not accurate and poor to understanding audio. But whisper medium is good enogh to transelatre or transcribe. And its in web base.
+<Alert type="tip">
+  Project Repository: [WhisperWeb](https://gitlab.com/krafi/whisperweb)
+</Alert>
 
-WhisperWeb offers several key advantages that make it an essential tool for content creators, professionals, and developers:
+<Collapsible title="1. No External Software Needed">
 
-- **No Need for External Software:** Record audio and transcribe directly from your browser.
-- **High Accuracy:** Powered by OpenAI's Whisper model, ensuring reliable and accurate transcriptions.
-- **Customizable Transcription Models:** Choose from various Whisper models (tiny, base, small, medium) to suit your needs.
+Record audio and transcribe directly from your browser. No installation required.
 
-### Setting Up WhisperWeb
+</Collapsible>
 
-Getting started with WhisperWeb is simple:
+<Collapsible title="2. High Accuracy">
 
-1. **Install Python 3.8+ and necessary packages.**
-2. **Clone the WhisperWeb repository.**
-3. **Run the server and start transcribing.**
+Powered by OpenAI's Whisper model, ensuring reliable and accurate transcriptions.
 
-For detailed setup instructions, refer to the full guide in the post.
+</Collapsible>
 
-### Unique Android Compatibility with Soul Browser
+<Collapsible title="3. Customizable Models">
 
-While Android systems may restrict microphone access for local HTML files, the **Soul Browser** provides a workaround, allowing WhisperWeb to function smoothly even with local files.
+Choose from various Whisper models to suit your needs:
 
-### Conclusion
+| Model    | Speed  | Accuracy | Best For          |
+|----------|--------|----------|-------------------|
+| tiny     | Fast   | Lower    | Quick transcribes |
+| base     | Medium | Good     | General use       |
+| small    | Slow   | Better   | Detailed work     |
+| medium   | Slower | Best     | Professional      |
 
-WhisperWeb is more than just a transcription service; it's a game-changer in how we convert spoken words into written text. With its easy setup, powerful transcription models, and user-friendly interface, WhisperWeb is poised to become the go-to tool for anyone needing reliable audio transcription.
+</Collapsible>
 
-Explore WhisperWeb today and experience the future of audio transcription.
+## My Journey
 
-https://gitlab.com/krafi/whisperweb
+I was using Google Translate for a long time. But I felt like it's not accurate and poor at understanding audio. But Whisper medium is good enough to translate or transcribe. And it's web-based.
 
-### Related AI & Technology Projects
+## Setting Up WhisperWeb
 
-If you're interested in AI-powered tools, you might also enjoy:
+<Collapsible title="Installation Steps">
 
-- **[ChatGPT on Linux Terminal](/blog/6)** - Run AI conversations directly in your terminal
-- **[Tuna-Asyncio for LLaMA Fine-Tuning](/blog/10)** - Generate synthetic datasets for AI training
-- **[Screenshot2Translate: OCR Translation](/blog/11)** - Translate text from images using AI
+1. **Install Python 3.8+** and necessary packages
+2. **Clone the WhisperWeb repository**
+3. **Run the server** and start transcribing
 
-### More Web Development Tools
+</Collapsible>
 
-- **[Screenshot2Translate](/blog/11)** - Web-based tool for image text extraction and translation
-- **[Real-Time Chat Application](/blog/8)** - Build dynamic web applications with Node.js
-- **[Ghost CMS Setup](/blog/5)** - Content management system for web publishing
+<Collapsible title="Required Packages">
+
+```bash
+pip install flask openai-whisper
+```
+
+</Collapsible>
+
+## Android Compatibility
+
+<Alert type="note">
+  While Android systems may restrict microphone access for local HTML files, the **Soul Browser** provides a workaround, allowing WhisperWeb to function smoothly even with local files.
+</Alert>
+
+## Use Cases
+
+- **Content Creators**: Transcribe video and audio content
+- **Students**: Record lectures and transcribe notes
+- **Journalists**: Transcribe interviews quickly
+- **Developers**: Add speech-to-text to applications
+
+## Conclusion
+
+<Alert type="tip">
+  WhisperWeb is more than just a transcription service—it's a game-changer in how we convert spoken words into written text. With its easy setup, powerful transcription models, and user-friendly interface, WhisperWeb is poised to become the go-to tool for anyone needing reliable audio transcription.
+</Alert>
+
+Explore WhisperWeb today and experience the future of audio transcription!
