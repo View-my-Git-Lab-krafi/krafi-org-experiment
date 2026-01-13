@@ -82,6 +82,14 @@ export function hashString(str: string): number {
 }
 
 /**
+ * Generate a stable hue (0-360) from a string ID for use with CSS theming
+ * Returns just the hue - CSS handles lightness/saturation based on active theme
+ */
+export function getTagHue(id: string): number {
+  return hashString(id) % 360;
+}
+
+/**
  * Process all blog posts and extract categorized data
  */
 export async function processBlogPosts(

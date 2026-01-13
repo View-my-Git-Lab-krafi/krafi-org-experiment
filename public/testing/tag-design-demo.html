@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tag Button Design - All Themes</title>
+  <style>
+    /* ================================================================
+       THEME DEFINITIONS (from krafi-site)
+       ================================================================ */
+    :root {
+      /* Default/Light Theme */
+      --theme-bg-primary: #ffffff;
+      --theme-bg-surface: #f8fafc;
+      --theme-text-primary: #1e293b;
+      --theme-text-secondary: #475569;
+      --theme-text-muted: #64748b;
+      --theme-color-primary: #3b82f6;
+      --theme-color-secondary: #8b5cf6;
+      --theme-color-accent: #06b6d4;
+      --theme-color-success: #10b981;
+      --theme-color-warning: #f59e0b;
+      --theme-color-error: #ef4444;
+      --theme-border-primary: rgba(0, 0, 0, 0.06);
+      --theme-border-muted: rgba(0, 0, 0, 0.06);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --radius-full: 9999px;
+    }
+
+    [data-theme="dark"] {
+      --theme-bg-primary: #0f172a;
+      --theme-bg-surface: #1e293b;
+      --theme-text-primary: #f8fafc;
+      --theme-text-secondary: #e2e8f0;
+      --theme-text-muted: #94a3b8;
+      --theme-color-primary: #60a5fa;
+      --theme-color-secondary: #818cf8;
+      --theme-color-accent: #22d3ee;
+      --theme-color-success: #34d399;
+      --theme-color-warning: #fbbf24;
+      --theme-color-error: #f87171;
+      --theme-border-primary: rgba(255, 255, 255, 0.1);
+      --theme-border-muted: rgba(255, 255, 255, 0.08);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="blue-professional"] {
+      --theme-bg-primary: #ffffff;
+      --theme-bg-surface: #e8f0fe;
+      --theme-text-primary: #1a365d;
+      --theme-text-secondary: #2c5282;
+      --theme-text-muted: #4a5568;
+      --theme-color-primary: #2563eb;
+      --theme-color-secondary: #7c3aed;
+      --theme-color-accent: #0891b2;
+      --theme-color-success: #059669;
+      --theme-color-warning: #d97706;
+      --theme-color-error: #dc2626;
+      --theme-border-primary: rgba(37, 99, 235, 0.15);
+      --theme-border-muted: rgba(37, 99, 235, 0.1);
+      --shadow-sm: 0 1px 2px rgba(37, 99, 235, 0.1);
+      --shadow-md: 0 4px 6px -1px rgba(37, 99, 235, 0.15);
+      --shadow-lg: 0 10px 15px -3px rgba(37, 99, 235, 0.2);
+    }
+
+    [data-theme="green-forest"] {
+      --theme-bg-primary: #ffffff;
+      --theme-bg-surface: #e6ffe6;
+      --theme-text-primary: #1a5c1a;
+      --theme-text-secondary: #2d7a2d;
+      --theme-text-muted: #4a994a;
+      --theme-color-primary: #22c55e;
+      --theme-color-secondary: #84cc16;
+      --theme-color-accent: #14b8a6;
+      --theme-color-success: #16a34a;
+      --theme-color-warning: #eab308;
+      --theme-color-error: #ef4444;
+      --theme-border-primary: rgba(34, 197, 94, 0.15);
+      --theme-border-muted: rgba(34, 197, 94, 0.1);
+      --shadow-sm: 0 1px 2px rgba(34, 197, 94, 0.1);
+      --shadow-md: 0 4px 6px -1px rgba(34, 197, 94, 0.15);
+      --shadow-lg: 0 10px 15px -3px rgba(34, 197, 94, 0.2);
+    }
+
+    [data-theme="peachoff"] {
+      --theme-bg-primary: #ffffff;
+      --theme-bg-surface: #fff0e6;
+      --theme-text-primary: #5c3a21;
+      --theme-text-secondary: #7c5234;
+      --theme-text-muted: #9a6b4a;
+      --theme-color-primary: #f97316;
+      --theme-color-secondary: #ec4899;
+      --theme-color-accent: #f43f5e;
+      --theme-color-success: #22c55e;
+      --theme-color-warning: #eab308;
+      --theme-color-error: #ef4444;
+      --theme-border-primary: rgba(249, 115, 22, 0.15);
+      --theme-border-muted: rgba(249, 115, 22, 0.1);
+      --shadow-sm: 0 1px 2px rgba(249, 115, 22, 0.1);
+      --shadow-md: 0 4px 6px -1px rgba(249, 115, 22, 0.15);
+      --shadow-lg: 0 10px 15px -3px rgba(249, 115, 22, 0.2);
+    }
+
+    [data-theme="purplegems"] {
+      --theme-bg-primary: #ffffff;
+      --theme-bg-surface: #f5e6ff;
+      --theme-text-primary: #4a2c6b;
+      --theme-text-secondary: #6b3fa0;
+      --theme-text-muted: #8b5cf6;
+      --theme-color-primary: #a855f7;
+      --theme-color-secondary: #d946ef;
+      --theme-color-accent: #06b6d4;
+      --theme-color-success: #10b981;
+      --theme-color-warning: #f59e0b;
+      --theme-color-error: #ef4444;
+      --theme-border-primary: rgba(168, 85, 247, 0.15);
+      --theme-border-muted: rgba(168, 85, 247, 0.1);
+      --shadow-sm: 0 1px 2px rgba(168, 85, 247, 0.1);
+      --shadow-md: 0 4px 6px -1px rgba(168, 85, 247, 0.15);
+      --shadow-lg: 0 10px 15px -3px rgba(168, 85, 247, 0.2);
+    }
+
+    [data-theme="dracula"] {
+      --theme-bg-primary: #282a36;
+      --theme-bg-surface: #343746;
+      --theme-text-primary: #f8f8f2;
+      --theme-text-secondary: #e2e8f0;
+      --theme-text-muted: #a0aec0;
+      --theme-color-primary: #bd93f9;
+      --theme-color-secondary: #6272a4;
+      --theme-color-accent: #8be9fd;
+      --theme-color-success: #50fa7b;
+      --theme-color-warning: #ffb86c;
+      --theme-color-error: #ff5555;
+      --theme-border-primary: rgba(189, 147, 249, 0.15);
+      --theme-border-muted: rgba(189, 147, 249, 0.1);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="accessible"] {
+      --theme-bg-primary: #ffffff;
+      --theme-bg-surface: #f5f5f5;
+      --theme-text-primary: #000000;
+      --theme-text-secondary: #1a1a1a;
+      --theme-text-muted: #4a4a4a;
+      --theme-color-primary: #0052cc;
+      --theme-color-secondary: #6b21a8;
+      --theme-color-accent: #0f766e;
+      --theme-color-success: #166534;
+      --theme-color-warning: #854d0e;
+      --theme-color-error: #991b1b;
+      --theme-border-primary: #000000;
+      --theme-border-muted: #333333;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ================================================================
+       BASE STYLES
+       ================================================================ */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--theme-bg-primary);
+      color: var(--theme-text-primary);
+      line-height: 1.6;
+      transition: background-color 0.3s, color 0.3s;
+      padding: 2rem;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      margin: 2rem 0 1rem;
+    }
+
+    /* ================================================================
+       THEME SWITCHER
+       ================================================================ */
+    .theme-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+      padding: 1rem;
+      background: var(--theme-bg-surface);
+      border-radius: var(--radius-full);
+    }
+
+    .theme-btn {
+      padding: 0.5rem 1rem;
+      border: 2px solid var(--theme-border-primary);
+      border-radius: var(--radius-full);
+      background: var(--theme-bg-primary);
+      color: var(--theme-text-primary);
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--theme-color-primary);
+      color: var(--theme-color-primary);
+    }
+
+    .theme-btn.active {
+      background: var(--theme-color-primary);
+      color: white;
+      border-color: var(--theme-color-primary);
+    }
+
+    /* ================================================================
+       TAG STYLES (from _category-tag-card.scss)
+       ================================================================ */
+    .tag-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .cat-tag,
+    a.cat-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-full);
+      background-color: rgba(var(--theme-rgb), 0.08);
+      color: var(--theme-color);
+      border: 1px solid rgba(var(--theme-rgb), 0.15);
+      transition: all 0.2s;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .cat-tag:hover,
+    a.cat-tag:hover {
+      background-color: var(--theme-color);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: none;
+      border-color: transparent;
+    }
+
+    .cat-tag:focus-visible,
+    a.cat-tag:focus-visible {
+      outline: 2px solid var(--theme-color);
+      outline-offset: 2px;
+    }
+
+    .cat-tag:active,
+    a.cat-tag:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* ================================================================
+       TAG WITH COUNT BADGE
+       ================================================================ */
+    .cat-tag-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .cat-tag-badge .cat-tag {
+      padding-right: 0.5rem;
+    }
+
+    .cat-tag-badge__count {
+      position: absolute;
+      top: -0.25rem;
+      right: -0.25rem;
+      background-color: var(--theme-bg-surface);
+      color: var(--theme-text-primary);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-size: 0.7rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      border: 1px solid var(--theme-border-muted);
+    }
+
+    /* Inline count badge (like in tags cloud) */
+    .cat-tag .cat-tag-badge--inline {
+      position: static;
+      margin-left: 0.35rem;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.7rem;
+      background-color: rgba(var(--theme-rgb), 0.15);
+      color: var(--theme-color);
+      border: none;
+      border-radius: var(--radius-full);
+    }
+
+    /* ================================================================
+       EXPAND BUTTON
+       ================================================================ */
+    .cat-tags-expand-btn {
+      font-size: 0.75rem;
+      color: var(--theme-text-muted);
+      margin-top: 0.25rem;
+      text-align: right;
+      cursor: pointer;
+      font-weight: 600;
+      display: block;
+      transition: color 0.2s ease;
+      user-select: none;
+      background: none;
+      border: none;
+      padding: 0;
+      width: fit-content;
+      align-self: flex-end;
+    }
+
+    .cat-tags-expand-btn:hover {
+      color: var(--theme-color);
+    }
+
+    .cat-tags-expand-btn:focus-visible {
+      outline: 2px solid var(--theme-color);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* ================================================================
+       DEMO CARDS
+       ================================================================ */
+    .demo-card {
+      background-color: var(--theme-bg-surface);
+      border: 1px solid var(--theme-border-primary);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .demo-card__title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--theme-text-primary);
+    }
+
+    .demo-card__desc {
+      font-size: 0.9rem;
+      color: var(--theme-text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .cat-tag-area {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cat-tag-wrapper {
+      max-height: 3.4em;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      position: relative;
+      mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    }
+
+    .cat-tag-wrapper.is-expanded {
+      overflow: visible !important;
+      mask-image: none;
+      -webkit-mask-image: none;
+      max-height: none !important;
+      height: auto !important;
+    }
+
+    .cat-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* ================================================================
+       COLOR SWATCHES
+       ================================================================ */
+    .color-info {
+      background: var(--theme-bg-surface);
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .color-swatch {
+      display: inline-block;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 4px;
+      vertical-align: middle;
+      margin-right: 0.5rem;
+      border: 1px solid var(--theme-border-muted);
+    }
+  </style>
+</head>
+<body>
+  <h1>Tag Button Design - All Themes</h1>
+
+  <!-- Theme Switcher -->
+  <div class="theme-switcher">
+    <button class="theme-btn active" data-theme="light">Light</button>
+    <button class="theme-btn" data-theme="dark">Dark</button>
+    <button class="theme-btn" data-theme="blue-professional">Blue Professional</button>
+    <button class="theme-btn" data-theme="green-forest">Green Forest</button>
+    <button class="theme-btn" data-theme="peachoff">Peach</button>
+    <button class="theme-btn" data-theme="purplegems">Purple Gems</button>
+    <button class="theme-btn" data-theme="dracula">Dracula</button>
+    <button class="theme-btn" data-theme="accessible">Accessible</button>
+  </div>
+
+  <!-- Color Generation Info -->
+  <div class="demo-card">
+    <div class="demo-card__title">Color Generation</div>
+    <p class="demo-card__desc">Colors are generated from category/tag ID using HSL with fixed saturation (70%) and lightness (58%) for universal accessibility.</p>
+    <div class="color-info">
+      <strong>Current Implementation:</strong><br>
+      • Universal lightness: 58% (works on both light and dark themes)<br>
+      • Yellow hues (40-65°): 80% saturation for better visibility<br>
+      • All other hues: 70% saturation<br>
+      • Hover: Full color background with white text
+    </div>
+  </div>
+
+  <!-- Tag States Demo -->
+  <h2>Tag States</h2>
+  <div class="demo-card">
+    <div class="cat-tags" id="tagStatesDemo">
+      <!-- Tags will be inserted by JS -->
+    </div>
+  </div>
+
+  <!-- Card with Tags Demo -->
+  <h2>Card with Tags (like Technology Stacks)</h2>
+  <div class="demo-card">
+    <div class="demo-card__title">Web Development</div>
+    <p class="demo-card__desc">Full-stack web development technologies and frameworks</p>
+    <div class="cat-tag-area">
+      <div class="cat-tag-wrapper">
+        <div class="cat-tags">
+          <span class="cat-tag" style="--theme-color: hsl(0, 70%, 58%); --theme-rgb: 224, 70, 70;">JavaScript</span>
+          <span class="cat-tag" style="--theme-color: hsl(200, 70%, 58%); --theme-rgb: 66, 135, 245;">TypeScript</span>
+          <span class="cat-tag" style="--theme-color: hsl(150, 70%, 58%); --theme-rgb: 50, 200, 120;">Node.js</span>
+          <span class="cat-tag" style="--theme-color: hsl(260, 70%, 58%); --theme-rgb: 130, 90, 240;">React</span>
+          <span class="cat-tag" style="--theme-color: hsl(180, 70%, 58%); --theme-rgb: 60, 180, 200;">Vue.js</span>
+          <span class="cat-tag" style="--theme-color: hsl(35, 85%, 55%); --theme-rgb: 240, 180, 60;">HTML/CSS</span>
+        </div>
+      </div>
+      <button class="cat-tags-expand-btn" data-visible="3" data-total="6" aria-expanded="false">
+        +3 more
+      </button>
+    </div>
+  </div>
+
+  <!-- Tags Cloud Demo -->
+  <h2>Tags Cloud (with counts)</h2>
+  <div class="demo-card">
+    <div class="cat-tags">
+      <a href="#" class="cat-tag" style="--theme-color: hsl(0, 70%, 58%); --theme-rgb: 224, 70, 70;">JavaScript<span class="cat-tag-badge--inline">12</span></a>
+      <a href="#" class="cat-tag" style="--theme-color: hsl(200, 70%, 58%); --theme-rgb: 66, 135, 245;">TypeScript<span class="cat-tag-badge--inline">8</span></a>
+      <a href="#" class="cat-tag" style="--theme-color: hsl(260, 70%, 58%); --theme-rgb: 130, 90, 240;">React<span class="cat-tag-badge--inline">15</span></a>
+      <a href="#" class="cat-tag" style="--theme-color: hsl(35, 85%, 55%); --theme-rgb: 240, 180, 60;">CSS<span class="cat-tag-badge--inline">10</span></a>
+      <a href="#" class="cat-tag" style="--theme-color: hsl(120, 70%, 58%); --theme-rgb: 50, 200, 100;">Node.js<span class="cat-tag-badge--inline">7</span></a>
+      <a href="#" class="cat-tag" style="--theme-color: hsl(280, 70%, 58%); --theme-rgb: 160, 90, 220;">Python<span class="cat-tag-badge--inline">9</span></a>
+      <a href="#" class="cat-tag" style="--theme-color: hsl(45, 80%, 55%); --theme-rgb: 230, 180, 70;">Java<span class="cat-tag-badge--inline">6</span></a>
+      <a href="#" class="cat-tag" style="--theme-color: hsl(220, 70%, 58%); --theme-rgb: 80, 140, 220;">Go<span class="cat-tag-badge--inline">4</span></a>
+    </div>
+  </div>
+
+  <!-- Category Card Demo -->
+  <h2>Category Card (like Categories section)</h2>
+  <div class="demo-card" style="max-width: 350px;">
+    <div style="height: 160px; background: linear-gradient(135deg, hsl(200, 70%, 58%), hsl(260, 70%, 58%)); border-radius: 0.75rem 0.75rem 0 0; margin: -1.5rem -1.5rem 1rem; position: relative;">
+      <div class="cat-tag-badge" style="top: 1rem; right: 1rem;">
+        <span class="cat-tag-badge__dot"></span>
+        <span>25 Articles</span>
+      </div>
+    </div>
+    <div class="demo-card__title">Web Development</div>
+    <div class="cat-tags">
+      <a href="#" class="cat-tag" style="--theme-color: hsl(200, 70%, 58%); --theme-rgb: 66, 135, 245;">JavaScript</a>
+      <a href="#" class="cat-tag" style="--theme-color: hsl(260, 70%, 58%); --theme-rgb: 130, 90, 240;">React</a>
+      <a href="#" class="cat-tag" style="--theme-color: hsl(35, 85%, 55%); --theme-rgb: 240, 180, 60;">CSS</a>
+      <a href="#" class="cat-tag" style="--theme-color: hsl(150, 70%, 58%); --theme-rgb: 50, 200, 120;">Node.js</a>
+    </div>
+  </div>
+
+  <script>
+    // ================================================================
+    // COLOR GENERATION (from utils.ts)
+    // ================================================================
+    function hashString(str) {
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        const char = str.charCodeAt(i);
+        hash = (hash << 5) - hash + char;
+        hash = hash & hash;
+      }
+      return Math.abs(hash);
+    }
+
+    function hslToRgb(hsl) {
+      const match = hsl.match(/hsl\((\d+),\s*(\d+)%,\s*(\d+)%\)/);
+      if (!match) return "0, 0, 0";
+
+      const h = parseInt(match[1]) / 360;
+      const s = parseInt(match[2]) / 100;
+      const l = parseInt(match[3]) / 100;
+
+      let r, g, b;
+
+      if (s === 0) {
+        r = g = b = l;
+      } else {
+        const hue2rgb = (p, q, t) => {
+          if (t < 0) t += 1;
+          if (t > 1) t -= 1;
+          if (t < 1/6) return p + (q - p) * 6 * t;
+          if (t < 1/2) return q;
+          if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+          return p;
+        };
+
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        r = hue2rgb(p, q, h + 1/3);
+        g = hue2rgb(p, q, h);
+        b = hue2rgb(p, q, h - 1/3);
+      }
+
+      return `${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)}`;
+    }
+
+    function generateUniversalColor(id) {
+      const hue = hashString(id) % 360;
+      const isYellowHue = hue >= 40 && hue <= 65;
+      const saturation = isYellowHue ? 80 : 70;
+      const lightness = 58;
+      return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+    }
+
+    // ================================================================
+    // TAG STATES DEMO
+    // ================================================================
+    const tagLabels = [
+      'JavaScript', 'Python', 'React', 'Vue', 'Angular', 'Node.js',
+      'TypeScript', 'CSS', 'HTML', 'Go', 'Rust', 'Java'
+    ];
+
+    function createTagStatesDemo() {
+      const container = document.getElementById('tagStatesDemo');
+      container.innerHTML = '';
+
+      tagLabels.forEach(label => {
+        const color = generateUniversalColor(label);
+        const rgb = hslToRgb(color);
+
+        // Normal tag
+        const normalTag = document.createElement('span');
+        normalTag.className = 'cat-tag';
+        normalTag.style.setProperty('--theme-color', color);
+        normalTag.style.setProperty('--theme-rgb', rgb);
+        normalTag.textContent = label;
+        normalTag.title = `HSL: ${color}`;
+        container.appendChild(normalTag);
+      });
+    }
+
+    // ================================================================
+    // THEME SWITCHER
+    // ================================================================
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const theme = btn.dataset.theme;
+        document.documentElement.setAttribute('data-theme', theme);
+
+        document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // ================================================================
+    // EXPAND BUTTON HANDLER
+    // ================================================================
+    document.querySelectorAll('.cat-tags-expand-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const wrapper = this.parentElement.querySelector('.cat-tag-wrapper');
+        const isExpanded = this.getAttribute('aria-expanded') === 'true';
+        const visible = parseInt(this.dataset.visible) || 3;
+        const total = parseInt(this.dataset.total) || 6;
+
+        wrapper.classList.toggle('is-expanded', !isExpanded);
+        this.setAttribute('aria-expanded', String(!isExpanded));
+        this.textContent = isExpanded ? `+${total - visible} more` : 'Show less';
+      });
+    });
+
+    // Initialize
+    createTagStatesDemo();
+  </script>
+</body>
+</html>

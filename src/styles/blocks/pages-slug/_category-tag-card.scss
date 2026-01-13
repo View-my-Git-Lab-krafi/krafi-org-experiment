@@ -137,17 +137,6 @@
   z-index: 2;
   backdrop-filter: blur(12px);
   border: 1px solid var(--theme-border-muted, rgba(255, 255, 255, 0.3));
-
-  &--inline {
-    position: static;
-    margin-left: 0.35rem;
-    padding: 0.15rem 0.5rem;
-    font-size: 0.7rem;
-    background-color: rgba(var(--theme-rgb), 0.15);
-    color: var(--theme-color);
-    border: none;
-    border-radius: var(--radius-full, 9999px);
-  }
 }
 
 .cat-tag-badge__dot {
@@ -189,17 +178,26 @@
   justify-content: flex-start;
 }
 
-// Tag
+// Tag - Uses CSS-based theme adaptation via --tag-hue
+// Light theme (default): Pastel background with dark text for 8:1+ contrast
 .cat-tag,
 a.cat-tag {
+  // Default theme-aware values (light theme)
+  // Note: Lightness is calculated to ensure contrast - yellow (hue ~50) needs darker text
+  --tag-bg: hsl(var(--tag-hue), 75%, 94%);
+  --tag-border: hsl(var(--tag-hue), 55%, 75%);
+  --tag-text: hsl(var(--tag-hue), 90%, 18%);
+  --tag-hover-bg: hsl(var(--tag-hue), 90%, 18%);
+  --tag-hover-text: #ffffff;
+
+  background-color: var(--tag-bg);
+  color: var(--tag-text);
+  border: 1px solid var(--tag-border);
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 600;
-  padding: 0.3rem 0.75rem;
-  border-radius: var(--radius-full, 9999px);
-  background-color: rgba(var(--theme-rgb), 0.08);
-  color: var(--theme-color);
-  border: 1px solid rgba(var(--theme-rgb), 0.15);
-  transition: all 0.2s;
+  transition: all 0.2s ease;
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
@@ -208,15 +206,15 @@ a.cat-tag {
   gap: 0.15rem;
 
   &:hover {
-    background-color: var(--theme-color);
-    color: white;
+    background-color: var(--tag-hover-bg);
+    color: var(--tag-hover-text);
     transform: translateY(-2px);
     box-shadow: none;
     border-color: transparent;
   }
 
   &:focus-visible {
-    outline: 2px solid var(--theme-color);
+    outline: 2px solid var(--theme-focus-ring, #2563eb);
     outline-offset: 2px;
   }
 
@@ -227,6 +225,54 @@ a.cat-tag {
   &--cloud {
     padding: 0.3rem 0.75rem;
   }
+}
+
+// Dark theme override
+[data-theme="dark"] .cat-tag,
+[data-theme="dark"] a.cat-tag {
+  --tag-bg: hsl(var(--tag-hue), 60%, 12%);
+  --tag-border: hsl(var(--tag-hue), 60%, 25%);
+  --tag-text: hsl(var(--tag-hue), 80%, 90%);
+  --tag-hover-bg: hsl(var(--tag-hue), 80%, 90%);
+  --tag-hover-text: #0f172a;
+}
+
+// Dracula theme override (same as dark)
+[data-theme="dracula"] .cat-tag,
+[data-theme="dracula"] a.cat-tag {
+  --tag-bg: hsl(var(--tag-hue), 60%, 14%);
+  --tag-border: hsl(var(--tag-hue), 60%, 28%);
+  --tag-text: hsl(var(--tag-hue), 85%, 92%);
+  --tag-hover-bg: hsl(var(--tag-hue), 85%, 92%);
+  --tag-hover-text: #282a36;
+}
+
+// Accessible theme override - Strict 7:1+ contrast (WCAG AAA)
+[data-theme="accessible"] .cat-tag,
+[data-theme="accessible"] a.cat-tag {
+  --tag-bg: #ffffff;
+  --tag-border: #000000;
+  --tag-text: #000000;
+  --tag-hover-bg: #000000;
+  --tag-hover-text: #ffffff;
+  border-width: 2px;
+
+  &:hover {
+    box-shadow: 0 0 0 2px var(--tag-text);
+  }
+}
+
+// Count badge - Inline text with parentheses (10)
+.cat-tag__count {
+  margin-left: 0.15rem;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+// Accessible theme count
+[data-theme="accessible"] .cat-tag__count {
+  opacity: 1;
+  font-weight: 700;
 }
 
 // Expand Button

@@ -5,7 +5,7 @@
 
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getAllBlogPosts } from "../../js/blogData";
-import { processBlogPosts, hashString, generateUniversalColor } from "../../lib/category_and_tag/utils";
+import { processBlogPosts, generateUniversalColor, getTagHue } from "../../lib/category_and_tag/utils";
 import { PAGE_CONFIG } from "../../lib/category_and_tag/constants";
 
 // Constants for configuration
@@ -207,9 +207,12 @@ function getCardSearchText(name: string, items: string[]): string {
                     <div class="cat-tag-area">
                       <div class="cat-tag-wrapper">
                         <div class="cat-tags">
-                          {item.subcategories?.map((sub: string) => (
-                            <span class="cat-tag">{sub}</span>
-                          ))}
+                          {item.subcategories?.map((sub: string) => {
+                            const subSlug = sub.toLowerCase().replace(/\s+/g, '-');
+                            return (
+                              <span class="cat-tag" style={`--tag-hue: ${getTagHue(subSlug)}`}>{sub}</span>
+                            );
+                          })}
                         </div>
                       </div>
                       {item.subcategories && item.subcategories.length > TAG_EXPAND_THRESHOLD && (
@@ -290,9 +293,14 @@ function getCardSearchText(name: string, items: string[]): string {
                   <div class="cat-tag-area">
                     <div class="cat-tag-wrapper">
                       <div class="cat-tags">
-                        {item.tags?.map((tag: string) => (
-                          <a href={`/tag/${tag.toLowerCase().replace(/\s+/g, '-')}/`} class="cat-tag">{tag}</a>
-                        ))}
+                        {item.tags?.map((tag: string) => {
+                          const tagSlug = tag.toLowerCase().replace(/\s+/g, '-');
+                          return (
+                            <a href={`/tag/${tagSlug}/`} class="cat-tag" style={`--tag-hue: ${getTagHue(tagSlug)}`}>
+                              {tag}
+                            </a>
+                          );
+                        })}
                       </div>
                     </div>
                     {item.tags && item.tags.length > TAG_EXPAND_THRESHOLD && (
@@ -330,17 +338,11 @@ function getCardSearchText(name: string, items: string[]): string {
 
         <!-- Tags Cloud -->
         <div id="tagsCloud" class="topic-tags-cloud">
-          {tags.map((tag: any) => {
-            const bgColor = generateUniversalColor(tag.id);
-            const colorRgb = colorToRgb(bgColor);
-
-            return (
-              <a href={tag.url} class="cat-tag cat-tag--cloud" data-search={tag.name.toLowerCase()} style={`--theme-color: ${bgColor}; --theme-rgb: ${colorRgb};`}>
-                {tag.name}
-                <span class="cat-tag-badge cat-tag-badge--inline">{tag.count}</span>
-              </a>
-            );
-          })}
+          {tags.map((tag: any) => (
+            <a href={tag.url} class="cat-tag cat-tag--cloud" data-search={tag.name.toLowerCase()} style={`--tag-hue: ${getTagHue(tag.id)}`}>
+              {tag.name}<span class="cat-tag__count">({tag.count})</span>
+            </a>
+          ))}
         </div>
       </section>
     </div>
