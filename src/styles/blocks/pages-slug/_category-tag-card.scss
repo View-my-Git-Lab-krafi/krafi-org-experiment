@@ -294,6 +294,7 @@ a.cat-tag {
   cursor: pointer;
   user-select: none;
   transition: color 0.2s ease;
+  margin-left: auto;
 
   &:hover {
     color: var(--theme-color);
