@@ -7,7 +7,7 @@ import { getAllBlogPosts } from "../../js/blogData";
 import { processBlogPosts, getTagHue } from "../../lib/category_and_tag/utils";
 import { PAGE_CONFIG, TAG_EXPAND_THRESHOLD } from "../../lib/category_and_tag/constants";
 
-// Constants
+// Page configuration
 const LOAD_MORE_BATCH_SIZE = 6;
 
 // Process blog data
@@ -18,6 +18,7 @@ const { superCategoryCounts, categories, tags, stats } = processedData;
 // Template Helpers
 // -----------------------------------------------------------------------------
 
+// Convert hex color to RGB for CSS custom properties
 function hexToRgb(hex: string): string {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
   if (result) {
@@ -26,8 +27,36 @@ function hexToRgb(hex: string): string {
   return "0, 0, 0";
 }
 
+// Generate search-friendly text from card data
 function getSearchText(name: string, items: string[]): string {
   return `${name} ${items?.join(' ') || ''}`.toLowerCase();
+}
+
+// Generate expandable button HTML (reusable component)
+function getExpandButton(total: number, threshold: number): string {
+  if (total <= threshold) return '';
+  const moreCount = total - threshold;
+  return `
+    <button
+      type="button"
+      class="cat-tags-expand-btn"
+      data-visible="${threshold}"
+      data-total="${total}"
+      aria-expanded="false"
+    >
+      +${moreCount} more
+    </button>
+  `;
+}
+
+// Generate tag HTML (reusable helper)
+function getTagHtml(tag: string, href?: string): string {
+  const slug = tag.toLowerCase().replace(/\s+/g, '-');
+  const hue = getTagHue(slug);
+  if (href) {
+    return `<a href="${href}" class="cat-tag" style="--tag-hue: ${hue}">${tag}</a>`;
+  }
+  return `<span class="cat-tag" style="--tag-hue: ${hue}">${tag}</span>`;
 }
 ---
 
@@ -161,23 +190,14 @@ function getSearchText(name: string, items: string[]): string {
                     </div>
                     <p class="cat-tag-card__desc">{item.description}</p>
                     <div class="cat-tag-area">
-                      {item.subcategories && item.subcategories.length > TAG_EXPAND_THRESHOLD && (
-                        <input type="checkbox" class="expand-checkbox" />
-                      )}
                       <div class="cat-tag-wrapper">
                         <div class="cat-tags">
-                          {item.subcategories?.map((sub: string) => {
-                            const subSlug = sub.toLowerCase().replace(/\s+/g, '-');
-                            return <span class="cat-tag" style={`--tag-hue: ${getTagHue(subSlug)}`}>{sub}</span>;
-                          })}
+                          {item.subcategories?.map((sub: string) => (
+                            <Fragment set:html={getTagHtml(sub)} />
+                          ))}
                         </div>
                       </div>
-                      {item.subcategories && item.subcategories.length > TAG_EXPAND_THRESHOLD && (
-                        <label class="cat-tags-expand-btn">
-                          <span class="expand-show">+{item.subcategories.length - TAG_EXPAND_THRESHOLD} more</span>
-                          <span class="expand-hide">Show less</span>
-                        </label>
-                      )}
+                      <Fragment set:html={getExpandButton(item.subcategories?.length || 0, TAG_EXPAND_THRESHOLD)} />
                     </div>
                   </div>
                 </article>
@@ -237,27 +257,14 @@ function getSearchText(name: string, items: string[]): string {
                     <a href={item.url} style="text-decoration: none; color: inherit;">{item.name}</a>
                   </h3>
                   <div class="cat-tag-area">
-                    {item.tags && item.tags.length > TAG_EXPAND_THRESHOLD && (
-                      <input type="checkbox" class="expand-checkbox" />
-                    )}
                     <div class="cat-tag-wrapper">
                       <div class="cat-tags">
-                        {item.tags?.map((tag: string) => {
-                          const tagSlug = tag.toLowerCase().replace(/\s+/g, '-');
-                          return (
-                            <a href={`/tag/${tagSlug}/`} class="cat-tag" style={`--tag-hue: ${getTagHue(tagSlug)}`}>
-                              {tag}
-                            </a>
-                          );
-                        })}
+                        {item.tags?.map((tag: string) => (
+                          <Fragment set:html={getTagHtml(tag, `/tag/${tag.toLowerCase().replace(/\s+/g, '-')}/`)} />
+                        ))}
                       </div>
                     </div>
-                    {item.tags && item.tags.length > TAG_EXPAND_THRESHOLD && (
-                      <label class="cat-tags-expand-btn">
-                        <span class="expand-show">+{item.tags.length - TAG_EXPAND_THRESHOLD} more</span>
-                        <span class="expand-hide">Show less</span>
-                      </label>
-                    )}
+                    <Fragment set:html={getExpandButton(item.tags?.length || 0, TAG_EXPAND_THRESHOLD)} />
                   </div>
                 </div>
               </article>
@@ -292,7 +299,21 @@ function getSearchText(name: string, items: string[]): string {
 
 <script type="module" is:inline>
 (() => {
-  const CONFIG = { batchSize: LOAD_MORE_BATCH_SIZE };
+  // ---------------------------------------------------------------------------
+  // Configuration
+  // ---------------------------------------------------------------------------
+  const CONFIG = {
+    batchSize: LOAD_MORE_BATCH_SIZE,
+    visibleThreshold: 4
+  };
+
+  // View mode icons (reusable)
+  const VIEW_ICONS = {
+    grid: `<svg class="view-icon-grid" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>`,
+    list: `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>`
+  };
+
+  // DOM references
   const $ = {
     searchInput: document.getElementById('searchInput'),
     clearSearch: document.getElementById('clearSearch'),
@@ -307,32 +328,40 @@ function getSearchText(name: string, items: string[]): string {
     tagsCloud: null,
   };
 
-  // View mode toggle
+  // ---------------------------------------------------------------------------
+  // Core Functions
+  // ---------------------------------------------------------------------------
+
+  // Toggle between grid/list view
   const setViewMode = (mode) => {
     const isList = mode === 'list';
-    $.viewToggle.innerHTML = isList
-      ? `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>`
-      : `<svg class="view-icon-grid" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>`;
+    $.viewToggle.innerHTML = VIEW_ICONS[isList ? 'list' : 'grid'];
     $.grids.forEach(g => g?.classList.toggle('cat-tag-grid--compact', isList));
     localStorage.setItem('viewMode', mode);
   };
 
-  // Search
+  // Filter cards and tags by search query
   const handleSearch = (query) => {
     const q = query.toLowerCase();
     const hasQuery = q.length > 0;
     $.clearSearch?.classList.toggle('visible', hasQuery);
+
+    // Search in grids
     $.grids.forEach(grid => {
       grid?.querySelectorAll('.cat-tag-card').forEach(card => {
         card.classList.toggle('topic-hidden', hasQuery && !(card.dataset.search || '').includes(q));
       });
     });
+
+    // Search in tags cloud
     $.tagsCloud = $.tagsCloud || document.getElementById('tagsCloud');
     if ($.tagsCloud) {
       $.tagsCloud.querySelectorAll('.cat-tag').forEach(tag => {
         tag.style.display = hasQuery && !(tag.dataset.search || '').includes(q) ? 'none' : '';
       });
     }
+
+    // Update results info
     if (hasQuery) {
       $.searchResults?.classList.remove('topic-hidden');
       const total = $.grids.reduce((sum, g) => sum + (g?.querySelectorAll('.cat-tag-card:not(.topic-hidden)').length || 0), 0);
@@ -340,14 +369,17 @@ function getSearchText(name: string, items: string[]): string {
     } else {
       $.searchResults?.classList.add('topic-hidden');
     }
+
+    // Hide load more buttons during search
     Object.values($.loadBtns).forEach(btn => btn && (btn.style.display = hasQuery ? 'none' : ''));
   };
 
-  // Load more
+  // Load more hidden cards
   const loadMore = (type) => {
     const grid = $.grids[type === 'super' ? 0 : 1];
     const btn = $.loadBtns[type];
     if (!grid || !btn) return;
+
     const hidden = grid.querySelectorAll('.cat-tag-card.topic-hidden');
     let loaded = 0;
     hidden.forEach(card => {
@@ -359,30 +391,85 @@ function getSearchText(name: string, items: string[]): string {
         loaded++;
       }
     });
+
     if (grid.querySelectorAll('.cat-tag-card.topic-hidden').length === 0) btn.style.display = 'none';
   };
 
-  // Initialize
-  const init = () => {
-    setViewMode(localStorage.getItem('viewMode') || 'grid');
-    document.addEventListener('keydown', (e) => {
-      if (e.key === '/' && !e.target.matches('input, textarea')) {
-        e.preventDefault();
-        $.searchInput?.focus();
+  // Expand/collapse tags for all cards in the same row
+  const handleTagExpand = (btn) => {
+    const card = btn.closest('.cat-tag-card');
+    if (!card) return;
+
+    const grid = card.closest('.topic-grid');
+    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+    const visible = parseInt(btn.dataset.visible) || CONFIG.visibleThreshold;
+    const total = parseInt(btn.dataset.total) || 0;
+
+    // Find all cards in the same visual row
+    const cardTop = card.offsetTop;
+    const rowCards = Array.from(grid?.querySelectorAll('.cat-tag-card:not(.topic-hidden)') || [])
+      .filter((c) => Math.abs((c as HTMLElement).offsetTop - cardTop) < 10);
+
+    // Toggle state for all cards in row
+    rowCards.forEach((c) => {
+      const wrapper = c.querySelector('.cat-tag-wrapper');
+      const btnEl = c.querySelector('.cat-tags-expand-btn');
+      if (wrapper && btnEl) {
+        const expand = !isExpanded;
+        wrapper.classList.toggle('is-expanded', expand);
+        (btnEl as HTMLElement).setAttribute('aria-expanded', String(expand));
+        (btnEl as HTMLElement).textContent = expand ? 'Show less' : `+${total - visible} more`;
       }
     });
+  };
+
+  // ---------------------------------------------------------------------------
+  // Event Handlers
+  // ---------------------------------------------------------------------------
+
+  // Keyboard shortcut for search
+  const handleKeydown = (e) => {
+    if (e.key === '/' && !e.target.matches('input, textarea')) {
+      e.preventDefault();
+      $.searchInput?.focus();
+    }
+  };
+
+  // Clear search
+  const clearSearch = () => {
+    $.searchInput.value = '';
+    handleSearch('');
+    $.searchInput.focus();
+  };
+
+  // Toggle view mode
+  const toggleViewMode = () => {
+    const current = localStorage.getItem('viewMode') || 'grid';
+    setViewMode(current === 'grid' ? 'list' : 'grid');
+  };
+
+  // Handle card expand clicks (event delegation)
+  const handleCardClick = (e) => {
+    const btn = (e.target as HTMLElement).closest('.cat-tags-expand-btn');
+    if (btn) handleTagExpand(btn);
+  };
+
+  // ---------------------------------------------------------------------------
+  // Initialization
+  // ---------------------------------------------------------------------------
+  const init = () => {
+    // Restore saved preferences
+    setViewMode(localStorage.getItem('viewMode') || 'grid');
+
+    // Bind events
+    document.addEventListener('keydown', handleKeydown);
     $.searchInput?.addEventListener('input', (e) => handleSearch(e.target.value));
-    $.clearSearch?.addEventListener('click', () => {
-      $.searchInput.value = '';
-      handleSearch('');
-      $.searchInput.focus();
-    });
-    $.viewToggle?.addEventListener('click', () => {
-      setViewMode((localStorage.getItem('viewMode') || 'grid') === 'grid' ? 'list' : 'grid');
-    });
+    $.clearSearch?.addEventListener('click', clearSearch);
+    $.viewToggle?.addEventListener('click', toggleViewMode);
     Object.keys($.loadBtns).forEach(key => {
       $.loadBtns[key]?.addEventListener('click', () => loadMore(key));
     });
+    document.body.addEventListener('click', handleCardClick);
   };
 
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();

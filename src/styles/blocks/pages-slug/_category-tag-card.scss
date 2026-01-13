@@ -160,30 +160,26 @@
 }
 
 .cat-tag-wrapper {
-  max-height: 3.4em;
+  max-height: 4.5em;
   overflow: hidden;
   transition: max-height 0.4s ease;
   position: relative;
-  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-}
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
 
-// Expand via checkbox hack - sibling selector
-.expand-checkbox {
-  display: none;
-}
-
-.expand-checkbox:checked ~ .cat-tag-wrapper {
-  max-height: none !important;
-  mask-image: none;
-  -webkit-mask-image: none;
+  &.is-expanded {
+    overflow: visible !important;
+    mask-image: none;
+    -webkit-mask-image: none;
+    max-height: none !important;
+    height: auto !important;
+  }
 }
 
 .cat-tags {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm, 0.5rem);
-  justify-content: flex-start;
 }
 
 // -----------------------------------------------------------------------------
@@ -280,7 +276,7 @@ a.cat-tag {
 }
 
 // -----------------------------------------------------------------------------
-// Expand Button - Checkbox Hack
+// Expand Button - JavaScript controlled
 // -----------------------------------------------------------------------------
 .cat-tags-expand-btn {
   position: relative;
@@ -299,35 +295,13 @@ a.cat-tag {
   user-select: none;
   transition: color 0.2s ease;
 
-  input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .expand-show {
-    display: inline;
-  }
-  .expand-hide {
-    display: none;
-  }
-
   &:hover {
     color: var(--theme-color);
   }
+
   &:focus-visible {
     outline: 2px solid var(--theme-color);
     outline-offset: 2px;
-  }
-}
-
-// Show/hide based on checkbox state
-.expand-checkbox:checked ~ .cat-tags-expand-btn {
-  .expand-show {
-    display: none;
-  }
-  .expand-hide {
-    display: inline;
   }
 }
 
