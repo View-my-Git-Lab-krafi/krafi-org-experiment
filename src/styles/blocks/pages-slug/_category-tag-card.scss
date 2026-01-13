@@ -113,6 +113,10 @@
   }
 }
 
+.cat-tag-card--md .cat-tag-card__title {
+  margin-bottom: var(--spacing-sm, 0.5rem);
+}
+
 .cat-tag-card__desc {
   font-size: 0.9rem;
   color: var(--theme-text-muted);
