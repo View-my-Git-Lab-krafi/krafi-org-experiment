@@ -97,25 +97,25 @@ function getExpandButton(total: number, threshold: number): string {
 
 <MainLayout title={PAGE_CONFIG.title}>
   <section class="min-h-screen theme-bg-surface" aria-label="Categories and Tags">
-    <div class="container margin-inline-auto py-20">
+    <div class="container margin-inline-auto py-12">
       <!-- Hero Section -->
-      <div class="text-center margin-block-20">
-        <div class="inline-flex items-center justify-center w-20 h-20 theme-bg-primary radius-[2rem] margin-block-8 border theme-border-primary shadow-xl">
-          <svg class="w-10 h-10 theme-color-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="text-center margin-block-12">
+        <div class="inline-flex items-center justify-center w-16 h-16 theme-bg-primary radius-[1.5rem] margin-block-6 border theme-border-primary shadow-lg">
+          <svg class="w-8 h-8 theme-color-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
           </svg>
         </div>
 
-        <h1 class="text-5xl md:text-7xl font-bold theme-text-primary margin-block-8 tracking-tight">
+        <h1 class="text-4xl md:text-6xl font-bold theme-text-primary margin-block-6 tracking-tight">
           Categories & Tags
         </h1>
 
-        <p class="text-2xl theme-text-muted max-width-3xl margin-inline-auto leading-relaxed font-light margin-block-8">
+        <p class="text-lg theme-text-muted max-width-3xl margin-inline-auto leading-relaxed font-light margin-block-6">
           {PAGE_CONFIG.description}
         </p>
 
         <!-- Statistics -->
-        <div class="flex justify-center gap-8 margin-block-12 text-sm theme-text-muted">
+        <div class="flex justify-center gap-6 margin-block-8 text-sm theme-text-muted">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 radius-full" style="background-color: var(--theme-color-primary);"></span>
             <span>{stats.totalSuperCategories} Technology Stacks</span>
@@ -162,7 +162,7 @@ function getExpandButton(total: number, threshold: number): string {
           <p id="search-help" class="sr-only">Search through all categories, tags, and technology stacks. Press slash to focus.</p>
         </div>
 
-        <div class="w-32 h-1.5 margin-inline-auto radius-full margin-block-10 shadow-lg" style="background: linear-gradient(to right, var(--theme-color-primary), var(--theme-color-secondary), var(--theme-color-accent));"></div>
+        <div class="w-32 h-1.5 margin-inline-auto radius-full margin-block-8 shadow-lg" style="background: linear-gradient(to right, var(--theme-color-primary), var(--theme-color-secondary), var(--theme-color-accent));"></div>
       </div>
     </div>
 
@@ -180,7 +180,7 @@ function getExpandButton(total: number, threshold: number): string {
 
       <!-- Technology Stacks Section -->
       {PAGE_CONFIG.ui.superCategory.enabled && (
-        <section class="margin-block-24" aria-labelledby="super-categories-heading">
+        <section class="margin-block-16" aria-labelledby="super-categories-heading">
           <div class="topic-section-header">
             <div class="topic-section-icon" style="background: linear-gradient(135deg, var(--theme-color-primary), var(--theme-color-secondary));">
               <span aria-hidden="true">{PAGE_CONFIG.ui.superCategory.icon}</span>
@@ -232,7 +232,7 @@ function getExpandButton(total: number, threshold: number): string {
       )}
 
       <!-- Categories Section -->
-      <section class="margin-block-24" aria-labelledby="categories-heading">
+      <section class="margin-block-16" aria-labelledby="categories-heading">
         <div class="topic-section-header">
           <div class="topic-section-icon" style="background: linear-gradient(135deg, var(--theme-color-secondary), var(--theme-color-accent));">
             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
