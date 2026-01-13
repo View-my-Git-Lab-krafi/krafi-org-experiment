@@ -5,7 +5,7 @@
 
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getAllBlogPosts } from "../../js/blogData";
-import { processBlogPosts, hashString } from "../../lib/category_and_tag/utils";
+import { processBlogPosts, hashString, generateUniversalColor } from "../../lib/category_and_tag/utils";
 import { PAGE_CONFIG } from "../../lib/category_and_tag/constants";
 
 // Constants for configuration
@@ -19,8 +19,51 @@ const { superCategoryCounts, categories, tags, stats } = processedData;
 // Helper function to convert hex color to RGB values for CSS custom properties
 function hexToRgb(hex: string): string {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-  if (!result) return "0, 0, 0";
-  return `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`;
+  if (result) {
+    return `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`;
+  }
+  return "0, 0, 0";
+}
+
+// Helper function to convert HSL color to RGB values for CSS custom properties
+function hslToRgb(hsl: string): string {
+  // Match hsl(h, s%, l%) format
+  const match = hsl.match(/hsl\((\d+),\s*(\d+)%,\s*(\d+)%\)/);
+  if (!match) return "0, 0, 0";
+
+  const h = parseInt(match[1]) / 360;
+  const s = parseInt(match[2]) / 100;
+  const l = parseInt(match[3]) / 100;
+
+  let r: number, g: number, b: number;
+
+  if (s === 0) {
+    r = g = b = l;
+  } else {
+    const hue2rgb = (p: number, q: number, t: number) => {
+      if (t < 0) t += 1;
+      if (t > 1) t -= 1;
+      if (t < 1/6) return p + (q - p) * 6 * t;
+      if (t < 1/2) return q;
+      if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+      return p;
+    };
+
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    r = hue2rgb(p, q, h + 1/3);
+    g = hue2rgb(p, q, h);
+    b = hue2rgb(p, q, h - 1/3);
+  }
+
+  return `${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)}`;
+}
+
+// Helper function to get RGB from any color format (hex or hsl)
+function colorToRgb(color: string): string {
+  if (color.startsWith('#')) return hexToRgb(color);
+  if (color.startsWith('hsl')) return hslToRgb(color);
+  return "0, 0, 0";
 }
 
 // Generate card attributes for search functionality
@@ -52,19 +95,19 @@ function getCardSearchText(name: string, items: string[]): string {
         <!-- Statistics Display -->
         <div class="flex justify-center gap-8 margin-block-12 text-sm theme-text-muted">
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 theme-color-primary radius-full"></span>
+            <span class="w-2 h-2 radius-full" style="background-color: var(--theme-color-primary);"></span>
             <span>{stats.totalSuperCategories} Technology Stacks</span>
           </div>
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 theme-color-secondary radius-full"></span>
+            <span class="w-2 h-2 radius-full" style="background-color: var(--theme-color-secondary);"></span>
             <span>{stats.totalCategories} Categories</span>
           </div>
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 theme-color-success radius-full"></span>
+            <span class="w-2 h-2 radius-full" style="background-color: var(--theme-color-success);"></span>
             <span>{stats.totalTags} Tags</span>
           </div>
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 theme-color-accent radius-full"></span>
+            <span class="w-2 h-2 radius-full" style="background-color: var(--theme-color-accent);"></span>
             <span>{stats.totalPosts} Articles</span>
           </div>
         </div>
@@ -97,7 +140,7 @@ function getCardSearchText(name: string, items: string[]): string {
           <p id="search-help" class="sr-only">Search through all categories, tags, and technology stacks. Press slash to focus the search input.</p>
         </div>
 
-        <div class="w-32 h-1.5 bg-gradient-to-r from-primary via-secondary to-accent margin-inline-auto radius-full margin-block-10 shadow-lg"></div>
+        <div class="w-32 h-1.5 margin-inline-auto radius-full margin-block-10 shadow-lg" style="background: linear-gradient(to right, var(--theme-color-primary), var(--theme-color-secondary), var(--theme-color-accent));"></div>
       </div>
     </div>
 
@@ -214,9 +257,8 @@ function getCardSearchText(name: string, items: string[]): string {
         <!-- Categories Grid -->
         <div id="categoriesGrid" class="topic-grid" data-section="category">
           {categories.map((item: any, index: number) => {
-            const hue = (hashString(item.id) % 360);
-            const bgColor = `hsl(${hue}, 70%, 65%)`;
-            const colorRgb = hexToRgb(bgColor);
+            const bgColor = generateUniversalColor(item.id);
+            const colorRgb = colorToRgb(bgColor);
             const visible = index < PAGE_CONFIG.initialDisplayLimits.categories;
             const searchText = getCardSearchText(item.name, item.tags);
 
@@ -289,9 +331,8 @@ function getCardSearchText(name: string, items: string[]): string {
         <!-- Tags Cloud -->
         <div id="tagsCloud" class="topic-tags-cloud">
           {tags.map((tag: any) => {
-            const hue = (hashString(tag.id) % 360);
-            const bgColor = `hsl(${hue}, 70%, 65%)`;
-            const colorRgb = hexToRgb(bgColor);
+            const bgColor = generateUniversalColor(tag.id);
+            const colorRgb = colorToRgb(bgColor);
 
             return (
               <a href={tag.url} class="cat-tag cat-tag--cloud" data-search={tag.name.toLowerCase()} style={`--theme-color: ${bgColor}; --theme-rgb: ${colorRgb};`}>
@@ -472,8 +513,9 @@ function getCardSearchText(name: string, items: string[]): string {
 
       // Tag expand - event delegation
       document.addEventListener('click', (e) => {
-        if (e.target.classList.contains('cat-tags-expand-btn')) {
-          handleTagExpand(e.target);
+        const btn = e.target.closest('.cat-tags-expand-btn');
+        if (btn) {
+          handleTagExpand(btn);
         }
       });
     };

@@ -202,11 +202,81 @@ export async function processBlogPosts(
 }
 
 /**
- * Generate dynamic background color for category cards
+ * List of light themes that need darker colors
  */
-export function generateCategoryColor(categoryId: string): string {
+const LIGHT_THEMES = [
+  "light",
+  "blue-professional",
+  "green-forest",
+  "peachoff",
+  "purplegems",
+  "accessible",
+];
+
+/**
+ * Theme IDs that are dark (need lighter colors)
+ */
+const DARK_THEMES = ["dark", "dracula"];
+
+/**
+ * Check if theme is light (needs darker generated colors)
+ */
+export function isLightTheme(themeId: string): boolean {
+  return LIGHT_THEMES.includes(themeId);
+}
+
+/**
+ * Check if theme is dark (needs lighter generated colors)
+ */
+export function isDarkTheme(themeId: string): boolean {
+  return DARK_THEMES.includes(themeId);
+}
+
+/**
+ * Generate dynamic background color for category cards
+ * Uses theme-aware lightness for better accessibility
+ */
+export function generateCategoryColor(
+  categoryId: string,
+  themeId: string = "light",
+): string {
   const hue = hashString(categoryId) % 360;
-  return `hsl(${hue}, 70%, 65%)`;
+
+  // Problematic hue ranges that need special handling
+  const isYellowHue = hue >= 40 && hue <= 65;
+  const isLight = isLightTheme(themeId);
+  const isDark = isDarkTheme(themeId);
+
+  // Adjust saturation and lightness based on theme and hue
+  let saturation = 70;
+  let lightness = 60; // Medium value works for both themes
+
+  if (isLight) {
+    // Light theme: darker colors for better contrast
+    saturation = isYellowHue ? 85 : 70;
+    lightness = isYellowHue ? 45 : 55;
+  } else if (isDark) {
+    // Dark theme: lighter colors for better contrast
+    saturation = isYellowHue ? 75 : 65;
+    lightness = isYellowHue ? 70 : 78;
+  }
+
+  return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+}
+
+/**
+ * Generate a universal color that works on both light and dark themes
+ * Uses adjusted values for maximum accessibility
+ */
+export function generateUniversalColor(categoryId: string): string {
+  const hue = hashString(categoryId) % 360;
+  const isYellowHue = hue >= 40 && hue <= 65;
+
+  // Universal values that work on most themes
+  const saturation = isYellowHue ? 80 : 70;
+  const lightness = 58; // Sweet spot between light and dark
+
+  return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
 }
 
 /**
