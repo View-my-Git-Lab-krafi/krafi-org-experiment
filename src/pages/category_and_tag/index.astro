@@ -359,15 +359,15 @@ function getExpandButton(total: number, threshold: number): string {
     };
 
     // Initialize pagination for a grid
-    const initPagination = (gridId, sectionType) => {
-      const grid = document.getElementById(gridId);
+    const initPagination = (paginationId, sectionType) => {
+      const grid = document.getElementById(`${paginationId}Grid`);
       if (!grid) return;
 
       const totalItems = parseInt(grid.dataset.totalItems, 10) || 0;
       if (totalItems <= CONFIG.itemsPerPage) return;
 
       paginations[sectionType] = createPagination({
-        id: gridId,
+        id: paginationId,
         totalItems,
         itemsPerPage: CONFIG.itemsPerPage,
         currentPage: 1,
@@ -375,7 +375,7 @@ function getExpandButton(total: number, threshold: number): string {
         onPageChange: ({ currentPage }) => {
           updateVisibleCards(grid, currentPage, CONFIG.itemsPerPage);
         }
-      }).init(gridId);
+      }).init(paginationId);
     };
 
     // Filter cards and tags by search query
@@ -498,8 +498,8 @@ function getExpandButton(total: number, threshold: number): string {
         setViewMode(localStorage.getItem('viewMode') || 'grid');
 
         // Initialize pagination for each grid
-        initPagination('techStacksGrid', 'super');
-        initPagination('categoriesGrid', 'category');
+        initPagination('techStacks', 'super');
+        initPagination('categories', 'category');
 
         // Bind events
         document.addEventListener('keydown', handleKeydown);
