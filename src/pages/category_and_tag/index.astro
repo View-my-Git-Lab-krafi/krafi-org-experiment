@@ -1,22 +1,23 @@
 ---
 // Categories & Tags Page - Unified View
-// Displays all categories, tags, and super-categories in a beautiful grid layout
-// Design matches Topics.html with theme system integration
+// Displays all categories, tags, and super-categories with theme integration
 
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getAllBlogPosts } from "../../js/blogData";
-import { processBlogPosts, generateUniversalColor, getTagHue } from "../../lib/category_and_tag/utils";
-import { PAGE_CONFIG } from "../../lib/category_and_tag/constants";
+import { processBlogPosts, getTagHue } from "../../lib/category_and_tag/utils";
+import { PAGE_CONFIG, TAG_EXPAND_THRESHOLD } from "../../lib/category_and_tag/constants";
 
-// Constants for configuration
-const TAG_EXPAND_THRESHOLD = 3;
+// Constants
 const LOAD_MORE_BATCH_SIZE = 6;
 
-// Process all blog data
+// Process blog data
 const processedData = await processBlogPosts(getAllBlogPosts());
 const { superCategoryCounts, categories, tags, stats } = processedData;
 
-// Helper function to convert hex color to RGB values for CSS custom properties
+// -----------------------------------------------------------------------------
+// Template Helpers
+// -----------------------------------------------------------------------------
+
 function hexToRgb(hex: string): string {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
   if (result) {
@@ -25,59 +26,16 @@ function hexToRgb(hex: string): string {
   return "0, 0, 0";
 }
 
-// Helper function to convert HSL color to RGB values for CSS custom properties
-function hslToRgb(hsl: string): string {
-  // Match hsl(h, s%, l%) format
-  const match = hsl.match(/hsl\((\d+),\s*(\d+)%,\s*(\d+)%\)/);
-  if (!match) return "0, 0, 0";
-
-  const h = parseInt(match[1]) / 360;
-  const s = parseInt(match[2]) / 100;
-  const l = parseInt(match[3]) / 100;
-
-  let r: number, g: number, b: number;
-
-  if (s === 0) {
-    r = g = b = l;
-  } else {
-    const hue2rgb = (p: number, q: number, t: number) => {
-      if (t < 0) t += 1;
-      if (t > 1) t -= 1;
-      if (t < 1/6) return p + (q - p) * 6 * t;
-      if (t < 1/2) return q;
-      if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
-      return p;
-    };
-
-    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-    const p = 2 * l - q;
-    r = hue2rgb(p, q, h + 1/3);
-    g = hue2rgb(p, q, h);
-    b = hue2rgb(p, q, h - 1/3);
-  }
-
-  return `${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)}`;
-}
-
-// Helper function to get RGB from any color format (hex or hsl)
-function colorToRgb(color: string): string {
-  if (color.startsWith('#')) return hexToRgb(color);
-  if (color.startsWith('hsl')) return hslToRgb(color);
-  return "0, 0, 0";
-}
-
-// Generate card attributes for search functionality
-function getCardSearchText(name: string, items: string[]): string {
+function getSearchText(name: string, items: string[]): string {
   return `${name} ${items?.join(' ') || ''}`.toLowerCase();
 }
 ---
 
 <MainLayout title={PAGE_CONFIG.title}>
   <section class="min-h-screen theme-bg-surface" aria-label="Categories and Tags">
-    <!-- Hero Section -->
     <div class="container margin-inline-auto py-20">
+      <!-- Hero Section -->
       <div class="text-center margin-block-20">
-        <!-- Icon and Title -->
         <div class="inline-flex items-center justify-center w-20 h-20 theme-bg-primary radius-[2rem] margin-block-8 border theme-border-primary shadow-xl">
           <svg class="w-10 h-10 theme-color-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
@@ -92,7 +50,7 @@ function getCardSearchText(name: string, items: string[]): string {
           {PAGE_CONFIG.description}
         </p>
 
-        <!-- Statistics Display -->
+        <!-- Statistics -->
         <div class="flex justify-center gap-8 margin-block-12 text-sm theme-text-muted">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 radius-full" style="background-color: var(--theme-color-primary);"></span>
@@ -112,7 +70,7 @@ function getCardSearchText(name: string, items: string[]): string {
           </div>
         </div>
 
-        <!-- Search Input -->
+        <!-- Search -->
         <div class="max-width-xl margin-inline-auto">
           <div class="topic-search">
             <input
@@ -137,7 +95,7 @@ function getCardSearchText(name: string, items: string[]): string {
               </svg>
             </button>
           </div>
-          <p id="search-help" class="sr-only">Search through all categories, tags, and technology stacks. Press slash to focus the search input.</p>
+          <p id="search-help" class="sr-only">Search through all categories, tags, and technology stacks. Press slash to focus.</p>
         </div>
 
         <div class="w-32 h-1.5 margin-inline-auto radius-full margin-block-10 shadow-lg" style="background: linear-gradient(to right, var(--theme-color-primary), var(--theme-color-secondary), var(--theme-color-accent));"></div>
@@ -169,20 +127,18 @@ function getCardSearchText(name: string, items: string[]): string {
             </div>
           </div>
 
-          <!-- Technology Stacks Grid -->
           <div id="techStacksGrid" class="topic-grid" data-section="super">
             {superCategoryCounts.map((item: any, index: number) => {
               const bgColor = item.color || '#3B82F6';
-              const colorRgb = hexToRgb(bgColor);
               const visible = index < PAGE_CONFIG.initialDisplayLimits.technologyStacks;
-              const searchText = getCardSearchText(item.name, item.subcategories);
+              const searchText = getSearchText(item.name, item.subcategories);
 
               return (
                 <article
                   class={`cat-tag-card cat-tag-card--lg ${visible ? '' : 'topic-hidden'}`}
                   data-search={searchText}
                   data-id={item.id}
-                  style={`--theme-color: ${bgColor}; --theme-rgb: ${colorRgb};`}
+                  style={`--theme-color: ${bgColor}; --theme-rgb: ${hexToRgb(bgColor)};`}
                   role="article"
                 >
                   <div class="cat-tag-card__media">
@@ -205,25 +161,22 @@ function getCardSearchText(name: string, items: string[]): string {
                     </div>
                     <p class="cat-tag-card__desc">{item.description}</p>
                     <div class="cat-tag-area">
+                      {item.subcategories && item.subcategories.length > TAG_EXPAND_THRESHOLD && (
+                        <input type="checkbox" class="expand-checkbox" />
+                      )}
                       <div class="cat-tag-wrapper">
                         <div class="cat-tags">
                           {item.subcategories?.map((sub: string) => {
                             const subSlug = sub.toLowerCase().replace(/\s+/g, '-');
-                            return (
-                              <span class="cat-tag" style={`--tag-hue: ${getTagHue(subSlug)}`}>{sub}</span>
-                            );
+                            return <span class="cat-tag" style={`--tag-hue: ${getTagHue(subSlug)}`}>{sub}</span>;
                           })}
                         </div>
                       </div>
                       {item.subcategories && item.subcategories.length > TAG_EXPAND_THRESHOLD && (
-                        <button
-                          class="cat-tags-expand-btn"
-                          data-visible={TAG_EXPAND_THRESHOLD}
-                          data-total={item.subcategories.length}
-                          aria-expanded="false"
-                        >
-                          +{item.subcategories.length - TAG_EXPAND_THRESHOLD} more
-                        </button>
+                        <label class="cat-tags-expand-btn">
+                          <span class="expand-show">+{item.subcategories.length - TAG_EXPAND_THRESHOLD} more</span>
+                          <span class="expand-hide">Show less</span>
+                        </label>
                       )}
                     </div>
                   </div>
@@ -232,12 +185,9 @@ function getCardSearchText(name: string, items: string[]): string {
             })}
           </div>
 
-          <!-- Load More Button -->
           {superCategoryCounts.length > PAGE_CONFIG.initialDisplayLimits.technologyStacks && (
             <div class="topic-cluster margin-block-12">
-              <button id="loadMoreSuper" class="topic-btn" type="button" aria-label="Load more technology stacks">
-                Show More
-              </button>
+              <button id="loadMoreSuper" class="topic-btn" type="button" aria-label="Load more technology stacks">Show More</button>
             </div>
           )}
         </section>
@@ -257,20 +207,16 @@ function getCardSearchText(name: string, items: string[]): string {
           </div>
         </div>
 
-        <!-- Categories Grid -->
         <div id="categoriesGrid" class="topic-grid" data-section="category">
           {categories.map((item: any, index: number) => {
-            const bgColor = generateUniversalColor(item.id);
-            const colorRgb = colorToRgb(bgColor);
             const visible = index < PAGE_CONFIG.initialDisplayLimits.categories;
-            const searchText = getCardSearchText(item.name, item.tags);
+            const searchText = getSearchText(item.name, item.tags);
 
             return (
               <article
                 class={`cat-tag-card cat-tag-card--md ${visible ? '' : 'topic-hidden'}`}
                 data-search={searchText}
                 data-id={item.id}
-                style={`--theme-color: ${bgColor}; --theme-rgb: ${colorRgb};`}
                 role="article"
               >
                 <a href={item.url} class="cat-tag-card__media" style="text-decoration: none;">
@@ -291,6 +237,9 @@ function getCardSearchText(name: string, items: string[]): string {
                     <a href={item.url} style="text-decoration: none; color: inherit;">{item.name}</a>
                   </h3>
                   <div class="cat-tag-area">
+                    {item.tags && item.tags.length > TAG_EXPAND_THRESHOLD && (
+                      <input type="checkbox" class="expand-checkbox" />
+                    )}
                     <div class="cat-tag-wrapper">
                       <div class="cat-tags">
                         {item.tags?.map((tag: string) => {
@@ -304,14 +253,10 @@ function getCardSearchText(name: string, items: string[]): string {
                       </div>
                     </div>
                     {item.tags && item.tags.length > TAG_EXPAND_THRESHOLD && (
-                      <button
-                        class="cat-tags-expand-btn"
-                        data-visible={TAG_EXPAND_THRESHOLD}
-                        data-total={item.tags.length}
-                        aria-expanded="false"
-                      >
-                        +{item.tags.length - TAG_EXPAND_THRESHOLD} more
-                      </button>
+                      <label class="cat-tags-expand-btn">
+                        <span class="expand-show">+{item.tags.length - TAG_EXPAND_THRESHOLD} more</span>
+                        <span class="expand-hide">Show less</span>
+                      </label>
                     )}
                   </div>
                 </div>
@@ -320,12 +265,9 @@ function getCardSearchText(name: string, items: string[]): string {
           })}
         </div>
 
-        <!-- Load More Button -->
         {categories.length > PAGE_CONFIG.initialDisplayLimits.categories && (
           <div class="topic-cluster margin-block-12">
-            <button id="loadMoreCat" class="topic-btn" type="button" aria-label="Load more categories">
-              Show More
-            </button>
+            <button id="loadMoreCat" class="topic-btn" type="button" aria-label="Load more categories">Show More</button>
           </div>
         )}
       </section>
@@ -336,7 +278,6 @@ function getCardSearchText(name: string, items: string[]): string {
           <h2 id="tags-heading" class="text-4xl font-bold theme-text-primary">Tags</h2>
         </div>
 
-        <!-- Tags Cloud -->
         <div id="tagsCloud" class="topic-tags-cloud">
           {tags.map((tag: any) => (
             <a href={tag.url} class="cat-tag cat-tag--cloud" data-search={tag.name.toLowerCase()} style={`--tag-hue: ${getTagHue(tag.id)}`}>
@@ -349,184 +290,101 @@ function getCardSearchText(name: string, items: string[]): string {
   </section>
 </MainLayout>
 
-<!-- JavaScript Functionality -->
 <script type="module" is:inline>
-  (() => {
-    // Configuration constants
-    const CONFIG = {
-      batchSize: 6,
-      visibleThreshold: 3,
-    };
+(() => {
+  const CONFIG = { batchSize: LOAD_MORE_BATCH_SIZE };
+  const $ = {
+    searchInput: document.getElementById('searchInput'),
+    clearSearch: document.getElementById('clearSearch'),
+    viewToggle: document.getElementById('viewToggle'),
+    grids: ['techStacksGrid', 'categoriesGrid'].map(id => document.getElementById(id)),
+    loadBtns: {
+      super: document.getElementById('loadMoreSuper'),
+      cat: document.getElementById('loadMoreCat'),
+    },
+    searchResults: document.getElementById('searchResults'),
+    searchResultsText: document.getElementById('searchResultsText'),
+    tagsCloud: null,
+  };
 
-    // DOM elements cache
-    const $ = {
-      searchInput: document.getElementById('searchInput'),
-      clearSearch: document.getElementById('clearSearch'),
-      viewToggle: document.getElementById('viewToggle'),
-      grids: [],
-      loadBtns: {},
-      searchResults: document.getElementById('searchResults'),
-      searchResultsText: document.getElementById('searchResultsText'),
-    };
+  // View mode toggle
+  const setViewMode = (mode) => {
+    const isList = mode === 'list';
+    $.viewToggle.innerHTML = isList
+      ? `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>`
+      : `<svg class="view-icon-grid" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>`;
+    $.grids.forEach(g => g?.classList.toggle('cat-tag-grid--compact', isList));
+    localStorage.setItem('viewMode', mode);
+  };
 
-    // Initialize grids and buttons
-    ['techStacksGrid', 'categoriesGrid'].forEach(key => {
-      $.grids.push(document.getElementById(key));
-      $.loadBtns[key.replace('Grid', 'Load')] = document.getElementById(key.replace('Grid', 'Load'));
+  // Search
+  const handleSearch = (query) => {
+    const q = query.toLowerCase();
+    const hasQuery = q.length > 0;
+    $.clearSearch?.classList.toggle('visible', hasQuery);
+    $.grids.forEach(grid => {
+      grid?.querySelectorAll('.cat-tag-card').forEach(card => {
+        card.classList.toggle('topic-hidden', hasQuery && !(card.dataset.search || '').includes(q));
+      });
     });
-
-    // Toggle view mode (grid/list)
-    const setViewMode = (mode) => {
-      const isList = mode === 'list';
-      $.viewToggle.innerHTML = isList
-        ? `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>`
-        : `<svg class="view-icon-grid" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>`;
-
-      $.grids.forEach(grid => {
-        if (grid) grid.classList.toggle('cat-tag-grid--compact', isList);
+    $.tagsCloud = $.tagsCloud || document.getElementById('tagsCloud');
+    if ($.tagsCloud) {
+      $.tagsCloud.querySelectorAll('.cat-tag').forEach(tag => {
+        tag.style.display = hasQuery && !(tag.dataset.search || '').includes(q) ? 'none' : '';
       });
-
-      localStorage.setItem('viewMode', mode);
-    };
-
-    // Handle tag expand/collapse
-    const handleTagExpand = (btn) => {
-      const card = btn.closest('.cat-tag-card');
-      if (!card) return;
-
-      const grid = card.closest('.topic-grid');
-      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-      const visible = parseInt(btn.dataset.visible) || CONFIG.visibleThreshold;
-      const total = parseInt(btn.dataset.total) || 0;
-
-      // Get cards in same visual row
-      const cardTop = card.offsetTop;
-      const rowCards = Array.from(grid?.querySelectorAll('.cat-tag-card:not(.topic-hidden)') || [])
-        .filter(c => Math.abs(c.offsetTop - cardTop) < 10);
-
-      // Toggle expand state
-      rowCards.forEach(c => {
-        const wrapper = c.querySelector('.cat-tag-wrapper');
-        const btnEl = c.querySelector('.cat-tags-expand-btn');
-        if (wrapper && btnEl) {
-          wrapper.classList.toggle('is-expanded', !isExpanded);
-          btnEl.setAttribute('aria-expanded', String(!isExpanded));
-          btnEl.textContent = isExpanded ? `+${total - visible} more` : 'Show less';
-        }
-      });
-    };
-
-    // Handle search
-    const handleSearch = (query) => {
-      const q = query.toLowerCase();
-      const hasQuery = q.length > 0;
-
-      $.clearSearch?.classList.toggle('visible', hasQuery);
-
-      // Search in grids
-      $.grids.forEach(grid => {
-        if (!grid) return;
-        grid.querySelectorAll('.cat-tag-card').forEach(card => {
-          const matches = (card.dataset.search || '').includes(q);
-          card.classList.toggle('topic-hidden', hasQuery && !matches);
-        });
-      });
-
-      // Search in tags cloud
-      $.tagsCloud = $.tagsCloud || document.getElementById('tagsCloud');
-      if ($.tagsCloud) {
-        $.tagsCloud.querySelectorAll('.cat-tag').forEach(tag => {
-          const matches = (tag.dataset.search || '').includes(q);
-          tag.style.display = hasQuery && !matches ? 'none' : '';
-        });
-      }
-
-      // Update results info
-      if (hasQuery) {
-        $.searchResults?.classList.remove('topic-hidden');
-        const total = $.grids.reduce((sum, grid) =>
-          sum + (grid?.querySelectorAll('.cat-tag-card:not(.topic-hidden)').length || 0), 0);
-        $.searchResultsText.textContent = `Found ${total} result${total !== 1 ? 's' : ''} for "${query}"`;
-      } else {
-        $.searchResults?.classList.add('topic-hidden');
-      }
-
-      // Hide load more buttons during search
-      Object.values($.loadBtns).forEach(btn => {
-        if (btn) btn.style.display = hasQuery ? 'none' : '';
-      });
-    };
-
-    // Load more cards
-    const loadMore = (type) => {
-      const grid = $.grids[type === 'super' ? 0 : 1];
-      const btn = $.loadBtns[type === 'super' ? 'techStacksLoad' : 'categoriesLoad'];
-      if (!grid || !btn) return;
-
-      const hidden = grid.querySelectorAll('.cat-tag-card.topic-hidden');
-      let loaded = 0;
-
-      hidden.forEach(card => {
-        if (loaded < CONFIG.batchSize) {
-          card.classList.remove('topic-hidden');
-          card.style.animation = 'none';
-          card.offsetHeight;
-          card.style.animation = '';
-          loaded++;
-        }
-      });
-
-      if (grid.querySelectorAll('.cat-tag-card.topic-hidden').length === 0) {
-        btn.style.display = 'none';
-      }
-    };
-
-    // Event bindings
-    const init = () => {
-      // Restore view mode
-      setViewMode(localStorage.getItem('viewMode') || 'grid');
-
-      // Keyboard shortcut
-      document.addEventListener('keydown', (e) => {
-        if (e.key === '/' && !e.target.matches('input, textarea')) {
-          e.preventDefault();
-          $.searchInput?.focus();
-        }
-      });
-
-      // Search
-      $.searchInput?.addEventListener('input', (e) => handleSearch(e.target.value));
-      $.clearSearch?.addEventListener('click', () => {
-        $.searchInput.value = '';
-        handleSearch('');
-        $.searchInput.focus();
-      });
-
-      // View toggle
-      $.viewToggle?.addEventListener('click', () => {
-        setViewMode((localStorage.getItem('viewMode') || 'grid') === 'grid' ? 'list' : 'grid');
-      });
-
-      // Load more
-      Object.keys($.loadBtns).forEach(key => {
-        const type = key.replace('Load', '').toLowerCase();
-        $.loadBtns[key]?.addEventListener('click', () => loadMore(type));
-      });
-
-      // Tag expand - event delegation
-      document.addEventListener('click', (e) => {
-        const btn = e.target.closest('.cat-tags-expand-btn');
-        if (btn) {
-          handleTagExpand(btn);
-        }
-      });
-    };
-
-    // Initialize
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-    } else {
-      init();
     }
-  })();
+    if (hasQuery) {
+      $.searchResults?.classList.remove('topic-hidden');
+      const total = $.grids.reduce((sum, g) => sum + (g?.querySelectorAll('.cat-tag-card:not(.topic-hidden)').length || 0), 0);
+      $.searchResultsText.textContent = `Found ${total} result${total !== 1 ? 's' : ''} for "${query}"`;
+    } else {
+      $.searchResults?.classList.add('topic-hidden');
+    }
+    Object.values($.loadBtns).forEach(btn => btn && (btn.style.display = hasQuery ? 'none' : ''));
+  };
+
+  // Load more
+  const loadMore = (type) => {
+    const grid = $.grids[type === 'super' ? 0 : 1];
+    const btn = $.loadBtns[type];
+    if (!grid || !btn) return;
+    const hidden = grid.querySelectorAll('.cat-tag-card.topic-hidden');
+    let loaded = 0;
+    hidden.forEach(card => {
+      if (loaded < CONFIG.batchSize) {
+        card.classList.remove('topic-hidden');
+        card.style.animation = 'none';
+        card.offsetHeight;
+        card.style.animation = '';
+        loaded++;
+      }
+    });
+    if (grid.querySelectorAll('.cat-tag-card.topic-hidden').length === 0) btn.style.display = 'none';
+  };
+
+  // Initialize
+  const init = () => {
+    setViewMode(localStorage.getItem('viewMode') || 'grid');
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !e.target.matches('input, textarea')) {
+        e.preventDefault();
+        $.searchInput?.focus();
+      }
+    });
+    $.searchInput?.addEventListener('input', (e) => handleSearch(e.target.value));
+    $.clearSearch?.addEventListener('click', () => {
+      $.searchInput.value = '';
+      handleSearch('');
+      $.searchInput.focus();
+    });
+    $.viewToggle?.addEventListener('click', () => {
+      setViewMode((localStorage.getItem('viewMode') || 'grid') === 'grid' ? 'list' : 'grid');
+    });
+    Object.keys($.loadBtns).forEach(key => {
+      $.loadBtns[key]?.addEventListener('click', () => loadMore(key));
+    });
+  };
+
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
+})();
 </script>
