@@ -1,0 +1,152 @@
+---
+/**
+ * Tag Index Component
+ * Displays all tags as a cloud with search functionality
+ */
+import TaxonomyHero from './taxonomy/TaxonomyHero.astro';
+import TaxonomySearch from './taxonomy/TaxonomySearch.astro';
+import TaxonomyCTA from './taxonomy/TaxonomyCTA.astro';
+import { getTagIndexData } from '../lib/category_and_tag/taxonomyIndex';
+import { getTagHue } from '../lib/category_and_tag/utils';
+import type { TagIndexProps } from '../lib/category_and_tag/types';
+
+interface Props extends TagIndexProps {}
+
+const {
+  title = 'All Tags',
+  description = 'Browse all available tags to discover content by topic and find exactly what interests you.',
+  showCTA = true,
+} = Astro.props;
+
+// Data fetching
+const { items, stats } = getTagIndexData();
+
+// Calculate font size based on post count
+const maxCount = Math.max(...items.map((item) => item.postCount), 1);
+
+function getFontSize(count: number): string {
+  return `${0.875 + (count / maxCount) * 0.625}rem`;
+}
+
+function getOpacity(count: number): number {
+  return 0.6 + (count / maxCount) * 0.4;
+}
+---
+
+<section class="tag-index" aria-label={title}>
+  <div class="container margin-inline-auto py-12">
+    <!-- Hero -->
+    <TaxonomyHero
+      {title}
+      {description}
+      icon="🏷️"
+      stats={[
+        { label: 'Tags', value: stats.totalItems, color: 'var(--theme-color-accent)' },
+        { label: 'Total Posts', value: stats.totalPosts, color: 'var(--theme-color-success)' },
+      ]}
+    />
+
+    <!-- Search -->
+    <TaxonomySearch
+      placeholder="Search tags..."
+      sectionId="tag"
+    />
+
+    <!-- Decorative divider -->
+    <div class="w-32 h-1.5 margin-inline-auto radius-full margin-block-8 shadow-lg"
+         style="background: linear-gradient(to right, var(--theme-color-primary), var(--theme-color-secondary), var(--theme-color-accent));">
+    </div>
+  </div>
+
+  <!-- Tags Cloud -->
+  <div class="container margin-inline-auto pb-16">
+    <section aria-labelledby="tags-heading">
+      <div class="topic-section-header margin-block-8">
+        <div class="stack">
+          <h2 id="tags-heading" class="text-4xl font-bold theme-text-primary">🏷️ Tags</h2>
+          <p class="theme-text-muted mt-2 text-lg font-medium">{items.length} Tags</p>
+        </div>
+      </div>
+
+      <div id="tagGrid" class="topic-tags-cloud">
+        {items.map((tag) => (
+          <a
+            href={tag.url}
+            class="cat-tag cat-tag--cloud"
+            data-search={tag.name.toLowerCase()}
+            style={`--tag-hue: ${getTagHue(tag.id)}; font-size: ${getFontSize(tag.postCount)}; opacity: ${getOpacity(tag.postCount)};`}
+          >
+            {tag.name}
+            {tag.postCount > 0 && <span class="cat-tag__count">({tag.postCount})</span>}
+          </a>
+        ))}
+      </div>
+    </section>
+
+    {showCTA && <TaxonomyCTA />}
+  </div>
+</section>
+
+<style>
+  .topic-section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .topic-section-header .stack {
+    text-align: left;
+  }
+
+  .topic-tags-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.75rem 1.25rem;
+    padding: 2rem;
+    background: hsl(var(--surface) / 0.3);
+    border-radius: var(--radius-xl);
+    border: 1px solid hsl(var(--border) / 0.2);
+  }
+
+  .cat-tag {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    padding: 0.25rem 0.5rem;
+    color: hsl(var(--tag-hue, 0), 70%, 40%);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: all 0.2s ease;
+  }
+
+  :global(.dark) .cat-tag {
+    color: hsl(var(--tag-hue, 0), 70%, 70%);
+  }
+
+  .cat-tag:hover {
+    background: hsl(var(--tag-hue, 0), 70%, 92%);
+    transform: scale(1.1);
+  }
+
+  :global(.dark) .cat-tag:hover {
+    background: hsl(var(--tag-hue, 0), 50%, 20%);
+  }
+
+  .cat-tag__count {
+    font-size: 0.75em;
+    color: hsl(var(--tag-hue, 0), 50%, 60%);
+  }
+
+  .topic-hidden {
+    display: none !important;
+  }
+
+  .shadow-lg {
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+/**
+ * Taxonomy Hero Component
+ * Reusable hero section for taxonomy index pages
+ */
+import type { TaxonomyHeaderProps } from '../lib/category_and_tag/types';
+
+type Props = TaxonomyHeaderProps;
+
+const {
+  title,
+  description,
+  icon = '',
+  stats = [],
+  class: className = '',
+} = Astro.props;
+
+const defaultColors = [
+  'var(--theme-color-primary)',
+  'var(--theme-color-secondary)',
+  'var(--theme-color-accent)',
+  'var(--theme-color-success)',
+];
+---
+
+<div class:list={['taxonomy-hero', 'text-center', 'margin-block-12', className]}>
+  <h1 class="taxonomy-hero__title text-4xl md:text-6xl font-bold theme-text-primary tracking-tight">
+    {icon} {title}
+  </h1>
+
+  {description && (
+    <p class="taxonomy-hero__description text-lg theme-text-muted max-width-3xl margin-inline-auto leading-relaxed font-light margin-block-6">
+      {description}
+    </p>
+  )}
+
+  {stats.length > 0 && (
+    <div class="taxonomy-hero__stats flex items-center justify-center gap-6 mt-8 text-sm theme-text-muted">
+      {stats.map((stat, index) => (
+        <div class="flex items-center gap-2">
+          <span
+            class="w-2 h-2 radius-full"
+            style={`background-color: ${stat.color || defaultColors[index % defaultColors.length]};`}
+          />
+          <span>{stat.value} {stat.label}</span>
+        </div>
+      ))}
+    </div>
+  )}
+</div>
+
+<style>
+  .taxonomy-hero__title {
+    margin-bottom: 0.5rem;
+  }
+
+  .taxonomy-hero__description {
+    padding: 0 1rem;
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+/**
+ * Taxonomy Section Component
+ * Unified section with header, items grid, and optional CTA
+ */
+import type { ComponentType } from 'astro';
+
+interface SectionProps {
+  /** Section title */
+  title: string;
+  /** Section description */
+  description?: string;
+  /** Icon for the section header */
+  icon: string;
+  /** Section ID for search functionality */
+  sectionId: string;
+  /** Total item count */
+  count: number;
+  /** Whether to show CTA at bottom */
+  showCTA?: boolean;
+  /** Additional CSS class */
+  class?: string;
+}
+
+interface Props extends SectionProps {
+  /** Component to render for each item */
+  itemComponent: ComponentType;
+  /** Array of items to render */
+  items: unknown[];
+  /** Props to pass to each item component */
+  itemProps?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  icon,
+  sectionId,
+  count,
+  showCTA = true,
+  class: className = '',
+} = Astro.props;
+
+// Import CTA lazily to avoid circular dependencies
+const { default: TaxonomyCTA } = await import('./TaxonomyCTA.astro');
+---
+
+<section class:list={['taxonomy-section', className]} aria-label={title}>
+  <div class="topic-section-header margin-block-8">
+    <div class="stack">
+      <h2 class="text-4xl font-bold theme-text-primary">{icon} {title}</h2>
+      {description && (
+        <p class="theme-text-muted mt-2 text-lg font-medium">{description}</p>
+      )}
+      {!description && (
+        <p class="theme-text-muted mt-2 text-lg font-medium">{count} {title}</p>
+      )}
+    </div>
+  </div>
+
+  <div
+    id={`${sectionId}Grid`}
+    class="topic-grid"
+    data-section={sectionId}
+    data-total-items={count}
+  >
+    <slot />
+  </div>
+
+  {showCTA && <TaxonomyCTA />}
+</section>
+
+<style>
+  .taxonomy-section {
+    margin-bottom: 4rem;
+  }
+
+  .topic-section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .topic-section-header .stack {
+    text-align: left;
+  }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .topic-hidden {
+    display: none !important;
+  }
+
+  @media (min-width: 768px) {
+    .topic-grid {
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    }
+  }
+</style>

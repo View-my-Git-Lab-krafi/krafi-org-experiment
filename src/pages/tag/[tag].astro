@@ -1,15 +1,18 @@
 ---
-// Import necessary components and utilities
+// Tag Page - Individual tag display
+// Uses shared processing from category_and_tag system
+
 import MainLayout from "../../layouts/MainLayout.astro";
 import PostCard from "../../components/PostCard.astro";
-import { slugify, formatBlogPosts } from "../../js/utils";
+import { slugify } from "../../js/utils";
 import { getAllBlogPosts } from "../../js/blogData";
+import { processTagPage } from "../../lib/category_and_tag/indexPages";
 
-// Fetch dynamic paths for tags
+// Generate static paths for all tags
 export async function getStaticPaths() {
   const allPosts = getAllBlogPosts();
 
-  // Extract all unique tags from the posts with proper filtering
+  // Extract all unique tags from posts
   let allTags: string[] = [];
   allPosts.forEach((post) => {
     if (post.frontmatter?.tags) {
@@ -30,63 +33,200 @@ export async function getStaticPaths() {
   }));
 }
 
-// Get the tag name from props
+const { tag } = Astro.params;
 const { name } = Astro.props;
 
-// Fetch all blog posts and filter them by the current tag
+// Process tag page data
 const allPosts = getAllBlogPosts();
-const formattedPosts = formatBlogPosts(allPosts);
-const tagPosts = formattedPosts.filter((post) => {
-  if (!post.frontmatter?.tags) return false;
+const { posts, hasPosts, allTags, tagCounts, slug } = processTagPage(allPosts, tag!);
 
-  const tags = Array.isArray(post.frontmatter.tags)
-    ? post.frontmatter.tags
-    : [post.frontmatter.tags];
-
-  return tags.includes(name);
-});
-
-// Calculate tag counts
-const tagCounts = formattedPosts.reduce((acc: Record<string, number>, post: any) => {
-  if (post.frontmatter.tags && Array.isArray(post.frontmatter.tags)) {
-    post.frontmatter.tags.forEach((tag: string) => {
-      const tagName = String(tag);
-      acc[tagName] = (acc[tagName] || 0) + 1;
-    });
+// Generate hue for theming
+function getHue(str: string): number {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = str.charCodeAt(i) + ((hash << 5) - hash);
   }
-  return acc;
-}, {});
-
-// Handle case where tag doesn't exist
-if (tagPosts.length === 0) {
-  // Get all available tags for suggestions
-  [...new Set(
-    formattedPosts
-      .flatMap(post => {
-        if (!post.frontmatter?.tags) return [];
-        return Array.isArray(post.frontmatter.tags)
-          ? post.frontmatter.tags
-          : [post.frontmatter.tags];
-      })
-      .filter(tag => tag && tag.trim() !== '')
-  )];
+  return Math.abs(hash) % 360;
 }
+
+const tagHue = getHue(slug);
+const themeColor = `hsl(${tagHue}, 70%, 65%)`;
+
+// Generate breadcrumb navigation
+const breadcrumb = [
+  { name: 'Home', url: '/' },
+  { name: 'Tags', url: '/tag/' },
+  { name, url: `/tag/${tag}/` }
+];
 ---
 
-<MainLayout title={name}>
+<MainLayout title={`${name} - krafi.info`}>
   <section class="container margin-inline-auto" aria-label={`Posts tagged with ${name}`}>
-    <h1 class="text-3xl md:text-4xl font-bold text-primary margin-block-8">Posts tagged with <span class="text-primary">{name}</span></h1>
-    <div class="post-container grid gap-6 margin-block-6">
-      {
-        tagPosts.map((post) => (
-          <PostCard
-            frontmatter={post.frontmatter}
-            url={post.url}
-            tagType="h2"
-            tagCounts={tagCounts}
-          />
-        ))
-      }
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb margin-block-6" aria-label="Breadcrumb">
+      <ol class="flex items-center gap-2 text-sm theme-text-muted">
+        {breadcrumb.map((item, index) => (
+          <li class="flex items-center">
+            {index > 0 && <span class="mx-2">/</span>}
+            {index === breadcrumb.length - 1 ? (
+              <span class="theme-text-foreground font-medium">{item.name}</span>
+            ) : (
+              <a href={item.url} class="hover:theme-text-foreground transition-colors">
+                {item.name}
+              </a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <!-- Tag Header -->
+    <div class="tag-header margin-block-8">
+      <div class="flex items-center gap-4">
+        <div
+          class="text-4xl w-16 h-16 flex items-center justify-center radius-xl"
+          style={`background-color: hsl(${tagHue}, 70%, 92%); color: hsl(${tagHue}, 70%, 35%);`}
+        >
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+            <line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold theme-text-primary">
+            <span style={`color: ${themeColor}`}>#{name}</span>
+          </h1>
+          <p class="theme-text-muted mt-2 text-lg">
+            {hasPosts
+              ? `${posts.length} post${posts.length !== 1 ? 's' : ''} tagged with "${name}"`
+              : `Posts tagged with "${name}"`}
+          </p>
+        </div>
+      </div>
+
+      <!-- Tag Stats -->
+      {hasPosts && (
+        <div class="flex items-center gap-6 mt-4 text-sm theme-text-muted">
+          <span class="flex items-center gap-2">
+            <span class="width-2 height-2 radius-full" style={`background-color: ${themeColor}`}></span>
+            {posts.length} post{posts.length !== 1 ? 's' : ''}
+          </span>
+          <span class="flex items-center gap-2">
+            <span class="width-2 height-2 radius-full" style="background-color: var(--theme-color-secondary);"></span>
+            {allTags.length} total tags
+          </span>
+        </div>
+      )}
     </div>
+
+    <!-- Posts Grid -->
+    {hasPosts ? (
+      <>
+        <div class="text-sm theme-text-muted margin-block-6">
+          Showing {posts.length} post{posts.length !== 1 ? 's' : ''}
+        </div>
+
+        <div class="post-container grid gap-6">
+          {posts.map((post) => (
+            <PostCard
+              frontmatter={post.frontmatter}
+              url={post.url}
+              tagType="h2"
+              tagCounts={tagCounts}
+            />
+          ))}
+        </div>
+      </>
+    ) : (
+      <!-- Empty State -->
+      <div class="empty-tag-message center py-12">
+        <div
+          class="text-6xl margin-block-4 opacity-50 w-20 h-20 flex items-center justify-center radius-xl mx-auto"
+          style={`background-color: hsl(${tagHue}, 70%, 92%); color: hsl(${tagHue}, 70%, 35%);`}
+        >
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+            <line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+        </div>
+        <p class="text-lg theme-text-primary margin-block-6">
+          No posts found tagged with <strong>#{name}</strong> yet.
+        </p>
+        <p class="theme-text-muted margin-block-8">Check out these popular tags:</p>
+
+        <!-- Show other available tags -->
+        <div class="tag-links grid gap-3 grid--md-4 grid--lg-6 max-width-4xl margin-inline-auto">
+          {allTags
+            .filter((t) => slugify(t) !== tag)
+            .slice(0, 12)
+            .map((t) => {
+              const tHue = getHue(slugify(t));
+              return (
+                <a
+                  href={`/tag/${slugify(t)}/`}
+                  class="tag-link p-3 theme-bg-surface/50 hover:theme-bg-surface/80 transition-all text-sm font-medium border theme-border/20 hover:theme-border/40 radius-lg text-center"
+                >
+                  <span style={`color: hsl(${tHue}, 70%, 40%)`}>#{t}</span>
+                </a>
+              );
+            })}
+        </div>
+
+        <!-- Browse all tags CTA -->
+        <div class="margin-block-12 text-center p-6 theme-bg-primary/5 radius-xl border theme-border/20">
+          <p class="theme-text-muted margin-block-4">
+            Or explore all tags to find more content.
+          </p>
+          <a
+            href="/tag/"
+            class="inline-flex items-center gap-2 px-4 py-2 theme-bg-primary theme-color-primary-bg rounded-lg hover:theme-bg-primary/90 transition-colors"
+          >
+            Browse All Tags
+          </a>
+        </div>
+      </div>
+    )}
+
+    <!-- Related Tags -->
+    {hasPosts && allTags.length > 1 && (
+      <div class="related-tags margin-block-12 padding-block-8 border-t theme-border/20">
+        <h2 class="text-xl font-semibold theme-text-primary margin-block-6">
+          Explore Related Tags
+        </h2>
+        <div class="flex flex-wrap gap-3">
+          {allTags
+            .filter((t) => slugify(t) !== tag)
+            .slice(0, 16)
+            .map((t) => {
+              const tHue = getHue(slugify(t));
+              const tColor = `hsl(${tHue}, 70%, 45%)`;
+
+              return (
+                <a
+                  href={`/tag/${slugify(t)}/`}
+                  class="related-tag p-2 px-4 theme-bg-surface/50 hover:theme-bg-surface/80 transition-all text-sm font-medium border theme-border/20 hover:theme-border/40 radius-full"
+                >
+                  <span style={`color: ${tColor}`}>#{t}</span>
+                </a>
+              );
+            })}
+        </div>
+      </div>
+    )}
   </section>
 </MainLayout>
+
+<style>
+  .tag-header {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid hsl(var(--border) / 0.2);
+  }
+
+  .tag-link:hover {
+    transform: translateY(-1px);
+  }
+
+  .related-tag:hover {
+    transform: translateY(-1px);
+  }
+</style>

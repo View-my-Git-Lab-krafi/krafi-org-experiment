@@ -1,0 +1,88 @@
+---
+/**
+ * Category Index Component
+ * Displays all categories using CategoryTagCard design
+ */
+import TaxonomyHero from './taxonomy/TaxonomyHero.astro';
+import TaxonomySearch from './taxonomy/TaxonomySearch.astro';
+import TaxonomySection from './taxonomy/TaxonomySection.astro';
+import CategoryTagCard from './CategoryTagCard.astro';
+import { getCategoryIndexData } from '../lib/category_and_tag/taxonomyIndex';
+import { generateThemeColor, getSearchText } from '../lib/category_and_tag/colorUtils';
+import type { CategoryIndexProps } from '../lib/category_and_tag/types';
+
+interface Props extends CategoryIndexProps {}
+
+const {
+  title = 'Categories',
+  description = "Explore our blog posts organized by categories to find exactly what you're looking for.",
+  showCTA = true,
+} = Astro.props;
+
+// Data fetching
+const { items, stats } = getCategoryIndexData();
+---
+
+<section class="category-index" aria-label={title}>
+  <div class="container margin-inline-auto py-12">
+    <!-- Hero -->
+    <TaxonomyHero
+      {title}
+      {description}
+      icon="📚"
+      stats={[
+        { label: 'Categories', value: stats.totalItems },
+        { label: 'Total Posts', value: stats.totalPosts },
+      ]}
+    />
+
+    <!-- Search -->
+    <TaxonomySearch
+      placeholder="Search categories..."
+      sectionId="category"
+    />
+
+    <!-- Decorative divider -->
+    <div class="w-32 h-1.5 margin-inline-auto radius-full margin-block-8 shadow-lg"
+         style="background: linear-gradient(to right, var(--theme-color-primary), var(--theme-color-secondary), var(--theme-color-accent));">
+    </div>
+  </div>
+
+  <!-- Categories Grid -->
+  <div class="container margin-inline-auto pb-16">
+    <TaxonomySection
+      title="Categories"
+      icon="📚"
+      sectionId="category"
+      count={items.length}
+      showCTA={showCTA}
+    >
+      {items.map((category) => {
+        const themeColor = generateThemeColor(category.id);
+        const searchText = getSearchText(category.name, category.tags || []);
+
+        return (
+          <CategoryTagCard
+            variant="category"
+            id={category.id}
+            name={category.name}
+            imageSrc={`/images/categories/light/${category.id}.webp`}
+            imageAlt={`${category.name} category`}
+            count={category.postCount}
+            items={category.tags || []}
+            href={category.url}
+            themeColor={themeColor.color}
+            themeRgb={themeColor.rgb}
+            searchText={searchText}
+          />
+        );
+      })}
+    </TaxonomySection>
+  </div>
+</section>
+
+<style>
+  .shadow-lg {
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+</style>

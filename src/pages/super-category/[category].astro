@@ -1,95 +1,61 @@
 ---
-// Super Category Page - Individual category display
+// Super Category Page - Individual super category display
+// Uses shared processing from category_and_tag system
+
 import MainLayout from "../../layouts/MainLayout.astro";
 import PostCard from "../../components/PostCard.astro";
 import { formatBlogPosts } from "../../js/utils";
 import { getAllBlogPosts } from "../../js/blogData";
-import {
-  SUPER_CATEGORIES,
-  getSuperCategoryFromUrl,
-  filterPostsBySuperCategory,
-  getSmartEmoji
-} from "../../utils/contentOrganization";
-
-// Helper function to generate display name from directory name
-function generateDisplayName(dirName: string): string {
-  return dirName
-    .split(/[-_]/g)
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
-}
+import { SUPER_CATEGORIES, getSuperCategoryForPost } from "../../utils/contentOrganization";
+import { processSuperCategoryPage } from "../../lib/category_and_tag/indexPages";
 
 // Generate static paths for all super categories
 export async function getStaticPaths() {
   const allPosts = getAllBlogPosts();
   const formattedPosts = formatBlogPosts(allPosts);
 
-  // Get all unique super categories from posts
+  // Get used super categories from posts
   const usedSuperCategories = new Set(
-    formattedPosts.map(post => {
-      const superCategory = getSuperCategoryFromUrl(post.url);
-      return superCategory || 'web'; // default to web
-    })
+    formattedPosts.map((post) => getSuperCategoryForPost(post.url))
   );
 
-  // Get detailed super category info
-  const superCategoryDetails = SUPER_CATEGORIES.filter(cat =>
+  const superCategoryDetails = SUPER_CATEGORIES.filter((cat) =>
     usedSuperCategories.has(cat.id)
   );
 
   return superCategoryDetails.map((category) => ({
     params: { category: category.id },
-    props: {
-      categoryDetails: category,
-      allSuperCategories: superCategoryDetails
-    },
+    props: { categoryDetails: category },
   }));
 }
 
 const { category } = Astro.params;
-const { categoryDetails, allSuperCategories } = Astro.props;
+const { categoryDetails } = Astro.props;
 
-// Get all posts and filter by current super category
+// Process super category page data
 const allPosts = getAllBlogPosts();
-const formattedPosts = formatBlogPosts(allPosts);
-const superCategoryPosts = filterPostsBySuperCategory(formattedPosts, category!);
-
-// Calculate tag counts
-const tagCounts = formattedPosts.reduce((acc: Record<string, number>, post: any) => {
-  if (post.frontmatter.tags && Array.isArray(post.frontmatter.tags)) {
-    post.frontmatter.tags.forEach((tag: string) => {
-      const tagName = String(tag);
-      acc[tagName] = (acc[tagName] || 0) + 1;
-    });
-  }
-  return acc;
-}, {});
-
-// Handle case where super category doesn't exist or has no posts
-const hasPosts = superCategoryPosts.length > 0;
-const displayName = categoryDetails?.name || generateDisplayName(category!);
-const displayEmoji = categoryDetails?.icon || getSmartEmoji(category!);
+const { name, description, icon, color, posts, hasPosts, allSuperCategories, tagCounts } = processSuperCategoryPage(allPosts, category!);
 
 // Generate breadcrumb navigation
 const breadcrumb = [
   { name: 'Home', url: '/' },
   { name: 'Super Categories', url: '/super-category/' },
-  { name: displayName, url: `/super-category/${category}/` }
+  { name, url: `/super-category/${category}/` }
 ];
 ---
 
-<MainLayout title={displayName}>
-  <section class="container mx-auto" aria-label={`Posts in ${displayName}`}>
+<MainLayout title={`${name} - krafi.info`}>
+  <section class="container margin-inline-auto" aria-label={`Posts in ${name}`}>
     <!-- Breadcrumb Navigation -->
-    <nav class="breadcrumb mb-6" aria-label="Breadcrumb">
-      <ol class="flex items-center gap-2 text-sm text-tertiary">
+    <nav class="breadcrumb margin-block-6" aria-label="Breadcrumb">
+      <ol class="flex items-center gap-2 text-sm theme-text-muted">
         {breadcrumb.map((item, index) => (
           <li class="flex items-center">
             {index > 0 && <span class="mx-2">/</span>}
             {index === breadcrumb.length - 1 ? (
-              <span class="text-foreground font-medium">{item.name}</span>
+              <span class="theme-text-foreground font-medium">{item.name}</span>
             ) : (
-              <a href={item.url} class="hover:text-foreground transition-colors">
+              <a href={item.url} class="hover:theme-text-foreground transition-colors">
                 {item.name}
               </a>
             )}
@@ -99,20 +65,20 @@ const breadcrumb = [
     </nav>
 
     <!-- Category Header -->
-    <div class="category-header mb-8">
-      <div class="flex items-center gap-4 mb-4">
-        <div class="text-4xl">{displayEmoji}</div>
+    <div class="category-header margin-block-8">
+      <div class="flex items-center gap-4 margin-block-4">
+        <div class="text-4xl" style={`color: ${color}`}>{icon}</div>
         <div>
-          <h1 class="text-3xl md:text-4xl font-bold text-primary">
+          <h1 class="text-3xl md:text-4xl font-bold theme-text-primary">
             {hasPosts ? (
-              <>Posts in <span class="text-primary">{displayName}</span></>
+              <>Posts in <span class="theme-text-primary">{name}</span></>
             ) : (
-              <>Super Category: <span class="text-primary">{displayName}</span></>
+              <>Super Category: <span class="theme-text-primary">{name}</span></>
             )}
           </h1>
-          {categoryDetails?.description && (
-            <p class="text-tertiary mt-2 text-lg max-w-2xl">
-              {categoryDetails.description}
+          {description && (
+            <p class="theme-text-muted mt-2 text-lg max-width-2xl">
+              {description}
             </p>
           )}
         </div>
@@ -120,17 +86,15 @@ const breadcrumb = [
 
       <!-- Category Stats -->
       {hasPosts && (
-        <div class="flex items-center gap-6 text-sm text-tertiary">
+        <div class="flex items-center gap-6 text-sm theme-text-muted">
           <span class="flex items-center gap-2">
-            <span class="width-2 height-2 radius-full bg-primary"></span>
-            {superCategoryPosts.length} post{superCategoryPosts.length !== 1 ? 's' : ''}
+            <span class="width-2 height-2 radius-full" style={`background-color: ${color}`}></span>
+            {posts.length} post{posts.length !== 1 ? 's' : ''}
           </span>
-          {categoryDetails?.tags && (
-            <span class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-secondary"></span>
-              {categoryDetails.tags.length} tag{categoryDetails.tags.length !== 1 ? 's' : ''}
-            </span>
-          )}
+          <span class="flex items-center gap-2">
+            <span class="width-2 height-2 radius-full" style="background-color: var(--theme-color-secondary);"></span>
+            {Object.keys(tagCounts).length} unique tags
+          </span>
         </div>
       )}
     </div>
@@ -138,72 +102,84 @@ const breadcrumb = [
     <!-- Posts Grid -->
     {hasPosts ? (
       <>
-        <!-- Filter and Sort Options -->
-        <div class="flex items-center justify-between mb-6">
-          <div class="text-sm text-tertiary">
-            Showing {superCategoryPosts.length} post{superCategoryPosts.length !== 1 ? 's' : ''} in {displayName}
-          </div>
-          <!-- You could add sort options here in the future -->
+        <div class="text-sm theme-text-muted margin-block-6">
+          Showing {posts.length} post{posts.length !== 1 ? 's' : ''} in {name}
         </div>
 
         <div class="post-container grid gap-6">
-          {
-            superCategoryPosts.map((post) => (
-              <PostCard
-                frontmatter={post.frontmatter}
-                url={post.url}
-                tagType="h2"
-                tagCounts={tagCounts}
-              />
-            ))
-          }
+          {posts.map((post) => (
+            <PostCard
+              frontmatter={post.frontmatter}
+              url={post.url}
+              tagType="h2"
+              tagCounts={tagCounts}
+            />
+          ))}
         </div>
       </>
     ) : (
       <!-- Empty State -->
-      <div class="empty-category-message text-center py-12">
-        <div class="text-6xl mb-4 opacity-50">{displayEmoji}</div>
-        <p class="text-lg text-primary mb-6">
-          No posts found in the <strong>{displayName}</strong> super category yet.
+      <div class="empty-category-message center py-12">
+        <div class="text-6xl margin-block-4 opacity-50">{icon}</div>
+        <p class="text-lg theme-text-primary margin-block-6">
+          No posts found in the <strong>{name}</strong> super category yet.
         </p>
-        <p class="text-tertiary mb-8">Check out these available super categories:</p>
+        <p class="theme-text-muted margin-block-8">Check out these available super categories:</p>
 
         <!-- Show other available super categories -->
-        <div class="category-links grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-width-4xl margin-inline-auto">
-          {
-            allSuperCategories.filter(cat => cat.id !== category).map((cat) => (
+        <div class="category-links grid gap-4 grid--md-3 grid--lg-4 max-width-4xl margin-inline-auto">
+          {allSuperCategories
+            .filter((cat) => cat.id !== category)
+            .map((cat) => (
               <a
                 href={`/super-category/${cat.id}/`}
-                class="category-link p-4 bg-surface-muted hover:bg-surface-secondary transition-all text-sm font-medium border border-border/20 hover:border-border/40 radius-lg"
+                class="category-link p-4 theme-bg-surface/50 hover:theme-bg-surface/80 transition-all text-sm font-medium border theme-border/20 hover:theme-border/40 radius-lg"
               >
-                <div class="text-2xl margin-block-2">{cat.icon}</div>
-                <div class="font-semibold text-foreground">{cat.name}</div>
-                <div class="text-xs text-muted-foreground mt-1">
+                <div class="text-2xl margin-block-2" style={`color: ${cat.color}`}>{cat.icon}</div>
+                <div class="font-semibold theme-text-foreground">{cat.name}</div>
+                <div class="text-xs theme-text-muted mt-1">
                   {cat.description}
                 </div>
               </a>
-            ))
-          }
+            ))}
+        </div>
+
+        <!-- Browse all posts CTA -->
+        <div class="margin-block-12 text-center p-6 theme-bg-primary/5 radius-xl border theme-border/20">
+          <p class="theme-text-muted margin-block-4">
+            Or explore the complete taxonomy of our content.
+          </p>
+          <a
+            href="/category_and_tag/"
+            class="inline-flex items-center gap-2 px-4 py-2 theme-bg-primary theme-color-primary-bg rounded-lg hover:theme-bg-primary/90 transition-colors"
+          >
+            Browse All Categories & Tags
+          </a>
         </div>
       </div>
     )}
 
-    <!-- Related Categories (when posts exist) -->
+    <!-- Related Super Categories -->
     {hasPosts && allSuperCategories.length > 1 && (
-      <div class="related-categories mt-12 pt-8 border-t border-border/20">
-        <h2 class="text-xl font-semibold text-foreground mb-4">Explore Other Super Categories</h2>
-        <div class="category-links grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {
-            allSuperCategories.filter(cat => cat.id !== category).slice(0, 8).map((cat) => (
+      <div class="related-categories margin-block-12 padding-block-8 border-t theme-border/20">
+        <h2 class="text-xl font-semibold theme-text-primary margin-block-6">
+          Explore Other Super Categories
+        </h2>
+        <div class="grid gap-4 grid--md-3 grid--lg-4">
+          {allSuperCategories
+            .filter((cat) => cat.id !== category)
+            .slice(0, 8)
+            .map((cat) => (
               <a
                 href={`/super-category/${cat.id}/`}
-                class="category-link p-3 bg-surface-light hover:bg-surface-muted transition-colors text-sm font-medium radius-lg"
+                class="category-link p-3 theme-bg-surface/50 hover:theme-bg-surface/80 transition-all text-sm font-medium border theme-border/20 hover:theme-border/40 radius-lg"
               >
-                <div class="text-xl margin-block-1">{cat.icon}</div>
-                <div class="font-medium text-foreground">{cat.name}</div>
+                <div class="flex items-center gap-2">
+                  <span style={`color: ${cat.color}`}>{cat.icon}</span>
+                  <span class="theme-text-foreground">{cat.name}</span>
+                </div>
               </a>
-            ))
-          }
+            ))}
         </div>
       </div>
     )}
@@ -211,16 +187,12 @@ const breadcrumb = [
 </MainLayout>
 
 <style>
-  .breadcrumb {
-    font-size: 0.875rem;
+  .category-header {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid hsl(var(--border) / 0.2);
   }
 
   .category-link:hover {
     transform: translateY(-1px);
-  }
-
-  .category-header {
-    border-bottom: 1px solid hsl(var(--border) / 0.2);
-    padding-bottom: 1.5rem;
   }
 </style>

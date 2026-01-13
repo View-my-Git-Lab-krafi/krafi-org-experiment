@@ -1,0 +1,90 @@
+---
+/**
+ * Super Category Index Component
+ * Displays all super-categories using CategoryTagCard design
+ */
+import TaxonomyHero from './taxonomy/TaxonomyHero.astro';
+import TaxonomySearch from './taxonomy/TaxonomySearch.astro';
+import TaxonomySection from './taxonomy/TaxonomySection.astro';
+import CategoryTagCard from './CategoryTagCard.astro';
+import { getSuperCategoryIndexData } from '../lib/category_and_tag/taxonomyIndex';
+import { themeColorFromHex, getSearchText } from '../lib/category_and_tag/colorUtils';
+import type { SuperCategoryIndexProps } from '../lib/category_and_tag/types';
+
+interface Props extends SuperCategoryIndexProps {}
+
+const {
+  title = 'Super Categories',
+  description = 'Explore our content organized by super categories. Each category represents a major topic area with related tutorials, guides, and articles.',
+  showCTA = true,
+} = Astro.props;
+
+// Data fetching
+const { items, withPosts, stats } = getSuperCategoryIndexData();
+---
+
+<section class="super-category-index" aria-label={title}>
+  <div class="container margin-inline-auto py-12">
+    <!-- Hero -->
+    <TaxonomyHero
+      {title}
+      {description}
+      icon="📁"
+      stats={[
+        { label: 'Total Posts', value: stats.totalPosts },
+        { label: 'Active Categories', value: stats.totalItems },
+      ]}
+    />
+
+    <!-- Search -->
+    <TaxonomySearch
+      placeholder="Search super-categories..."
+      sectionId="superCategory"
+    />
+
+    <!-- Decorative divider -->
+    <div class="w-32 h-1.5 margin-inline-auto radius-full margin-block-8 shadow-lg"
+         style="background: linear-gradient(to right, var(--theme-color-primary), var(--theme-color-secondary), var(--theme-color-accent));">
+    </div>
+  </div>
+
+  <!-- Super-Categories Grid -->
+  <div class="container margin-inline-auto pb-16">
+    <TaxonomySection
+      title="Super-Categories"
+      icon="📁"
+      sectionId="superCategory"
+      count={withPosts.length}
+      showCTA={showCTA}
+    >
+      {withPosts.map((category) => {
+        const themeColor = themeColorFromHex(category.color || '#3B82F6');
+        const searchText = getSearchText(category.name, category.subcategories || []);
+
+        return (
+          <CategoryTagCard
+            variant="technology"
+            id={category.id}
+            name={category.name}
+            icon={category.icon}
+            description={category.description}
+            imageSrc={`/images/super-categories/light/${category.id}.webp`}
+            imageAlt={`${category.name} technology stack`}
+            count={category.postCount}
+            items={category.subcategories || []}
+            href={`/super-category/${category.id}/`}
+            themeColor={themeColor.color}
+            themeRgb={themeColor.rgb}
+            searchText={searchText}
+          />
+        );
+      })}
+    </TaxonomySection>
+  </div>
+</section>
+
+<style>
+  .shadow-lg {
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+</style>

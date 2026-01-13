@@ -1,21 +1,13 @@
 ---
-// Disable prerender to avoid any potential Astro.request.headers warnings
-export const prerender = false;
-
-import MainLayout from "../../layouts/MainLayout.astro";
-import CategoryCloud from "../../components/CategoryCloud.astro";
+/**
+ * Categories Index Page
+ */
+import MainLayout from '../../layouts/MainLayout.astro';
+import CategoryIndex from '../../components/CategoryIndex.astro';
 ---
-<MainLayout title="Categories">
-  <section class="container mx-auto" aria-label="Blog categories">
-    <div class="grid gap-lg">
-      <div class="text-center">
-        <h1 class="h1 mb-6">Blog Categories</h1>
-        <p class="text-primary text-lg leading-relaxed max-width-2xl mx-auto">Explore our blog posts organized by categories to find exactly what you're looking for.</p>
-      </div>
-      <CategoryCloud showCount={true}/>
-    </div>
-    <div class="smile-wrapper mt-12">
-      <div class="smile"></div>
-    </div>
-  </section>
+
+<MainLayout title="Categories - krafi.info">
+  <div class="container margin-inline-auto">
+    <CategoryIndex />
+  </div>
 </MainLayout>

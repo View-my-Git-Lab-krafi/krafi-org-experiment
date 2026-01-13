@@ -1,0 +1,53 @@
+---
+/**
+ * Shared call-to-action component for taxonomy pages
+ * Used by CategoryIndex, SuperCategoryIndex, and TagIndex
+ */
+
+interface CTALink {
+  href: string;
+  label: string;
+  primary?: boolean;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  links?: CTALink[];
+  class?: string;
+}
+
+const {
+  title = "Can't find what you're looking for?",
+  description = "Browse all our posts or use the search function to find specific topics.",
+  links = [
+    { href: '/blog/', label: 'Browse All Posts', primary: true },
+    { href: '/search/', label: 'Search Content', primary: false },
+  ],
+  class: className = '',
+} = Astro.props;
+---
+
+<div class:list={['taxonomy-cta', 'margin-block-12', 'text-center', 'p-8', 'theme-bg-primary/5', 'radius-2xl', 'border', 'theme-border/20', className]}>
+  <h3 class="text-xl font-semibold theme-text-primary margin-block-2">
+    {title}
+  </h3>
+  <p class="theme-text-muted margin-block-4">
+    {description}
+  </p>
+  <div class="flex items-center justify-center gap-4 flex-wrap">
+    {links.map((link) => (
+      <a
+        href={link.href}
+        class:list={[
+          'inline-flex items-center gap-2 px-4 py-2 rounded-lg transition-colors',
+          link.primary
+            ? 'theme-bg-primary theme-color-primary-bg hover:theme-bg-primary/90'
+            : 'theme-bg-surface theme-text-primary border theme-border hover:theme-bg-surface/80'
+        ]}
+      >
+        {link.label}
+      </a>
+    ))}
+  </div>
+</div>
