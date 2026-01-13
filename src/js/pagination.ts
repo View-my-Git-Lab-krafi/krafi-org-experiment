@@ -255,104 +255,66 @@ export class Pagination {
   }
 
   /**
-   * Calculate which page numbers to display with smart ellipsis
+   * Calculate page numbers to display with smart ellipsis
+   * Pattern: 1 2 3 ... 30 31 32 33 34 ... 48 49 50
    */
   calculatePageNumbers() {
     const pages = [];
     const current = this.currentPage;
     const total = this.totalPages;
 
-    // Always show first 3 pages
-    const firstPages = [1, 2, 3];
-
-    // Always show last 3 pages
-    const lastPages = [total - 2, total - 1, total];
-
-    // Pages around current page (2 before, current, 2 after)
-    const aroundCurrent = [
-      current - 2,
-      current - 1,
-      current,
-      current + 1,
-      current + 2,
-    ].filter((p) => p > 0 && p <= total);
-
-    // Pages further from current (3-9 before, 3-9 after)
-    const beforeCurrent = [];
-    const afterCurrent = [];
-
-    for (let i = 3; i <= 9; i++) {
-      const before = current - i;
-      const after = current + i;
-      if (before > 3) beforeCurrent.push(before);
-      if (after < total - 2) afterCurrent.push(after);
-    }
-
-    // Build the page list with smart ellipsis
-    const addWithEllipsis = (list, type) => {
-      if (list.length === 0) return;
-      if (pages.length > 0) {
-        const last = pages[pages.length - 1];
-        if (typeof last !== "string" && Math.abs(last - list[0]) > 2) {
-          pages.push(`ellipsis-${type}`);
-        }
-      }
-      pages.push(...list);
+    // Configuration - easy to adjust
+    const CONFIG = {
+      firstPages: 3, // Always show: 1, 2, 3
+      lastPages: 3, // Always show: 48, 49, 50
+      aroundCurrent: 2, // Show 2 pages before and after current
+      minGap: 2, // Show ellipsis when gap > 2
     };
 
-    // Add first pages
-    addWithEllipsis(
-      firstPages.filter((p) => p < total - 4),
-      "left",
-    );
+    const { firstPages, lastPages, aroundCurrent, minGap } = CONFIG;
 
-    // Add pages before current if gap exists
-    if (beforeCurrent.length > 0) {
-      const gapStart = beforeCurrent[0];
-      const firstCurrent = Math.min(...aroundCurrent.filter((p) => p > 0));
-      if (firstCurrent - gapStart > 4) {
-        addWithEllipsis(beforeCurrent.slice(0, 3), "left");
+    // Always show first pages
+    const firstEnd = Math.min(firstPages + 1, total);
+    for (let i = 1; i <= firstEnd; i++) {
+      pages.push(i);
+    }
+
+    // Add ellipsis if gap between first and current section
+    const firstSectionEnd = firstEnd;
+    const currentSectionStart = Math.max(1, current - aroundCurrent);
+    if (currentSectionStart - firstSectionEnd > minGap) {
+      pages.push("ellipsis-left");
+    }
+
+    // Show pages around current (avoiding duplicates with first/last)
+    const currentStart = Math.max(firstEnd + 1, current - aroundCurrent);
+    const currentEnd = Math.min(total - lastPages + 1, current + aroundCurrent);
+    for (let i = currentStart; i <= currentEnd; i++) {
+      if (i > 0 && i <= total && !pages.includes(i)) {
+        pages.push(i);
       }
     }
 
-    // Add pages around current
-    const validAroundCurrent = aroundCurrent.filter(
-      (p) => p > 3 && p < total - 2,
-    );
-    addWithEllipsis(validAroundCurrent, "both");
+    // Add ellipsis if gap between current and last section
+    const lastSectionStart = Math.max(1, total - lastPages + 1);
+    const currentSectionEnd = currentEnd;
+    if (lastSectionStart - currentSectionEnd > minGap) {
+      pages.push("ellipsis-right");
+    }
 
-    // Add pages after current if gap exists
-    if (afterCurrent.length > 0) {
-      const lastCurrent = Math.max(...aroundCurrent.filter((p) => p <= total));
-      if (afterCurrent[0] - lastCurrent > 4) {
-        addWithEllipsis(afterCurrent.slice(0, 3), "right");
+    // Always show last pages
+    const lastStart = Math.max(1, total - lastPages + 1);
+    for (
+      let i = Math.max(pages[pages.length - 1] + 1 || 0, lastStart);
+      i <= total;
+      i++
+    ) {
+      if (!pages.includes(i)) {
+        pages.push(i);
       }
     }
 
-    // Add last pages
-    const validLastPages = lastPages.filter((p) => p > 3);
-    addWithEllipsis(validLastPages, "right");
-
-    // Ensure current page is included
-    if (!pages.includes(current)) {
-      // Find right position
-      const insertIndex = pages.findIndex(
-        (p) => typeof p === "number" && p > current,
-      );
-      if (insertIndex === -1) {
-        pages.push(current);
-      } else {
-        pages.splice(insertIndex, 0, current);
-      }
-    }
-
-    // Deduplicate and sort
-    const uniquePages = [];
-    pages.forEach((p) => {
-      if (!uniquePages.includes(p)) uniquePages.push(p);
-    });
-
-    return uniquePages;
+    return pages;
   }
 
   /**
