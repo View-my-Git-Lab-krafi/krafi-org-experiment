@@ -160,6 +160,9 @@
 .cat-tag-area {
   margin-top: auto;
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm, 0.5rem);
 }
 
 .cat-tag-wrapper {
@@ -282,15 +285,9 @@ a.cat-tag {
 // Expand Button - JavaScript controlled
 // -----------------------------------------------------------------------------
 .cat-tags-expand-btn {
-  position: relative;
   font-size: 0.75rem;
   color: var(--theme-text-muted);
-  margin-top: var(--spacing-xs, 0.25rem);
-  text-align: right;
   font-weight: 600;
-  display: block;
-  width: fit-content;
-  align-self: flex-end;
   background: none;
   border: none;
   padding: 0;
