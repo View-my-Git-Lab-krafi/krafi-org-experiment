@@ -158,11 +158,13 @@
 // Tags Area
 // -----------------------------------------------------------------------------
 .cat-tag-area {
+  position: relative;
   margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm, 0.5rem);
+  padding-bottom: 1.25rem; // Space for floating button
 }
 
 .cat-tag-wrapper {
@@ -283,19 +285,23 @@ a.cat-tag {
 // Expand Button - JavaScript controlled
 // -----------------------------------------------------------------------------
 .cat-tags-expand-btn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
   font-size: 0.75rem;
   color: var(--theme-text-muted);
   font-weight: 600;
-  background: none;
-  border: none;
-  padding: 0;
+  background: var(--theme-bg-surface);
+  border: 1px solid var(--theme-border-primary);
+  border-radius: var(--radius-md);
+  padding: 0.25rem 0.5rem;
   cursor: pointer;
   user-select: none;
-  transition: color 0.2s ease;
-  margin-left: auto;
+  transition: all 0.2s ease;
 
   &:hover {
     color: var(--theme-color);
+    border-color: var(--theme-color);
   }
 
   &:focus-visible {
