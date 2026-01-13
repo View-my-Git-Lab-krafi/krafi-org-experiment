@@ -323,23 +323,10 @@ const showPagination = totalPages > 1;
     pointer-events: none;
   }
 
-  .page-btn.active {
-    background: var(--theme-color-primary, #3b82f6);
-    color: var(--theme-text-inverse, #fff);
-    border-color: var(--theme-color-primary, #3b82f6);
-    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
-  }
-
   .page-btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
     transform: none;
-  }
-
-  .page-btn[aria-current="page"] {
-    background: var(--theme-color-primary);
-    color: var(--theme-text-inverse);
-    border-color: var(--theme-color-primary);
   }
 
   .ellipsis-btn {
