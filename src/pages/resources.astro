@@ -11,32 +11,51 @@ export const prerender = false;
   title="Educational Programming Resources"
   description="A comprehensive collection of educational resources, books, videos, software tools, and websites for programming and development."
 >
+  <!-- =========================================================================
+    CUBE CSS Architecture - Resources Page
+    =========================================================================
+    This page follows the CUBE CSS methodology:
+
+    COMPOSITION: Layout patterns (stack, grid, center, cluster)
+    UTILITY: Single-purpose classes (spacing, colors, typography, flex, transitions)
+    BLOCK: Reusable component styles (surface)
+    EXCEPTION: State-based overrides (hover states, transitions)
+
+    CSS Class Naming Conventions:
+    - theme-bg-*  : Background colors (theme-aware)
+    - theme-text-*: Text colors (theme-aware)
+    - theme-border-*: Border colors (theme-aware)
+    - theme-color-*: Accent colors (theme-aware)
+    - p-*, m-*, gap-* : Spacing utilities
+    - text-*, font-*  : Typography utilities
+    ========================================================================= -->
+
   <div class="container margin-inline-auto py-lg">
     <header class="center margin-block-xl">
-      <h1 class="text-4xl font-bold margin-block-4 text-primary">
+      <h1 class="text-4xl font-bold margin-block-4 theme-text-primary">
         Educational Programming Resources
       </h1>
-      <p class="text-lg text-tertiary max-width-3xl margin-inline-auto">
+      <p class="text-lg theme-text-muted max-width-3xl margin-inline-auto">
         A comprehensive collection of carefully curated resources to accelerate your programming journey.
         From foundational books to cutting-edge tools, find everything you need to excel in software development.
       </p>
     </header>
 
-    <div class="grid gap-xl">
-      <!-- Software Tools -->
-      <section class="bg-surface rounded-lg p-6 border border-border">
-        <h2 class="text-2xl font-semibold margin-block-6 text-primary flex items-center">
-          <svg class="w-6 h-6 margin-inline-end-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="stack gap-xl">
+      <!-- Software & Development Tools -->
+      <section class="surface surface--flat p-6 theme-border-muted border">
+        <h2 class="text-2xl font-semibold margin-block-6 theme-text-primary flex items-center">
+          <svg class="w-6 h-6 margin-inline-end-2 theme-text-primary shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
           </svg>
           Software & Development Tools
         </h2>
 
-        <div class="grid gap-6 grid--md-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- IDEs & Editors -->
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">IDEs & Code Editors</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">IDEs & Code Editors</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://code.visualstudio.com/" external text="Visual Studio Code"> - Free, powerful code editor</li>
               <li>• <Link href="https://www.jetbrains.com/" external text="JetBrains Suite"> - Professional IDEs</li>
               <li>• <Link href="https://www.sublimetext.com/" external text="Sublime Text"> - Fast and sophisticated</li>
@@ -46,9 +65,9 @@ export const prerender = false;
           </div>
 
           <!-- Version Control -->
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Version Control & Collaboration</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Version Control & Collaboration</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://git-scm.com/" external text="Git"> - Distributed version control</li>
               <li>• <Link href="https://github.com/" external text="GitHub"> - Code hosting & collaboration</li>
               <li>• <Link href="https://gitlab.com/" external text="GitLab"> - DevOps lifecycle platform</li>
@@ -58,9 +77,9 @@ export const prerender = false;
           </div>
 
           <!-- Build Tools -->
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Build Tools & Frameworks</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Build Tools & Frameworks</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://vitejs.dev/" external text="Vite"> - Next generation frontend tooling</li>
               <li>• <Link href="https://webpack.js.org/" external text="Webpack"> - Module bundler</li>
               <li>• <Link href="https://rollupjs.org/" external text="Rollup"> - Module bundler</li>
@@ -70,9 +89,9 @@ export const prerender = false;
           </div>
 
           <!-- Package Managers -->
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Package Managers</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Package Managers</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://www.npmjs.com/" external text="npm"> - Node package manager</li>
               <li>• <Link href="https://yarnpkg.com/" external text="Yarn"> - Fast, reliable, secure dependency manager</li>
               <li>• <Link href="https://pnpm.io/" external text="pnpm"> - Fast, disk efficient package manager</li>
@@ -82,9 +101,9 @@ export const prerender = false;
           </div>
 
           <!-- Databases -->
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Databases & Storage</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Databases & Storage</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://www.postgresql.org/" external text="PostgreSQL"> - Advanced open source database</li>
               <li>• <Link href="https://www.mongodb.com/" external text="MongoDB"> - Document database</li>
               <li>• <Link href="https://www.mysql.com/" external text="MySQL"> - Popular relational database</li>
@@ -94,9 +113,9 @@ export const prerender = false;
           </div>
 
           <!-- Testing Tools -->
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Testing & Quality Assurance</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Testing & Quality Assurance</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://jestjs.io/" external text="Jest"> - JavaScript testing framework</li>
               <li>• <Link href="https://www.cypress.io/" external text="Cypress"> - End-to-end testing framework</li>
               <li>• <Link href="https://playwright.dev/" external text="Playwright"> - Reliable end-to-end testing</li>
@@ -107,19 +126,19 @@ export const prerender = false;
         </div>
       </section>
 
-      <!-- Books -->
-      <section class="bg-surface rounded-lg p-6 border border-border">
-        <h2 class="text-2xl font-semibold margin-block-6 text-primary flex items-center">
-          <svg class="w-6 h-6 margin-inline-end-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <!-- Books & Reading Resources -->
+      <section class="surface surface--flat p-6 theme-border-muted border">
+        <h2 class="text-2xl font-semibold margin-block-6 theme-text-primary flex items-center">
+          <svg class="w-6 h-6 margin-inline-end-2 theme-text-primary shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
           </svg>
           Books & Reading Resources
         </h2>
 
-        <div class="grid gap-6 grid--md-2 grid--lg-3">
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Free eBook Libraries</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Free eBook Libraries</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://www.gutenberg.org/" external text="Project Gutenberg"> - Free eBooks library</li>
               <li>• <Link href="https://openlibrary.org/" external text="Open Library"> - Free books online</li>
               <li>• <Link href="https://manybooks.net/" external text="ManyBooks"> - Free ebooks collection</li>
@@ -128,9 +147,9 @@ export const prerender = false;
             </ul>
           </div>
 
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Programming Books</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Programming Books</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://eloquentjavascript.net/" external text="Eloquent JavaScript"> - Free modern JS book</li>
               <li>• <Link href="https://greenteapress.com/wp/think-python-2e/" external text="Think Python"> - Python programming</li>
               <li>• <Link href="https://nostarch.com/automatestuff2" external text="Automate the Boring Stuff"> - Python automation</li>
@@ -139,9 +158,9 @@ export const prerender = false;
             </ul>
           </div>
 
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Computer Science</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Computer Science</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://web.stanford.edu/~ouster/cgi-bin/cs140-winter20/book.php" external text="CS 140 Notes"> - Stanford OS textbook</li>
               <li>• <Link href="https://www.cs.cornell.edu/home/kleinber/book.pdf" external text="Algorithm Design"> - Kleinberg & Tardos</li>
               <li>• <Link href="https://www2.seas.gwu.edu/~最大/算法设计/Algorithm%20Design.pdf" external text="Algorithm Design Manual"> - Skiena</li>
@@ -152,20 +171,20 @@ export const prerender = false;
         </div>
       </section>
 
-      <!-- Videos -->
-      <section class="bg-surface rounded-lg p-6 border border-border">
-        <h2 class="text-2xl font-semibold margin-block-6 text-primary flex items-center">
-          <svg class="w-6 h-6 margin-inline-end-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <!-- Video Learning Resources -->
+      <section class="surface surface--flat p-6 theme-border-muted border">
+        <h2 class="text-2xl font-semibold margin-block-6 theme-text-primary flex items-center">
+          <svg class="w-6 h-6 margin-inline-end-2 theme-text-primary shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
           </svg>
           Video Learning Resources
         </h2>
 
-        <div class="grid gap-6 grid--md-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- Programming Channels -->
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Programming & Development</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Programming & Development</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://www.youtube.com/@freeCodeCamp" external text="freeCodeCamp"> - Comprehensive coding tutorials</li>
               <li>• <Link href="https://www.youtube.com/@TraversyMedia" external text="Traversy Media"> - Web development tutorials</li>
               <li>• <Link href="https://www.youtube.com/@ProgrammingwithMosh" external text="Programming with Mosh"> - Clear programming concepts</li>
@@ -175,9 +194,9 @@ export const prerender = false;
           </div>
 
           <!-- Computer Science -->
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Computer Science & Theory</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Computer Science & Theory</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://www.youtube.com/@3Blue1Brown" external text="3Blue1Brown"> - Mathematical concepts visualization</li>
               <li>• <Link href="https://www.youtube.com/@Nand2Tetris" external text="Nand2Tetris"> - Build a computer from scratch</li>
               <li>• <Link href="https://www.youtube.com/@CS50" external text="Harvard CS50"> - Introduction to computer science</li>
@@ -187,9 +206,9 @@ export const prerender = false;
           </div>
 
           <!-- Productivity & Motivation -->
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Productivity & Motivation</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Productivity & Motivation</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://www.youtube.com/@SandeepSeminars" external text="Sandeep Maheshwari"> - Life changing seminars</li>
               <li>• <Link href="https://www.youtube.com/watch?v=dvc81UK4iq8" external text="Never Waste Your Time"> - Time management</li>
               <li>• <Link href="https://www.youtube.com/watch?v=Y07dnUKwqyw" external text="Speak English with Confidence"> - Communication skills</li>
@@ -199,9 +218,9 @@ export const prerender = false;
           </div>
 
           <!-- Specialized Content -->
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Specialized Topics</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Specialized Topics</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://www.youtube.com/@TechWithTim" external text="Tech With Tim"> - Python tutorials</li>
               <li>• <Link href="https://www.youtube.com/@FlorinPop" external text="Florin Pop"> - JavaScript projects</li>
               <li>• <Link href="https://www.youtube.com/@CleverProgrammer" external text="Clever Programmer"> - React & JavaScript</li>
@@ -212,20 +231,20 @@ export const prerender = false;
         </div>
       </section>
 
-      <!-- Websites & Platforms -->
-      <section class="bg-surface rounded-lg p-6 border border-border">
-        <h2 class="text-2xl font-semibold margin-block-6 text-primary flex items-center">
-          <svg class="w-6 h-6 margin-inline-end-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <!-- Learning Websites & Platforms -->
+      <section class="surface surface--flat p-6 theme-border-muted border">
+        <h2 class="text-2xl font-semibold margin-block-6 theme-text-primary flex items-center">
+          <svg class="w-6 h-6 margin-inline-end-2 theme-text-primary shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
           </svg>
           Learning Websites & Platforms
         </h2>
 
-        <div class="grid gap-6 grid--md-2 grid--lg-3">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <!-- Interactive Learning -->
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Interactive Learning</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Interactive Learning</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://www.freecodecamp.org/" external text="freeCodeCamp"> - Free interactive coding curriculum</li>
               <li>• <Link href="https://www.codecademy.com/" external text="Codecademy"> - Interactive programming courses</li>
               <li>• <Link href="https://www.khanacademy.org/computing" external text="Khan Academy"> - Free educational platform</li>
@@ -235,9 +254,9 @@ export const prerender = false;
           </div>
 
           <!-- Documentation & References -->
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Documentation & References</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Documentation & References</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://developer.mozilla.org/" external text="MDN Web Docs"> - Web development documentation</li>
               <li>• <Link href="https://docs.python.org/3/" external text="Python Documentation"> - Official Python docs</li>
               <li>• <Link href="https://nodejs.org/en/docs/" external text="Node.js Documentation"> - Node.js official docs</li>
@@ -247,21 +266,21 @@ export const prerender = false;
           </div>
 
           <!-- Practice Platforms -->
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Practice & Problem Solving</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Practice & Problem Solving</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://leetcode.com/" external text="LeetCode"> - Programming interview prep</li>
               <li>• <Link href="https://www.hackerrank.com/" external text="HackerRank"> - Coding challenges</li>
-              <li>• <Link href="https://codewars.com/" external text="Codewars"> - Coding practice platform</li>
+              <li>• <Link href="https://codewars.com/" external text="CodeWars"> - Coding practice platform</li>
               <li>• <Link href="https://www.topcoder.com/" external text="TopCoder"> - Competitive programming</li>
               <li>• <Link href="https://exercism.org/" external text="Exercism"> - Code practice and mentoring</li>
             </ul>
           </div>
 
           <!-- University Resources -->
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">University Resources</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">University Resources</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://ocw.mit.edu/" external text="MIT OpenCourseWare"> - Free university courses</li>
               <li>• <Link href="https://cs50.harvard.edu/" external text="Harvard CS50"> - Introduction to computer science</li>
               <li>• <Link href="https://web.stanford.edu/" external text="Stanford Online"> - Stanford online courses</li>
@@ -271,9 +290,9 @@ export const prerender = false;
           </div>
 
           <!-- Communities & Q&A -->
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Communities & Q&A</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Communities & Q&A</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://stackoverflow.com/" external text="Stack Overflow"> - Programming Q&A community</li>
               <li>• <Link href="https://www.reddit.com/r/programming/" external text="r/programming"> - Programming discussions</li>
               <li>• <Link href="https://www.reddit.com/r/learnprogramming/" external text="r/learnprogramming"> - Learning programming</li>
@@ -283,9 +302,9 @@ export const prerender = false;
           </div>
 
           <!-- Tools & Utilities -->
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Development Utilities</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Development Utilities</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://codepen.io/" external text="CodePen"> - Online code editor</li>
               <li>• <Link href="https://codesandbox.io/" external text="CodeSandbox"> - Online IDE</li>
               <li>• <Link href="https://replit.com/" external text="Replit"> - Collaborative coding platform</li>
@@ -296,19 +315,19 @@ export const prerender = false;
         </div>
       </section>
 
-      <!-- Open Source Organizations -->
-      <section class="bg-surface rounded-lg p-6 border border-border">
-        <h2 class="text-2xl font-semibold margin-block-6 text-primary flex items-center">
-          <svg class="w-6 h-6 margin-inline-end-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <!-- Open Source Organizations & Foundations -->
+      <section class="surface surface--flat p-6 theme-border-muted border">
+        <h2 class="text-2xl font-semibold margin-block-6 theme-text-primary flex items-center">
+          <svg class="w-6 h-6 margin-inline-end-2 theme-text-primary shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
           </svg>
           Open Source Organizations & Foundations
         </h2>
 
-        <div class="grid gap-6 grid--md-2">
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Major Foundations</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Major Foundations</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://www.gnu.org/" external text="GNU Project"> - Free Software Foundation</li>
               <li>• <Link href="https://www.fsf.org/" external text="Free Software Foundation"> - Software freedom advocacy</li>
               <li>• <Link href="https://www.apache.org/" external text="Apache Software Foundation"> - Open source projects</li>
@@ -317,9 +336,9 @@ export const prerender = false;
             </ul>
           </div>
 
-          <div class="p-4 bg-background rounded-lg border border-border">
-            <h3 class="font-semibold margin-block-3 text-primary">Creative & Research</h3>
-            <ul class="text-sm text-tertiary stack gap-2">
+          <div class="surface surface--flat surface--xs">
+            <h3 class="font-semibold margin-block-3 theme-text-primary">Creative & Research</h3>
+            <ul class="stack gap-2 text-sm theme-text-muted">
               <li>• <Link href="https://processingfoundation.org/" external text="Processing Foundation"> - Creative programming platform</li>
               <li>• <Link href="https://openai.com/" external text="OpenAI"> - AI research and deployment</li>
               <li>• <Link href="https://www.mozilla.org/" external text="Mozilla Foundation"> - Internet health & privacy</li>
@@ -332,12 +351,23 @@ export const prerender = false;
 
       <!-- Call to Action -->
       <div class="center margin-block-xl">
-        <p class="text-tertiary margin-block-4">
+        <p class="theme-text-muted margin-block-4">
           Found a valuable resource that's missing from our collection?
         </p>
-        <div class="flex flex--col flex--sm-row gap-4 justify-center">
-          <Link href="/contact" class="flex--inline items-center px-6 py-3 bg-primary text-inverse radius-lg hover-bg-primary/90 transition-colors" text="Suggest a Resource" />
-          <a href="https://gitlab.com/krafi/krafi-org" target="_blank" class="flex--inline items-center px-6 py-3 bg-surface text-primary radius-lg hover-bg-surface/80 border border-border transition-colors">Contribute on GitLab</a>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <Link
+            href="/contact"
+            class="inline-flex items-center px-6 py-3 theme-bg-primary theme-text-inverse rounded-lg transition-opacity-90"
+            text="Suggest a Resource"
+          />
+          <a
+            href="https://gitlab.com/krafi/krafi-org"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center px-6 py-3 surface surface--interactive-outline rounded-lg"
+          >
+            Contribute on GitLab
+          </a>
         </div>
       </div>
     </div>

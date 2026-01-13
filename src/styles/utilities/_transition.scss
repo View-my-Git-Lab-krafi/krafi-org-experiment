@@ -20,3 +20,20 @@
 .transition-slow {
   transition: all var(--transition-duration-slow, 0.3s);
 }
+
+.transition-opacity {
+  transition: opacity var(--transition-duration-normal, 0.2s);
+}
+
+.transition-all {
+  transition: all var(--transition-duration-normal, 0.2s);
+}
+
+/* Opacity transition utilities */
+.transition-opacity-90 {
+  transition: opacity 0.2s ease;
+}
+
+.transition-opacity-80 {
+  transition: opacity 0.2s ease;
+}

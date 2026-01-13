@@ -401,6 +401,23 @@
   }
 }
 
+// Surface with outline that fills on hover
+.surface--interactive-outline {
+  background: transparent;
+  border: 2px solid var(--theme-border-primary);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  &:hover {
+    background: var(--theme-bg-surface);
+    border-color: var(--theme-border-muted);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
 // ============================================================================
 // Surface - Nested Content Pattern
 // ============================================================================
