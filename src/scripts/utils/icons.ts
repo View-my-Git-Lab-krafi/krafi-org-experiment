@@ -23,6 +23,7 @@ import palette from "../../assets/icons/ui/palette.svg?raw";
 import sun from "../../assets/icons/ui/sun.svg?raw";
 import reset from "../../assets/icons/ui/reset.svg?raw";
 import folder from "../../assets/icons/ui/folder.svg?raw";
+import sitemap from "../../assets/icons/ui/sitemap.svg?raw";
 import cookie from "../../assets/icons/ui/cookie.svg?raw";
 import settings from "../../assets/icons/ui/settings.svg?raw";
 import github from "../../assets/icons/social/github.svg?raw";
@@ -55,6 +56,7 @@ const iconData: Record<string, string> = {
   sun,
   reset,
   folder,
+  sitemap,
   cookie,
   settings,
   github,

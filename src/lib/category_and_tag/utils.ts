@@ -5,7 +5,7 @@
 import type { BlogPost } from "../../types/index.js";
 import { FALLBACK_SUPER_CATEGORIES, CATEGORY_SLUG_MAP } from "./constants";
 
-export interface SuperCategoryData {
+interface SuperCategoryData {
   id: string;
   name: string;
   icon: string;
@@ -17,7 +17,7 @@ export interface SuperCategoryData {
   isEmpty: boolean;
 }
 
-export interface CategoryData {
+interface CategoryData {
   id: string;
   name: string;
   count: number;
@@ -25,14 +25,14 @@ export interface CategoryData {
   tags: string[];
 }
 
-export interface TagData {
+interface TagData {
   id: string;
   name: string;
   count: number;
   url: string;
 }
 
-export interface ProcessedData {
+interface ProcessedData {
   superCategoryCounts: SuperCategoryData[];
   categories: CategoryData[];
   tags: TagData[];
@@ -72,7 +72,7 @@ export function getTagHue(id: string): number {
 /**
  * Convert category name to URL-friendly slug
  */
-export function generateCategorySlug(name: string): string {
+function generateCategorySlug(name: string): string {
   if (CATEGORY_SLUG_MAP.has(name)) return CATEGORY_SLUG_MAP.get(name)!;
   return name
     .toLowerCase()
@@ -187,14 +187,4 @@ export async function processBlogPosts(
 // Array Utilities
 // -----------------------------------------------------------------------------
 
-export function truncateArray<T>(
-  array: T[],
-  limit: number,
-): { displayed: T[]; hasMore: boolean; moreCount?: number } {
-  if (array.length <= limit) return { displayed: array, hasMore: false };
-  return {
-    displayed: array.slice(0, limit),
-    hasMore: true,
-    moreCount: array.length - limit,
-  };
-}
+// Note: truncateArray was removed as it was unused

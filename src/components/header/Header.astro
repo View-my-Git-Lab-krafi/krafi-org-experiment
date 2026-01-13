@@ -33,6 +33,7 @@ const {
   navItems = [
     { label: "Home", href: "/", icon: "home" },
     { label: "Blog", href: "/blog", icon: "book" },
+    { label: "Category", href: "/category_and_tag", icon: "sitemap" },
     {
       label: "Resources",
       href: "/resources",
@@ -75,7 +76,7 @@ const currentPath = Astro.url.pathname;
               href={item.href}
               class:list={["site-nav__link", currentPath === item.href && "site-nav__link--active"]}
               aria-current={currentPath === item.href ? "page" : undefined}
-              data-tooltip={item.label === "Home" ? "Return to Homepage" : item.label === "Blog" ? "Read our latest articles" : item.label === "Resources" ? "Browse tools and guides" : item.label === "About" ? "Learn about Krafi and our mission" : item.label === "Contact" ? "Get in touch with us" : ""}
+              data-tooltip={item.label === "Home" ? "Return to Homepage" : item.label === "Blog" ? "Read our latest articles" : item.label === "Resources" ? "Browse tools and guides" : item.label === "About" ? "Learn about Krafi and our mission" : item.label === "Contact" ? "Get in touch with us" : item.label === "Category" ? "Browse categories and tags" : ""}
             >
               <span class="site-nav__icon" set:html={getIcon(item.icon || "")} />
               <span class="site-nav__label">{item.label}</span>

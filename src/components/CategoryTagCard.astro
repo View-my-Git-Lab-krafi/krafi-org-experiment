@@ -3,7 +3,8 @@
 // Supports both Technology Stacks (--lg) and Categories (--md) variants
 // Handles tag display with expand/collapse functionality
 
-interface TagItem {
+/** Tag item for card display (includes hue for styling) */
+interface CardTagItem {
   name: string;
   hue?: number;
 }
@@ -17,7 +18,7 @@ interface Props {
   imageSrc: string;
   imageAlt: string;
   count: number;
-  items: TagItem[] | string[];
+  items: CardTagItem[] | string[];
   href?: string;
   themeColor: string;  // CSS color value
   themeRgb: string;    // "R, G, B" format for rgba()

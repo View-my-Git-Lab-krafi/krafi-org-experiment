@@ -71,18 +71,8 @@ export interface SuperCategoryIndexData {
   stats: TaxonomyStats;
 }
 
-// -----------------------------------------------------------------------------
-// Color & Theme Types
-// -----------------------------------------------------------------------------
-
-export interface ThemeColors {
-  /** CSS color value (hsl or hex) */
-  color: string;
-  /** RGB format for rgba() usage */
-  rgb: string;
-  /** Hue value for CSS variables */
-  hue: number;
-}
+// Re-export color utilities for convenience
+export type { ThemeColors } from "./colorUtils.js";
 
 // Props interfaces for components
 

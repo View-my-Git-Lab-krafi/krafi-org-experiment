@@ -26,3 +26,29 @@ $z-indices: (dropdown, sticky, fixed, modal-backdrop, modal, popover, tooltip);
     z-index: var(--z-index-#{$name});
   }
 }
+
+/* Max-width utilities */
+.max-width-xs {
+  max-width: var(--spacing-20, 5rem);
+}
+.max-width-sm {
+  max-width: var(--spacing-24, 6rem);
+}
+.max-width-md {
+  max-width: var(--spacing-32, 8rem);
+}
+.max-width-lg {
+  max-width: var(--spacing-40, 10rem);
+}
+.max-width-xl {
+  max-width: var(--spacing-48, 12rem);
+}
+.max-width-2xl {
+  max-width: var(--spacing-64, 16rem);
+}
+.max-width-3xl {
+  max-width: var(--spacing-72, 18rem);
+}
+.max-width-4xl {
+  max-width: var(--spacing-80, 20rem);
+}
