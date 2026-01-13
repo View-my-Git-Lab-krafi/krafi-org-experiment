@@ -172,13 +172,16 @@
 .cat-tag-wrapper {
   flex: 1;
   min-width: 0;
-  max-height: none;
-  overflow: visible;
-  transition: none;
-  mask-image: none;
-  -webkit-mask-image: none;
+  max-height: 4.5em;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
 
   &.is-expanded {
+    overflow: visible !important;
+    mask-image: none;
+    -webkit-mask-image: none;
     max-height: none !important;
     height: auto !important;
   }
