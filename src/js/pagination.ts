@@ -6,12 +6,13 @@
 export class Pagination {
   constructor(options = {}) {
     const {
-      id = 'pagination',
+      id = "pagination",
       totalItems = 0,
       itemsPerPage = 12,
       currentPage = 1,
       maxPageNumbers = 5,
-      onPageChange = null
+      onPageChange = null,
+      scrollTarget = null,
     } = options;
 
     this.id = id;
@@ -20,26 +21,49 @@ export class Pagination {
     this.currentPage = currentPage;
     this.maxPageNumbers = maxPageNumbers;
     this.onPageChange = onPageChange;
+    this.scrollTarget = scrollTarget;
 
     this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
     this.expandedEllipsis = { left: false, right: false };
   }
 
   /**
+   * Scroll to target element
+   */
+  scrollToTarget() {
+    if (!this.scrollTarget) return;
+    const target =
+      typeof this.scrollTarget === "string"
+        ? document.getElementById(this.scrollTarget)
+        : this.scrollTarget;
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  /**
    * Initialize pagination for a DOM element
    */
   init(containerId) {
-    const container = document.getElementById(`pagination-${containerId || this.id}`);
+    const container = document.getElementById(
+      `pagination-${containerId || this.id}`,
+    );
     if (!container) {
-      console.warn(`Pagination container #pagination-${containerId || this.id} not found`);
+      console.warn(
+        `Pagination container #pagination-${containerId || this.id} not found`,
+      );
       return null;
     }
 
     // Read data from container
-    this.totalItems = parseInt(container.dataset.totalItems, 10) || this.totalItems;
-    this.itemsPerPage = parseInt(container.dataset.itemsPerPage, 10) || this.itemsPerPage;
-    this.currentPage = parseInt(container.dataset.currentPage, 10) || this.currentPage;
-    this.maxPageNumbers = parseInt(container.dataset.maxPageNumbers, 10) || this.maxPageNumbers;
+    this.totalItems =
+      parseInt(container.dataset.totalItems, 10) || this.totalItems;
+    this.itemsPerPage =
+      parseInt(container.dataset.itemsPerPage, 10) || this.itemsPerPage;
+    this.currentPage =
+      parseInt(container.dataset.currentPage, 10) || this.currentPage;
+    this.maxPageNumbers =
+      parseInt(container.dataset.maxPageNumbers, 10) || this.maxPageNumbers;
     this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
 
     this.bindEvents(containerId || this.id);
@@ -59,9 +83,11 @@ export class Pagination {
     if (!container) return;
 
     // Results per page change
-    const resultsPerPageSelect = document.getElementById(`${id}-results-per-page`);
+    const resultsPerPageSelect = document.getElementById(
+      `${id}-results-per-page`,
+    );
     if (resultsPerPageSelect) {
-      resultsPerPageSelect.addEventListener('change', (e) => {
+      resultsPerPageSelect.addEventListener("change", (e) => {
         this.itemsPerPage = parseInt(e.target.value, 10);
         this.currentPage = 1;
         this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
@@ -83,12 +109,12 @@ export class Pagination {
         if (page >= 1 && page <= this.totalPages) {
           this.goToPage(page, id);
         }
-        quickJumpInput.value = '';
+        quickJumpInput.value = "";
       };
 
-      jumpBtn.addEventListener('click', handleJump);
-      quickJumpInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') handleJump();
+      jumpBtn.addEventListener("click", handleJump);
+      quickJumpInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") handleJump();
       });
     }
 
@@ -97,7 +123,7 @@ export class Pagination {
     const nextBtn = document.getElementById(`${id}-next-page-btn`);
 
     if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
+      prevBtn.addEventListener("click", () => {
         if (this.currentPage > 1) {
           this.goToPage(this.currentPage - 1, id);
         }
@@ -105,7 +131,7 @@ export class Pagination {
     }
 
     if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
+      nextBtn.addEventListener("click", () => {
         if (this.currentPage < this.totalPages) {
           this.goToPage(this.currentPage + 1, id);
         }
@@ -123,6 +149,7 @@ export class Pagination {
     this.renderPageNumbers(id);
     this.updateNavigationState(id);
     this.updateInfo(id);
+    this.scrollToTarget();
     this.notifyPageChange();
   }
 
@@ -135,12 +162,15 @@ export class Pagination {
 
     if (prevBtn) {
       prevBtn.disabled = this.currentPage === 1;
-      prevBtn.classList.toggle('disabled', this.currentPage === 1);
+      prevBtn.classList.toggle("disabled", this.currentPage === 1);
     }
 
     if (nextBtn) {
       nextBtn.disabled = this.currentPage === this.totalPages;
-      nextBtn.classList.toggle('disabled', this.currentPage === this.totalPages);
+      nextBtn.classList.toggle(
+        "disabled",
+        this.currentPage === this.totalPages,
+      );
     }
   }
 
@@ -157,7 +187,10 @@ export class Pagination {
 
     if (totalInfo) {
       const start = (this.currentPage - 1) * this.itemsPerPage + 1;
-      const end = Math.min(this.currentPage * this.itemsPerPage, this.totalItems);
+      const end = Math.min(
+        this.currentPage * this.itemsPerPage,
+        this.totalItems,
+      );
       totalInfo.textContent = `Showing ${start}-${end} of ${this.totalItems} items`;
     }
   }
@@ -169,7 +202,7 @@ export class Pagination {
     const container = document.getElementById(`${id}-page-numbers`);
     if (!container) return;
 
-    container.innerHTML = '';
+    container.innerHTML = "";
 
     if (this.totalPages <= 1) {
       return;
@@ -178,33 +211,39 @@ export class Pagination {
     const pages = this.calculatePageNumbers();
     const fragment = document.createDocumentFragment();
 
-    pages.forEach(page => {
-      if (page === 'ellipsis-left' || page === 'ellipsis-right') {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'ellipsis-btn';
-        btn.textContent = '...';
-        btn.setAttribute('aria-label', page === 'ellipsis-left' ? 'Show earlier pages' : 'Show later pages');
+    pages.forEach((page) => {
+      if (page === "ellipsis-left" || page === "ellipsis-right") {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ellipsis-btn";
+        btn.textContent = "...";
+        btn.setAttribute(
+          "aria-label",
+          page === "ellipsis-left" ? "Show earlier pages" : "Show later pages",
+        );
 
-        const isExpanded = page === 'ellipsis-left' ? this.expandedEllipsis.left : this.expandedEllipsis.right;
-        btn.classList.toggle('expanded', isExpanded);
+        const isExpanded =
+          page === "ellipsis-left"
+            ? this.expandedEllipsis.left
+            : this.expandedEllipsis.right;
+        btn.classList.toggle("expanded", isExpanded);
 
-        btn.addEventListener('click', () => {
-          this.toggleEllipsis(page === 'ellipsis-left' ? 'left' : 'right', id);
+        btn.addEventListener("click", () => {
+          this.toggleEllipsis(page === "ellipsis-left" ? "left" : "right", id);
         });
 
         fragment.appendChild(btn);
       } else {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `page-btn ${page === this.currentPage ? 'active' : ''}`;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `page-btn ${page === this.currentPage ? "active" : ""}`;
         btn.textContent = String(page);
 
         if (page === this.currentPage) {
-          btn.setAttribute('aria-current', 'page');
+          btn.setAttribute("aria-current", "page");
         }
 
-        btn.addEventListener('click', () => {
+        btn.addEventListener("click", () => {
           this.goToPage(page, id);
         });
 
@@ -224,7 +263,10 @@ export class Pagination {
 
     // Ensure current page is always visible
     let startPage = Math.max(1, this.currentPage - halfMax);
-    let endPage = Math.min(this.totalPages, startPage + this.maxPageNumbers - 1);
+    let endPage = Math.min(
+      this.totalPages,
+      startPage + this.maxPageNumbers - 1,
+    );
 
     // Adjust start if we're at the end
     if (endPage - startPage + 1 < this.maxPageNumbers) {
@@ -235,7 +277,7 @@ export class Pagination {
     if (startPage > 1) {
       pages.push(1);
       if (startPage > 2) {
-        pages.push('ellipsis-left');
+        pages.push("ellipsis-left");
       }
     }
 
@@ -247,7 +289,7 @@ export class Pagination {
     // Add ellipsis on the right
     if (endPage < this.totalPages) {
       if (endPage < this.totalPages - 1) {
-        pages.push('ellipsis-right');
+        pages.push("ellipsis-right");
       }
       pages.push(this.totalPages);
     }
@@ -259,7 +301,7 @@ export class Pagination {
    * Toggle ellipsis expansion
    */
   toggleEllipsis(side, id) {
-    if (side === 'left') {
+    if (side === "left") {
       this.expandedEllipsis.left = !this.expandedEllipsis.left;
       const startPage = 1;
       const endPage = Math.min(this.maxPageNumbers, this.totalPages);
@@ -274,12 +316,12 @@ export class Pagination {
    * Notify page change callback
    */
   notifyPageChange() {
-    if (typeof this.onPageChange === 'function') {
+    if (typeof this.onPageChange === "function") {
       this.onPageChange({
         currentPage: this.currentPage,
         itemsPerPage: this.itemsPerPage,
         totalItems: this.totalItems,
-        totalPages: this.totalPages
+        totalPages: this.totalPages,
       });
     }
   }
@@ -294,7 +336,10 @@ export class Pagination {
       totalItems: this.totalItems,
       totalPages: this.totalPages,
       startIndex: (this.currentPage - 1) * this.itemsPerPage,
-      endIndex: Math.min(this.currentPage * this.itemsPerPage - 1, this.totalItems - 1)
+      endIndex: Math.min(
+        this.currentPage * this.itemsPerPage - 1,
+        this.totalItems - 1,
+      ),
     };
   }
 }

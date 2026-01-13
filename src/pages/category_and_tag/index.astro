@@ -372,6 +372,7 @@ function getExpandButton(total: number, threshold: number): string {
         itemsPerPage: CONFIG.itemsPerPage,
         currentPage: 1,
         maxPageNumbers: 5,
+        scrollTarget: `${paginationId}Grid`,
         onPageChange: ({ currentPage }) => {
           updateVisibleCards(grid, currentPage, CONFIG.itemsPerPage);
         }
