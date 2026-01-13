@@ -159,12 +159,14 @@
 // -----------------------------------------------------------------------------
 .cat-tag-area {
   position: relative;
+  min-height: 2rem; // Ensure space for absolute button
   margin-top: auto;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
+  align-content: flex-start;
   gap: var(--space-sm, 0.5rem);
-  padding-bottom: 1.25rem; // Space for floating button
+  padding: 0.25rem 0 2rem; // Padding for button space at bottom
 }
 
 .cat-tag-wrapper {
