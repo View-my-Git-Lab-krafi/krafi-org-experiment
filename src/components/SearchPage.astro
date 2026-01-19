@@ -949,6 +949,23 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
 
   <script>
     // ========================================
+    // Utility Functions
+    // ========================================
+    /**
+     * Convert article priority to star rating (1=5.0 stars, 2=4.75 stars, ..., 20=0.25 stars)
+     * Priority range: 1 (highest quality) to 20 (lowest quality)
+     * @param priority - Article priority level
+     * @returns Star rating (0.25 to 5.0), or 3.0 for invalid/undefined values
+     */
+    function getStarRating(priority) {
+      // Handle invalid values (NaN, undefined, null, Infinity, negative numbers)
+      if (typeof priority !== 'number' || !isFinite(priority) || priority < 0) {
+        return 3.0; // Default middle rating for invalid priorities
+      }
+      return Math.max(0.25, (21 - priority) * 0.25);
+    }
+
+    // ========================================
     // Search Functionality JavaScript
     // ========================================
     (function() {

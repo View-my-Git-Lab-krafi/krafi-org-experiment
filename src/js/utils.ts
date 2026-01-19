@@ -272,18 +272,26 @@ export function calculateReadingTime(
  * Convert article priority to star rating (1=5.0 stars, 2=4.75 stars, ..., 20=0.25 stars)
  * Priority range: 1 (highest quality) to 20 (lowest quality)
  * @param priority - Article priority level
- * @returns Star rating (0.25 to 5.0)
+ * @returns Star rating (0.25 to 5.0), or 3.0 for invalid/undefined values
  */
 export function getStarRating(priority: number): number {
+  // Handle invalid values (NaN, undefined, null, Infinity, negative numbers)
+  if (typeof priority !== "number" || !isFinite(priority) || priority < 0) {
+    return 3.0; // Default middle rating for invalid priorities
+  }
   return Math.max(0.25, (21 - priority) * 0.25);
 }
 
 /**
  * Generate per-star fill levels for quarter-star precision rendering
  * @param rating - Star rating (0.25 to 5.0)
- * @returns Array of fill percentages (0 to 1) for each of the 5 stars
+ * @returns Array of fill percentages (0 to 1) for each of the 5 stars, or default [0.6, 0.6, 0.6, 0.6, 0] for invalid ratings
  */
 export function getStarFills(rating: number): number[] {
+  // Handle invalid values (NaN, undefined, null, Infinity)
+  if (typeof rating !== "number" || !isFinite(rating)) {
+    return [0.6, 0.6, 0.6, 0.6, 0]; // Default partially-filled state
+  }
   return Array.from({ length: 5 }, (_, index) => {
     const starValue = index + 1;
     const prevStarValue = index;

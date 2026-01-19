@@ -64,7 +64,7 @@ const searchData: SearchData[] = sortedPosts.map((post) => ({
   author: String(post.frontmatter.author || ''),
   url: String(post.url || ''),
   image: String(post.frontmatter.image?.src || ''),
-  priority: Number(post.frontmatter.priority || 5),
+  priority: Number(post.frontmatter.priority ?? 5),
   difficulty: (String(post.frontmatter.difficulty || 'Intermediate') as "Beginner" | "Intermediate" | "Advanced"),
   superCategory: getSuperCategoryForPost(post.url) // Add super category for filtering
 }));

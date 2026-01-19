@@ -401,14 +401,14 @@ export function getHighRatedBlogPosts(
   // Convert priority to stars and filter by minimum rating
   return filteredPosts
     .filter((post) => {
-      const priority = post.frontmatter.priority || 5;
+      const priority = post.frontmatter.priority ?? 5;
       const stars = priorityToStars(priority);
       return stars >= minRating;
     })
     .sort((a, b) => {
       // Sort by priority (ascending = higher priority first)
-      const priorityA = a.frontmatter.priority || 5;
-      const priorityB = b.frontmatter.priority || 5;
+      const priorityA = a.frontmatter.priority ?? 5;
+      const priorityB = b.frontmatter.priority ?? 5;
       return priorityA - priorityB;
     })
     .slice(0, limit);
