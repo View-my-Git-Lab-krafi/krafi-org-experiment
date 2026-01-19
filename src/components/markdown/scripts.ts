@@ -522,9 +522,10 @@
     modal.addEventListener(
       "wheel",
       (e) => {
-        if (e.ctrlKey || e.metaKey) {
+        const wheelEvent = e as WheelEvent;
+        if (wheelEvent.ctrlKey || wheelEvent.metaKey) {
           e.preventDefault();
-          const delta = e.deltaY > 0 ? -zoomStep : zoomStep;
+          const delta = wheelEvent.deltaY > 0 ? -zoomStep : zoomStep;
           zoomLevel = Math.max(minZoom, Math.min(zoomLevel + delta, maxZoom));
           if (zoomLevel <= 1) {
             panX = 0;

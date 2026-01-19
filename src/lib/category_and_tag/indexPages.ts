@@ -8,7 +8,7 @@ import { slugify, formatBlogPosts } from "../../js/utils.js";
 import {
   SUPER_CATEGORIES,
   getSuperCategoryForPost,
-  getSuperCategoriesFromPosts
+  getSuperCategoriesFromPosts,
 } from "../../utils/contentOrganization.js";
 
 // -----------------------------------------------------------------------------
@@ -59,10 +59,12 @@ export interface ProcessedSuperCategoryIndex {
   items: SuperCategoryIndexItem[];
   stats: IndexPageStats;
   categoriesWithPosts: SuperCategoryIndexItem[];
-  allCategories: SuperCategoryIndexItem;
+  allCategories: SuperCategoryIndexItem[];
 }
 
-export function processSuperCategoryIndex(posts: BlogPost[]): ProcessedSuperCategoryIndex {
+export function processSuperCategoryIndex(
+  posts: BlogPost[],
+): ProcessedSuperCategoryIndex {
   const formattedPosts = formatBlogPosts(posts);
   const superCategories = getSuperCategoriesFromPosts(posts);
 
@@ -71,25 +73,29 @@ export function processSuperCategoryIndex(posts: BlogPost[]): ProcessedSuperCate
     console.warn("⚠️ No super categories found from posts, using fallback");
   }
 
-  const superCategoryItems: SuperCategoryIndexItem[] = superCategories.map((category) => {
-    const categoryPosts = formattedPosts.filter(
-      (post) => getSuperCategoryForPost(post.url) === category.id
-    );
+  const superCategoryItems: SuperCategoryIndexItem[] = superCategories.map(
+    (category) => {
+      const categoryPosts = formattedPosts.filter(
+        (post) => getSuperCategoryForPost(post.url) === category.id,
+      );
 
-    return {
-      id: category.id,
-      name: category.name,
-      icon: category.icon,
-      color: category.color,
-      description: category.description,
-      tags: category.tags || [],
-      subcategories: category.subcategories || [],
-      postCount: categoryPosts.length,
-      latestPosts: categoryPosts.slice(0, 3),
-    };
-  });
+      return {
+        id: category.id,
+        name: category.name,
+        icon: category.icon,
+        color: category.color,
+        description: category.description,
+        tags: category.tags || [],
+        subcategories: category.subcategories || [],
+        postCount: categoryPosts.length,
+        latestPosts: categoryPosts.slice(0, 3),
+      };
+    },
+  );
 
-  const categoriesWithPosts = superCategoryItems.filter((cat) => cat.postCount > 0);
+  const categoriesWithPosts = superCategoryItems.filter(
+    (cat) => cat.postCount > 0,
+  );
 
   return {
     items: superCategoryItems,
@@ -113,10 +119,15 @@ export interface ProcessedCategoryIndex {
   stats: IndexPageStats;
 }
 
-export function processCategoryIndex(posts: BlogPost[]): ProcessedCategoryIndex {
+export function processCategoryIndex(
+  posts: BlogPost[],
+): ProcessedCategoryIndex {
   const formattedPosts = formatBlogPosts(posts);
 
-  const categoryCounts = new Map<string, { name: string; count: number; tags: Set<string> }>();
+  const categoryCounts = new Map<
+    string,
+    { name: string; count: number; tags: Set<string> }
+  >();
 
   formattedPosts.forEach((post) => {
     const category = post.frontmatter?.category;
@@ -229,27 +240,37 @@ export interface ProcessedCategoryPage {
   tagCounts: Record<string, number>;
 }
 
-export function processCategoryPage(posts: BlogPost[], categorySlug: string): ProcessedCategoryPage {
+export function processCategoryPage(
+  posts: BlogPost[],
+  categorySlug: string,
+): ProcessedCategoryPage {
   const formattedPosts = formatBlogPosts(posts);
 
   const categoryPosts = formattedPosts.filter(
-    (post) => post.frontmatter?.category && slugify(post.frontmatter.category) === categorySlug
+    (post) =>
+      post.frontmatter?.category &&
+      slugify(post.frontmatter.category) === categorySlug,
   );
 
-  const allCategories = [...new Set(
-    formattedPosts
-      .map((post) => post.frontmatter?.category)
-      .filter((cat) => cat && cat.trim() !== "")
-  )];
+  const allCategories = [
+    ...new Set(
+      formattedPosts
+        .map((post) => post.frontmatter?.category)
+        .filter((cat) => cat && cat.trim() !== ""),
+    ),
+  ];
 
-  const tagCounts = formattedPosts.reduce((acc: Record<string, number>, post: any) => {
-    if (post.frontmatter?.tags && Array.isArray(post.frontmatter.tags)) {
-      post.frontmatter.tags.forEach((tag: string) => {
-        acc[tag] = (acc[tag] || 0) + 1;
-      });
-    }
-    return acc;
-  }, {});
+  const tagCounts = formattedPosts.reduce(
+    (acc: Record<string, number>, post: any) => {
+      if (post.frontmatter?.tags && Array.isArray(post.frontmatter.tags)) {
+        post.frontmatter.tags.forEach((tag: string) => {
+          acc[tag] = (acc[tag] || 0) + 1;
+        });
+      }
+      return acc;
+    },
+    {},
+  );
 
   const firstPost = categoryPosts[0];
   const name = firstPost?.frontmatter?.category || categorySlug;
@@ -278,31 +299,36 @@ export interface ProcessedSuperCategoryPage {
 
 export function processSuperCategoryPage(
   posts: BlogPost[],
-  superCategoryId: string
+  superCategoryId: string,
 ): ProcessedSuperCategoryPage {
   const formattedPosts = formatBlogPosts(posts);
-  const superCategoryDetails = SUPER_CATEGORIES.find((cat) => cat.id === superCategoryId);
+  const superCategoryDetails = SUPER_CATEGORIES.find(
+    (cat) => cat.id === superCategoryId,
+  );
 
   const superCategoryPosts = formattedPosts.filter(
-    (post) => getSuperCategoryForPost(post.url) === superCategoryId
+    (post) => getSuperCategoryForPost(post.url) === superCategoryId,
   );
 
   const usedSuperCategories = new Set(
-    formattedPosts.map((post) => getSuperCategoryForPost(post.url))
+    formattedPosts.map((post) => getSuperCategoryForPost(post.url)),
   );
 
   const allSuperCategories = SUPER_CATEGORIES.filter((cat) =>
-    usedSuperCategories.has(cat.id)
+    usedSuperCategories.has(cat.id),
   );
 
-  const tagCounts = formattedPosts.reduce((acc: Record<string, number>, post: any) => {
-    if (post.frontmatter?.tags && Array.isArray(post.frontmatter.tags)) {
-      post.frontmatter.tags.forEach((tag: string) => {
-        acc[tag] = (acc[tag] || 0) + 1;
-      });
-    }
-    return acc;
-  }, {});
+  const tagCounts = formattedPosts.reduce(
+    (acc: Record<string, number>, post: any) => {
+      if (post.frontmatter?.tags && Array.isArray(post.frontmatter.tags)) {
+        post.frontmatter.tags.forEach((tag: string) => {
+          acc[tag] = (acc[tag] || 0) + 1;
+        });
+      }
+      return acc;
+    },
+    {},
+  );
 
   return {
     id: superCategoryId,
@@ -326,7 +352,10 @@ export interface ProcessedTagPage {
   tagCounts: Record<string, number>;
 }
 
-export function processTagPage(posts: BlogPost[], tagSlug: string): ProcessedTagPage {
+export function processTagPage(
+  posts: BlogPost[],
+  tagSlug: string,
+): ProcessedTagPage {
   const formattedPosts = formatBlogPosts(posts);
 
   // First find the actual tag name by searching through posts
@@ -334,7 +363,7 @@ export function processTagPage(posts: BlogPost[], tagSlug: string): ProcessedTag
   for (const post of formattedPosts) {
     if (post.frontmatter?.tags && Array.isArray(post.frontmatter.tags)) {
       const match = post.frontmatter.tags.find(
-        (tag: string) => slugify(tag) === tagSlug
+        (tag: string) => slugify(tag) === tagSlug,
       );
       if (match) {
         actualTagName = match;
@@ -351,20 +380,25 @@ export function processTagPage(posts: BlogPost[], tagSlug: string): ProcessedTag
     return tags.some((tag: string) => slugify(tag) === tagSlug);
   });
 
-  const allTags = [...new Set(
-    formattedPosts
-      .flatMap((post) => post.frontmatter?.tags || [])
-      .filter((tag) => tag && tag.trim() !== "")
-  )];
+  const allTags = [
+    ...new Set(
+      formattedPosts
+        .flatMap((post) => post.frontmatter?.tags || [])
+        .filter((tag) => tag && tag.trim() !== ""),
+    ),
+  ];
 
-  const tagCounts = formattedPosts.reduce((acc: Record<string, number>, post: any) => {
-    if (post.frontmatter?.tags && Array.isArray(post.frontmatter.tags)) {
-      post.frontmatter.tags.forEach((tag: string) => {
-        acc[tag] = (acc[tag] || 0) + 1;
-      });
-    }
-    return acc;
-  }, {});
+  const tagCounts = formattedPosts.reduce(
+    (acc: Record<string, number>, post: any) => {
+      if (post.frontmatter?.tags && Array.isArray(post.frontmatter.tags)) {
+        post.frontmatter.tags.forEach((tag: string) => {
+          acc[tag] = (acc[tag] || 0) + 1;
+        });
+      }
+      return acc;
+    },
+    {},
+  );
 
   return {
     name: actualTagName,

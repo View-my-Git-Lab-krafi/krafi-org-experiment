@@ -79,9 +79,21 @@ export function getSuperCategoryIndexData(): SuperCategoryIndexData {
     totalItems: withPosts.length,
   };
 
+  const items: SuperCategoryItem[] = result.items.map((item) => ({
+    ...item,
+    slug: item.id,
+    url: `/super-category/${item.id}/`,
+  }));
+
+  const withPostsItems: SuperCategoryItem[] = withPosts.map((item) => ({
+    ...item,
+    slug: item.id,
+    url: `/super-category/${item.id}/`,
+  }));
+
   return {
-    items: result.items,
-    withPosts,
+    items,
+    withPosts: withPostsItems,
     stats,
   };
 }
