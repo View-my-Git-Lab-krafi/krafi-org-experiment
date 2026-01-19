@@ -69,6 +69,7 @@
 /* 8. Domain-specific styles */
 @use "domains/tools/demo";
 @use "domains/tools/sample";
+@use "domains/taxonomy";
 
 /* Article page blocks */
 @use "blocks/pages-slug/index" as pages-slug-block;

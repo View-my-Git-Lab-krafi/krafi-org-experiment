@@ -58,71 +58,226 @@
 
 /* --- Composition: Topic Grid (Compact/List View) --- */
 .topic-grid--compact {
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--grid-gap-sm, var(--spacing-3xs));
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: var(--spacing-md);
 
-  .topic-card {
+  .topic-card,
+  .cat-tag-card {
+    --list-img-width: 160px;
+    --list-img-height: 90px;
+    --list-gap: var(--spacing-md);
+
+    display: flex;
     flex-direction: row;
+    align-items: stretch;
+    min-height: unset;
     height: auto;
-    min-height: auto;
-    align-items: center;
     padding: 0;
-    border-radius: var(--radius-md, 0.75rem);
+    border-radius: var(--radius-lg, 1rem);
+    background: var(--theme-bg-primary);
+    border: 1px solid var(--theme-border-primary);
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+
+    // Gradient border using pseudo-element
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(
+        135deg,
+        var(--theme-color-primary) 0%,
+        var(--theme-color-secondary) 50%,
+        var(--theme-color-accent) 100%
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.4;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
 
     &:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-sm);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-xl);
+
+      &::before {
+        opacity: 0.8;
+      }
     }
   }
 
-  .topic-card__media {
-    width: 100px;
-    height: 80px;
-    border-radius: var(--radius-md, 0.75rem) 0 0 var(--radius-md, 0.75rem);
+  // Media section (left side - image)
+  .topic-card__media,
+  .cat-tag-card__media {
+    width: var(--list-img-width);
+    height: auto;
+    min-height: var(--list-img-height);
+    flex-shrink: 0;
+    border-radius: 0;
+    position: relative;
+    overflow: hidden;
+    background: var(--theme-bg-surface-secondary);
   }
 
-  .topic-badge {
-    top: var(--spacing-xs, 0.25rem);
-    right: var(--spacing-xs, 0.25rem);
-    padding: 0.1rem 0.4rem;
-    font-size: 0.6rem;
-    border-radius: 4px;
+  .topic-card__img,
+  .cat-tag-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
   }
 
-  .topic-card__content {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 var(--spacing-sm, 0.5rem);
+  .topic-card:hover .topic-card__img,
+  .cat-tag-card:hover .cat-tag-card__img {
+    transform: scale(1.05);
+  }
+
+  // Badge on image
+  .topic-badge,
+  .cat-tag-badge {
+    position: absolute;
+    top: var(--spacing-sm);
+    left: var(--spacing-sm);
+    right: auto;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: var(--radius-md, 0.5rem);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+  }
+
+  // Content section (right side)
+  .topic-card__content,
+  .cat-tag-card__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--spacing-md);
     width: 100%;
     background: transparent;
+    flex: 1;
+    min-width: 0;
+    gap: var(--spacing-xs);
   }
 
-  .topic-card__title-row {
+  .topic-card__title-row,
+  .cat-tag-card__title-row {
     margin-bottom: 0;
-    flex: 1;
+    flex: unset;
     align-items: center;
     min-width: 0;
+    display: flex;
+    gap: var(--spacing-sm);
   }
 
-  .topic-card__icon {
-    font-size: 1.1rem;
+  .topic-card__icon,
+  .cat-tag-card__icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(var(--theme-rgb, var(--theme-color-rgb)), 0.1);
+    border-radius: var(--radius-md, 0.5rem);
   }
 
-  .topic-card__title {
-    font-size: 0.95rem;
-    margin: 0 var(--spacing-sm, 0.5rem);
+  .topic-card__title,
+  .cat-tag-card__title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    color: var(--theme-text-primary);
+    transition: color 0.2s ease;
   }
 
-  .topic-card__desc {
-    display: none;
+  .topic-card:hover .topic-card__title,
+  .cat-tag-card:hover .cat-tag-card__title {
+    color: var(--theme-color);
   }
 
-  .topic-tags {
-    display: none;
+  // Show description in list view
+  .topic-card__desc,
+  .cat-tag-card__desc {
+    display: -webkit-box;
+    font-size: 0.875rem;
+    color: var(--theme-text-muted);
+    line-height: 1.5;
+    margin: 0;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  // Show compact tags in list view
+  .topic-tags,
+  .cat-tag-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-xs);
+  }
+
+  // Use original cat-tag styles via --tag-hue, no overrides needed
+
+  // Hide expand button in list view
+  .cat-tags-expand-btn {
+    display: none !important;
+  }
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+@media (max-width: 768px) {
+  .topic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topic-grid--compact {
+    grid-template-columns: 1fr;
+
+    .topic-card,
+    .cat-tag-card {
+      --list-img-width: 100%;
+      --list-img-height: 120px;
+      --list-gap: 0;
+
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .topic-card__media,
+    .cat-tag-card__media {
+      width: 100%;
+      height: var(--list-img-height);
+      border-radius: var(--radius-lg, 1rem) var(--radius-lg, 1rem) 0 0;
+    }
+
+    .topic-card__content,
+    .cat-tag-card__content {
+      padding: var(--spacing-sm);
+    }
   }
 }
 
