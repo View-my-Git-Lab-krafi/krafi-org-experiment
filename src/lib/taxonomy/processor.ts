@@ -15,8 +15,15 @@ import type {
   ProcessedTaxonomyIndex,
   ProcessedSuperCategoryPage,
   ProcessedSuperCategoryIndex,
+  RelatedSuperCategory,
+  RelatedCategory,
 } from "./types.js";
 import { getTaxonomyConfig } from "./config.js";
+import {
+  generateThemeColor,
+  getSearchText,
+} from "../category_and_tag/colorUtils.js";
+import { getTagHue } from "../category_and_tag/utils.js";
 import {
   computeTagCooccurrence,
   computeCategoryTagProfiles,
@@ -34,13 +41,10 @@ import {
 
 /**
  * Generate a hue from a string for consistent color theming
+ * Reuses getTagHue from category_and_tag/utils to avoid duplication
  */
-export function getHue(str: string): number {
-  let hash = 0;
-  for (let i = 0; i < str.length; i++) {
-    hash = str.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  return Math.abs(hash) % 360;
+function getHue(str: string): number {
+  return getTagHue(str);
 }
 
 /**
@@ -55,6 +59,83 @@ function countTagCounts(posts: BlogPost[]): Record<string, number> {
     }
     return acc;
   }, {});
+}
+
+/**
+ * Build RelatedSuperCategory with full data for CategoryTagCard
+ */
+function buildRelatedSuperCategories(
+  scIds: string[],
+  allSuperCategories: typeof SUPER_CATEGORIES,
+  formattedPosts: ReturnType<typeof formatBlogPosts>,
+): RelatedSuperCategory[] {
+  return scIds.map((scId) => {
+    const sc = allSuperCategories.find((cat) => cat.id === scId);
+    const postsInSC = formattedPosts.filter(
+      (post) => getSuperCategoryForPost(post.url) === scId,
+    );
+
+    // Generate search text for filtering
+    const searchText = `${sc?.name || scId} ${(sc?.subcategories || []).join(" ")}`;
+
+    return {
+      id: scId,
+      name: sc?.name || scId,
+      icon: sc?.icon || "📁",
+      color: sc?.color || "#6B7280",
+      description: sc?.description || "",
+      count: postsInSC.length,
+      subcategories: sc?.subcategories || [],
+      imageSrc: `/images/super-categories/light/${scId}.webp`,
+      searchText,
+    };
+  });
+}
+
+/**
+ * Build RelatedCategory with full data for CategoryTagCard
+ */
+function buildRelatedCategories(
+  categoryNames: string[],
+  formattedPosts: ReturnType<typeof formatBlogPosts>,
+): RelatedCategory[] {
+  return categoryNames.map((catName) => {
+    const slug = slugify(catName);
+    const postsInCat = formattedPosts.filter(
+      (post) =>
+        post.frontmatter?.category &&
+        slugify(post.frontmatter.category as string) === slug,
+    );
+
+    // Collect unique tags from posts in this category
+    const tags = new Set<string>();
+    postsInCat.forEach((post) => {
+      (post.frontmatter?.tags || []).forEach((tag: string) => {
+        tags.add(tag);
+      });
+    });
+
+    const tagArray = Array.from(tags);
+    const searchText = getSearchText(catName, tagArray);
+    const { color: themeColor, rgb: themeRgb } = generateThemeColor(slug);
+
+    return {
+      id: slug,
+      name: catName,
+      slug,
+      count: postsInCat.length,
+      imageSrc: `/images/categories/light/${slug}.webp`,
+      imageAlt: `${catName} category`,
+      items: tagArray.map((tag) => ({
+        name: tag,
+        hue: getHue(tag.toLowerCase().replace(/\s+/g, "-")),
+      })),
+      themeColor,
+      themeRgb,
+      searchText,
+      href: `/category/${slug}/`,
+    };
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -92,11 +173,17 @@ function processCategoryPage(
   // Compute related categories based on tag profile similarity
   const categoryProfiles = computeCategoryTagProfiles(formattedPosts);
   const categorySimilarity = computeCategorySimilarity(categoryProfiles);
-  const relatedCategories = getRelatedCategories(
+  const relatedCategoryNames = getRelatedCategories(
     name,
     categorySimilarity,
     allCategories as string[],
     8,
+  );
+
+  // Build full related category data for CategoryTagCard
+  const relatedCategories = buildRelatedCategories(
+    relatedCategoryNames,
+    formattedPosts,
   );
 
   return {
@@ -104,9 +191,10 @@ function processCategoryPage(
     slug: categorySlug,
     posts: categoryPosts,
     hasPosts: categoryPosts.length > 0,
-    allCategories: allCategories as string[],
+    allItems: allCategories as string[],
     tagCounts,
-    relatedItems: relatedCategories,
+    relatedItems: relatedCategoryNames,
+    relatedCategories,
   };
 }
 
@@ -146,6 +234,13 @@ function processSuperCategoryPage(
     8,
   );
 
+  // Build full related super-category data for CategoryTagCard
+  const relatedSuperCategories = buildRelatedSuperCategories(
+    relatedSCs,
+    allSuperCategories,
+    formattedPosts,
+  );
+
   return {
     name: superCategoryDetails?.name || superCategoryId,
     slug: superCategoryId,
@@ -158,6 +253,7 @@ function processSuperCategoryPage(
     tagCounts,
     allSuperCategories,
     relatedItems: relatedSCs,
+    relatedSuperCategories,
   };
 }
 

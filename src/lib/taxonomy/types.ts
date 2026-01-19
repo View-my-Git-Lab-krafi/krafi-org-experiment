@@ -46,6 +46,10 @@ export interface ProcessedTaxonomyPage {
   // Co-occurrence based related items (NEW)
   relatedItems?: string[];
 
+  // Full data for CategoryTagCard components
+  relatedSuperCategories?: RelatedSuperCategory[];
+  relatedCategories?: RelatedCategory[];
+
   // Optional metadata (super-category only)
   description?: string;
   icon?: string;
@@ -78,6 +82,43 @@ export interface ProcessedTaxonomyIndex {
     totalPosts: number;
     totalItems: number;
   };
+}
+
+// ---------------------------------------------------------------------------
+// Related Item Types (for co-occurrence based recommendations)
+// ---------------------------------------------------------------------------
+
+export interface RelatedSuperCategory {
+  id: string;
+  name: string;
+  icon: string;
+  color: string;
+  description: string;
+  count: number;
+  subcategories: string[];
+  imageSrc: string;
+  searchText: string;
+}
+
+export interface RelatedCategory {
+  id: string;
+  name: string;
+  slug: string;
+  count: number;
+  imageSrc: string;
+  imageAlt: string;
+  items: Array<{ name: string; hue: number }>;
+  themeColor: string;
+  themeRgb: string;
+  searchText: string;
+  href: string;
+}
+
+export interface RelatedTag {
+  id: string;
+  name: string;
+  slug: string;
+  count: number;
 }
 
 // ---------------------------------------------------------------------------
