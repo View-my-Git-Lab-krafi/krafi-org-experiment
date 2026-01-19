@@ -1,16 +1,17 @@
 ---
 // Category Page - Individual category display
-// Uses shared processing from category_and_tag system
+// Uses unified taxonomy system
 
-import MainLayout from "../../layouts/MainLayout.astro";
-import PostCard from "../../components/PostCard.astro";
+import TaxonomyPage from "../../components/TaxonomyPage.astro";
 import { slugify } from "../../js/utils";
 import { getAllBlogPosts } from "../../js/blogData";
-import { processCategoryPage } from "../../lib/category_and_tag/indexPages";
+import { getTaxonomyConfig } from "../../lib/taxonomy/config";
+import { processTaxonomyPage } from "../../lib/taxonomy/processor";
 
 // Generate static paths for all categories
 export async function getStaticPaths() {
   const allPosts = getAllBlogPosts();
+  const config = getTaxonomyConfig('category');
 
   // Get unique categories from posts
   const categories = [...new Set(
@@ -39,107 +40,16 @@ const { name } = Astro.props;
 
 // Process category page data
 const allPosts = getAllBlogPosts();
-const { posts, hasPosts, allCategories, tagCounts, name: categoryName } = processCategoryPage(allPosts, category!);
+const data = processTaxonomyPage(allPosts, 'category', category!);
 ---
 
-<MainLayout title={`${categoryName} - krafi.info`}>
-  <section class="container margin-inline-auto" aria-label={`Posts about ${categoryName}`}>
-    <!-- Header -->
-    <div class="margin-block-8">
-      <h1 class="text-3xl md:text-4xl font-bold theme-text-primary">
-        {hasPosts ? (
-          <>
-            Posts in <span class="theme-text-primary">{categoryName}</span>
-          </>
-        ) : (
-          <>
-            Category: <span class="theme-text-primary">{categoryName}</span>
-          </>
-        )}
-      </h1>
-
-      <!-- Stats -->
-      {hasPosts && (
-        <div class="flex items-center gap-6 mt-4 text-sm theme-text-muted">
-          <span class="flex items-center gap-2">
-            <span class="width-2 height-2 radius-full" style="background-color: var(--theme-color-primary);"></span>
-            {posts.length} post{posts.length !== 1 ? 's' : ''}
-          </span>
-          <span class="flex items-center gap-2">
-            <span class="width-2 height-2 radius-full" style="background-color: var(--theme-color-secondary);"></span>
-            {Object.keys(tagCounts).length} unique tags
-          </span>
-        </div>
-      )}
-    </div>
-
-    <!-- Posts Grid -->
-    {hasPosts ? (
-      <div class="post-container grid gap-6 margin-block-6">
-        {posts.map((post) => (
-          <PostCard
-            frontmatter={post.frontmatter}
-            url={post.url}
-            tagType="h2"
-            tagCounts={tagCounts}
-          />
-        ))}
-      </div>
-    ) : (
-      <!-- Empty State -->
-      <div class="empty-category-message center py-12">
-        <p class="text-lg theme-text-primary margin-block-6">
-          No posts found in the <strong>{categoryName}</strong> category yet.
-        </p>
-        <p class="theme-text-muted margin-block-8">Check out these available categories:</p>
-
-        <div class="category-links grid gap-4 grid--md-3 grid--lg-4 max-width-4xl margin-inline-auto">
-          {allCategories.map((cat) => (
-            <a
-              href={`/category/${slugify(cat)}`}
-              class="category-link p-3 theme-bg-surface/50 hover:theme-bg-surface/80 transition-colors text-sm font-medium"
-              style="border-radius: var(--radius-lg);"
-            >
-              {cat}
-            </a>
-          ))}
-        </div>
-
-        <!-- Browse all posts CTA -->
-        <div class="margin-block-12 text-center p-6 theme-bg-primary/5 radius-xl border theme-border/20">
-          <p class="theme-text-muted margin-block-4">
-            Or browse all our posts to discover more content.
-          </p>
-          <a
-            href="/blog/"
-            class="inline-flex items-center gap-2 px-4 py-2 theme-bg-primary theme-color-primary-bg rounded-lg hover:theme-bg-primary/90 transition-colors"
-          >
-            Browse All Posts
-          </a>
-        </div>
-      </div>
-    )}
-
-    <!-- Related Categories -->
-    {hasPosts && allCategories.length > 1 && (
-      <div class="related-categories margin-block-12 padding-block-8 border-t theme-border/20">
-        <h2 class="text-xl font-semibold theme-text-primary margin-block-6">
-          Explore Other Categories
-        </h2>
-        <div class="grid gap-4 grid--md-3 grid--lg-4">
-          {allCategories
-            .filter((cat) => slugify(cat) !== category)
-            .slice(0, 8)
-            .map((cat) => (
-              <a
-                href={`/category/${slugify(cat)}`}
-                class="category-link p-3 theme-bg-surface/50 hover:theme-bg-surface/80 transition-all text-sm font-medium border theme-border/20 hover:theme-border/40 radius-lg"
-              >
-                <span class="theme-text-primary">{cat}</span>
-              </a>
-            ))}
-        </div>
-      </div>
-    )}
-  </section>
-</MainLayout>
+<TaxonomyPage
+  type="category"
+  name={data.name}
+  slug={data.slug}
+  posts={data.posts}
+  hasPosts={data.hasPosts}
+  allItems={data.allCategories}
+  tagCounts={data.tagCounts}
+  relatedItems={data.relatedItems}
+/>

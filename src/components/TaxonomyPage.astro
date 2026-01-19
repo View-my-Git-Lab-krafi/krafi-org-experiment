@@ -1,0 +1,421 @@
+---
+/**
+ * Reusable Taxonomy Page Component
+ * Handles category, super-category, and tag pages with unified UI
+ * Uses existing cat-tag and cat-tag-card design system
+ */
+
+import MainLayout from '../layouts/MainLayout.astro';
+import PostCard from './PostCard.astro';
+import { slugify } from '../js/utils.js';
+import { getTaxonomyConfig, getHue } from '../lib/taxonomy/index.js';
+import type { TaxonomyType } from '../lib/taxonomy/types.js';
+
+interface Props {
+  type: TaxonomyType;
+  name: string;
+  slug: string;
+  posts: Array<{ frontmatter: Record<string, unknown>; url: string }>;
+  hasPosts: boolean;
+  allItems: string[];
+  tagCounts: Record<string, number>;
+  relatedItems?: string[];
+  description?: string;
+  icon?: string;
+  color?: string;
+  themeColor?: string;
+  allSuperCategories?: Array<{
+    id: string;
+    name: string;
+    icon: string;
+    color: string;
+    description: string;
+  }>;
+}
+
+const {
+  type,
+  name,
+  slug,
+  posts,
+  hasPosts,
+  allItems,
+  tagCounts,
+  relatedItems,
+  description,
+  icon,
+  color,
+  themeColor,
+  allSuperCategories,
+} = Astro.props;
+
+// Use relatedItems if available, otherwise fall back to allItems
+const displayItems = (relatedItems && relatedItems.length > 0) ? relatedItems : allItems;
+
+const config = getTaxonomyConfig(type);
+
+// Generate breadcrumb if needed
+const breadcrumb = config.hasBreadcrumb
+  ? [
+      { name: 'Home', url: '/' },
+      { name: config.pluralName, url: config.indexPath },
+      { name, url: `/${type}/${slug}/` },
+    ]
+  : null;
+
+// Calculate stats
+const uniqueTagsCount = Object.keys(tagCounts).length;
+
+// Helper for tag hue
+function getTagHue(tagSlug: string): number {
+  return getHue(tagSlug);
+}
+
+// Format category name from slug
+function formatCategoryName(slug: string): string {
+  return slug
+    .split('-')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+---
+
+<MainLayout title={`${name} - krafi.info`}>
+  <section class="container margin-inline-auto" aria-label={`Posts ${config.headerPrefix.toLowerCase()} ${name}`}>
+    <!-- Breadcrumb Navigation -->
+    {breadcrumb && (
+      <nav class="breadcrumb margin-block-6" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 text-sm theme-text-muted">
+          {breadcrumb.map((item, index) => (
+            <li class="flex items-center">
+              {index > 0 && <span class="mx-2">/</span>}
+              {index === breadcrumb.length - 1 ? (
+                <span class="theme-text-foreground font-medium">{item.name}</span>
+              ) : (
+                <a href={item.url} class="hover:theme-text-foreground transition-colors">
+                  {item.name}
+                </a>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+
+    <!-- Header -->
+    <div class="taxonomy-header margin-block-8">
+      {type === 'super-category' && icon && color && (
+        <div class="flex items-center gap-4 margin-block-4">
+          <div class="taxonomy-header__icon" style={`--theme-color: ${color}`}>
+            {icon}
+          </div>
+          <div>
+            <h1 class="text-3xl md:text-4xl font-bold theme-text-primary">
+              {hasPosts ? (
+                <>{config.headerPrefix} <span class="theme-text-primary">{name}</span></>
+              ) : (
+                <>{config.itemTypeName.charAt(0).toUpperCase() + config.itemTypeName.slice(1)}: <span class="theme-text-primary">{name}</span></>
+              )}
+            </h1>
+            {description && (
+              <p class="theme-text-muted mt-2 text-lg max-width-2xl">
+                {description}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
+      {type === 'tag' && themeColor && (
+        <div class="flex items-center gap-4">
+          <div
+            class="taxonomy-header__icon taxonomy-header__icon--tag"
+            style={`--tag-hue: ${getHue(slug)}`}
+          >
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+              <line x1="7" y1="7" x2="7.01" y2="7"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-3xl md:text-4xl font-bold theme-text-primary">
+              <span style={`color: ${themeColor}`}>{config.headerPrefix}{name}</span>
+            </h1>
+            <p class="theme-text-muted mt-2 text-lg">
+              {hasPosts
+                ? `${posts.length} post${posts.length !== 1 ? 's' : ''} ${config.headerPrefix.toLowerCase()} "${name}"`
+                : `Posts ${config.headerPrefix.toLowerCase()} "${name}"`}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {type === 'category' && (
+        <h1 class="text-3xl md:text-4xl font-bold theme-text-primary">
+          {hasPosts ? (
+            <>{config.headerPrefix} <span class="theme-text-primary">{name}</span></>
+          ) : (
+            <>{config.itemTypeName.charAt(0).toUpperCase() + config.itemTypeName.slice(1)}: <span class="theme-text-primary">{name}</span></>
+          )}
+        </h1>
+      )}
+
+      <!-- Stats -->
+      {hasPosts && (
+        <div class="flex items-center gap-6 mt-4 text-sm theme-text-muted">
+          <span class="flex items-center gap-2">
+            <span
+              class="width-2 height-2 radius-full"
+              style={`background-color: ${type === 'tag' ? themeColor : type === 'super-category' ? color : 'var(--theme-color-primary)'}`}
+            ></span>
+            {posts.length} post{posts.length !== 1 ? 's' : ''}
+          </span>
+          <span class="flex items-center gap-2">
+            <span class="width-2 height-2 radius-full" style="background-color: var(--theme-color-secondary);"></span>
+            {uniqueTagsCount} unique tags
+          </span>
+        </div>
+      )}
+    </div>
+
+    <!-- Posts Grid -->
+    {hasPosts ? (
+      <>
+        <div class="text-sm theme-text-muted margin-block-6">
+          Showing {posts.length} post{posts.length !== 1 ? 's' : ''}
+        </div>
+
+        <div class="post-container grid gap-6">
+          {posts.map((post) => (
+            <PostCard
+              frontmatter={post.frontmatter as any}
+              url={post.url}
+              tagType="h2"
+              tagCounts={tagCounts}
+            />
+          ))}
+        </div>
+      </>
+    ) : (
+      <!-- Empty State -->
+      <div class="taxonomy-empty center py-12">
+        {type === 'tag' && (
+          <div
+            class="taxonomy-empty__icon taxonomy-empty__icon--tag"
+            style={`--tag-hue: ${getHue(slug)}`}
+          >
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+              <line x1="7" y1="7" x2="7.01" y2="7"/>
+            </svg>
+          </div>
+        )}
+
+        {type === 'super-category' && icon && (
+          <div class="taxonomy-empty__icon" style={color ? `color: ${color}` : ''}>{icon}</div>
+        )}
+
+        <p class="text-lg theme-text-primary margin-block-6">
+          No posts found {config.headerPrefix.toLowerCase()} <strong>{type === 'tag' ? `#${name}` : name}</strong> yet.
+        </p>
+        <p class="theme-text-muted margin-block-8">
+          Check out these available {config.pluralName.toLowerCase()}:
+        </p>
+
+        <!-- Links to other items - uses existing cat-tag design -->
+        <div class="taxonomy-empty__grid">
+          {displayItems
+            .filter((item) => slugify(item) !== slug)
+            .slice(0, 8)
+            .map((item) => {
+              if (type === 'super-category' && allSuperCategories) {
+                const superCat = allSuperCategories.find(c => c.id === item);
+                if (superCat) {
+                  return (
+                    <a href={`/${type}/${item}/`} class="cat-tag-card">
+                      <div class="cat-tag-card__content">
+                        <div class="cat-tag-card__title-row">
+                          <span class="cat-tag-card__icon">{superCat.icon}</span>
+                          <h3 class="cat-tag-card__title">{superCat.name}</h3>
+                        </div>
+                        {superCat.description && (
+                          <p class="cat-tag-card__desc">
+                            {superCat.description.slice(0, 60)}...
+                          </p>
+                        )}
+                      </div>
+                    </a>
+                  );
+                }
+              }
+
+              if (type === 'tag') {
+                return (
+                  <a
+                    href={`/${type}/${slugify(item)}/`}
+                    class="cat-tag"
+                    style={`--tag-hue: ${getHue(slugify(item))}`}
+                  >
+                    #{item}
+                  </a>
+                );
+              }
+
+              // Category - use cat-tag with computed hue
+              return (
+                <a
+                  href={`/${type}/${slugify(item)}/`}
+                  class="cat-tag"
+                  style={`--tag-hue: ${getHue(slugify(item))}`}
+                >
+                  {formatCategoryName(item)}
+                </a>
+              );
+            })}
+        </div>
+
+        <!-- Browse all CTA -->
+        <div class="margin-block-12 text-center p-6 theme-bg-primary/5 radius-xl border theme-border/20">
+          <p class="theme-text-muted margin-block-4">
+            {type === 'super-category'
+              ? 'Or explore the complete taxonomy of our content.'
+              : `Or explore all ${config.pluralName.toLowerCase()}.`}
+          </p>
+          <a
+            href={config.indexPath}
+            class="topic-btn"
+          >
+            Browse All {config.pluralName}
+          </a>
+        </div>
+      </div>
+    )}
+
+    <!-- Related Items - uses existing cat-tag design -->
+    {hasPosts && displayItems.length > 1 && (
+      <div class="taxonomy-related margin-block-12 padding-block-8 border-t theme-border/20">
+        <div class="topic-section-header">
+          <div class="stack">
+            <h2 class="text-xl font-semibold theme-text-primary">
+              {relatedItems && relatedItems.length > 0
+                ? `Related ${config.pluralName}`
+                : `Explore Other ${config.pluralName}`}
+            </h2>
+            <p class="theme-text-muted text-sm mt-1">
+              {relatedItems && relatedItems.length > 0
+                ? 'Based on content similarity'
+                : `Showing ${Math.min(displayItems.length - 1, 8)} of ${allItems.length} ${config.pluralName.toLowerCase()}`}
+            </p>
+          </div>
+        </div>
+
+        <div class={type === 'tag' ? 'topic-tags-cloud' : 'topic-grid'}>
+          {displayItems
+            .filter((item) => slugify(item) !== slug)
+            .slice(0, 8)
+            .map((item) => {
+              if (type === 'super-category' && allSuperCategories) {
+                const superCat = allSuperCategories.find(c => c.id === item);
+                if (superCat) {
+                  return (
+                    <a href={`/${type}/${item}/`} class="cat-tag-card">
+                      <div class="cat-tag-card__content">
+                        <div class="cat-tag-card__title-row">
+                          <span class="cat-tag-card__icon">{superCat.icon}</span>
+                          <h3 class="cat-tag-card__title">{superCat.name}</h3>
+                        </div>
+                      </div>
+                    </a>
+                  );
+                }
+              }
+
+              if (type === 'tag') {
+                return (
+                  <a
+                    href={`/${type}/${slugify(item)}/`}
+                    class="cat-tag cat-tag--cloud"
+                    style={`--tag-hue: ${getHue(slugify(item))}`}
+                  >
+                    #{item}
+                  </a>
+                );
+              }
+
+              // Category - use cat-tag
+              return (
+                <a
+                  href={`/${type}/${slugify(item)}/`}
+                  class="cat-tag cat-tag--cloud"
+                  style={`--tag-hue: ${getHue(slugify(item))}`}
+                >
+                  {formatCategoryName(item)}
+                </a>
+              );
+            })}
+        </div>
+      </div>
+    )}
+  </section>
+</MainLayout>
+
+<style>
+  /* Header styling */
+  .taxonomy-header {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid hsl(var(--border) / 0.2);
+  }
+
+  .taxonomy-header__icon {
+    width: 4rem;
+    height: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-lg);
+    background: hsl(var(--theme-color-rgb) / 0.1);
+    font-size: 2rem;
+  }
+
+  .taxonomy-header__icon--tag {
+    background: hsl(var(--tag-hue), 70%, 92%);
+    color: hsl(var(--tag-hue), 70%, 35%);
+  }
+
+  /* Empty state */
+  .taxonomy-empty__icon {
+    font-size: 4rem;
+    margin-block: 1.5rem;
+    opacity: 0.5;
+  }
+
+  .taxonomy-empty__icon--tag {
+    width: 5rem;
+    height: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xl);
+    background: hsl(var(--tag-hue), 70%, 92%);
+    color: hsl(var(--tag-hue), 70%, 35%);
+    margin-inline: auto;
+  }
+
+  .taxonomy-empty__grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+
+  /* Related section */
+  .taxonomy-related .topic-section-header {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .taxonomy-related .topic-grid {
+    gap: var(--spacing-md);
+  }
+</style>
