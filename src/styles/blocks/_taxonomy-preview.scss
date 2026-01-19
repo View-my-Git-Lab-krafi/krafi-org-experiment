@@ -1,0 +1,242 @@
+/* ============================================================================
+   Taxonomy Preview Component - Reuses category_and_tag design
+   ============================================================================ */
+
+@use "../abstracts/mixins" as *;
+
+// -----------------------------------------------------------------------------
+// Preview Section (reuses taxonomy-section styles)
+// -----------------------------------------------------------------------------
+.taxonomy-preview {
+  margin-block: var(--spacing-lg, 1.5rem);
+}
+
+.taxonomy-preview .topic-section-header {
+  margin-bottom: var(--spacing-lg, 1.5rem);
+}
+
+.taxonomy-preview__tags {
+  padding: var(--spacing-md, 1rem) 0;
+}
+
+// -----------------------------------------------------------------------------
+// View All Button
+// -----------------------------------------------------------------------------
+.topic-section__view-all {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs, 0.25rem);
+  padding: var(--spacing-xs, 0.25rem) var(--spacing-sm, 0.5rem);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--theme-color-primary);
+  text-decoration: none;
+  border-radius: var(--radius-md, 0.5rem);
+  transition: all 0.2s ease;
+
+  svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    stroke-width: 2;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    background: var(--theme-bg-surface-secondary);
+
+    svg {
+      transform: translateX(2px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Card Style (compact preview cards)
+// -----------------------------------------------------------------------------
+.taxonomy-preview__card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md, 1rem);
+  background: var(--theme-bg-surface);
+  border: 1px solid var(--theme-border-primary);
+  border-radius: var(--radius-lg, 1rem);
+  text-decoration: none;
+  transition: all 0.2s ease;
+
+  // Gradient border effect
+  &::before {
+    @include gradient-border;
+    opacity: 0.4;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--theme-color-primary);
+
+    &::before {
+      opacity: 0.8;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.taxonomy-preview__card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm, 0.5rem);
+  min-width: 0;
+}
+
+.taxonomy-preview__card-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.taxonomy-preview__card-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--theme-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.taxonomy-preview__card-count {
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  color: var(--theme-text-muted);
+  padding-inline-start: var(--spacing-sm, 0.5rem);
+}
+
+// -----------------------------------------------------------------------------
+// Footer
+// -----------------------------------------------------------------------------
+.taxonomy-preview__footer {
+  margin-top: var(--spacing-lg, 1.5rem);
+  text-align: center;
+}
+
+.topic-btn--light {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm, 0.5rem);
+  padding: 0.875rem 2rem;
+  border-radius: var(--radius-full, 9999px);
+  background: var(--theme-bg-surface);
+  color: var(--theme-text-primary);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--theme-border-primary);
+  text-decoration: none;
+  transition: all 0.3s ease;
+
+  svg {
+    stroke-width: 2;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--theme-color-primary);
+    color: var(--theme-color-primary);
+
+    svg {
+      transform: translateX(-2px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Responsive
+// -----------------------------------------------------------------------------
+@media (max-width: 768px) {
+  .topic-section-header {
+    flex-wrap: wrap;
+    gap: var(--spacing-md, 1rem);
+  }
+
+  .topic-section__view-all {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .taxonomy-preview__card {
+    padding: var(--spacing-sm, 0.75rem);
+  }
+
+  .taxonomy-preview__card-name {
+    font-size: 0.875rem;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Dark Mode
+// -----------------------------------------------------------------------------
+@include dark-mode {
+  .taxonomy-preview__card {
+    background: var(--theme-bg-surface-secondary);
+  }
+
+  .topic-btn--light {
+    background: var(--theme-bg-surface-secondary);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Reduced Motion
+// -----------------------------------------------------------------------------
+@include reduced-motion {
+  .taxonomy-preview__card,
+  .topic-btn--light,
+  .topic-section__view-all {
+    transition: none;
+  }
+
+  .taxonomy-preview__card:hover,
+  .topic-btn--light:hover {
+    transform: none;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Taxonomy Previews Section Wrapper
+// -----------------------------------------------------------------------------
+.taxonomy-previews {
+  padding-block: var(--spacing-xl, 2rem);
+  background: var(--theme-bg-primary);
+}
+
+.taxonomy-previews .container {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: var(--spacing-lg, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg, 1.5rem);
+}
+
+@media (max-width: 768px) {
+  .taxonomy-previews .container {
+    padding-inline: var(--spacing-md, 1rem);
+  }
+}

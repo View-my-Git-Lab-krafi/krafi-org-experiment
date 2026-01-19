@@ -1,0 +1,197 @@
+---
+// ============================================================================
+// Taxonomy Preview Component
+// Displays a preview of Super-Categories, Categories, or Tags for home page
+// Reuses design from category_and_tag page with image cards
+// ============================================================================
+
+import { getAllBlogPosts } from "../js/blogData";
+import { processBlogPosts, getTagHue } from "../lib/category_and_tag/utils";
+import { hexToRgb } from "../lib/category_and_tag/colorUtils";
+
+interface Props {
+  variant: "super-category" | "category" | "tag";
+  limit?: number;
+  showViewAllLink?: boolean;
+}
+
+const {
+  variant,
+  limit = 6,
+  showViewAllLink = true,
+} = Astro.props;
+
+// Fetch and process data
+const allPosts = getAllBlogPosts();
+const { superCategoryCounts, categories, tags } = await processBlogPosts(allPosts);
+
+// Configuration for each variant
+const variantConfig = {
+  "super-category": {
+    title: "Super-Categories",
+    icon: "📁",
+    subtitle: "Technology Stacks",
+    items: superCategoryCounts.slice(0, limit),
+    href: "/category_and_tag#super-categories",
+    total: superCategoryCounts.length,
+    gridHref: (item: any) => `/super-category/${item.id}/`,
+    imageSrc: (item: any) => `/images/super-categories/light/${item.id}.webp`,
+    themeColor: (item: any) => item.color || "#3B82F6",
+    themeRgb: (item: any) => hexToRgb(item.color || "#3B82F6"),
+    description: (item: any) => item.description,
+    tags: (item: any) => item.subcategories || [],
+  },
+  category: {
+    title: "Categories",
+    icon: "📚",
+    subtitle: "Topics",
+    items: categories.slice(0, limit),
+    href: "/category_and_tag#categories",
+    total: categories.length,
+    gridHref: (item: any) => item.url,
+    imageSrc: (item: any) => `/images/categories/light/${item.id}.webp`,
+    themeColor: (item: any) => {
+      const hue = Math.abs(item.id.split("").reduce((a: number, b: string) => ((a << 5) - a + b.charCodeAt(0)) & a, 0)) % 360;
+      return `hsl(${hue}, 65%, 45%)`;
+    },
+    themeRgb: (item: any) => {
+      const hue = Math.abs(item.id.split("").reduce((a: number, b: string) => ((a << 5) - a + b.charCodeAt(0)) & a, 0)) % 360;
+      return hexToRgb(`hsl(${hue}, 65%, 45%)`);
+    },
+    description: (item: any) => null,
+    tags: (item: any) => item.tags || [],
+  },
+  tag: {
+    title: "Tags",
+    icon: "🏷️",
+    subtitle: "All Tags",
+    items: tags.slice(0, limit),
+    href: "/category_and_tag#tags",
+    total: tags.length,
+    gridHref: (item: any) => item.url,
+    imageSrc: (item: any) => null,
+    themeColor: (item: any) => null,
+    themeRgb: (item: any) => null,
+    description: (item: any) => null,
+    tags: (item: any) => null,
+  },
+} as const;
+
+const config = variantConfig[variant];
+
+// Create tag items helper
+function createTagItems(names: string[]) {
+  return names.map((name) => ({
+    name,
+    hue: getTagHue(name.toLowerCase().replace(/\s+/g, "-")),
+  }));
+}
+---
+
+<section class="taxonomy-section taxonomy-preview">
+  <header class="taxonomy-section__header">
+    <div class="topic-section-header">
+      <div class="topic-section-icon">{config.icon}</div>
+      <div class="stack">
+        <h2 class="text-3xl md:text-4xl font-bold theme-text-primary">
+          {config.title}
+        </h2>
+        <p class="theme-text-muted mt-1">{config.total} {config.subtitle}</p>
+      </div>
+      {showViewAllLink && (
+        <a href={config.href} class="topic-section__view-all" target="_blank" rel="noopener noreferrer">
+          View All
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      )}
+    </div>
+  </header>
+
+  {variant === "tag" ? (
+    <div class="topic-tags-cloud taxonomy-preview__tags">
+      {config.items.map((item: any) => (
+        <a
+          href={item.url}
+          class="cat-tag cat-tag--cloud"
+          data-search={item.name.toLowerCase()}
+          style={`--tag-hue: ${getTagHue(item.id)}`}
+        >
+          {item.name}
+          <span class="cat-tag__count">({item.count})</span>
+        </a>
+      ))}
+    </div>
+  ) : (
+    <div class="topic-grid taxonomy-preview__grid">
+      {config.items.map((item: any) => (
+        <a
+          href={config.gridHref(item)}
+          class="cat-tag-card taxonomy-preview__card"
+          style={`--theme-color: ${config.themeColor(item)}; --theme-color-rgb: ${config.themeRgb(item)}`}
+        >
+          {item.count > 0 && (
+            <span class="cat-tag-badge">
+              <span class="cat-tag-badge__dot" style={`background-color: ${config.themeColor(item)}`}></span>
+              {item.count}
+            </span>
+          )}
+          <div class="cat-tag-card__media">
+            <div class="cat-tag-card__img-container" data-loading="true">
+              <img
+                class="cat-tag-card__img"
+                src={config.imageSrc(item)}
+                alt={`${item.name} ${variant === "super-category" ? "technology stack" : "category"}`}
+                loading="lazy"
+                decoding="async"
+                width="400"
+                height="225"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'; this.closest('[data-loading]').dataset.loading='false';"
+                onload="this.closest('[data-loading]').dataset.loading='false';"
+              />
+              <div class="cat-tag-card__fallback" style="display: none;">
+                <span>{item.icon || config.icon}</span>
+              </div>
+            </div>
+          </div>
+          <div class="cat-tag-card__content">
+            <div class="cat-tag-card__title-row">
+              {variant === "super-category" && (
+                <span class="cat-tag-card__icon">{item.icon}</span>
+              )}
+              <h3 class="cat-tag-card__title">{item.name}</h3>
+            </div>
+            {config.description(item) && (
+              <p class="cat-tag-card__desc">{config.description(item)}</p>
+            )}
+            {config.tags(item) && config.tags(item).length > 0 && (
+              <div class="cat-tag-area">
+                <div class="cat-tag-wrapper">
+                  <div class="cat-tags">
+                    {createTagItems(config.tags(item)).slice(0, 4).map((tag: any) => (
+                      <span class="cat-tag" style={`--tag-hue: ${tag.hue}`}>
+                        {tag.name}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </a>
+      ))}
+    </div>
+  )}
+
+  {showViewAllLink && (
+    <div class="taxonomy-preview__footer">
+      <a href={config.href} class="topic-btn topic-btn--light" target="_blank" rel="noopener noreferrer">
+        <span>See all {config.title.toLowerCase()}</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+      </a>
+    </div>
+  )}
+</section>

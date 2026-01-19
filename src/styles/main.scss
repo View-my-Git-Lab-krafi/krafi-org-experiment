@@ -68,8 +68,8 @@
 
 /* 8. Domain-specific styles */
 @use "domains/tools/demo";
-@use "domains/tools/sample";
 @use "domains/taxonomy";
+@use "blocks/taxonomy-preview";
 
 /* Article page blocks */
 @use "blocks/pages-slug/index" as pages-slug-block;

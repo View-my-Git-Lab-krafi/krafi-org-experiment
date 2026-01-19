@@ -1,0 +1,143 @@
+---
+// PostGrid Component - Displays a grid of blog post cards
+// Used on home page for Top Rated and Latest Posts sections
+
+import PostCard from './PostCard.astro';
+import type { BlogPost } from '../types/index';
+import { getAllBlogPosts, getAllTags } from '../js/blogData';
+
+interface Props {
+  posts: BlogPost[];
+  title: string;
+  showViewAll?: boolean;
+  viewAllUrl?: string;
+}
+
+const { posts, title, showViewAll = true, viewAllUrl = '/search' } = Astro.props;
+
+// Get tag counts from ALL posts (not just displayed posts) for consistent counts
+const allPosts = getAllBlogPosts();
+const allTagsList = getAllTags();
+
+// Calculate tag counts across all posts
+const tagCounts: Record<string, number> = {};
+allPosts.forEach(post => {
+  const tags = post.frontmatter.tags || [];
+  tags.forEach(tag => {
+    const tagName = String(tag).toLowerCase();
+    tagCounts[tagName] = (tagCounts[tagName] || 0) + 1;
+  });
+});
+---
+
+<section class="post-grid" aria-label={`${title} posts`}>
+  <div class="post-grid__container">
+    {posts.map((post, index) => (
+      <div
+        class="post-grid__item"
+        style={`--animation-delay: ${index * 50}ms`}
+      >
+        <PostCard
+          frontmatter={post.frontmatter}
+          url={post.url}
+          context="home"
+          showStats={true}
+          showTags={true}
+          showExcerpt={true}
+          compactMode={false}
+          tagCounts={tagCounts}
+        />
+      </div>
+    ))}
+  </div>
+
+  {showViewAll && posts.length > 0 && (
+    <div class="post-grid__view-all">
+      <a href={viewAllUrl} class="post-grid__view-all-link" target="_blank" rel="noopener noreferrer">
+        View All {title} Posts
+        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+        </svg>
+      </a>
+    </div>
+  )}
+</section>
+
+<style>
+  .post-grid {
+    margin-block: 1.5rem;
+  }
+
+  .post-grid__container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .post-grid__item {
+    animation: fadeInUp 0.4s ease forwards;
+    animation-delay: var(--animation-delay);
+    opacity: 0;
+  }
+
+  .post-grid__view-all {
+    display: flex;
+    justify-content: center;
+    margin-block: 2rem;
+  }
+
+  .post-grid__view-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--theme-bg-surface-secondary);
+    color: var(--theme-text-primary);
+    border: 1px solid var(--theme-border-primary);
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .post-grid__view-all-link:hover {
+    background: var(--theme-color-primary);
+    color: var(--theme-text-inverse);
+    border-color: var(--theme-color-primary);
+  }
+
+  .post-grid__view-all-link .icon {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 0.2s ease;
+  }
+
+  .post-grid__view-all-link:hover .icon {
+    transform: translateX(4px);
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-grid__item {
+      animation: none;
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .post-grid__container {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>

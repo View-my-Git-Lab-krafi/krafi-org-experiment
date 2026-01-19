@@ -1,18 +1,91 @@
 ---
 // src/pages/index.astro
 // Home page using reusable components
-// Uses: Hero.astro, Features.astro
+// Uses: Hero.astro, Features.astro, TaxonomyPreview.astro, PostGrid.astro
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Features from '../components/Features.astro';
+import TaxonomyPreview from '../components/TaxonomyPreview.astro';
+import PostGrid from '../components/PostGrid.astro';
+import { getHighRatedBlogPosts, getRecentBlogPosts } from '../js/blogData';
 
 const title = "Krafi.org - Tech & Innovation";
 const description = "Welcome to Krafi.org! My name is Rafi. I am studying Information Technology at RUDN University in Moscow, Russia. This is not just a community—it's a reflection of my journey in the world of Free and Open Source Software (FOSS).";
+
+// Get 8 highest rated posts (sorted by author rating/priority)
+const topRatedPosts = getHighRatedBlogPosts(undefined, 8, 3.0);
+
+// Get 8 latest posts (sorted by date, newest first)
+const latestPosts = getRecentBlogPosts(8);
 ---
 
 <BaseLayout title={title} description={description}>
   <Hero />
 
   <Features />
+
+  <!-- Top Rated Posts Section -->
+  <section class="section container" aria-labelledby="top-rated-heading">
+    <div class="section-header">
+      <h2 id="top-rated-heading" class="section-title">
+        <span class="section-icon">⭐</span>
+        Top Rated Posts
+      </h2>
+      <p class="section-subtitle">Highest quality articles curated by author rating</p>
+    </div>
+    <PostGrid posts={topRatedPosts} title="Top Rated" viewAllUrl="/search?sort=priority-desc" />
+  </section>
+
+  <!-- Latest Posts Section -->
+  <section class="section container" aria-labelledby="latest-posts-heading">
+    <div class="section-header">
+      <h2 id="latest-posts-heading" class="section-title">
+        <span class="section-icon">🆕</span>
+        Latest Posts
+      </h2>
+      <p class="section-subtitle">Freshly published articles and tutorials</p>
+    </div>
+    <PostGrid posts={latestPosts} title="Latest" viewAllUrl="/search?sort=date-desc" />
+  </section>
+
+  <!-- Taxonomy Preview Sections -->
+  <div class="taxonomy-previews">
+    <div class="container">
+      <TaxonomyPreview variant="super-category" limit={6} />
+      <TaxonomyPreview variant="category" limit={5} />
+      <TaxonomyPreview variant="tag" limit={50} />
+    </div>
+  </div>
 </BaseLayout>
+
+<style>
+  .section {
+    margin-block: 3rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-block-end: 2rem;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--theme-text-primary);
+    margin-block-end: 0.5rem;
+  }
+
+  .section-icon {
+    font-size: 1.5rem;
+  }
+
+  .section-subtitle {
+    color: var(--theme-text-secondary);
+    font-size: 1rem;
+  }
+</style>

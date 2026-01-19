@@ -19,7 +19,7 @@ const {
 } = Astro.props;
 
 const totalPages = Math.ceil(totalItems / itemsPerPage);
-const showPagination = totalPages > 1;
+const showPagination = totalItems > 0;
 ---
 
 {showPagination ? (
@@ -38,6 +38,7 @@ const showPagination = totalPages > 1;
         <div class="control-group">
           <label for={`${id}-results-per-page`} class="control-label">Show:</label>
           <select id={`${id}-results-per-page`} class="control-select" title="Results per page">
+            <option value="4" selected={itemsPerPage === 4}>4 per page</option>
             <option value="6" selected={itemsPerPage === 6}>6 per page</option>
             <option value="12" selected={itemsPerPage === 12}>12 per page</option>
             <option value="24" selected={itemsPerPage === 24}>24 per page</option>

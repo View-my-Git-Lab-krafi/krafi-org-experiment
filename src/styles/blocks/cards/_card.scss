@@ -370,20 +370,12 @@
   }
 }
 
-/* Tag count badge */
+/* Tag count - inline with tag name */
 .blk-tag-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 1.25rem;
-  height: 1.25rem;
-  padding: 0 0.35rem;
-  font-size: 0.625rem;
-  font-weight: 700;
-  color: var(--local-color-text-light, white);
-  background: hsla(var(--tag-hue, 210), 65%, 45%, 0.9);
-  border-radius: var(--local-radius-full);
-  line-height: 1;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: hsla(var(--tag-hue, 210), 50%, 40%, 0.8);
+  margin-inline-start: 2px;
 }
 
 /* Tags section with 3-line limit */
