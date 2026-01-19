@@ -4,7 +4,6 @@
    Uses theme system variables for all styling
    ============================================================================ */
 
-@use "sass:map";
 @use "../abstracts/mixins" as *;
 
 // ============================================================================
@@ -25,8 +24,6 @@
   padding-inline: var(--hero-padding-inline);
   padding-block: var(--spacing-3xl, 4rem);
   text-align: center;
-
-  // Container query for internal responsiveness
   container-type: inline-size;
   container-name: taxonomy-hero;
 }
@@ -38,13 +35,12 @@
   letter-spacing: -0.03em;
   margin-block-end: var(--spacing-md);
   color: var(--theme-text-primary);
+}
 
-  // Icon sizing
-  .taxonomy-hero__icon {
-    display: inline-block;
-    margin-inline-end: var(--spacing-sm);
-    transform: translateY(0.1em);
-  }
+.taxonomy-hero__icon {
+  display: inline-block;
+  margin-inline-end: var(--spacing-sm);
+  transform: translateY(0.1em);
 }
 
 .taxonomy-hero__description {
@@ -54,7 +50,6 @@
   max-width: 65ch;
   margin-inline: auto;
   margin-block-end: var(--spacing-xl);
-  font-weight: 400;
 }
 
 // ============================================================================
@@ -63,7 +58,6 @@
 
 .taxonomy-hero__stats {
   --stats-gap: var(--spacing-lg);
-  --stat-dot-size: 0.5rem;
   --stat-font-size: 0.875rem;
 
   display: flex;
@@ -89,8 +83,8 @@
 }
 
 .taxonomy-hero__stat-dot {
-  width: var(--stat-dot-size);
-  height: var(--stat-dot-size);
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -102,13 +96,7 @@
 .taxonomy-hero__search {
   --search-max-width: 36rem;
   --search-height: 3.5rem;
-  --search-radius: 9999px;
-  --search-bg: var(--theme-bg-primary);
-  --search-border: var(--theme-border-primary);
   --search-icon-size: 1.25rem;
-  --search-icon-size-sm: 1.125rem;
-  --search-icon-gap: 0.5rem;
-  --search-actions-width: 5.5rem;
 
   width: 100%;
   max-width: var(--search-max-width);
@@ -120,13 +108,13 @@
   width: 100%;
   height: var(--search-height);
   padding-inline-start: calc(
-    var(--search-icon-size) + var(--search-icon-gap) + var(--spacing-md)
+    var(--search-icon-size) + var(--spacing-md) + var(--spacing-md)
   );
-  padding-inline-end: calc(var(--search-actions-width) + var(--spacing-md));
+  padding-inline-end: 6.5rem;
   padding-block: var(--spacing-sm);
-  border: 1px solid var(--search-border);
-  border-radius: var(--search-radius);
-  background: var(--search-bg);
+  border: 1px solid var(--theme-border-primary);
+  border-radius: 9999px;
+  background: var(--theme-bg-primary);
   color: var(--theme-text-primary);
   font-size: 1rem;
   font-family: inherit;
@@ -150,9 +138,9 @@
     --search-height: 3rem;
     font-size: 0.9375rem;
     padding-inline-start: calc(
-      var(--search-icon-size-sm) + var(--search-icon-gap) + var(--spacing-sm)
+      var(--search-icon-size) + var(--spacing-sm) + var(--spacing-sm)
     );
-    padding-inline-end: calc(var(--search-actions-width) + var(--spacing-sm));
+    padding-inline-end: 5.5rem;
   }
 }
 
@@ -161,15 +149,15 @@
   inset-inline-start: var(--spacing-md);
   inset-block-start: 50%;
   transform: translateY(-50%);
-  width: var(--search-icon-size, 1.25rem);
-  height: var(--search-icon-size, 1.25rem);
+  width: 1.25rem;
+  height: 1.25rem;
   color: var(--theme-text-muted);
   pointer-events: none;
 
   @include respond-below("sm") {
     inset-inline-start: var(--spacing-sm);
-    width: var(--search-icon-size-sm, 1.125rem);
-    height: var(--search-icon-size-sm, 1.125rem);
+    width: 1.125rem;
+    height: 1.125rem;
   }
 }
 
@@ -206,19 +194,10 @@
     background: var(--theme-bg-surface-secondary);
     color: var(--theme-text-primary);
   }
-
-  &.is-visible {
-    opacity: 1;
-    pointer-events: auto;
-  }
 }
 
-.taxonomy-hero__search-toggle {
-  @extend .taxonomy-hero__search-btn;
-
-  svg {
-    fill: none;
-  }
+.taxonomy-hero__search-toggle svg {
+  fill: none;
 }
 
 // ============================================================================
@@ -283,42 +262,15 @@
   padding: var(--spacing-xl);
   margin-block: var(--spacing-lg);
   border-radius: var(--radius-xl, 1.5rem);
-  background: var(--theme-bg-surface);
+  background: rgba(var(--theme-bg-surface-rgb), 0.3);
   border: 1px solid var(--theme-border-primary);
   position: relative;
   box-shadow: var(--shadow-sm);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
 
-  // Alternating background for visual distinction
-  &:nth-of-type(odd) {
-    background: var(--theme-bg-surface-secondary);
-  }
-
-  // Subtle gradient border effect using pseudo-element
+  // Gradient border effect
   &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(
-      135deg,
-      var(--theme-color-primary) 0%,
-      var(--theme-color-secondary) 50%,
-      var(--theme-color-accent) 100%
-    );
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+    @include gradient-border;
     opacity: 0.5;
-    pointer-events: none;
     transition: opacity 0.2s ease;
   }
 
@@ -326,10 +278,8 @@
     margin-block-end: 0;
   }
 
-  // Subtle lift on hover
   &:hover {
     box-shadow: var(--shadow-lg);
-    transform: translateY(-4px);
 
     &::before {
       opacity: 1;
@@ -381,7 +331,7 @@
 }
 
 // ============================================================================
-// DARK MODE ADJUSTMENTS
+// DARK MODE & REDUCED MOTION
 // ============================================================================
 
 @include dark-mode {
@@ -389,10 +339,6 @@
     background: var(--theme-bg-surface-secondary);
   }
 }
-
-// ============================================================================
-// REDUCED MOTION
-// ============================================================================
 
 @include reduced-motion {
   .taxonomy-hero__search-input:focus {

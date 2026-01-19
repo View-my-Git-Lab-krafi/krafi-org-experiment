@@ -4,6 +4,8 @@
    Uses theme system variables for all styling
    ============================================================================ */
 
+@use "../../abstracts/mixins" as *;
+
 /* --- Composition: Section Header --- */
 .topic-section-header {
   display: flex;
@@ -82,30 +84,10 @@
       transform 0.2s ease,
       box-shadow 0.2s ease;
 
-    // Gradient border using pseudo-element
+    // Gradient border using mixin
     &::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(
-        135deg,
-        var(--theme-color-primary) 0%,
-        var(--theme-color-secondary) 50%,
-        var(--theme-color-accent) 100%
-      );
-      -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
+      @include gradient-border;
       opacity: 0.4;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
     }
 
     &:hover {
