@@ -24,19 +24,20 @@
       "@/scripts/*": ["src/scripts/*"],
       "@/utils/*": ["src/scripts/utils/*"],
       "@/config/*": ["src/scripts/config/*"],
-      "@/modules/*": ["src/scripts/modules/*"]
-    }
+      "@/modules/*": ["src/scripts/modules/*"],
+    },
   },
   "include": [
     "src/**/*.ts",
     "src/**/*.tsx",
     "src/**/*.d.ts",
-    "src/scripts/**/*.ts"
+    "src/scripts/**/*.ts",
+    "src/js/**/*.ts",
   ],
   "exclude": ["src/**/*.astro"],
   "references": [
     {
-      "path": "./tsconfig.node.json"
-    }
-  ]
+      "path": "./tsconfig.node.json",
+    },
+  ],
 }
