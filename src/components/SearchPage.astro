@@ -148,12 +148,21 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
       </div>
 
       <!-- Results Container with Keyboard Navigation -->
-      <div
-        id="search-results-container"
-        class="cmp-grid cmp-grid--grid"
-        role="list"
-        aria-label="Search results list"
-      >
+      <section class="taxonomy-section" aria-labelledby="search-results-heading">
+        <header class="search-results-header">
+          <h2 id="search-results-heading" class="search-results-title">
+            Search Results
+          </h2>
+          <p class="search-results-count">
+            {sortedPosts.length} post{sortedPosts.length !== 1 ? 's' : ''} found
+          </p>
+        </header>
+        <div
+          id="search-results-container"
+          class="cmp-grid cmp-grid--grid"
+          role="list"
+          aria-label="Search results list"
+        >
         {
           sortedPosts.map((post: any, index: number) => (
             <article
@@ -291,13 +300,37 @@ const initialChevronRotation = initialFiltersCollapsed ? 'rotate(0deg)' : 'rotat
         </div>
       </div>
     </div>
-
   </section>
 
   <!-- Search Data (for client-side indexing) -->
   <div id="search-data" data-posts={JSON.stringify(searchData)} style="display: none;"></div>
 
   <style>
+    /* Search Results Section Header */
+    .search-results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--spacing-sm);
+      padding-bottom: var(--spacing-lg);
+      border-bottom: 1px solid var(--theme-border-primary);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .search-results-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--theme-text-primary);
+      margin: 0;
+    }
+
+    .search-results-count {
+      font-size: 0.875rem;
+      color: var(--theme-text-secondary);
+      margin: 0;
+    }
+
     /* ========================================
        CSS Custom Properties (Scoped)
        ======================================== */

@@ -26,6 +26,9 @@ import folder from "../../assets/icons/ui/folder.svg?raw";
 import sitemap from "../../assets/icons/ui/sitemap.svg?raw";
 import cookie from "../../assets/icons/ui/cookie.svg?raw";
 import settings from "../../assets/icons/ui/settings.svg?raw";
+import tag from "../../assets/icons/ui/tag.svg?raw";
+import arrowRight from "../../assets/icons/ui/arrow-right.svg?raw";
+import arrowLeft from "../../assets/icons/ui/arrow-left.svg?raw";
 import github from "../../assets/icons/social/github.svg?raw";
 import twitter from "../../assets/icons/social/twitter.svg?raw";
 import linkedin from "../../assets/icons/social/linkedin.svg?raw";
@@ -59,6 +62,9 @@ const iconData: Record<string, string> = {
   sitemap,
   cookie,
   settings,
+  tag,
+  arrowRight,
+  arrowLeft,
   github,
   twitter,
   linkedin,
