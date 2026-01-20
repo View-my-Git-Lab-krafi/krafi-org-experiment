@@ -321,6 +321,7 @@
   position: absolute;
   top: var(--local-space-md, 1rem);
   z-index: 10;
+  background: hsla(var(--hue-1), 65%, 45%, 0.95);
 }
 
 /* Theme-aware overlay - adapts to light/dark backgrounds */

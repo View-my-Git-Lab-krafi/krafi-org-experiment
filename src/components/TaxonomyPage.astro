@@ -189,6 +189,28 @@ const relatedTagItems = type === 'tag'
           </span>
         </div>
       )}
+
+      <!-- View Controls -->
+      {hasPosts && (
+        <nav class="cmp-controls margin-block-6" aria-label="View Options">
+          <button class="blk-view-btn active" data-view="grid" aria-pressed="true">
+            <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"/></svg>
+            <span>Grid</span>
+          </button>
+          <button class="blk-view-btn" data-view="list" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/></svg>
+            <span>List</span>
+          </button>
+          <button class="blk-view-btn" data-view="gridcompact" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"/></svg>
+            <span>Compact</span>
+          </button>
+          <button class="blk-view-btn" data-view="magazine" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"/></svg>
+            <span>Magazine</span>
+          </button>
+        </nav>
+      )}
     </header>
 
     <!-- Posts Grid -->
@@ -197,7 +219,7 @@ const relatedTagItems = type === 'tag'
         <p class="text-sm theme-text-muted margin-block-6">
           Showing {posts.length} post{posts.length !== 1 ? 's' : ''}
         </p>
-        <div class="post-container grid gap-6">
+        <div class="cmp-grid cmp-grid--grid post-container grid gap-6">
           {posts.map((post) => (
             <PostCard
               frontmatter={post.frontmatter as any}
@@ -518,4 +540,154 @@ const relatedTagItems = type === 'tag'
   .taxonomy-related__footer :global(.topic-btn--light:hover svg) {
     transform: translateX(-2px);
   }
+
+  /* ============================================================================
+     View Controls - Same as SearchPage
+     ============================================================================ */
+  .cmp-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-1);
+    padding: var(--spacing-1);
+    border-radius: var(--radius-full);
+    background: var(--local-controls-bg);
+    box-shadow: var(--local-controls-shadow);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--local-color-border);
+  }
+
+  .blk-view-btn {
+    padding: var(--spacing-1) var(--spacing-2);
+    border-radius: var(--radius-full);
+    color: var(--theme-text-secondary);
+    font-weight: 600;
+    font-size: var(--text-xs);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .blk-view-btn svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .blk-view-btn span {
+    display: none;
+  }
+
+  .blk-view-btn:hover {
+    background: var(--local-controls-hover-bg);
+    color: var(--theme-text-primary);
+  }
+
+  .blk-view-btn.active {
+    background: var(--local-controls-active-bg);
+    color: var(--theme-text-primary);
+    box-shadow: var(--local-controls-shadow);
+  }
+
+  @media (min-width: 360px) {
+    .blk-view-btn {
+      padding: var(--spacing-1) var(--spacing-3);
+      font-size: var(--text-sm);
+    }
+
+    .blk-view-btn span {
+      display: inline;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .blk-view-btn {
+      padding: var(--spacing-2) var(--spacing-3);
+      font-size: var(--text-sm);
+      gap: 0.5rem;
+    }
+
+    .blk-view-btn svg {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+  }
+
+  /* --- Grid container base --- */
+  .cmp-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  /* ============================================================================
+     Card Overrides for Taxonomy Context
+     Note: Grid templates and blk-card styles are in _card-layout.scss
+     ============================================================================ */
+
+  /* List mode - override max-width for taxonomy */
+  .cmp-grid--list {
+    max-width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .cmp-grid--magazine .blk-card {
+      height: 350px;
+    }
+  }
 </style>
+
+<script>
+  // View mode switching logic
+  function initViewSwitcher() {
+    const viewButtons = document.querySelectorAll('.blk-view-btn');
+    const resultsContainer = document.querySelector('.cmp-grid');
+
+    if (!viewButtons.length || !resultsContainer) return;
+
+    // Load saved view from localStorage
+    const savedView = localStorage.getItem('taxonomyView') || 'grid';
+    switchView(savedView, false);
+
+    // Add click handlers
+    viewButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const viewMode = btn.getAttribute('data-view');
+        if (viewMode) {
+          switchView(viewMode, true);
+        }
+      });
+    });
+
+    function switchView(viewType, save = true) {
+      // Update button states
+      viewButtons.forEach((btn) => {
+        const isActive = btn.getAttribute('data-view') === viewType;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive.toString());
+      });
+
+      // Update grid class
+      resultsContainer.classList.remove('cmp-grid--grid', 'cmp-grid--list', 'cmp-grid--gridcompact', 'cmp-grid--magazine');
+      resultsContainer.classList.add(`cmp-grid--${viewType}`);
+
+      // Save to localStorage
+      if (save && viewType !== 'grid') {
+        localStorage.setItem('taxonomyView', viewType);
+      } else if (save) {
+        localStorage.setItem('taxonomyView', viewType);
+      }
+    }
+  }
+
+  // Initialize when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initViewSwitcher);
+  } else {
+    initViewSwitcher();
+  }
+</script>
