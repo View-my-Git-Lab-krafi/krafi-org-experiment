@@ -54,6 +54,9 @@ importers:
       '@types/node':
         specifier: ^22.0.0
         version: 22.19.3
+      '@types/unist':
+        specifier: ^3.0.3
+        version: 3.0.3
       astro:
         specifier: ^5.16.6
         version: 5.16.6(@types/node@22.19.3)(lightningcss@1.30.2)(rollup@4.54.0)(sass@1.97.1)(terser@5.42.0)(typescript@5.9.3)(yaml@2.8.2)
