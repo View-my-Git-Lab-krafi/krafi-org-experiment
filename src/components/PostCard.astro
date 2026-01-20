@@ -214,6 +214,7 @@ const estimatedHeight = 300;
     href={categoryUrl}
     class="blk-badge blk-badge--left"
     aria-label={`View articles in ${safeCategory} category`}
+    style={`--hue-1: ${hue1}; --hue-2: ${hue2};`}
   >
     <span class="blk-badge__dot"></span>
     <span>{safeCategory}</span>
@@ -225,6 +226,7 @@ const estimatedHeight = 300;
       href={superCategoryUrl}
       class="blk-badge blk-badge--right"
       aria-label={`View articles in ${superCategoryName} technology stack`}
+      style={`--hue-1: ${hue1}; --hue-2: ${hue2};`}
     >
       <span>{postSuperCategory.icon}</span>
       <span class="blk-card__super-name">{superCategoryName}</span>
